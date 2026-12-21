@@ -1398,7 +1398,54 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       text-align: center;
       color: var(--on-surface-variant);
     }
-  </style>
+  
+
+/* Risk boundaries are outer review limits, not crop working setpoints. */
+.risk-boundaries {
+  width: 100%; min-width: 0; padding: var(--spacing-m, 12px);
+  border: 1px solid var(--stroke-default); border-radius: var(--r-m, 12px);
+  background: var(--surface-bright);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.risk-boundaries-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+}
+.risk-boundaries-head strong { font-size: 13px; color: var(--on-surface); }
+.risk-boundaries-head span { font-size: 12px; color: var(--on-surface-variant); }
+.risk-boundary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px; min-width: 0;
+}
+.risk-boundary {
+  min-width: 0; padding: 10px; border-radius: var(--r-s, 8px);
+  background: var(--surface-dim); display: flex; flex-direction: column; gap: 4px;
+}
+.risk-boundary-name { font-size: 12px; color: var(--on-surface-variant); }
+.risk-boundary-range {
+  font: 600 16px/1.3 var(--ff-mono, monospace); color: var(--on-surface);
+}
+.risk-boundary-note { font-size: 12px; line-height: 1.45; color: var(--on-surface-variant); }
+.risk-status { font-size: 11px; line-height: 1.4; font-weight: 600; }
+.risk-status.is-low, .risk-status.is-high { color: var(--lumi-sys-color--error, #de2d29); }
+.risk-status.is-within { color: var(--lumi-sys-color--positive, #008052); }
+.risk-status.is-unavailable { color: var(--on-surface-variant); font-weight: 400; }
+@media (max-width: 480px) {
+  .risk-boundaries { padding: 10px; }
+  .risk-boundary-grid { grid-template-columns: 1fr; }
+}
+
+.widget-container, .toolbar-row, .control-deck, #viewport-zone { width: 100%; max-width: 100%; min-width: 0; }
+#viewport-zone { height: clamp(250px, 43vw, 420px); min-height: 230px; max-height: 420px; }
+#vizCanvas { display: block; width: 100% !important; height: 100% !important; }
+@media (max-width: 480px) {
+  #viewport-zone { height: clamp(250px, 78vw, 330px); }
+  .control-deck { padding: 10px; }
+  .control-label-wrap { min-width: 0; flex: 1 1 100%; }
+  .lumi-slider-container { min-width: 0; width: 100%; }
+  .metric-value { font-size: 18px; }
+}
+
+</style>
 <script id="lumi-os-theme-init">
 (function() {
   function syncBody() {
@@ -1490,6 +1537,39 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       </div>
     </div>
 
+    <section class="risk-boundaries" aria-labelledby="risk-boundaries-title">
+      <div class="risk-boundaries-head">
+        <strong id="risk-boundaries-title">Границы риска</strong>
+        <span>Это внешние пределы для оценки риска, не рабочие зоны.</span>
+      </div>
+      <div class="risk-boundary-grid">
+        <article class="risk-boundary">
+          <span class="risk-boundary-name">Температура воздуха</span>
+          <strong class="risk-boundary-range">16–28 °C</strong>
+          <span class="risk-boundary-note">Ниже: холодовой стресс и замедление физиологических процессов. Выше: тепловая нагрузка, рост VPD и потерь воды.</span>
+          <span class="risk-status" id="air-risk-status">Ожидание данных</span>
+        </article>
+        <article class="risk-boundary">
+          <span class="risk-boundary-name">Температура воды / раствора</span>
+          <strong class="risk-boundary-range">17–23 °C</strong>
+          <span class="risk-boundary-note">Ниже: замедление корневого метаболизма и поглощения. Выше: меньше растворённого O₂, выше риск гипоксии и корневых патогенов.</span>
+          <span class="risk-status is-unavailable">В этой карте нет измерения воды</span>
+        </article>
+        <article class="risk-boundary">
+          <span class="risk-boundary-name">CO₂</span>
+          <strong class="risk-boundary-range">400–1200 ppm</strong>
+          <span class="risk-boundary-note">Ниже: возможное ограничение фотосинтеза. Выше: вне диапазона стадий модели; проверить обогащение и вентиляцию, не трактовать как токсикологический предел.</span>
+          <span class="risk-status is-unavailable">В этой карте нет измерения CO₂</span>
+        </article>
+        <article class="risk-boundary">
+          <span class="risk-boundary-name">EC питательного раствора</span>
+          <strong class="risk-boundary-range">0,5–2,2 mS/cm</strong>
+          <span class="risk-boundary-note">500–2200 µS/cm. Ниже: риск низкой концентрации питания. Выше: осмотическая нагрузка, снижение водопоглощения и ионный дисбаланс.</span>
+          <span class="risk-status is-unavailable">В этой карте нет измерения EC</span>
+        </article>
+      </div>
+    </section>
+
     <div class="recommendation-card" id="rec-card">
       <span class="recommendation-title" id="rec-title">Диагностика и рекомендация</span>
       <p class="recommendation-text lumi-body-m" id="rec-text">Загрузка данных...</p>
@@ -1555,6 +1635,13 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       RH_MAX: 95,
       RH_CENTER: 60
     };
+
+    const RISK_LIMITS = Object.freeze({
+      airTempC: Object.freeze({ min: 16, max: 28 }),
+      waterTempC: Object.freeze({ min: 17, max: 23 }),
+      co2Ppm: Object.freeze({ min: 400, max: 1200 }),
+      solutionEcMScm: Object.freeze({ min: 0.5, max: 2.2 })
+    });
 
     function calcPhysics(T, RH) {
       const es = 0.61078 * Math.exp((17.27 * T) / (T + 237.3));
@@ -1638,6 +1725,34 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
 
     let canvas, ctx;
 
+    function getPlotLayout(width, height) {
+      const compact = width < 440;
+      const paddingLeft = compact ? 40 : 52;
+      const paddingRight = compact ? 10 : 18;
+      const paddingTop = compact ? 16 : 22;
+      const paddingBottom = compact ? 30 : 36;
+      return {
+        paddingLeft, paddingRight, paddingTop, paddingBottom,
+        plotW: Math.max(1, width - paddingLeft - paddingRight),
+        plotH: Math.max(1, height - paddingTop - paddingBottom)
+      };
+    }
+
+    function getAirRiskStatus(temp) {
+      const el = document.getElementById('air-risk-status');
+      if (!el) return;
+      if (temp < RISK_LIMITS.airTempC.min) {
+        el.textContent = 'Ниже 16 °C · риск холодового стресса';
+        el.className = 'risk-status is-low';
+      } else if (temp > RISK_LIMITS.airTempC.max) {
+        el.textContent = 'Выше 28 °C · риск теплового/VPD-стресса';
+        el.className = 'risk-status is-high';
+      } else {
+        el.textContent = 'Внутри границ риска · не рабочая уставка';
+        el.className = 'risk-status is-within';
+      }
+    }
+
     function initCanvas() {
       const container = document.getElementById('viewport-zone');
       canvas = document.getElementById('vizCanvas');
@@ -1646,15 +1761,9 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
 
       const handlePointer = (e) => {
         const rect = canvas.getBoundingClientRect();
-        const paddingLeft = 45;
-        const paddingBottom = 30;
-        const paddingTop = 20;
-        const paddingRight = 20;
-
         const w = rect.width;
         const h = rect.height;
-        const plotW = w - paddingLeft - paddingRight;
-        const plotH = h - paddingTop - paddingBottom;
+        const { paddingLeft, paddingBottom, paddingTop, paddingRight, plotW, plotH } = getPlotLayout(w, h);
 
         const clientX = e.clientX - rect.left;
         const clientY = e.clientY - rect.top;
@@ -1728,13 +1837,7 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      const paddingLeft = 45;
-      const paddingBottom = 30;
-      const paddingTop = 20;
-      const paddingRight = 20;
-
-      const plotW = w - paddingLeft - paddingRight;
-      const plotH = h - paddingTop - paddingBottom;
+      const { paddingLeft, paddingBottom, paddingTop, paddingRight, plotW, plotH } = getPlotLayout(w, h);
 
       const surfaceDim = getCssVar('--surface-dim') || '#f2f0f0';
       const onSurface = getCssVar('--on-surface') || '#000000';
@@ -1789,6 +1892,15 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         }
       }
 
+      // Highlight air-temperature risk regions outside 16–28 °C.
+      const tempToX = t => paddingLeft +
+        ((t - CONSTANTS.T_MIN) / (CONSTANTS.T_MAX - CONSTANTS.T_MIN)) * plotW;
+      const airMinX = tempToX(RISK_LIMITS.airTempC.min);
+      const airMaxX = tempToX(RISK_LIMITS.airTempC.max);
+      ctx.fillStyle = 'rgba(222, 45, 41, 0.12)';
+      ctx.fillRect(paddingLeft, paddingTop, Math.max(0, airMinX - paddingLeft), plotH);
+      ctx.fillRect(airMaxX, paddingTop, Math.max(0, paddingLeft + plotW - airMaxX), plotH);
+
       // 2. Draw Quadrant Axes & Boundaries
       const normCenterX = (CONSTANTS.T_CENTER - CONSTANTS.T_MIN) / (CONSTANTS.T_MAX - CONSTANTS.T_MIN);
       const normCenterY = 1 - (CONSTANTS.RH_CENTER - CONSTANTS.RH_MIN) / (CONSTANTS.RH_MAX - CONSTANTS.RH_MIN);
@@ -1810,6 +1922,19 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       ctx.stroke();
       ctx.setLineDash([]);
 
+      // Risk boundary lines on the air-temperature axis.
+      ctx.beginPath();
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = '#de2d29';
+      ctx.lineWidth = 1.5;
+      [RISK_LIMITS.airTempC.min, RISK_LIMITS.airTempC.max].forEach(t => {
+        const x = tempToX(t);
+        ctx.moveTo(x, paddingTop);
+        ctx.lineTo(x, paddingTop + plotH);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+
       // 3. Grid Lines & Axis Labels
       ctx.font = "11px 'Google Sans Flex', sans-serif";
       ctx.fillStyle = onSurfaceVariant;
@@ -1817,7 +1942,7 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       ctx.textBaseline = "top";
 
       // X Axis (Temperature)
-      const tTicks = [5, 10, 15, 22, 28, 34, 38];
+      const tTicks = w < 440 ? [5, 16, 22, 28, 38] : [5, 10, 16, 22, 28, 34, 38];
       tTicks.forEach(t => {
         const tx = paddingLeft + ((t - CONSTANTS.T_MIN) / (CONSTANTS.T_MAX - CONSTANTS.T_MIN)) * plotW;
         ctx.beginPath();
@@ -1929,6 +2054,7 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         const activeT = state.isHovering ? state.hoverTemp : state.temp;
         const activeRh = state.isHovering ? state.hoverRh : state.rh;
         const phys = calcPhysics(activeT, activeRh);
+        getAirRiskStatus(activeT);
 
         document.getElementById('val-vpd').textContent = phys.vpd.toFixed(2) + ' кПа';
         document.getElementById('tag-vpd').textContent = phys.vpdStatus;
