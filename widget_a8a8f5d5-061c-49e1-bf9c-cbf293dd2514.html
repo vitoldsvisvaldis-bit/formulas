@@ -5,8 +5,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light"><meta name="description" content="Unified CEA widget: nutrient recipe, lighting spectrum, climate and VPD.">
 <title>CEA Unified Workbench — Recipe · Lighting · Climate</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2" defer></script>
+
+
 <style>
 :root{color-scheme:dark;--ui-bg:#0a1017;--ui-panel:#111a24;--ui-panel2:#172330;--ui-line:#293846;--ui-text:#e7edf3;--ui-muted:#99a9b8;--ui-accent:#76b9ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ui-bg)}body{margin:0;min-width:320px;background:var(--ui-bg);color:var(--ui-text);overflow-x:hidden}
@@ -2282,6 +2282,8 @@ button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 au
 #module-nutrients .widget-container,#module-lighting .widget-container,#module-climate .widget-container{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
 #module-nutrients .table-wrapper{max-width:100%;overflow-x:auto!important;overflow-y:visible!important}
 #module-nutrients .chart-section,#module-lighting #lighting-chart-zone,#module-climate #viewport-zone{min-width:0;max-width:100%}
+
+.runtime-dependency-error{margin:8px 0;padding:12px 14px;border:1px solid #a34a4a;border-radius:10px;background:#351c20;color:#ffd9d9;font:12px/1.5 system-ui,sans-serif}
 </style></head>
 <body><div class="unified-shell">
 <header class="unified-header">
@@ -2769,6 +2771,47 @@ window.getCssVar = window.getCssVar || function(name, fallback) {
 })();
 
 </script>
+
+<script id="cea-runtime-loader">
+(() => {
+  "use strict";
+  const urls = [
+    "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js",
+    "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+  ];
+  const loadScript = src => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => { script.remove(); reject(new Error("Cannot load " + src)); };
+    document.head.appendChild(script);
+  });
+  window.__CEA_CHART_READY = (async () => {
+    if (window.Chart) return window.Chart;
+    let lastError = null;
+    for (const url of urls) {
+      try {
+        await loadScript(url);
+        if (window.Chart) return window.Chart;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError || new Error("Chart.js is not available");
+  })();
+  window.__CEA_CHART_READY.catch(error => {
+    console.error("[CEA] Chart.js dependency failed:", error);
+    const note = document.createElement("div");
+    note.className = "runtime-dependency-error";
+    note.setAttribute("role", "alert");
+    note.textContent = "Графики Chart.js не загружены. Проверьте подключение к сети и доступность cdnjs / jsDelivr. Остальные расчётные элементы остаются доступными.";
+    const context = document.getElementById("module-context");
+    if (context) context.insertAdjacentElement("afterend", note);
+  });
+})();
+</script>
+
 <script data-shared-script="4">
 /*luminous-slider-normalizer*/(function(){function f(r){if(!r||r.type!=='range')return;var mn=parseFloat(r.min||'0'),mx=parseFloat(r.max||'100'),v=parseFloat(r.value);if(isNaN(v))v=(mn+mx)/2;var rt=mx>mn?Math.max(0,Math.min(1,(v-mn)/(mx-mn))):0.5,pv=(rt*100)+'%',rv=String(rt);if(r.style.getPropertyValue('--progress')!==pv)r.style.setProperty('--progress',pv);if(r.style.getPropertyValue('--progress-ratio')!==rv)r.style.setProperty('--progress-ratio',rv);if(r.style.getPropertyValue('--slider-fill'))r.style.removeProperty('--slider-fill');}function all(){document.querySelectorAll('input[type="range"], .lumi-slider').forEach(f);}document.addEventListener('input',function(e){f(e.target);});document.addEventListener('change',function(e){f(e.target);});window.addEventListener('message',function(e){var d=e&&e.data;if(d&&(d.type==='SUPPLEMENTAL_DATA_UPDATE'||d.type==='RESTORE_STATE')){all();setTimeout(all,0);setTimeout(all,50);}});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){all();setTimeout(all,0);});else{all();setTimeout(all,0);}})();
 </script>
@@ -4029,7 +4072,13 @@ const window=scopedWindow;
     });
 
     // Helper library readiness loop
-    function whenReady(globalName, init, zoneId, tries = 100) {
+    function whenReady(globalName, init, zoneId, tries = 600) {
+      if (globalName === 'Chart' && window.__CEA_CHART_READY) {
+        window.__CEA_CHART_READY
+          .then(() => Promise.resolve().then(init))
+          .catch(err => showErrorFallback(zoneId, err));
+        return;
+      }
       if (typeof window[globalName] !== 'undefined') { 
         Promise.resolve().then(init).catch(err => showErrorFallback(zoneId, err)); 
         return; 
@@ -4543,7 +4592,13 @@ const window=scopedWindow;
       spectrumChart.update();
     }
 
-    function whenReady(globalName, init, zoneId, tries = 100) {
+    function whenReady(globalName, init, zoneId, tries = 600) {
+      if (globalName === 'Chart' && window.__CEA_CHART_READY) {
+        window.__CEA_CHART_READY
+          .then(() => Promise.resolve().then(init))
+          .catch(err => showErrorFallback(zoneId, err));
+        return;
+      }
       if (typeof window[globalName] !== 'undefined') {
         Promise.resolve().then(init).catch(err => showErrorFallback(zoneId, err));
         return;
