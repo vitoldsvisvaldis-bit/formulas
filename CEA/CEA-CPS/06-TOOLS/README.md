@@ -22,6 +22,7 @@ The legacy UUID URLs for lighting and climate route to the unified widget. The n
 ## Runtime dependencies and limits
 
 - Chart.js and Chart.js DataLabels are loaded from jsDelivr; chart rendering requires network access.
+- Google Fonts are requested by the original Luminous styles; system-font fallbacks remain available.
 - The VPD map uses Canvas rendering.
 - All values are editable model inputs, not live sensor telemetry.
 - The widget has no API, controller setpoint, or actuator connection.
