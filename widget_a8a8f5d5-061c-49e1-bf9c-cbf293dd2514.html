@@ -1445,7 +1445,51 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
       flex-direction: column;
       gap: var(--spacing-s, 8px);
     }
-  </style>
+  
+
+/* Risk boundaries are outer review limits, not crop working setpoints. */
+.risk-boundaries {
+  width: 100%; min-width: 0; padding: var(--spacing-m, 12px);
+  border: 1px solid var(--stroke-default); border-radius: var(--r-m, 12px);
+  background: var(--surface-bright);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.risk-boundaries-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+}
+.risk-boundaries-head strong { font-size: 13px; color: var(--on-surface); }
+.risk-boundaries-head span { font-size: 12px; color: var(--on-surface-variant); }
+.risk-boundary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px; min-width: 0;
+}
+.risk-boundary {
+  min-width: 0; padding: 10px; border-radius: var(--r-s, 8px);
+  background: var(--surface-dim); display: flex; flex-direction: column; gap: 4px;
+}
+.risk-boundary-name { font-size: 12px; color: var(--on-surface-variant); }
+.risk-boundary-range {
+  font: 600 16px/1.3 var(--ff-mono, monospace); color: var(--on-surface);
+}
+.risk-boundary-note { font-size: 12px; line-height: 1.45; color: var(--on-surface-variant); }
+.risk-status { font-size: 11px; line-height: 1.4; font-weight: 600; }
+.risk-status.is-low, .risk-status.is-high { color: var(--lumi-sys-color--error, #de2d29); }
+.risk-status.is-within { color: var(--lumi-sys-color--positive, #008052); }
+.risk-status.is-unavailable { color: var(--on-surface-variant); font-weight: 400; }
+@media (max-width: 480px) {
+  .risk-boundaries { padding: 10px; }
+  .risk-boundary-grid { grid-template-columns: 1fr; }
+}
+
+.widget-container, .detail-card, .chart-section, .table-wrapper { min-width: 0; max-width: 100%; }
+.table-wrapper { overflow-x: auto; overscroll-behavior-x: contain; }
+#chart-zone .widget-viewport {
+  height: clamp(250px, 42vw, 420px) !important;
+  min-height: 230px; max-height: 420px;
+}
+#trendChart { display: block !important; width: 100% !important; height: 100% !important; }
+
+</style>
 <script id="lumi-os-theme-init">
 (function() {
   function syncBody() {
@@ -1544,6 +1588,39 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         <!-- Rendered via JS -->
       </div>
 
+      <section class="risk-boundaries" aria-labelledby="risk-boundaries-title">
+        <div class="risk-boundaries-head">
+          <strong id="risk-boundaries-title">Границы риска</strong>
+          <span>Не рабочие диапазоны и не целевые уставки. Риск оценивается за пределами.</span>
+        </div>
+        <div class="risk-boundary-grid">
+          <article class="risk-boundary">
+            <span class="risk-boundary-name">Температура воды / раствора</span>
+            <strong class="risk-boundary-range">17–23 °C</strong>
+            <span class="risk-boundary-note">Ниже: замедление корневого метаболизма и поглощения. Выше: меньше запас растворённого O₂, растёт риск гипоксии корней и корневых патогенов.</span>
+            <span class="risk-status is-unavailable">Измерение воды в этой модели не подключено</span>
+          </article>
+          <article class="risk-boundary">
+            <span class="risk-boundary-name">Температура воздуха</span>
+            <strong class="risk-boundary-range">16–28 °C</strong>
+            <span class="risk-boundary-note">Ниже: холодовой стресс и замедление обмена. Выше: тепловая нагрузка, рост VPD и транспирационного стресса.</span>
+            <span class="risk-status" id="air-risk-status">Ожидание данных</span>
+          </article>
+          <article class="risk-boundary">
+            <span class="risk-boundary-name">CO₂</span>
+            <strong class="risk-boundary-range">400–1200 ppm</strong>
+            <span class="risk-boundary-note">Ниже: возможное ограничение фотосинтеза углеродом. Выше: выход за фазовый диапазон модели; проверить необходимость обогащения и вентиляцию, не считать это пределом токсичности.</span>
+            <span class="risk-status is-unavailable">Измерение CO₂ в этой модели не подключено</span>
+          </article>
+          <article class="risk-boundary">
+            <span class="risk-boundary-name">EC питательного раствора</span>
+            <strong class="risk-boundary-range">0,5–2,2 mS/cm</strong>
+            <span class="risk-boundary-note">Эквивалент 500–2200 µS/cm. Ниже: риск недостаточной концентрации элементов. Выше: осмотическая нагрузка, ухудшение водопоглощения и ионный дисбаланс.</span>
+            <span class="risk-status" id="ec-risk-status">Ожидание данных</span>
+          </article>
+        </div>
+      </section>
+
       <!-- Mixing Recipe Stepper -->
       <div style="display: flex; flex-direction: column; gap: 6px;">
         <div class="lumi-body-m-emphasized" style="font-size: 13px;">Порядок замешивания раствора:</div>
@@ -1565,6 +1642,22 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
   </div>
 
   <script>
+    // Outer risk boundaries, deliberately separate from stage working targets.
+    const RISK_LIMITS = Object.freeze({
+      airTempC: Object.freeze({ min: 16, max: 28 }),
+      waterTempC: Object.freeze({ min: 17, max: 23 }),
+      co2Ppm: Object.freeze({ min: 400, max: 1200 }),
+      solutionEcMScm: Object.freeze({ min: 0.5, max: 2.2 })
+    });
+
+    function describeRiskStatus(value, limits, label) {
+      if (!Number.isFinite(Number(value))) return 'Нет измерения';
+      const n = Number(value);
+      if (n < limits.min) return `Ниже ${limits.min} ${label}: риск ниже границы`;
+      if (n > limits.max) return `Выше ${limits.max} ${label}: риск выше границы`;
+      return 'Внутри границ риска · не рабочая уставка';
+    }
+
     // Data Specification for 12 Weeks
     const WEEKS_DATA = Array.from({ length: 12 }, (_, i) => {
       const w = i + 1;
@@ -1708,6 +1801,18 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         </div>
       `;
 
+      const airRiskStatus = document.getElementById('air-risk-status');
+      if (airRiskStatus) airRiskStatus.textContent = describeRiskStatus(data.temp_c, RISK_LIMITS.airTempC, '°C');
+      if (airRiskStatus) airRiskStatus.className = 'risk-status ' +
+        (data.temp_c < RISK_LIMITS.airTempC.min ? 'is-low' :
+         data.temp_c > RISK_LIMITS.airTempC.max ? 'is-high' : 'is-within');
+
+      const ecRiskStatus = document.getElementById('ec-risk-status');
+      if (ecRiskStatus) ecRiskStatus.textContent = describeRiskStatus(data.ec, RISK_LIMITS.solutionEcMScm, 'mS/cm');
+      if (ecRiskStatus) ecRiskStatus.className = 'risk-status ' +
+        (data.ec < RISK_LIMITS.solutionEcMScm.min ? 'is-low' :
+         data.ec > RISK_LIMITS.solutionEcMScm.max ? 'is-high' : 'is-within');
+
       // Calculate 10 Liters batch recipe steps
       const stepper = document.getElementById('recipeStepper');
       if (data.stageKey === 'flush') {
@@ -1773,6 +1878,30 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
               yAxisID: 'y'
             },
             {
+              label: 'EC — нижняя граница риска (0,5)',
+              data: WEEKS_DATA.map(() => RISK_LIMITS.solutionEcMScm.min),
+              borderColor: 'rgba(222, 45, 41, 0.82)',
+              borderWidth: 1.5,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              pointHoverRadius: 0,
+              tension: 0,
+              yAxisID: 'y',
+              order: 10
+            },
+            {
+              label: 'EC — верхняя граница риска (2,2)',
+              data: WEEKS_DATA.map(() => RISK_LIMITS.solutionEcMScm.max),
+              borderColor: 'rgba(222, 45, 41, 0.82)',
+              borderWidth: 1.5,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              pointHoverRadius: 0,
+              tension: 0,
+              yAxisID: 'y',
+              order: 10
+            },
+            {
               label: 'KH₂PO₄ (г/л)',
               data: WEEKS_DATA.map(d => d.kh2_po4),
               borderColor: getCssVar('--chart-3') || '#228a49',
@@ -1819,6 +1948,8 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
               type: 'linear',
               display: true,
               position: 'left',
+              suggestedMin: 0.35,
+              suggestedMax: 2.35,
               title: { display: true, text: 'EC', color: getCssVar('--on-surface-variant') || '#666' },
               grid: { color: getCssVar('--stroke-default') || 'rgba(0,0,0,0.06)' },
               ticks: { color: getCssVar('--on-surface-variant') || '#666666' }
