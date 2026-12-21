@@ -35,6 +35,13 @@
 @media(max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.recipegrid{grid-template-columns:1fr}.profile{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.shell{padding:15px 10px 24px}.top{flex-direction:column;gap:12px}.mode{align-self:flex-start}.weekbar{grid-template-columns:1fr;gap:10px}.card{padding:12px}.controlgrid{grid-template-columns:1fr}.riskrow{grid-template-columns:1fr auto}.risknote{grid-column:1/-1}.chartbox{height:305px}.chartbox.small{height:245px}.footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.module-embed{padding:0;overflow:hidden;background:var(--surface);min-width:0}
+.module-frame{display:block;width:100%;min-width:0;min-height:640px;border:0;background:transparent;overflow:hidden}
+.module-open{color:var(--accent);font-size:11px;font-weight:750;text-decoration:none;white-space:nowrap}
+.module-open:hover{text-decoration:underline}
+@media(max-width:620px){.module-frame{min-height:680px}}
+
 </style>
 </head>
 <body>
@@ -94,81 +101,35 @@
 </section>
 
 <section class="panel" id="panel-climate" data-panel="climate" hidden>
-  <div class="head"><div><h2>Климат и VPD</h2><p class="desc">Изменяйте сценарные параметры. Карта пересчитывается по фактическому размеру контейнера.</p></div><span class="status na">Tetens / Magnus · расчётная модель</span></div>
-  <div class="grid two">
-    <article class="card">
-      <div class="cardhead"><div class="ctitle"><h3>Параметры сценария</h3><p>Слайдеры допускают значения за пределами риск-диапазонов.</p></div><button class="btn" type="button" id="resetClimate">Сбросить</button></div>
-      <div class="grid controlgrid">
-        <div class="control"><div class="controlhead"><label for="airInput">Температура воздуха</label><output class="readout" id="airReadout">23.0 °C</output></div><input id="airInput" type="range" min="5" max="38" step="0.1" value="23"><div class="controlfoot">Внешняя граница риска: 16–28 °C</div></div>
-        <div class="control"><div class="controlhead"><label for="rhInput">Относительная влажность</label><output class="readout" id="rhReadout">58 %</output></div><input id="rhInput" type="range" min="15" max="95" step="1" value="58"><div class="controlfoot">Используется для расчёта VPD и точки росы</div></div>
-        <div class="control"><div class="controlhead"><label for="waterInput">Температура воды</label><output class="readout" id="waterReadout">20.0 °C</output></div><input id="waterInput" type="range" min="5" max="35" step="0.1" value="20"><div class="controlfoot">Внешняя граница риска: 17–23 °C</div></div>
-        <div class="control"><div class="controlhead"><label for="co2Input">CO₂</label><output class="readout" id="co2Readout">750 ppm</output></div><input id="co2Input" type="range" min="0" max="2000" step="10" value="750"><div class="controlfoot">Внешний модельный диапазон: 400–1200 ppm</div></div>
-        <div class="control"><div class="controlhead"><label for="ecInput">EC раствора</label><output class="readout" id="ecReadout">1.80 mS/cm</output></div><input id="ecInput" type="range" min="0" max="3.5" step="0.01" value="1.8"><div class="controlfoot">Общий диапазон питания: 0.5–2.2 mS/cm</div></div>
-      </div>
-    </article>
-    <article class="card">
-      <div class="cardhead"><div class="ctitle"><h3>Физические показатели</h3><p>Пересчёт при каждом изменении температуры или RH.</p></div></div>
-      <div class="inline">
-        <div class="inlineitem"><span>VPD</span><strong id="vpdValue">1.20 kPa</strong></div>
-        <div class="inlineitem"><span>Точка росы</span><strong id="dewValue">14.4 °C</strong></div>
-        <div class="inlineitem"><span>ΔT − Td</span><strong id="dewDelta">8.6 °C</strong></div>
-      </div>
-      <div style="height:10px"></div>
-      <div class="notice neutral" id="vpdStatus">Листовая температура и скорость воздуха не измеряются.</div>
-    </article>
+
+  <div class="head">
+    <div><h2>Климат · VPD · точка росы</h2><p class="desc">Полный исходный модуль: карта VPD, режим квадрантов, ручные параметры температуры и влажности, расчёт точки росы.</p></div>
+    <a class="module-open" href="../../../../widget_882baac2-ec4f-47c2-9717-198f92964d98.html" target="_blank" rel="noopener">Открыть отдельно ↗</a>
   </div>
-  <article class="card">
-    <div class="cardhead"><div class="ctitle"><h3>Карта VPD / температура / RH</h3><p>Красная область за пределами 16–28 °C — внешний температурный риск для воздуха.</p></div><span class="status na">Клик по карте меняет T и RH</span></div>
-    <div class="chartbox"><canvas id="climateCanvas" class="chart" role="img" aria-label="Карта зависимости VPD от температуры и влажности"></canvas></div>
-    <div class="legend"><span><i class="line" style="background:#65d29e"></i>Низкий / умеренный VPD</span><span><i class="line" style="background:#efb45e"></i>Повышенный VPD</span><span><i class="dash"></i>Граница воздуха 16 / 28 °C</span></div>
-  </article>
+  <div class="card module-embed">
+    <iframe class="module-frame" id="module-climate" src="../../../../widget_882baac2-ec4f-47c2-9717-198f92964d98.html" title="Полный модуль микроклимата: VPD и точка росы" loading="eager" height="820"></iframe>
+  </div>
 </section>
 
 <section class="panel" id="panel-nutrients" data-panel="nutrients" hidden>
-  <div class="head"><div><h2>Питательный раствор</h2><p class="desc">Недельная модель рецепта, концентрации и EC. Состав и дозы унаследованы из исходного nutrient-widget.</p></div><span class="status na">Recipe model · 10 L batch</span></div>
-  <div class="grid recipegrid">
-    <article class="card">
-      <div class="cardhead"><div class="ctitle"><h3>Матрица 12 недель</h3><p>Нажмите на ячейку или выберите неделю в общей шкале.</p></div><span class="status na" id="recipePhase">Неделя 7 · Цветение</span></div>
-      <div class="tablewrap"><table id="recipeTable">
-        <thead><tr><th>Параметр</th><th>Н1</th><th>Н2</th><th>Н3</th><th>Н4</th><th>Н5</th><th>Н6</th><th>Н7</th><th>Н8</th><th>Н9</th><th>Н10</th><th>Н11</th><th>Н12</th></tr></thead>
-        <tbody id="recipeBody"></tbody>
-      </table></div>
-    </article>
-    <article class="card">
-      <div class="cardhead"><div class="ctitle"><h3>Рецепт на 10 литров</h3><p id="recipeDescription">Сценарный состав выбранной недели.</p></div></div>
-      <div class="inline">
-        <div class="inlineitem"><span>EC</span><strong id="recipeEc">1.80</strong></div><div class="inlineitem"><span>pH</span><strong id="recipePh">6.0</strong></div><div class="inlineitem"><span>VPD</span><strong id="recipeVpd">1.15</strong></div>
-      </div>
-      <div style="height:12px"></div><ol class="steps" id="recipeSteps"></ol>
-      <div style="height:12px"></div><div class="notice neutral">Это расчётная рецептура из репозитория, а не подтверждённая лабораторная формула. Фактический EC зависит от исходной воды, состава солей и температуры. Контролируйте результат измерением.</div>
-    </article>
+
+  <div class="head">
+    <div><h2>Питательный раствор · полный рецепт</h2><p class="desc">Исходная 12-недельная матрица, компоненты, расчёт замеса на 10 литров, шаги приготовления и график динамики параметров.</p></div>
+    <a class="module-open" href="../../../../widget_2760d2a8-4154-48ca-8409-cae9d2e68ccc.html" target="_blank" rel="noopener">Открыть отдельно ↗</a>
   </div>
-  <article class="card">
-    <div class="cardhead"><div class="ctitle"><h3>Профиль EC по неделям</h3><p>Пунктирные линии — общие внешние границы 0.5 и 2.2 mS/cm, не стадийные рабочие уставки.</p></div></div>
-    <div class="chartbox small"><canvas id="ecCanvas" class="chart" role="img" aria-label="График EC по неделям с границами риска"></canvas></div>
-    <div class="legend"><span><i class="line"></i>EC рецепта</span><span><i class="dash"></i>Нижняя / верхняя границы</span></div>
-  </article>
+  <div class="card module-embed">
+    <iframe class="module-frame" id="module-nutrients" src="../../../../widget_2760d2a8-4154-48ca-8409-cae9d2e68ccc.html" title="Полный рецепт питания на 12 недель с калькулятором замеса и графиком" loading="eager" height="1180"></iframe>
+  </div>
 </section>
 
 <section class="panel" id="panel-lighting" data-panel="lighting" hidden>
-  <div class="head"><div><h2>Спектр и фотопериод</h2><p class="desc">Пять спектральных каналов, недельная динамика и суточный профиль 00:00–24:00.</p></div><span class="status na" id="lightPhaseLabel">День · 12/12</span></div>
-  <article class="card">
-    <div class="cardhead"><div class="ctitle"><h3>Режим отображения</h3><p>Синхронизирован с выбранной неделей.</p></div></div>
-    <div class="segmented" id="lightScale"><button type="button" data-scale="weeks" aria-pressed="true">12 недель</button><button type="button" data-scale="day" aria-pressed="false">Суточный профиль</button></div>
-    <div style="height:10px"></div>
-    <div class="segmented" id="lightPhase"><button type="button" data-phase="day" aria-pressed="true">День</button><button type="button" data-phase="sunrise" aria-pressed="false">Рассвет</button><button type="button" data-phase="sunset" aria-pressed="false">Закат</button><button type="button" data-phase="night" aria-pressed="false">Ночь</button></div>
-    <div style="height:12px"></div><div class="channels" id="channelGrid"></div>
-  </article>
-  <div class="grid two">
-    <article class="card">
-      <div class="cardhead"><div class="ctitle"><h3>Интенсивность каналов</h3><p>Условные единицы исходной модели, не измеренный PPFD.</p></div></div>
-      <div class="chartbox"><canvas id="lightCanvas" class="chart" role="img" aria-label="График спектральной интенсивности каналов"></canvas></div>
-    </article>
-    <article class="card">
-      <div class="cardhead"><div class="ctitle"><h3>Параметры фотопериода</h3><p>Профиль выбранной недели.</p></div></div>
-      <div class="inline"><div class="inlineitem"><span>Свет</span><strong id="lightHours">12 h</strong></div><div class="inlineitem"><span>Темнота</span><strong id="darkHours">12 h</strong></div><div class="inlineitem"><span>Сумма каналов</span><strong id="lightPower">4.80</strong></div></div>
-      <div style="height:12px"></div><div class="notice neutral" id="lightDescription">Фотопериод — условная модель, драйверы и световой датчик не подключены.</div>
-    </article>
+
+  <div class="head">
+    <div><h2>Спектр и фотопериод</h2><p class="desc">Полный спектральный график пяти каналов, переключение 12-недельного и суточного масштаба, выбор фазы суток и каналов.</p></div>
+    <a class="module-open" href="../../../../widget_252c22aa-fc0a-4228-8bd8-25eff9202ba4.html" target="_blank" rel="noopener">Открыть отдельно ↗</a>
+  </div>
+  <div class="card module-embed">
+    <iframe class="module-frame" id="module-lighting" src="../../../../widget_252c22aa-fc0a-4228-8bd8-25eff9202ba4.html" title="Полный модуль спектрального освещения на 12 недель" loading="eager" height="1180"></iframe>
   </div>
 </section>
 </main>
@@ -268,5 +229,157 @@ if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(functio
 window.addEventListener('hashchange',function(){setView(location.hash.slice(1),false);});
 setWeek(state.week);setView(location.hash.slice(1)||'overview',false);
 </script>
+
+<script id="cea-module-integration">
+(() => {
+  "use strict";
+  const frames = {
+    climate: document.getElementById("module-climate"),
+    nutrients: document.getElementById("module-nutrients"),
+    lighting: document.getElementById("module-lighting")
+  };
+  const masterWeek = document.getElementById("weekRange");
+  const airInput = document.getElementById("airInput");
+  const rhInput = document.getElementById("rhInput");
+
+  const validWeek = value => Number.isInteger(Number(value)) && Number(value) >= 1 && Number(value) <= 12;
+  const getDoc = frame => {
+    try { return frame && frame.contentDocument; }
+    catch (_) { return null; }
+  };
+
+  function setChildRange(doc, id, value) {
+    const input = doc && doc.getElementById(id);
+    if (!input || !Number.isFinite(Number(value))) return;
+    const min = Number(input.min || 0);
+    const max = Number(input.max || 100);
+    const bounded = Math.min(max, Math.max(min, Number(value)));
+    if (Number(input.value) === bounded) return;
+    input.value = String(bounded);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function syncFrame(frame, week) {
+    const doc = getDoc(frame);
+    if (!doc) return;
+    if (frame.id === "module-lighting") {
+      setChildRange(doc, "week-slider", week);
+    } else if (frame.id === "module-nutrients") {
+      const weeks = doc.querySelectorAll("#weekHeaderRow th.week-col");
+      if (weeks.length >= week) weeks[week - 1].click();
+    } else if (frame.id === "module-climate") {
+      if (airInput) setChildRange(doc, "slider-temp", airInput.value);
+      if (rhInput) setChildRange(doc, "slider-rh", rhInput.value);
+    }
+  }
+
+  function syncAll(exceptFrame) {
+    const week = Number(masterWeek && masterWeek.value);
+    if (!validWeek(week)) return;
+    Object.values(frames).forEach(frame => {
+      if (frame && frame !== exceptFrame && frame.contentWindow) syncFrame(frame, week);
+    });
+  }
+
+  function reportWeek(week) {
+    if (!validWeek(week) || !masterWeek) return;
+    const next = Number(week);
+    if (Number(masterWeek.value) === next) return;
+    masterWeek.value = String(next);
+    masterWeek.dispatchEvent(new Event("input", { bubbles: true }));
+    syncAll();
+  }
+
+  function bindChildControls(frame) {
+    const doc = getDoc(frame);
+    if (!doc || frame.dataset.weekSyncBound === "1") return;
+    frame.dataset.weekSyncBound = "1";
+
+    if (frame.id === "module-lighting") {
+      const slider = doc.getElementById("week-slider");
+      if (slider) {
+        slider.addEventListener("input", () => {
+          frame.contentWindow.parent.postMessage({
+            type: "CEA_MODULE_WEEK", module: "lighting", week: Number(slider.value)
+          }, "*");
+        });
+      }
+    }
+
+    if (frame.id === "module-nutrients") {
+      const table = doc.getElementById("matrixTable");
+      if (table) {
+        table.addEventListener("click", event => {
+          const cell = event.target.closest("th.week-col, td.cell-val");
+          if (!cell) return;
+          const week = cell.tagName === "TH"
+            ? Array.from(cell.parentElement.querySelectorAll("th.week-col")).indexOf(cell) + 1
+            : cell.cellIndex;
+          if (validWeek(week)) {
+            frame.contentWindow.parent.postMessage({
+              type: "CEA_MODULE_WEEK", module: "nutrients", week
+            }, "*");
+          }
+        });
+      }
+    }
+  }
+
+  Object.values(frames).forEach(frame => {
+    if (!frame) return;
+    frame.addEventListener("load", () => {
+      bindChildControls(frame);
+      setTimeout(() => syncFrame(frame, Number(masterWeek && masterWeek.value)), 80);
+      setTimeout(() => syncFrame(frame, Number(masterWeek && masterWeek.value)), 300);
+    });
+  });
+
+  window.addEventListener("message", event => {
+    const sourceFrame = Object.values(frames).find(frame => frame && frame.contentWindow === event.source);
+    if (!sourceFrame || !event.data || typeof event.data !== "object") return;
+
+    if (event.data.type === "widget-resize") {
+      const height = Number(event.data.height);
+      if (Number.isFinite(height) && height > 0) {
+        sourceFrame.style.height = Math.ceil(Math.min(16000, Math.max(640, height + 18))) + "px";
+      }
+      return;
+    }
+
+    if (event.data.type === "CEA_MODULE_WEEK") {
+      reportWeek(event.data.week);
+    }
+  });
+
+  if (masterWeek) masterWeek.addEventListener("change", () => syncAll());
+  if (airInput) airInput.addEventListener("input", () => {
+    const frame = frames.climate;
+    if (frame) syncFrame(frame, Number(masterWeek.value));
+  });
+  if (rhInput) rhInput.addEventListener("input", () => {
+    const frame = frames.climate;
+    if (frame) syncFrame(frame, Number(masterWeek.value));
+  });
+
+  const baseline = document.getElementById("loadBaseline");
+  if (baseline) baseline.addEventListener("click", () => setTimeout(() => syncAll(), 0));
+
+  document.querySelectorAll(".tab[data-view]").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const frame = frames[tab.dataset.view];
+      if (frame && frame.contentWindow) {
+        setTimeout(() => {
+          try { frame.contentWindow.dispatchEvent(new Event("resize")); } catch (_) {}
+          syncFrame(frame, Number(masterWeek.value));
+        }, 80);
+      }
+    });
+  });
+
+  setTimeout(() => syncAll(), 150);
+})();
+</script>
+
 </body>
 </html>
