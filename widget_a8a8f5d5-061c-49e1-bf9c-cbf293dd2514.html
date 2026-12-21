@@ -2267,7 +2267,7 @@
  <button type="button" class="module-tab" data-open-module="lighting" aria-selected="false"><span>02</span> Освещение <small>Спектр · фотопериод</small></button>
  <button type="button" class="module-tab" data-open-module="climate" aria-selected="false"><span>03</span> Климат <small>VPD · точка росы</small></button>
 </nav>
-<div class="module-context" id="module-context" aria-live="polite">Рецепт питания на 12 недель</div><main class="unified-content"><section class="module-root" id="module-nutrients" data-module="nutrients"  data-theme="dark">
+<div class="module-context" id="module-context" aria-live="polite">Рецепт питания на 12 недель</div><main class="unified-content"><section class="module-root dark-mode" id="module-nutrients" data-module="nutrients"  data-theme="dark">
 <div class="widget-container">
     <div class="header-card">
       <h2 class="lumi-headline-m" style="margin: 0;">Рецепт Деда Мороза — Схема питания</h2>
@@ -2373,7 +2373,7 @@
     </div>
   </div>
 </section>
-<section class="module-root" id="module-lighting" data-module="lighting" hidden data-theme="dark">
+<section class="module-root dark-mode" id="module-lighting" data-module="lighting" hidden data-theme="dark">
 <div class="widget-container">
     <div class="main-card">
       <div class="header-row">
@@ -2473,7 +2473,7 @@
     </div>
   </div>
 </section>
-<section class="module-root" id="module-climate" data-module="climate" hidden data-theme="dark">
+<section class="module-root dark-mode" id="module-climate" data-module="climate" hidden data-theme="dark">
 <div class="widget-container">
     <header class="widget-header">
       <h2 class="widget-title lumi-headline-m">Карта микроклимата: VPD и точка росы</h2>
@@ -2737,52 +2737,6 @@ window.getCssVar = window.getCssVar || function(name, fallback) {
       XP[k] = function() { floorFont(this); return o.apply(this, arguments); };
     });
   } catch (e) {}
-})();
-
-</script>
-<script data-shared-script="3">
-
-(function() {
-  function syncBody() {
-    var dt = document.documentElement.getAttribute('data-theme');
-    if (document.body && (dt === 'dark' || dt === 'light')) {
-      document.body.classList.toggle('dark-mode', dt === 'dark');
-    }
-  }
-  function syncTheme(theme) {
-    if (theme !== 'dark' && theme !== 'light') return;
-    document.documentElement.setAttribute('data-theme', theme);
-    syncBody();
-  }
-  if (typeof MutationObserver === 'function') {
-    new MutationObserver(syncBody).observe(document.documentElement, {
-      attributes: true, attributeFilter: ['data-theme']
-    });
-  }
-  if (typeof document.addEventListener === 'function') {
-    document.addEventListener('DOMContentLoaded', syncBody);
-  }
-  try {
-    var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-    if (mq) {
-      var cur = document.documentElement.getAttribute('data-theme');
-      if (!cur) {
-        syncTheme(mq.matches ? 'dark' : 'light');
-      } else {
-        syncTheme(cur);
-      }
-      if (mq.addEventListener) {
-        mq.addEventListener('change', function(e) {
-          syncTheme(e.matches ? 'dark' : 'light');
-        });
-      }
-    }
-  } catch (e) {}
-  window.addEventListener('message', function(e) {
-    if (e.data && (e.data.type === 'set-theme' || e.data.type === 'APPLY_THEME') && e.data.theme) {
-      syncTheme(e.data.theme);
-    }
-  });
 })();
 
 </script>
