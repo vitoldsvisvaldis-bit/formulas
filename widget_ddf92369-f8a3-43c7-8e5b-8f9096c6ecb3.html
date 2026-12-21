@@ -1675,7 +1675,29 @@ button.lumi-sort-btn:focus-visible, .lumi-sort-btn:focus-visible {
         height: 270px;
       }
     }
-  </style>
+  
+
+/* Responsive chart contract: parent owns dimensions, canvas fills it. */
+.widget-container, .main-card, #chart-zone, #chart-zone .viewport-inner {
+  width: 100%; max-width: 100%; min-width: 0;
+}
+#chart-zone {
+  height: clamp(240px, 42vw, 420px);
+  min-height: 220px;
+}
+#chart-zone .viewport-inner { height: 100%; overflow: hidden; }
+#spectrumChart {
+  display: block !important; width: 100% !important;
+  height: 100% !important; max-width: 100%;
+}
+.metrics-deck, .header-row, .control-deck { min-width: 0; }
+@media (max-width: 560px) {
+  #chart-zone { height: clamp(230px, 72vw, 300px); }
+  .header-row { align-items: flex-start; flex-wrap: wrap; }
+  .lumi-segmented-group { max-width: 100%; overflow-x: auto; }
+}
+
+</style>
 <script id="lumi-os-theme-init">
 (function() {
   function syncBody() {
