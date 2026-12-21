@@ -5540,6 +5540,7 @@ window.addEventListener('load',function(){all();setTimeout(all,250);setTimeout(a
       new ResizeObserver(() => notifyHeight()).observe(document.querySelector('.widget-container') || document.body);
     })();
   
+  window.__CEA_WIDGETS = window.__CEA_WIDGETS || {};
   window.__CEA_WIDGETS.nutrients = {
       selectWeek: (week) => { if (typeof selectWeek === "function") selectWeek(Number(week)); },
       resize: () => { if (chartInstance && typeof chartInstance.resize === "function") chartInstance.resize(); if (typeof updateChartHighlight === "function") updateChartHighlight(); }
@@ -6147,6 +6148,7 @@ window.addEventListener('load',function(){all();setTimeout(all,250);setTimeout(a
       new ResizeObserver(notifyHeight).observe(document.documentElement);
     })();
   
+  window.__CEA_WIDGETS = window.__CEA_WIDGETS || {};
   window.__CEA_WIDGETS.lighting = {
       updateWeek: (week) => {
         const slider = document.getElementById("week-slider");
@@ -6721,6 +6723,7 @@ window.addEventListener('load',function(){all();setTimeout(all,250);setTimeout(a
       new ResizeObserver(() => notifyHeight()).observe(document.querySelector('.widget-container') || document.body);
     })();
   
+  window.__CEA_WIDGETS = window.__CEA_WIDGETS || {};
   window.__CEA_WIDGETS.climate = {
       resize: () => { if (typeof renderCanvas === "function") renderCanvas(); else if (typeof updateViz === "function") updateViz(); },
       setMode: (mode) => { if (typeof setMode === "function") setMode(mode); }
