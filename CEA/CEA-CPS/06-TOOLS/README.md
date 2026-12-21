@@ -10,7 +10,7 @@
 - **Lighting:** five spectral channels, 12-week chart, 24-hour profile, phase controls, channel visibility.
 - **Climate:** VPD map, VPD/quadrant modes, temperature and relative humidity controls, dew-point calculation.
 
-The module HTML, calculation data, styles and main scripts are embedded in the unified file. It does not fetch the three source widgets at runtime and does not use nested iframes. Module styles and DOM access are scoped to their respective roots. The interface provides one navigation system, shared week selection for nutrient and lighting modules, and a 70–130% interface scale.
+The module HTML, calculation data, styles and main scripts are embedded in the unified file. It does not fetch the three source widgets at runtime and does not use nested iframes. Module styles and DOM access are scoped to their respective roots. The interface provides one navigation system, shared week selection for nutrient and lighting modules, a 70–130% interface scale, and one parent `widget-resize` bridge for host-container resizing.
 
 ### Runtime dependencies
 
