@@ -256,8 +256,9 @@ setWeek(state.week);setView(location.hash.slice(1)||'overview',false);
     const bounded = Math.min(max, Math.max(min, Number(value)));
     if (Number(input.value) === bounded) return;
     input.value = String(bounded);
-    input.dispatchEvent(new Event("input", { bubbles: true }));
-    input.dispatchEvent(new Event("change", { bubbles: true }));
+    const ChildEvent = doc.defaultView.Event;
+    input.dispatchEvent(new ChildEvent("input", { bubbles: true }));
+    input.dispatchEvent(new ChildEvent("change", { bubbles: true }));
   }
 
   function syncFrame(frame, week) {
@@ -370,7 +371,7 @@ setWeek(state.week);setView(location.hash.slice(1)||'overview',false);
       const frame = frames[tab.dataset.view];
       if (frame && frame.contentWindow) {
         setTimeout(() => {
-          try { frame.contentWindow.dispatchEvent(new Event("resize")); } catch (_) {}
+          try { frame.contentWindow.dispatchEvent(new frame.contentWindow.Event("resize")); } catch (_) {}
           syncFrame(frame, Number(masterWeek.value));
         }, 80);
       }
