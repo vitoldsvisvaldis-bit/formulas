@@ -304,7 +304,7 @@ button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 au
   background: var(--body-bg, transparent) !important;
   color: var(--on-surface) !important;
   
-  overflow-y: hidden;
+  
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
@@ -582,7 +582,7 @@ button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 au
 #module-nutrients,#module-nutrients{
       margin: 0;
       padding: 0;
-      overflow-y: hidden;
+      
       font-family: var(--ff-sans, sans-serif);
       color: var(--on-surface);
     }.widget-container{
@@ -1170,7 +1170,7 @@ button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 au
   background: var(--body-bg, transparent) !important;
   color: var(--on-surface) !important;
   
-  overflow-y: hidden;
+  
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
@@ -1477,7 +1477,7 @@ button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 au
     }#module-lighting,#module-lighting{
       margin: 0;
       padding: 0;
-      overflow-y: hidden;
+      
     }.main-card{
       background: var(--surface-bright);
       border-radius: var(--r-container, 40px);
@@ -1861,7 +1861,7 @@ button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 au
   background: var(--body-bg, transparent) !important;
   color: var(--on-surface) !important;
   
-  overflow-y: hidden;
+  
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
@@ -2141,7 +2141,7 @@ button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 au
     }#module-climate,#module-climate{
       margin: 0;
       padding: 0;
-      overflow-y: hidden;
+      
       font-family: var(--ff-sans);
       color: var(--on-surface);
       background: transparent;
@@ -2284,6 +2284,12 @@ button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 au
 #module-nutrients .chart-section,#module-lighting #lighting-chart-zone,#module-climate #viewport-zone{min-width:0;max-width:100%}
 
 .runtime-dependency-error{margin:8px 0;padding:12px 14px;border:1px solid #a34a4a;border-radius:10px;background:#351c20;color:#ffd9d9;font:12px/1.5 system-ui,sans-serif}
+
+/* Keep the document as the vertical scroll container. */
+html,body{height:auto!important;min-height:100%;overflow-x:hidden;overflow-y:auto!important}
+body{min-height:100vh}
+.unified-shell,.unified-content,.module-root,.module-root .widget-container{height:auto!important;max-height:none!important;overflow:visible!important}
+.widget-viewport{touch-action:auto}
 </style></head>
 <body><div class="unified-shell">
 <header class="unified-header">
@@ -4859,7 +4865,10 @@ const window=scopedWindow;
     }
 
     function setMode(mode) {
+      if (mode !== 'vpd' && mode !== 'quadrants') return;
       state.mode = mode;
+      const viewport = document.getElementById('viewport-zone');
+      if (viewport) viewport.dataset.mode = mode;
       document.getElementById('mode-vpd').classList.toggle('is-selected', mode === 'vpd');
       document.getElementById('mode-vpd').setAttribute('aria-selected', mode === 'vpd' ? 'true' : 'false');
       document.getElementById('mode-vpd').setAttribute('tabindex', mode === 'vpd' ? '0' : '-1');
@@ -5041,10 +5050,10 @@ const window=scopedWindow;
             ctx.fillStyle = fillStyle;
           } else {
             // Quadrants mode
-            if (phys.quadrant === 'I') fillStyle = 'rgba(222, 45, 41, 0.15)';
-            else if (phys.quadrant === 'II') fillStyle = 'rgba(37, 117, 252, 0.15)';
-            else if (phys.quadrant === 'III') fillStyle = 'rgba(98, 153, 27, 0.15)';
-            else fillStyle = 'rgba(230, 140, 30, 0.15)';
+            if (phys.quadrant === 'I') fillStyle = 'rgba(222, 45, 41, 0.24)';
+            else if (phys.quadrant === 'II') fillStyle = 'rgba(37, 117, 252, 0.24)';
+            else if (phys.quadrant === 'III') fillStyle = 'rgba(98, 153, 27, 0.24)';
+            else fillStyle = 'rgba(230, 140, 30, 0.24)';
             ctx.fillStyle = fillStyle;
           }
 
@@ -5069,9 +5078,10 @@ const window=scopedWindow;
       const cy = paddingTop + normCenterY * plotH;
 
       ctx.beginPath();
-      ctx.setLineDash([4, 4]);
+      ctx.setLineDash(state.mode === 'quadrants' ? [2, 3] : [4, 4]);
       ctx.strokeStyle = onSurfaceVariant;
-      ctx.lineWidth = 1;
+      ctx.lineWidth = state.mode === 'quadrants' ? 2 : 1;
+      ctx.globalAlpha = state.mode === 'quadrants' ? 1 : 0.6;
 
       // Vertical quadrant line (T = 22)
       ctx.moveTo(cx, paddingTop);
@@ -5081,6 +5091,7 @@ const window=scopedWindow;
       ctx.lineTo(paddingLeft + plotW, cy);
       ctx.stroke();
       ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
 
       // Risk boundary lines on the air-temperature axis.
       ctx.beginPath();
@@ -5130,7 +5141,7 @@ const window=scopedWindow;
       // Quadrant Labels (if in quadrants mode or subtle in background)
       ctx.font = "bold 12px 'Google Sans Flex', sans-serif";
       ctx.fillStyle = onSurface;
-      ctx.globalAlpha = state.mode === 'quadrants' ? 0.8 : 0.45;
+      ctx.globalAlpha = state.mode === 'quadrants' ? 1 : 0.45;
 
       ctx.textAlign = "right";
       ctx.textBaseline = "bottom";
@@ -5281,7 +5292,12 @@ window.__CEA_WIDGETS.climate = {
   resize: () => { if(typeof renderCanvas==="function")renderCanvas(); else if(typeof updateViz==="function")updateViz(); },
   setMode: mode => { if(typeof setMode==="function")setMode(mode); }
 };
-if("climate"==="climate")moduleRoot.addEventListener("click",event=>{const button=event.target.closest("[data-climate-mode]");if(button&&typeof setMode==="function")setMode(button.dataset.climateMode);});
+moduleRoot.querySelectorAll("[data-climate-mode]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const mode=button.getAttribute("data-climate-mode");
+    if(mode==="vpd"||mode==="quadrants")setMode(mode);
+  });
+});
 })(document.getElementById("module-climate"),window,document,{"metrics-zone":"climate-metrics-zone","risk-boundaries-title":"climate-risk-boundaries-title","air-risk-status":"climate-air-risk-status"});
 </script>
 <script id="unified-app-controller">
