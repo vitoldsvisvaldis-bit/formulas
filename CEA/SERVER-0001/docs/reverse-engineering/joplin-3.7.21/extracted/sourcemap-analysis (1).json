@@ -1,0 +1,4527 @@
+[
+  {
+    "map": "bridge.js.map",
+    "generated_file": "bridge.js",
+    "source_root": "",
+    "source_count": 1,
+    "embedded_source_count": 0,
+    "likely_source_count": 1,
+    "likely_sources": [
+      {
+        "source": "bridge.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      }
+    ]
+  },
+  {
+    "map": "main.bundle.js.map",
+    "generated_file": null,
+    "source_root": null,
+    "source_count": 2723,
+    "embedded_source_count": 0,
+    "likely_source_count": 168,
+    "likely_sources": [
+      {
+        "source": "services/autoUpdater/AutoUpdaterService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/reducer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/share/reducer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/paginationToSql.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/database.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/BaseModel.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/settings/FileHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/mergeGlobalAndLocalSettings.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/splitGlobalAndLocalSettings.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetRegistry.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/settings/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/noteListType.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/ItemChange.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/NoteResource.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/defaultNoteStyle.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/noteStyle.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/node_modules/markdown-it/node_modules/entities/lib/maps/entities.json",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/node_modules/markdown-it-emoji/lib/data/full.json",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/defaultResourceModel.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/node_modules/markdown-it/node_modules/entities/lib/maps/entities.json",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/markdownUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/ResourceLocalState.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/itemCanBeEncrypted.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/syncInfoUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/isSqliteSyntaxError.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/resourceUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Resource.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/syncDebugLog.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/getTrashFolderId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/getConflictFolderId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/getCollator.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/isTrashableItem.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/isJoplinServerVariant.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/readOnly.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Folder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/settings/builtInMetadata.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Setting.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/BaseItem.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/NoteTag.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Tag.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/isItemId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/jsoncanvas.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/parse.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/resolveRef.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/resourceUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/MasterKey.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/EncryptionService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/NoteLockKey.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/NoteLockSession.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/NoteLockService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/NoteLockNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/isNoteLockEnabled.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Note.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/BaseService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/contextkey/contextkey.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/WhenClause.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/CommandService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/checkboxPieCss.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/defaultListRenderer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/defaultMultiColumnsRenderer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/renderers.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/electron-context-menu.js",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "bridge.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ocr/utils/createAccessiblePdf.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/cryptoShared.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/crypto.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/keychain/KeychainServiceDriverBase.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/keychain/KeychainServiceDriver.node.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/KvStore.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/keychain/KeychainServiceDriver.electron.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/classification.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/ChatProviderBase.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/utils/extractReasoning.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/OpenAiCompatible.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/Anthropic.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/LockHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/migrations/1.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/migrations/2.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/migrations/3.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/MigrationHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/ItemUploader.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/ppk.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/utils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/ConflictNoteState.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/handleConflictAction.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/resourceRemotePath.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/syncDeleteStep.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/checkDisabledSyncItemsNotification.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/Synchronizer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/JoplinCloud.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/TestProvider.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/AiService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/NoteEmbedding.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/availability.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/chunker.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/EmbeddingIndexer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/joplinServer/personalizedUserContentBaseUrl.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/joplinCloudUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ItemChangeUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/filterParser.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/queryBuilder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/SearchService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/SearchEngine.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ResourceService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/share/ShareService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/BaseSyncTarget.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetJoplinServer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetJoplinServerSAML.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetOneDrive.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/addMigrationFile.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/sqlStringToLines.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/42.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/43.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/44.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/45.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/46.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/47.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/48.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/49.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/50.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/51.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/52.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/53.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/54.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/JoplinDatabase.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/folders-screen-utils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/database-driver-node.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ResourceFetcher.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/AsyncActionQueue.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/DecryptionWorker.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetFilesystem.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetWebDAV.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetNextcloud.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetDropbox.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetAmazonS3.js",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/SearchEngineUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Revision.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/RevisionService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/keychain/KeychainService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/SettingUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/20.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/27.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/33.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/35.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/42.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Migration.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/MigrationService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/tools.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/handleSyncStartupOperation.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetJoplinCloud.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetNone.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/webCrypto/StringToBufferWrapper.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/webCrypto/WebCryptoRsa.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/webCrypto/LongDataWrapper.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/webCrypto/buildRsaCryptoProvider.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/RSA.node.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/initProfile.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/permanentlyDeleteOldItems.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/NavService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      }
+    ]
+  },
+  {
+    "map": "main-html.bundle.js.map",
+    "generated_file": null,
+    "source_root": null,
+    "source_count": 4300,
+    "embedded_source_count": 0,
+    "likely_source_count": 721,
+    "likely_sources": [
+      {
+        "source": "../lib/AsyncActionQueue.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/paginationToSql.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/database.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/BaseModel.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/settings/FileHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/mergeGlobalAndLocalSettings.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/splitGlobalAndLocalSettings.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetRegistry.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/settings/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/noteListType.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/defaultNoteStyle.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/noteStyle.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/node_modules/markdown-it/node_modules/entities/lib/maps/entities.json",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/node_modules/markdown-it-emoji/lib/data/full.json",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../renderer/defaultResourceModel.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/node_modules/markdown-it/node_modules/entities/lib/maps/entities.json",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/markdownUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/ItemChange.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/itemCanBeEncrypted.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/syncInfoUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/getConflictFolderId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/getTrashFolderId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/isTrashableItem.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/isJoplinServerVariant.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/readOnly.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/BaseItem.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/NoteTag.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Tag.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/syncDebugLog.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/NoteResource.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/ResourceLocalState.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/isSqliteSyntaxError.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/resourceUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Resource.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/share/reducer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/getCollator.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Folder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/isItemId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/jsoncanvas.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/parse.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/resolveRef.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/resourceUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/MasterKey.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/EncryptionService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/NoteLockKey.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/NoteLockSession.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/NoteLockService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/NoteLockNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/isNoteLockEnabled.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Note.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/settings/builtInMetadata.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Setting.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ResourceEditWatcher/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/BaseService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/contextkey/contextkey.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/WhenClause.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/CommandService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/KeymapService_keysRegExp.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/KeymapService_keycodeToElectronMap.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/KeymapService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/Plugin.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/validatePluginId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/validatePluginPlatforms.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/manifestFromObject.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/userData.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/errors.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/defaultSaveOptions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/requestFields.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/requestPaginationOptions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/paginatedFeed.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/paginatedResults.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/readonlyProperties.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/defaultAction.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/folders-screen-utils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/folders.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/defaultLoadOptions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/utils/collectionToPaginatedResults.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../turndown-plugin-gfm/lib/turndown-plugin-gfm.cjs.js",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Revision.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ItemChangeUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/RevisionService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/notes.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/ApiResponse.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/resources.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/tags.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/master_keys.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/filterParser.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/queryBuilder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/NoteEmbedding.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/classification.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/ChatProviderBase.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/utils/extractReasoning.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/OpenAiCompatible.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/Anthropic.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/LockHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/migrations/1.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/migrations/2.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/migrations/3.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/MigrationHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/ItemUploader.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/ppk.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/utils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/ConflictNoteState.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/handleConflictAction.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/resourceRemotePath.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/syncDeleteStep.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/checkDisabledSyncItemsNotification.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/Synchronizer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/JoplinCloud.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/providers/TestProvider.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/AiService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/SearchService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/availability.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/SearchEngine.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/SearchEngineUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/search.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/ping.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/auth.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/events.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/revisions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/utils/buildTool.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/utils/findFencedBlock.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/utils/applyNoteEdits.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/buildEditorTools.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/utils/settings.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/searchNotes.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/semanticSearchNotes.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/readNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/listNotebooks.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/listTags.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/createNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/updateNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/deleteNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/manageTags.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/createNotebook.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/readImage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/global/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/ToolIndex.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/mcp/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/mcp/McpServer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/routes/mcp.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/Api.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinData.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinPlugins.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/makeListener.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinWorkspace.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinFilters.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinCommands.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/createViewHandle.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/ViewController.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/PostMessageService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/reducer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/checkboxPieCss.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/defaultListRenderer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/defaultMultiColumnsRenderer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/renderers.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/WebviewController.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinViewsDialogs.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/MenuItemController.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinViewsMenuItems.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/MenuController.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinViewsMenus.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/ToolbarButtonController.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinViewsToolbarButtons.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinViewsPanels.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinViewsNoteList.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinViewsEditor.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinViews.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_Base.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_Raw.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_Jex.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_Md.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_Md_frontmatter.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_Obsidian.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Exporter_Base.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Exporter_Raw.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Exporter_Jex.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Exporter_Md.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Exporter_Md_frontmatter.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/Module.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/loadContentScripts.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../htmlpack/utils/parseHtmlAsync.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/getPluginSettingKeyPrefix.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/getPluginNamespacedSettingKey.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/getPluginSettingValue.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/utils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Exporter_Html.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/import-enex-md-gen.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../utils/markdown.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/import-enex-html-gen.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/import-enex.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_EnexToMd.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_EnexToHtml.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/xpsToPngPowerShellScript.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_OneNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Exporter_Custom.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/interop/InteropService_Importer_Custom.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinInterop.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinSettings.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinContentScripts.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinClipboard.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinWindow.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinImaging.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinFs.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/chunker.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/EmbeddingIndexer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/JoplinAi.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/Joplin.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/api/Global.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/isCompatible/getDefaultPlatforms.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/isCompatible/minVersionForPlatform.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/isCompatible/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/PluginService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ResourceEditWatcher/reducer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/BasePluginRunner.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/executeSandboxCall.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/bridge.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/PluginRunner.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/BasePlatformImplementation.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/PlatformImplementation.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Alarm.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/AlarmService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/AlarmServiceDriverNode.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ExternalEditWatcher/utils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ExternalEditWatcher.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/rest/actionApi.desktop.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ocr/utils/createAccessiblePdf.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/cryptoShared.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/crypto.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/keychain/KeychainServiceDriverBase.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/keychain/KeychainServiceDriver.node.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/KvStore.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/keychain/KeychainServiceDriver.electron.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/joplinServer/personalizedUserContentBaseUrl.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/joplinCloudUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ResourceService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/share/ShareService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/BaseSyncTarget.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetJoplinServer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetJoplinServerSAML.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetOneDrive.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/addMigrationFile.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/sqlStringToLines.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/42.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/43.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/44.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/45.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/46.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/47.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/48.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/49.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/50.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/51.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/52.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/53.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/54.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/database/migrations/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/JoplinDatabase.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/database-driver-node.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ResourceFetcher.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/DecryptionWorker.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetFilesystem.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetWebDAV.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetNextcloud.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetDropbox.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetAmazonS3.js",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/keychain/KeychainService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/SettingUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/20.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/27.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/33.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/35.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/migrations/42.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/Migration.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/MigrationService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/tools.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/utils/handleSyncStartupOperation.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetJoplinCloud.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/SyncTargetNone.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/webCrypto/StringToBufferWrapper.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/webCrypto/WebCryptoRsa.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/webCrypto/LongDataWrapper.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/webCrypto/buildRsaCryptoProvider.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/e2ee/ppk/RSA.node.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/profileConfig/initProfile.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/permanentlyDeleteOldItems.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/NavService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/debug/DebugService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/spellChecker/SpellCheckerService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/spellChecker/SpellCheckerServiceDriverBase.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/spellChecker/SpellCheckerServiceDriverNative.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/PluginManager.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/defaultPlugins/desktopDefaultPluginsInfo.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/electron-context-menu.js",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/sortOrder/notesSortOrderUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/sortOrder/PerFolderSortOrderService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/defaultPlugins/defaultPluginsUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ocr/utils/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ocr/OcrService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ocr/OcrDriverBase.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ocr/utils/filterOcrText.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ocr/drivers/OcrDriverTesseract.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ocr/drivers/OcrDriverTranscribe.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/getActivePluginEditorViews.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/getActivePluginEditorView.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/commands/stateToWhenClauseContext.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/commands/stateToWhenClauseContext.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/search/gotoAnythingStyleQuery.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/commands/isEditorCommand.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/commands/focusEditorIfEditorCommand.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "plugins/GotoAnything.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/serialize.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/generateId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/addNoteToWhiteboard.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/restart.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/deleteFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/setNoteLockState.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/disableNoteEncryption.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/duplicateNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/enableNoteEncryption.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "InteropServiceHelper.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/exportPdf.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/importFrom.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/linkToNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/lockEncryptedNotes.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/utils/showFolderPicker.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/moveToFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/newFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/newNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/newSubFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/ChatMessage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/ChatConversation.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/openFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/openFolderDialog.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/clipboardUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/contextMenuUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/contextMenu.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/openNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/openTag.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/renameFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/renameTag.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/restoreItems.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/restoreFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/restoreNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/revealResourceFile.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/search.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteLock/hasLockedNoteWhileSessionLocked.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/setTags.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/showNoteContentProperties.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/showNoteProperties.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/showPublishFolderDialog.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/showShareFolderDialog.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/showShareNoteDialog.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/toggleEditors.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/toggleNoteList.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/toggleNoteType.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/toggleNotesSortOrderField.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/toggleNotesSortOrderReverse.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/togglePerFolderSortOrder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/commands/toggleWhiteboardEditor.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/focusElementNoteBody.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/focusElementNoteTitle.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/focusElementNoteViewer.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/focusElementToolbar.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/markupRenderOptions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/resourceHandling.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/pasteAsMarkdown.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/pasteAsText.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/showLocalSearch.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/showRevisions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/commands/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/commands/focusElementNoteList.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/commands/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListControls/commands/focusSearch.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListControls/commands/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/trash/emptyTrash.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "commands/exportDeletionLog.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "commands/exportFolders.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "commands/exportNotes.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "commands/openNoteInNewWindow.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "commands/restoreNoteRevision.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "commands/showProfileEditor.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/convertHtmlToMarkdown.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/convertNoteToMarkdown.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/deleteNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/leaveSharedFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/permanentlyDeleteNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/utils/attachedResources.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/showEditorPlugin.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/synchronize.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/getCanBeCollapsedFolderIds.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/toggleAllFolders.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/getShownPluginEditorView.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/commands/toggleEditorPlugin.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/joplinCommandToTinyMceCommands.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/editorCommandDeclarations.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "utils/initializeCommandService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/EmbeddingModelDownloader.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/dynamicEsmImport.js",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/LocalEmbeddingProvider.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/aiStatusBridge.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useMessageHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useViewIsReady.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useThemeCss.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useContentSize.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useHtmlLoader.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useWebviewToPluginMessages.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useScriptLoader.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useSubmitHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/hooks/useFormData.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/UserWebview.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/UserWebviewDialogButtonBar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/plugins/UserWebviewDialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/share/invitationRespond.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "services/autoUpdater/AutoUpdaterService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/PluginNotification/PluginNotification.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/hooks/useAsyncEffect.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/utils/useRootElement.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/utils/noteTitleTooltip.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/utils/useItemElement.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/renderTemplate.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/renderViewProps.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/utils/getNoteTitleHtml.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/utils/prepareViewProps.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/utils/useRenderedNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/utils/getNoteElementIdFromJoplinId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/NoteListItem.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useItemCss.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/commands/propsHaveChanged.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/commands/MenuUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/utils/NoteListUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListItem/utils/useOnContextMenu.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useVisibleRange.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useScroll.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useFocusNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useOnNoteClick.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/canManuallySortNotes.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useMoveNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useOnKeyDown.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useDragAndDrop.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/NoteList/getEmptyFolderMessage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useActiveDescendantId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useFocusVisible.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useOnNoteDoubleClick.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/useAutoScroll.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/NoteList2.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/lib/SearchInput/SearchInput.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/SearchBar/SearchBar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListControls/NoteListControls.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListHeader/utils/getColumnTitle.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListHeader/NoteListHeaderItem.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListHeader/useDragAndDrop.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListHeader/utils/useContextMenu.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/noteList/depNameToNoteProp.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListHeader/NoteListHeader.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteList/utils/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListWrapper/NoteListWrapper.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/areAllFoldersCollapsed.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/Sidebar/listItemComponents/NoteCount.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/Sidebar/listItemComponents/TagItem.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/FolderIconBox.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/Sidebar/listItemComponents/FolderItem.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/utils/onFolderDrop.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/Sidebar/listItemComponents/AllNotesItem.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/Sidebar/FolderAndTagList.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useScroll.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/styles/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ToggleEditorsButton/styles/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ToggleEditorsButton/ToggleEditorsButton.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/usePluginServiceRegistration.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useContextMenu.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/setupToolbarButtons.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/shouldPasteResources.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useWebViewApi.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useLinkTooltips.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useHighlightedSearchTerms.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useTabIndenter.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useKeyboardRefocusHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/enableTextAreaTab.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useEditDialog.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useEditDialogEventListeners.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useTextPatternsLookup.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/utils/useCursorPositioning.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/supportedLocales.js",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/TinyMCE/TinyMCE.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/MultiNoteActions.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/hooks/useQueuedAsyncEffect.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useSearchMarkers.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useNoteSearchBar.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useMessageHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/getWindowCommandPriority.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useWindowCommandHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useDropHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useFormNote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useEffectiveNoteId.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useFolder.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/styles/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/commands/ToolbarButtonUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteToolbar/NoteToolbar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteTitle/NoteTitleBar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteLockPanel/NoteLockPanel.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteSearchBar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteTextViewer.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/note-screen-shared.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/NoteRevisionViewer/getHelpMessage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/NoteRevisionViewer/useDeleteHistoryClick.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteRevisionViewer.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/PlainEditor/PlainEditor.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/events.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/isInSyntaxNode.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/findInlineMatch.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/growSelectionToNode.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/toggleInlineRegionSurrounded.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/markdownFormatPatterns.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/toggleInlineMultilineSelectionFormat.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/toggleInlineSelectionFormat.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/toggleRegionFormatGlobally.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/RegionSpec.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/toggleInlineFormatGlobally.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/markdown/stripBlockquote.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/tabsToSpaces.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/markdown/renumberSelectedLists.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/toggleSelectedLinesStartWith.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/markdownCommands.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/markdown/tableUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/tableCommands.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/markdownDecorationExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/SelectionFormatting.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/formatting/computeSelectionFormatting.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/markdownMathExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/theme.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/markdownHighlightExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/markdownFrontMatterExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/markdown/codeBlockLanguages/defaultLanguage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/markdown/codeBlockLanguages/lookUpLanguage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/insertNewlineContinueMarkup.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/utils/nodeIntersectsSelection.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/clampSelectionToDocument.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/utils/makeInlineReplaceExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/addFormattingClasses.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/replaceBackslashEscapes.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/replaceBulletLists.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/markdown/toggleCheckboxAt.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/replaceCheckboxes.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/replaceDividers.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/utils/makeHideReplaceExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/replaceFormatCharacters.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/htmlNodeInfo.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/replaceInlineHtml.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/ProseMirror/utils/sanitizeHtml.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/utils/makeBlockReplaceExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/editorSettingsExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/renderTables.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/links/referenceLinksStateField.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/replaceLinks.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/renderingExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/highlightActiveLineExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/rendering/renderBlockImages.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/configFromSettings.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/getScrollFraction.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/duplicateLine.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/sortSelectedLines.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/handleLinkEditRequests.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/findPositionMatchingLink.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/jumpToHash.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/editorCommands.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/CodeMirror5Emulation/Decorator.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/insertLineAfter.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/CodeMirror5Emulation/CodeMirror5BuiltInOptions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/CodeMirror5Emulation/CodeMirror5Emulation.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/pluginApi/codeMirrorRequire.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/pluginApi/PluginLoader.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/pluginApi/customEditorCompletion.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/getSearchState.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/selectedNoteIdExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/vendor/announceSearchMatch.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/searchExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/editorCommands/cutOrCopyText.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/CodeMirrorControl.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/utils/getFileFromPasteEvent.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/handlePasteEvent.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/biDirectionalTextExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/isCursorAtBeginning.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/keyUpHandlerExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/overwriteModeExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/modifierKeyCssExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/links/utils/getUrlAtPosition.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/links/utils/openLink.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/ctrlClickActionExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/links/ctrlClickLinksExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/links/followLinkTooltipExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/markdown/getCheckboxAtPosition.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/extensions/ctrlClickCheckboxExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/createEditor.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../editor/CodeMirror/utils/setupVim.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/normalizeAccelerator.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useKeymap.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/utils/localisation.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/getResourceBaseUrl.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useContentScriptRegistration.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/Editor.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/WarningBanner/BannerContent.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/useStyles.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/useScrollHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/useEditorCommands.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/useContextMenu.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/useWebviewIpcMessage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/Toolbar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/useEditorSearchExtension.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/useEditorSearchHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useRefocusOnVisiblePaneChange.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useSyncEditorValue.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/utils/useEditorSettings.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v6/CodeMirror.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/utils/index.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/utils/useListIdent.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/utils/useScrollUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/utils/useCursorUtils.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/utils/useLineSorting.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/utils/useJoplinMode.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/utils/useKeymap.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/utils/useExternalPlugins.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/utils/useJoplinCommands.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/Editor.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/CodeMirror/v5/CodeMirror.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardContext.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/findEmptySpot.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/whiteboard/presetColors.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/canvasFlow.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/useCheckboxToggle.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/handlePositions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/useCardWheel.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/stripUnsafeStyles.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/TextNode.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/FileNode.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/LinkNode.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/nodes/GroupNode.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/ActionPanel.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardSurface.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteBody/WhiteboardEditor/WhiteboardEditor.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/NotePositionService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useScrollWhenReadyOptions.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useScheduleSaveCallbacks.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/NoteEditor/WarningBanner/onRichTextReadMoreLinkClick.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/NoteEditor/WarningBanner/onRichTextDismissLinkClick.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/NoteEditor/WarningBanner/useEditorTypeMigrationBanner.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/WarningBanner/WarningBanner.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/usePluginEditorView.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useResourceUnwatcher.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/TagItem.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/TagList.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/StatusBar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/hooks/plugins/useVisiblePluginEditorViewIds.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/EditorPluginHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useConnectToEditorPlugin.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/utils/useInitialCursorLocation.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/NoteEditor.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/tools/utils/serializeToolOutput.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/noteChat.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "node_modules/markdown-it/node_modules/entities/lib/maps/entities.json",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/InlineMarkdownDisplay.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteListHeader/utils/validateColumns.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/config/config-search-text.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ConfigScreen/searchHighlight.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ConfigScreen/controls/useNoteLockMode.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ConfigScreen/controls/NoteLockSettings.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/models/settings/settingValidations.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ai/aiSettingsTransition.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ConfigScreen/configSearch.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/utils/getPluginHelpUrl.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ConfigScreen/controls/plugins/PluginBox.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/config/plugins/useOnInstallHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ConfigScreen/controls/plugins/SearchPlugins.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/plugins/RepositoryApi.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/config/plugins/useOnDeleteHandler.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ConfigScreen/controls/plugins/PluginsStates.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ConfigScreen/controls/FontSearch.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/ReportService.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/style/themeToCss.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ImportScreen.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ResourceScreen.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ProfileEditor.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ShareFolderDialog/ShareFolderDialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NotePropertiesDialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteContentPropertiesDialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/ShareNoteDialog/types.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/ShareNoteDialog/useOnShareLinkClick.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/ShareNoteDialog/onUnshareNoteClick.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/ShareNoteDialog/useShareStatusMessage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/ShareNoteDialog/useEncryptionWarningMessage.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/ShareNoteDialog/useIsPublished.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/ShareNoteDialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/components/shared/PublishFolderDialog/useOnPublishFolderLinkClick.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/PublishFolderDialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/PluginDialogs.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/WindowCommandsAndDialogs/utils/useSyncDialogState.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/SyncWizard/Dialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteLockUnlockDialog/Dialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/EditFolderDialog/IconSelector.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/EditFolderDialog/Dialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/NoteEditor/EditorWindow.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/QuitSyncDialog.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "../lib/services/synchronizer/gui/useSyncTargetUpgrade.ts",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      },
+      {
+        "source": "gui/Root_UpgradeSyncTarget.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      }
+    ]
+  },
+  {
+    "map": "gui/NoteSearchBar.js.map",
+    "generated_file": "NoteSearchBar.js",
+    "source_root": "",
+    "source_count": 1,
+    "embedded_source_count": 0,
+    "likely_source_count": 1,
+    "likely_sources": [
+      {
+        "source": "NoteSearchBar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      }
+    ]
+  },
+  {
+    "map": "gui/SearchBar/SearchBar.js.map",
+    "generated_file": "SearchBar.js",
+    "source_root": "",
+    "source_count": 1,
+    "embedded_source_count": 0,
+    "likely_source_count": 1,
+    "likely_sources": [
+      {
+        "source": "SearchBar.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      }
+    ]
+  },
+  {
+    "map": "gui/NoteEditor/NoteEditor.js.map",
+    "generated_file": "NoteEditor.js",
+    "source_root": "",
+    "source_count": 1,
+    "embedded_source_count": 0,
+    "likely_source_count": 1,
+    "likely_sources": [
+      {
+        "source": "NoteEditor.tsx",
+        "has_embedded_content": false,
+        "content_bytes": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Панель фермы — Golden Greens Crop®</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.dash-wrap{padding:32px 48px 60px;max-width:1500px;margin:0 auto}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;flex-wrap:wrap;gap:12px}
+.dash-title-block{}
+.dash-title{font-family:var(--f-display);font-size:32px;letter-spacing:2px}
+.dash-sub{font-size:13px;color:var(--stone);margin-top:4px}
+.dash-time{font-family:var(--f-mono);font-size:13px;color:var(--stone)}
+.stage-badge{background:rgba(42,138,78,.15);border:1px solid rgba(82,176,106,.3);padding:6px 16px;border-radius:100px;font-size:12px;color:var(--sage);font-weight:600}
+.sensor-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:24px}
+.s-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:20px;backdrop-filter:blur(12px);transition:border-color .3s}
+.s-card.warn{border-color:rgba(255,183,77,.5);background:rgba(255,107,0,.04)}
+.s-card.ok{border-color:rgba(82,176,106,.25)}
+.s-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.s-name{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--stone);font-weight:600}
+.s-dot{width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.s-dot.warn{background:#FFB74D;animation:pulse 1.5s infinite}
+.s-val{font-family:var(--f-display);font-size:38px;letter-spacing:1px;line-height:1}
+.s-unit{font-size:11px;color:var(--stone);margin-top:2px}
+.s-target{font-size:10px;color:var(--stone);margin-top:8px;font-family:var(--f-mono)}
+.s-bar{height:3px;background:rgba(255,255,255,.07);border-radius:2px;margin-top:10px;overflow:hidden}
+.s-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--fern),var(--sage));transition:width .6s}
+.s-fill.warn{background:linear-gradient(90deg,#E65100,#FFB74D)}
+.middle-row{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:24px}
+.chart-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:24px;backdrop-filter:blur(12px)}
+.chart-title{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--stone);margin-bottom:20px;font-weight:600}
+.bar-chart{height:110px;display:flex;align-items:flex-end;gap:6px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bar{width:100%;border-radius:3px 3px 0 0;background:linear-gradient(180deg,var(--sage),var(--fern));transition:height .6s;min-height:4px}
+.bar-lbl{font-size:9px;color:var(--stone);font-family:var(--f-mono);text-align:center}
+.stock-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:24px;backdrop-filter:blur(12px)}
+.stock-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.stock-row:last-child{border-bottom:none}
+.stock-name{font-size:13px;font-weight:500}
+.stock-sub{font-size:10px;color:var(--stone)}
+.stock-qty{font-size:12px;padding:3px 11px;border-radius:100px;font-weight:600}
+.stock-qty.ok{background:rgba(82,176,106,.12);color:var(--sage)}
+.stock-qty.low{background:rgba(255,183,77,.15);color:#FFB74D}
+.cycle-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:24px;backdrop-filter:blur(12px)}
+.cycle-bar{height:40px;display:flex;border-radius:8px;overflow:hidden;margin-top:16px}
+.c-seg{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;letter-spacing:.3px;padding:0 6px}
+.bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.log-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:24px;backdrop-filter:blur(12px)}
+.log-entry{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px}
+.log-entry:last-child{border-bottom:none}
+.log-time{font-family:var(--f-mono);font-size:10px;color:var(--stone)}
+.log-msg{color:var(--mist);margin-top:2px}
+.log-msg.warn{color:#FFB74D}
+.log-msg.ok{color:var(--sage)}
+@media(max-width:1200px){.sensor-grid{grid-template-columns:repeat(3,1fr)}.middle-row{grid-template-columns:1fr}.bottom-row{grid-template-columns:1fr}.dash-wrap{padding:20px}}
+</style>
+</head>
+<body>
+<div id="nav-ph"></div>
+<div class="dash-wrap">
+  <div class="dash-top">
+    <div class="dash-title-block">
+      <div class="dash-title">🌿 ПАНЕЛЬ УПРАВЛЕНИЯ ФЕРМОЙ</div>
+      <div class="dash-sub">Golden Greens Crop® · Farm Control System v1.0</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="stage-badge">▶ Стадия: Раннее цветение · День 34/90</div>
+      <div class="dash-time" id="clock">--:--:--</div>
+    </div>
+  </div>
+
+  <!-- SENSORS -->
+  <div class="sensor-grid" id="sensor-grid">
+    <div class="s-card ok" id="sc-ec"><div class="s-header"><div class="s-name">EC / Питание</div><div class="s-dot" id="sd-ec"></div></div><div class="s-val" id="sv-ec">1.6</div><div class="s-unit">мС/см</div><div class="s-target">цель 1.4 — 2.0</div><div class="s-bar"><div class="s-fill" id="sb-ec" style="width:65%"></div></div></div>
+    <div class="s-card ok" id="sc-ph"><div class="s-header"><div class="s-name">pH</div><div class="s-dot" id="sd-ph"></div></div><div class="s-val" id="sv-ph">5.9</div><div class="s-unit">кислотность</div><div class="s-target">цель 5.6 — 6.2</div><div class="s-bar"><div class="s-fill" id="sb-ph" style="width:55%"></div></div></div>
+    <div class="s-card ok" id="sc-tmp"><div class="s-header"><div class="s-name">Температура</div><div class="s-dot" id="sd-tmp"></div></div><div class="s-val" id="sv-tmp">24.2</div><div class="s-unit">°C (день)</div><div class="s-target">цель 22 — 26°C</div><div class="s-bar"><div class="s-fill" id="sb-tmp" style="width:56%"></div></div></div>
+    <div class="s-card ok" id="sc-co2"><div class="s-header"><div class="s-name">CO₂</div><div class="s-dot" id="sd-co2"></div></div><div class="s-val" id="sv-co2">847</div><div class="s-unit">ppm</div><div class="s-target">цель 600 — 900</div><div class="s-bar"><div class="s-fill" id="sb-co2" style="width:58%"></div></div></div>
+    <div class="s-card ok" id="sc-rh"><div class="s-header"><div class="s-name">Влажность</div><div class="s-dot"></div></div><div class="s-val" id="sv-rh">57</div><div class="s-unit">% RH</div><div class="s-target">цель 50 — 60%</div><div class="s-bar"><div class="s-fill" style="width:54%"></div></div></div>
+    <div class="s-card ok" id="sc-ppfd"><div class="s-header"><div class="s-name">Освещение</div><div class="s-dot"></div></div><div class="s-val" id="sv-ppfd">680</div><div class="s-unit">µmol/m²/s</div><div class="s-target">цель 600 — 900</div><div class="s-bar"><div class="s-fill" style="width:52%"></div></div></div>
+  </div>
+
+  <!-- MIDDLE ROW -->
+  <div class="middle-row">
+    <div class="chart-card">
+      <div class="chart-title">Динамика EC — последние 7 дней</div>
+      <div class="bar-chart" id="ec-chart"></div>
+    </div>
+    <div class="stock-card">
+      <div class="chart-title">Остатки продуктов</div>
+      <div class="stock-row"><div><div class="stock-name">Activille BIO</div><div class="stock-sub">Биология</div></div><div class="stock-qty ok">5.2 л</div></div>
+      <div class="stock-row"><div><div class="stock-name">Hormotix Bloom</div><div class="stock-sub">Цветение</div></div><div class="stock-qty low">⚠ 0.8 л</div></div>
+      <div class="stock-row"><div><div class="stock-name">Alchemic Base</div><div class="stock-sub">Питание</div></div><div class="stock-qty ok">12 кг</div></div>
+      <div class="stock-row"><div><div class="stock-name">HOCl Дезинф.</div><div class="stock-sub">Санитария</div></div><div class="stock-qty ok">4.5 л</div></div>
+      <div style="margin-top:14px"><a href="catalog.html" class="btn btn-ghost btn-sm" style="width:100%;display:flex;justify-content:center">Заказать продукты →</a></div>
+    </div>
+  </div>
+
+  <!-- CYCLE -->
+  <div class="cycle-card">
+    <div class="chart-title">Прогресс цикла — Томат · Цикл 3</div>
+    <div class="cycle-bar">
+      <div class="c-seg" style="flex:5;background:#163D24;color:#52B06A">Вегетация</div>
+      <div class="c-seg" style="flex:3;background:#1E5C33;color:#7BC96F">Поздняя</div>
+      <div class="c-seg" style="flex:2;background:#2A7A3F;color:#A8D9B2">Пред.</div>
+      <div class="c-seg" style="flex:5;background:var(--jade);color:#fff;border:2px solid var(--sage)">▶ Цветение</div>
+      <div class="c-seg" style="flex:8;background:#0C1E12;color:#2A3D2A;font-size:9px">Завязь → Налив → Созревание</div>
+    </div>
+    <div style="display:flex;gap:20px;margin-top:12px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--stone)"><div style="width:10px;height:10px;background:#163D24;border-radius:2px"></div>Завершено</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--stone)"><div style="width:10px;height:10px;background:var(--jade);border-radius:2px;border:1px solid var(--sage)"></div>Текущая стадия</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--stone)"><div style="width:10px;height:10px;background:#0C1E12;border-radius:2px;border:1px solid #2A3D2A"></div>Предстоит</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-row">
+    <div class="log-card">
+      <div class="chart-title">Журнал системы</div>
+      <div class="log-entry"><div class="log-time" id="lt1"></div><div class="log-msg ok">EC стабилизирован: 1.6 мС/см</div></div>
+      <div class="log-entry"><div class="log-time" id="lt2"></div><div class="log-msg warn">⚠ Hormotix Bloom: остаток < 1 л</div></div>
+      <div class="log-entry"><div class="log-time" id="lt3"></div><div class="log-msg ok">Полив завершён: 8.4 л</div></div>
+      <div class="log-entry"><div class="log-time" id="lt4"></div><div class="log-msg">pH скорректирован: 5.8 → 5.9</div></div>
+      <div class="log-entry"><div class="log-time" id="lt5"></div><div class="log-msg ok">CO₂ инжектор: включён</div></div>
+    </div>
+    <div class="log-card">
+      <div class="chart-title">Рекомендации системы</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:rgba(255,183,77,.07);border:1px solid rgba(255,183,77,.2);border-radius:8px;padding:14px">
+          <div style="font-size:11px;color:#FFB74D;font-weight:600;margin-bottom:4px">⚠ ТРЕБУЕТ ВНИМАНИЯ</div>
+          <div style="font-size:12px;color:var(--mist)">Hormotix Bloom на исходе. Закажите до следующего применения (через 3 дня).</div>
+          <a href="product.html?sku=HRM-TX-002" class="btn btn-gold btn-sm" style="margin-top:10px;display:inline-flex">Заказать →</a>
+        </div>
+        <div style="background:rgba(42,138,78,.07);border:1px solid rgba(82,176,106,.15);border-radius:8px;padding:14px">
+          <div style="font-size:11px;color:var(--sage);font-weight:600;margin-bottom:4px">✓ ТЕКУЩИЙ ПРОТОКОЛ</div>
+          <div style="font-size:12px;color:var(--stone)">Раннее цветение · NPK 12-12-36 · EC 1.4–2.0 · pH 5.6–6.2</div>
+          <a href="protocols.html" class="btn btn-ghost btn-sm" style="margin-top:10px;display:inline-flex">Подробнее →</a>
+        </div>
+      </div>
+    </div>
+    <div class="log-card">
+      <div class="chart-title">Быстрые действия</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-ghost btn-sm" onclick="alert('Полив запущен вручную')" style="justify-content:center">💧 Запустить полив</button>
+        <button class="btn btn-ghost btn-sm" onclick="alert('CO₂ инжектор включён')" style="justify-content:center">💨 Включить CO₂</button>
+        <button class="btn btn-ghost btn-sm" onclick="alert('Освещение откалибровано')" style="justify-content:center">💡 Калибровка света</button>
+        <a href="calculator.html" class="btn btn-primary btn-sm" style="justify-content:center">🔬 Рассчитать дозировку</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="footer-ph"></div>
+<script src="assets/app.js"></script><script src="assets/layout.js"></script>
+<script>
+document.getElementById('nav-ph').innerHTML=Layout.nav('dashboard');
+document.getElementById('footer-ph').innerHTML=Layout.footer();
+
+// Clock
+function tick(){
+  const now=new Date();
+  document.getElementById('clock').textContent=now.toLocaleString('ru',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  // Log times
+  const fmt=d=>`${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}:${d.getSeconds().toString().padStart(2,'0')}`;
+  const t=new Date();
+  for(let i=1;i<=5;i++){
+    const el=document.getElementById('lt'+i);
+    if(el){const dt=new Date(t-i*7*60000);el.textContent=fmt(dt);}
+  }
+}
+setInterval(tick,1000);tick();
+
+// EC chart
+const ecH=[1.4,1.5,1.7,1.6,1.8,1.7,1.6];
+const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const max=Math.max(...ecH)*1.15;
+document.getElementById('ec-chart').innerHTML=ecH.map((v,i)=>`<div class="bar-col"><div class="bar" style="height:${(v/max)*100}px"></div><div class="bar-lbl">${days[i]}<br>${v}</div></div>`).join('');
+
+// Sensor simulation
+const sensors=[
+  {id:'ec',val:1.6,min:0.5,max:2.5,range:[1.4,2.0],dp:1,jit:0.04},
+  {id:'ph',val:5.9,min:4,max:8,range:[5.6,6.2],dp:2,jit:0.02},
+  {id:'tmp',val:24.2,min:15,max:35,range:[22,26],dp:1,jit:0.15},
+  {id:'co2',val:847,min:300,max:1500,range:[600,900],dp:0,jit:8},
+  {id:'rh',val:57,min:30,max:90,range:[50,60],dp:0,jit:1},
+  {id:'ppfd',val:680,min:200,max:1000,range:[600,900],dp:0,jit:5},
+];
+function sim(){
+  sensors.forEach(s=>{
+    s.val=Math.round((s.val+(Math.random()-.5)*s.jit)*Math.pow(10,s.dp))/Math.pow(10,s.dp);
+    s.val=Math.max(s.min,Math.min(s.max,s.val));
+    const inRange=s.val>=s.range[0]&&s.val<=s.range[1];
+    const el=document.getElementById('sv-'+s.id);
+    if(el) el.textContent=s.val.toFixed(s.dp);
+    const bar=document.getElementById('sb-'+s.id);
+    if(bar){const pct=((s.val-s.min)/(s.max-s.min))*100;bar.style.width=Math.min(100,Math.max(2,pct))+'%';bar.className='s-fill'+(inRange?'':' warn');}
+    const dot=document.getElementById('sd-'+s.id);
+    if(dot) dot.className='s-dot'+(inRange?'':' warn');
+    const card=document.getElementById('sc-'+s.id);
+    if(card) card.className='s-card '+(inRange?'ok':'warn');
+  });
+}
+setInterval(sim,3500);
+Cart.updateUI();
+</script>
+</body></html>

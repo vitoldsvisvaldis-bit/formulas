@@ -1,0 +1,8 @@
+repository	commit	subject	branch	tracked_worktree_dirty	remote_name	remote_url	remote_direction
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS	3e45586df1f8fc8b9e979cffadd7a568e434efdd	docs: absorb legacy EricaOS architecture into canon	master	True			
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/KNOWLEDGE/01-SOURCES/legacy/90-SOURCE/upstream/SEP_GITHUB	d16a417efd959ac54184822f4732ca503878d1e5	Update README.md	main	False	origin	https://github.com/VitoOG/sovereign-engineering-platform.git	fetch
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/KNOWLEDGE/01-SOURCES/legacy/90-SOURCE/upstream/SEP_GITHUB	d16a417efd959ac54184822f4732ca503878d1e5	Update README.md	main	False	origin	https://github.com/VitoOG/sovereign-engineering-platform.git	push
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/KNOWLEDGE/CORPUS/repos/flask	d73fa1cdcbd8b1465c151db8924ba58b1dd14e35	fix docs ref	main	False	origin	https://github.com/pallets/flask	fetch
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/KNOWLEDGE/CORPUS/repos/flask	d73fa1cdcbd8b1465c151db8924ba58b1dd14e35	fix docs ref	main	False	origin	https://github.com/pallets/flask	push
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/frecadmodels/1/.history	a159135edf2d8cb4fbcbe688f175df98a94d1736	PCB Save	master	False			
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/frecadmodels/1/2/.history	17a8d0b96dbf91789c8c9e1954ca86b72f578db0	Close: 4 files changed 2.kicad_pcb 2/0/0 2.kicad_prl 138/0/0 2.kicad_pro 669/0/0 2.kicad_sch 0/0/2	master	True			

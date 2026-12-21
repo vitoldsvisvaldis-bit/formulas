@@ -1,0 +1,25 @@
+# Credentials
+**/.env
+**/.env.*
+!**/.env.example
+
+# Nested Git metadata
+**/.git/
+
+# Generated files
+**/__pycache__/
+**/*.py[cod]
+**/build/
+**/.venv/
+**/node_modules/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Exact duplicates: canonical copies remain in SERVER-0001
+SMART-GREENHOUSE/LEGACY/SERVER-0001-HISTORICAL/docs/reverse-engineering/project-corpus/markdown_sections.tsv
+SMART-GREENHOUSE/LEGACY/SERVER-0001-HISTORICAL/docs/reverse-engineering/project-corpus/concept_candidates.tsv
+SMART-GREENHOUSE/LEGACY/SERVER-0001-HISTORICAL/docs/reverse-engineering/project-corpus/relationships.tsv
+SMART-GREENHOUSE/LEGACY/SERVER-0001-HISTORICAL/docs/reverse-engineering/project-corpus/symbols.tsv
+SMART-GREENHOUSE/LEGACY/SERVER-0001-HISTORICAL/docs/reverse-engineering/project-corpus/mechanism_candidates.tsv
+**/upstream-source/

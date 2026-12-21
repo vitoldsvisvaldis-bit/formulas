@@ -1,0 +1,52 @@
+........                                                                 [100%]
+============================== warnings summary ===============================
+C:\Users\abc\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pydantic\_internal\_config.py:295
+C:\Users\abc\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pydantic\_internal\_config.py:295
+C:\Users\abc\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pydantic\_internal\_config.py:295
+  C:\Users\abc\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pydantic\_internal\_config.py:295: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.10/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+tests/test_fsm.py::test_fsm_basic_transition
+tests/test_fsm.py::test_fsm_invalid_transition
+tests/test_fsm.py::test_fsm_transition_history
+tests/test_fsm.py::test_fsm_guard_rejection
+tests/test_fsm.py::test_fsm_state_info
+tests/test_fsm.py::test_fsm_get_valid_transitions
+tests/test_fsm.py::test_fsm_find_transition
+tests/test_fsm.py::test_fsm_metrics
+  E:\0.1workflow\industrial-runtime\src\runtime\fsm.py:97: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.state_entered_at: datetime = datetime.utcnow()
+
+tests/test_fsm.py::test_fsm_basic_transition
+tests/test_fsm.py::test_fsm_invalid_transition
+tests/test_fsm.py::test_fsm_transition_history
+tests/test_fsm.py::test_fsm_transition_history
+tests/test_fsm.py::test_fsm_guard_rejection
+tests/test_fsm.py::test_fsm_guard_rejection
+  C:\Users\abc\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pydantic\main.py:214: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+
+tests/test_fsm.py: 10 warnings
+  <string>:5: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+
+tests/test_fsm.py::test_fsm_basic_transition
+tests/test_fsm.py::test_fsm_transition_history
+tests/test_fsm.py::test_fsm_transition_history
+tests/test_fsm.py::test_fsm_guard_rejection
+  E:\0.1workflow\industrial-runtime\src\runtime\fsm.py:245: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.state_entered_at = datetime.utcnow()
+
+tests/test_fsm.py::test_fsm_basic_transition
+tests/test_fsm.py::test_fsm_transition_history
+tests/test_fsm.py::test_fsm_transition_history
+tests/test_fsm.py::test_fsm_guard_rejection
+  E:\0.1workflow\industrial-runtime\src\runtime\fsm.py:247: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self.transition_history.append((old_state, trans.target, datetime.utcnow()))
+
+tests/test_fsm.py::test_fsm_state_info
+tests/test_fsm.py::test_fsm_metrics
+  E:\0.1workflow\industrial-runtime\src\runtime\fsm.py:314: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    elapsed = (datetime.utcnow() - self.state_entered_at).total_seconds()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 37 warnings in 3.64s

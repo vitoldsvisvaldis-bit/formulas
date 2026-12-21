@@ -1,0 +1,286 @@
+/**
+ * Mandala UI Styles
+ * Alchemic control interface
+ */
+
+.mandala-container {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  min-height: 600px;
+}
+
+.mandala-svg {
+  width: 500px;
+  height: 500px;
+  flex-shrink: 0;
+}
+
+/* Background */
+.mandala-bg {
+  fill: rgba(139, 92, 246, 0.05);
+  stroke: rgba(139, 92, 246, 0.2);
+  stroke-width: 2;
+}
+
+/* Loop Rings */
+.loop-ring {
+  fill: none;
+  stroke-width: 2;
+  stroke-dasharray: 4, 4;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.loop-ring.fast-loop {
+  stroke: #f87171; /* Red - Fire */
+}
+
+.loop-ring.medium-loop {
+  stroke: #a78bfa; /* Purple - Moon */
+}
+
+.loop-ring.slow-loop {
+  stroke: #fbbf24; /* Yellow - Sun */
+}
+
+.loop-ring.active {
+  opacity: 0.8;
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 0.8;
+    stroke-width: 2;
+  }
+  50% {
+    opacity: 0.4;
+    stroke-width: 3;
+  }
+}
+
+/* Center State */
+.center-state {
+  pointer-events: none;
+}
+
+.center-circle {
+  fill: rgba(139, 92, 246, 0.3);
+  stroke: #8b5cf6;
+  stroke-width: 2;
+}
+
+.center-symbol {
+  fill: #fbbf24;
+  font-weight: bold;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.state-label {
+  fill: #a78bfa;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Device Nodes */
+.device-node {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.device-node:hover .device-circle {
+  r: 15;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.5));
+}
+
+.device-node.selected .device-circle {
+  stroke: #fbbf24;
+  stroke-width: 2;
+  r: 16;
+}
+
+.device-line {
+  stroke: rgba(139, 92, 246, 0.2);
+  stroke-width: 1;
+}
+
+.device-node.active .device-line {
+  stroke: rgba(139, 92, 246, 0.5);
+  stroke-width: 2;
+}
+
+.device-circle {
+  fill: rgba(139, 92, 246, 0.2);
+  stroke: rgba(139, 92, 246, 0.5);
+  stroke-width: 1;
+  transition: all 0.2s ease;
+}
+
+.device-node.active .device-circle {
+  fill: rgba(139, 92, 246, 0.4);
+  stroke: #8b5cf6;
+  stroke-width: 2;
+}
+
+.device-node.inactive .device-circle {
+  fill: rgba(100, 100, 100, 0.2);
+  stroke: rgba(100, 100, 100, 0.5);
+}
+
+.device-symbol {
+  fill: #a78bfa;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+.device-node.active .device-symbol {
+  fill: #fbbf24;
+  font-size: 16px;
+}
+
+.device-label {
+  fill: rgba(167, 139, 250, 0.6);
+  font-size: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.device-node:hover .device-label {
+  opacity: 1;
+}
+
+.active-indicator {
+  fill: #f87171;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    r: 3;
+    opacity: 1;
+  }
+  50% {
+    r: 5;
+    opacity: 0.5;
+  }
+}
+
+/* Alerts */
+.alerts-indicator {
+  pointer-events: none;
+}
+
+.alert-dot {
+  fill: #f87171;
+  animation: alert-pulse 1s infinite;
+}
+
+@keyframes alert-pulse {
+  0%, 100% {
+    opacity: 1;
+    r: 8;
+  }
+  50% {
+    opacity: 0.5;
+    r: 10;
+  }
+}
+
+.alert-count {
+  fill: #f87171;
+  font-weight: bold;
+}
+
+/* Info Panel */
+.mandala-info {
+  flex: 1;
+  background: rgba(139, 92, 246, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: #e5e7eb;
+}
+
+.info-section {
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 3px solid #8b5cf6;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.info-section h3 {
+  margin: 0 0 0.5rem 0;
+  color: #a78bfa;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.state-value {
+  font-size: 24px;
+  color: #fbbf24;
+  font-weight: bold;
+  margin: 0;
+}
+
+.loops-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.loop-status {
+  padding: 0.75rem;
+  border-radius: 4px;
+  background: rgba(139, 92, 246, 0.1);
+  border-left: 2px solid rgba(139, 92, 246, 0.5);
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.loop-status.active {
+  background: rgba(139, 92, 246, 0.2);
+  border-left-color: #fbbf24;
+  color: #fbbf24;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .mandala-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mandala-svg {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+/* Dark mode (default) */
+:root {
+  color-scheme: dark;
+}
+
+/* Smooth animations */
+* {
+  transition: color 0.2s ease, border-color 0.2s ease;
+}

@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "ERICA_ROOT-cache") (type "Legacy") (uri "C:/EXPORT/PROJECT/ERICA_SCHEMATIC/ERICA_ROOT-cache.lib") (options "") (descr "Legacy project cache library"))
+)

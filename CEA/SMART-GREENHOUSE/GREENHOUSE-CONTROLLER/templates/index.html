@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Greenhouse Controller</title>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+      margin: 0; padding: 12px; background: #f5f5f5; 
+      color: #1a1a1a;
+    }
+    h1 { margin: 0 0 16px 0; font-size: 1.2rem; font-weight: 600; }
+    h2 { margin: 12px 0 8px 0; font-size: 0.95rem; font-weight: 600; text-transform: uppercase; color: #666; }
+    h3 { margin: 8px 0 6px 0; font-size: 0.9rem; font-weight: 600; }
+    
+    .container { max-width: 1400px; margin: 0 auto; }
+    
+    /* Grid: 3 колонки на wide, 2 на medium, 1 на mobile */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 12px; border-radius: 6px; }
+    .card.dense { padding: 10px; }
+    
+    .row { display: flex; gap: 10px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+    .row.tight { margin: 3px 0; gap: 6px; }
+    .col { display: flex; flex-direction: column; gap: 6px; }
+    
+    label { 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 6px; 
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    label.dense { font-size: 0.85rem; }
+    
+    input[type="checkbox"] { 
+      width: 18px; height: 18px; 
+      cursor: pointer;
+      accent-color: #111;
+    }
+    input[type="number"], input[type="text"], select { 
+      padding: 5px 8px; 
+      border: 1px solid #ccc; 
+      border-radius: 4px; 
+      font-size: 0.9rem;
+    }
+    input[type="range"] { 
+      flex: 1; 
+      min-width: 60px;
+      cursor: pointer;
+    }
+    
+    button { 
+      padding: 6px 12px; 
+      border: none; 
+      border-radius: 4px; 
+      background: #111; 
+      color: white; 
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    button:hover { background: #333; }
+    button:active { background: #000; }
+    button.secondary { background: #666; }
+    button.secondary:hover { background: #888; }
+    button.small { padding: 4px 8px; font-size: 0.85rem; }
+    
+    .pill { 
+      display: inline-block; 
+      padding: 3px 8px; 
+      border-radius: 999px; 
+      background: #eee; 
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-width: 48px;
+      text-align: center;
+    }
+    .pill.on { background: #c8e6c9; color: #1b5e20; }
+    .pill.off { background: #ffcdd2; color: #b71c1c; }
+    .pill.loading { background: #fff9c4; color: #f57f17; animation: pulse 1.5s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+    
+    .badge { 
+      display: inline-block; 
+      padding: 2px 6px; 
+      border-radius: 3px; 
+      background: #e0e0e0; 
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.online { background: #c8e6c9; color: #1b5e20; }
+    .badge.offline { background: #ffcdd2; color: #b71c1c; }
+    
+    .muted { color: #666; font-size: 0.85rem; }
+    .compact { display: inline; }
+    .inline-block { display: inline-block; }
+    
+    /* Device control cards (compact) */
+    .device-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      background: #fafafa;
+    }
+    .device-name { font-weight: 500; font-size: 0.9rem; flex: 1; }
+    .device-value { font-size: 0.85rem; color: #666; min-width: 40px; text-align: right; }
+    
+    /* Sensor table (compact) */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { 
+      border-bottom: 1px solid #eee; 
+      padding: 5px 6px; 
+      vertical-align: middle;
+      font-size: 0.85rem;
+    }
+    th { 
+      text-align: left; 
+      background: #f7f7f7; 
+      font-weight: 600;
+    }
+    
+    /* Mode row (inline editable) */
+    .mode-row {
+      display: grid;
+      grid-template-columns: 40px 100px 80px 100px 60px 60px 50px 70px;
+      gap: 6px;
+      align-items: center;
+      padding: 6px;
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      margin: 4px 0;
+    }
+    .mode-row select, .mode-row input { font-size: 0.8rem; padding: 4px; }
+    
+    /* Highlights */
+    .critical { background: #fff3e0; border-color: #ffe0b2; }
+    .status-ok { border-left: 3px solid #4caf50; }
+    .status-error { border-left: 3px solid #f44336; }
+    .status-warn { border-left: 3px solid #ff9800; }
+    
+    .overview { background: white; border: 1px solid #e0e0e0; padding: 12px; border-radius: 6px; margin-bottom: 12px; }
+    .overview .row { margin: 4px 0; }
+    
+  </style>
+  </head>
+<body>
+  <div class="container">
+    <!-- HEADER: System Overview -->
+    <div class="overview">
+      <div class="row">
+        <h1 style="margin: 0; flex: 1;">Greenhouse Controller</h1>
+        <span id="autoBadge" class="pill off">AUTO OFF</span>
+      </div>
+      <div class="row tight">
+        <label class="dense"><input type="checkbox" id="autoCheck" /> Auto mode</label>
+        <label class="dense"><input type="checkbox" id="toggleCheck" /> Toggle</label>
+        <label class="dense"><input type="checkbox" id="thyristorCheck" /> Thyristor</label>
+        <button class="small secondary" id="lightOffBtn">Lights OFF</button>
+        <button class="small" id="cycleStopBtn">Cycle OFF</button>
+      </div>
+    </div>
+
+    <!-- CRITICAL ZONE: Pump Control -->
+    <div class="card critical">
+      <h2>Pump</h2>
+      <div class="row">
+        <label>Speed: <input type="range" id="pumpSlider" min="0" max="255" value="128" /></label>
+        <span class="device-value" id="pumpValueDisplay">128</span>
+        <button id="pumpStartBtn" class="small">START</button>
+        <button class="small secondary" id="pumpStopBtn">STOP</button>
+      </div>
+    </div>
+
+    <!-- SENSORS: Compact inline -->
+    <div class="card">
+      <h2>Room Sensors</h2>
+      <table>
+        <tr>
+          <td><span class="muted">Room 1:</span> <b id="t1">--</b>°C</td>
+          <td><span class="muted">H:</span> <b id="h1">--</b>%</td>
+          <td><span class="muted">VPD:</span> <b id="vpd1">--</b>kPa</td>
+          <td><span class="muted">Water:</span> <b id="w1">--</b>°C</td>
+        </tr>
+        <tr>
+          <td><span class="muted">Room 2:</span> <b id="t2">--</b>°C</td>
+          <td><span class="muted">H:</span> <b id="h2">--</b>%</td>
+          <td><span class="muted">VPD:</span> <b id="vpd2">--</b>kPa</td>
+          <td><span class="muted">Water:</span> <b id="w2">--</b>°C</td>
+        </tr>
+      </table>
+      <div class="row tight" style="margin-top: 6px;">
+        <span><span class="muted">W.Avg:</span> <b id="w_avg">--</b>°C</span>
+        <span><span class="muted">pH:</span> <b id="ph_comp">--</b></span>
+        <span><span class="muted">TDS:</span> <b id="tds_ppm">--</b>ppm</span>
+        <span><span class="muted">EC:</span> <b id="ec_uS_cm">--</b>μS/cm</span>
+        <span><span class="muted">Gas:</span> <b id="gas_voltage">--</b></span>
+        <span><span class="muted">Float:</span> <b id="float_trig">--</b></span>
+      </div>
+    </div>
+
+    <!-- MODE CONFIGURATION: Compact inline -->
+    <div class="card">
+      <h2>Modes (D8..D13)</h2>
+      <div id="modesContainer"></div>
+    </div>
+
+    <!-- LIGHTS CONFIGURATION -->
+    <div class="card">
+      <h2>Lights: Planks × Modes</h2>
+      <div class="row tight" style="margin-bottom: 8px;">
+        <label>Plank: <select id="plankSel" style="width: 80px;"></select></label>
+        <label>Mode: <select id="modeSelLight" style="width: 80px;"></select></label>
+        <button id="applyLightModeBtn" class="small">Apply</button>
+      </div>
+      <div class="muted" style="font-size: 0.8rem; margin-bottom: 8px;">
+        Levels: off, min, min-mid, mid, mid-max, max
+      </div>
+      <div id="lightEditor"></div>
+    </div>
+
+    <!-- CYCLE AUTOMATION -->
+    <div class="card">
+      <h2>Growth Cycle</h2>
+      <div class="row tight">
+        <label class="dense"><input type="checkbox" id="lightsAutoCheck" checked /> Lights auto</label>
+        <button id="cycleApplyStartBtn" class="small">Apply & Start</button>
+        <span id="cycleStatusBox" class="pill" style="margin-left: auto;">Status: --</span>
+      </div>
+
+      <div class="row tight" style="margin-top: 6px;">
+        <label style="font-size: 0.85rem;">
+          Start: <input type="datetime-local" id="cycleStartInput" style="width: 160px; font-size: 0.85rem;" />
+        </label>
+      </div>
+
+      <div style="margin-top: 6px;">
+        <div class="muted" style="font-size: 0.8rem; margin-bottom: 4px;">
+          Stages JSON (name, duration_days, light_mode, on, off HH:MM):
+        </div>
+        <textarea id="stagesJson" rows="5" style="width:100%;font-family:monospace;font-size:0.8rem;padding:8px;border:1px solid #ccc;border-radius:4px;"></textarea>
+      </div>
+    </div>
+
+  </div> <!-- /container -->
+
+  <script>
+    const socket = io();
+
+    function setBadgeAuto(enabled) {
+      const badge = document.getElementById('autoBadge');
+      badge.textContent = enabled ? 'AUTO ON' : 'AUTO OFF';
+      badge.className = 'pill ' + (enabled ? 'on' : 'off');
+    }
+
+    function fmt(v) {
+      return (v === null || v === undefined || Number.isNaN(v)) ? '--' : Number(v).toFixed(2);
+    }
+
+    socket.on('sensors', data => {
+      // Update only elements we have ids for
+      const keys = [
+        't1','h1','vpd1','w1','t2','h2','vpd2','w2','w_avg',
+        'ph_comp','tds_ppm','ec_uS_cm','gas_voltage','float_trig'
+      ];
+      keys.forEach(k => {
+        const el = document.getElementById(k);
+        if (el && data && k in data) el.textContent = fmt(data[k]);
+      });
+    });
+
+    function initModes(states) {
+      const body = document.getElementById('modesBody');
+      body.innerHTML = "";
+
+      const modes = (states && states.pin_states && states.pin_states.modes) ? states.pin_states.modes : {};
+
+      for (let idx = 0; idx < 6; idx++) {
+        const cfg = modes[String(idx)] || {};
+        const tr = document.createElement('tr');
+
+        const statePill = cfg.state ? 'on' : 'off';
+        tr.innerHTML = `
+          <td><b>${idx}</b></td>
+          <td>
+            <select id="modeType${idx}">
+              <option value="OFF" ${cfg.mode_type === 'OFF' ? 'selected' : ''}>OFF</option>
+              <option value="ON" ${cfg.mode_type === 'ON' ? 'selected' : ''}>ON</option>
+              <option value="TIMER" ${cfg.mode_type === 'TIMER' ? 'selected' : ''}>TIMER</option>
+              <option value="SENSOR" ${cfg.mode_type === 'SENSOR' ? 'selected' : ''}>SENSOR</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" id="timerMs${idx}" min="0" value="${cfg._timer_ms || 0}" />
+          </td>
+          <td>
+            <select id="sensorSel${idx}">
+              <option value="pH" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'pH' ? 'selected' : ''}>pH</option>
+              <option value="TDS" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'TDS' ? 'selected' : ''}>TDS</option>
+              <option value="temp" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'temp' ? 'selected' : ''}>temp</option>
+              <option value="h1" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'h1' ? 'selected' : ''}>humidity room1</option>
+              <option value="h2" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'h2' ? 'selected' : ''}>humidity room2</option>
+              <option value="vpd1" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'vpd1' ? 'selected' : ''}>VPD room1</option>
+              <option value="vpd2" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'vpd2' ? 'selected' : ''}>VPD room2</option>
+              <option value="gas_voltage" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'gas_voltage' ? 'selected' : ''}>gas voltage</option>
+              <option value="float_trig" ${cfg.sensor_cfg && cfg.sensor_cfg.sensor === 'float_trig' ? 'selected' : ''}>float triggered</option>
+            </select>
+          </td>
+          <td><input type="number" step="0.01" id="min${idx}" value="${cfg.sensor_cfg && cfg.sensor_cfg.min !== undefined ? cfg.sensor_cfg.min : 0}" /></td>
+          <td><input type="number" step="0.01" id="max${idx}" value="${cfg.sensor_cfg && cfg.sensor_cfg.max !== undefined ? cfg.sensor_cfg.max : 100}" /></td>
+          <td><span id="modeStatePill${idx}" class="pill ${statePill}">${cfg.state ? 'ON' : 'OFF'}</span></td>
+          <td><button onclick="applyMode(${idx})">Apply</button></td>
+        `;
+        body.appendChild(tr);
+      }
+    }
+
+    socket.on('pin_states', data => {
+      if (!data) return;
+      setBadgeAuto(!!data.auto_mode);
+
+      const toggle = document.getElementById('toggleCheck');
+      if (toggle) toggle.checked = !!data.toggle;
+
+      const thy = document.getElementById('thyristorCheck');
+      if (thy) thy.checked = !!data.thyristor;
+
+      const pumpSpeed = document.getElementById('pumpSpeed');
+      if (pumpSpeed && data.pump && data.pump.speed !== undefined) pumpSpeed.value = data.pump.speed;
+
+      if (data.modes && data.modes.modes) {
+        // not used
+      }
+
+      // Update pills only (UI controls are updated on init + Apply)
+      const modes = data.modes || (data.pin_states ? data.pin_states.modes : {});
+      if (modes) {
+        for (let idx = 0; idx < 6; idx++) {
+          const cfg = modes[String(idx)] || {};
+          const pill = document.getElementById('modeStatePill' + idx);
+          if (pill) {
+            pill.textContent = cfg.state ? 'ON' : 'OFF';
+            pill.className = 'pill ' + (cfg.state ? 'on' : 'off');
+          }
+        }
+      }
+    });
+
+    async function api(url, payload) {
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload ? JSON.stringify(payload) : JSON.stringify({})
+      });
+    }
+
+    function apiGet(url) {
+      return fetch(url, { method: 'GET' }).then(r => r.json());
+    }
+
+    // ---------------- Lights UI ----------------
+    const LIGHT_LEVELS = ["off","min","min-mid","mid","mid-max","max"];
+    async function apiGet(url) {
+      const res = await fetch(url, { method: 'GET' });
+      return res.json();
+    }
+
+    function renderLightEditor(lightCfg) {
+      const editor = document.getElementById('lightEditor');
+      const plankSel = document.getElementById('plankSel');
+      const modeSelLight = document.getElementById('modeSelLight');
+
+      let recipes = lightCfg.recipes || {};
+      const channels = lightCfg.channels || [];
+
+      plankSel.innerHTML = "";
+      for (let p = 0; p < lightCfg.plank_count; p++) {
+        const opt = document.createElement('option');
+        opt.value = String(p);
+        opt.textContent = String(p);
+        plankSel.append(opt);
+      }
+
+      modeSelLight.innerHTML = "";
+      for (let m = 0; m < lightCfg.mode_count; m++) {
+        const opt = document.createElement('option');
+        opt.value = String(m);
+        opt.textContent = String(m);
+        modeSelLight.append(opt);
+      }
+
+      function buildTable() {
+        const plankId = plankSel.value;
+        const table = document.createElement('table');
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th style="width:70px;">Mode</th>
+              ${channels.map(ch => `<th>${ch}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody id="lightModesBody"></tbody>
+        `;
+
+        editor.innerHTML = "";
+        editor.appendChild(table);
+
+        const body = document.getElementById('lightModesBody');
+        for (let modeIdx = 0; modeIdx < lightCfg.mode_count; modeIdx++) {
+          const row = document.createElement('tr');
+          const modeCell = document.createElement('td');
+          modeCell.innerHTML = `<b>${modeIdx}</b>`;
+          row.appendChild(modeCell);
+
+          for (const ch of channels) {
+            const td = document.createElement('td');
+            const select = document.createElement('select');
+            select.dataset.plank = plankId;
+            select.dataset.mode = String(modeIdx);
+            select.dataset.ch = ch;
+
+            const currentLevel = recipes[String(plankId)]?.[String(modeIdx)]?.[ch] || "off";
+            for (const lvl of LIGHT_LEVELS) {
+              const opt = document.createElement('option');
+              opt.value = lvl;
+              opt.textContent = lvl;
+              if (lvl === currentLevel) opt.selected = true;
+              select.append(opt);
+            }
+            td.appendChild(select);
+            row.appendChild(td);
+          }
+          body.appendChild(row);
+        }
+      }
+
+      plankSel.addEventListener('change', buildTable);
+      buildTable();
+
+      // Save whole config by reading selects.
+      window.__readLightEditor = function() {
+        const plankId = plankSel.value;
+        const newRecipes = JSON.parse(JSON.stringify(recipes));
+        for (const sel of editor.querySelectorAll('select[data-plank]')) {
+          const p = sel.dataset.plank;
+          const modeIdx = sel.dataset.mode;
+          const ch = sel.dataset.ch;
+          if (!newRecipes[p]) newRecipes[p] = {};
+          if (!newRecipes[p][modeIdx]) newRecipes[p][modeIdx] = {};
+          newRecipes[p][modeIdx][ch] = sel.value;
+        }
+        return newRecipes;
+      };
+
+      window.__setLightRecipes = function(nextRecipes) {
+        recipes = nextRecipes;
+        buildTable();
+      };
+    }
+
+    async function loadLightConfig() {
+      const cfg = await apiGet('/light_config');
+      renderLightEditor(cfg);
+
+      document.getElementById('applyLightModeBtn').onclick = async () => {
+        const plankId = parseInt(document.getElementById('plankSel').value, 10);
+        const modeIdx = parseInt(document.getElementById('modeSelLight').value, 10);
+
+        // Persist edited config for current plank.
+        const newRecipes = window.__readLightEditor ? window.__readLightEditor() : null;
+        if (newRecipes) await fetch('/light_config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ recipes: newRecipes, active_light_mode: modeIdx })
+        });
+
+        if (window.__setLightRecipes) window.__setLightRecipes(newRecipes);
+
+        await api('/light/apply', { plankId, modeIdx });
+      };
+
+      document.getElementById('lightOffBtn').onclick = async () => {
+        await api('/light/off', {});
+      };
+    }
+
+    // Load light config at page start
+    loadLightConfig();
+
+    // --------- Cycle automation UI ----------
+    const defaultStages = [
+      {"name":"Stage 0","duration_days":7,"light_mode":0,"on":"08:00","off":"20:00"},
+      {"name":"Stage 1","duration_days":7,"light_mode":2,"on":"08:00","off":"20:00"},
+      {"name":"Stage 2","duration_days":7,"light_mode":4,"on":"08:00","off":"20:00"},
+      {"name":"Stage 3","duration_days":7,"light_mode":5,"on":"08:00","off":"20:00"}
+    ];
+
+    document.getElementById('stagesJson').value = JSON.stringify(defaultStages, null, 2);
+    document.getElementById('cycleStartInput').value = new Date().toISOString().slice(0,16);
+
+    document.getElementById('cycleApplyStartBtn').onclick = async () => {
+      const lightsAuto = document.getElementById('lightsAutoCheck').checked;
+      const cycleStart = document.getElementById('cycleStartInput').value;
+      const stagesStr = document.getElementById('stagesJson').value;
+
+      let stages;
+      try {
+        stages = JSON.parse(stagesStr);
+      } catch (e) {
+        alert('Bad stages JSON');
+        return;
+      }
+
+      // Send config with cycleStartISO (local time)
+      await fetch('/cycle/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lights_auto: lightsAuto,
+          cycleStartISO: cycleStart,
+          stages: stages
+        })
+      });
+      // ensure running
+      await fetch('/cycle/start', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    };
+
+    document.getElementById('cycleStopBtn').onclick = async () => {
+      await fetch('/cycle/stop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    };
+
+    async function refreshCycleStatus() {
+      try {
+        const st = await apiGet('/cycle/status');
+        const cur = st.current_stage_idx === null || st.current_stage_idx === undefined ? '--' : st.current_stage_idx;
+        const elapsed = (st.elapsed_days === null || st.elapsed_days === undefined) ? '--' : st.elapsed_days.toFixed(2);
+        document.getElementById('cycleStatusBox').textContent =
+          `running=${st.running} lights_auto=${st.lights_auto} stage=${cur} elapsed_days=${elapsed}`;
+      } catch (e) {
+        document.getElementById('cycleStatusBox').textContent = 'Status: error';
+      }
+    }
+
+    refreshCycleStatus();
+    setInterval(refreshCycleStatus, 5000);
+
+    document.getElementById('autoCheck').addEventListener('change', async (e) => {
+      const enabled = !!e.target.checked;
+      setBadgeAuto(enabled);
+      await api('/auto', { state: enabled ? 'on' : 'off' });
+    });
+
+    document.getElementById('toggleCheck').addEventListener('change', async (e) => {
+      const enabled = !!e.target.checked;
+      await api('/toggle', { state: enabled ? 'on' : 'off' });
+    });
+
+    document.getElementById('pumpStartBtn').addEventListener('click', async () => {
+      await api('/pump', { cmd: 'start' });
+      const speed = parseInt(document.getElementById('pumpSpeed').value || '128');
+      await api('/pump', { cmd: 'speed', speed: speed });
+    });
+
+    document.getElementById('pumpStopBtn').addEventListener('click', async () => {
+      await api('/pump', { cmd: 'stop' });
+    });
+
+    document.getElementById('thyristorCheck').addEventListener('change', async (e) => {
+      const enabled = !!e.target.checked;
+      await api('/thyristor', { state: enabled ? 'on' : 'off' });
+    });
+
+    window.applyMode = async function(idx) {
+      const type = document.getElementById('modeType' + idx).value;
+      const payload = { index: idx, type: type };
+
+      if (type === 'TIMER') {
+        payload.timer_ms = parseInt(document.getElementById('timerMs' + idx).value || '0');
+      } else if (type === 'SENSOR') {
+        const sensor = document.getElementById('sensorSel' + idx).value;
+        const min = parseFloat(document.getElementById('min' + idx).value || '0');
+        const max = parseFloat(document.getElementById('max' + idx).value || '0');
+        payload.sensor_cfg = { sensor: sensor, min: min, max: max };
+      }
+
+      await api('/mode/config', payload);
+    };
+
+    // Bootstrap UI from initial state
+    (async () => {
+      const res = await fetch('/get_states');
+      const data = await res.json();
+      setBadgeAuto(!!data.auto_mode);
+      document.getElementById('toggleCheck').checked = !!(data.pin_states && data.pin_states.toggle);
+      document.getElementById('thyristorCheck').checked = !!(data.pin_states && data.pin_states.thyristor);
+      if (data.pin_states && data.pin_states.pump && data.pin_states.pump.speed !== undefined) {
+        document.getElementById('pumpSpeed').value = data.pin_states.pump.speed;
+      }
+      initModes(data);
+    })();
+  </script>
+</body>
+</html>
+

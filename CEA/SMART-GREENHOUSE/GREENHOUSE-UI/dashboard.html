@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Golden Greens Dashboard — Контроль и мониторинг</title>
+  <meta name="description" content="Дашборд управления автоматизацией растениеводства. Мониторинг датчиков, контроль устройств, управление циклами.">
+  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="design-tokens.css">
+  <style>
+    /* ═════════════════════════════════════════════════════════════════════ */
+    /* DASHBOARD-SPECIFIC STYLES */
+    /* ═════════════════════════════════════════════════════════════════════ */
+
+    body {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: var(--nav-height) 1fr;
+      min-height: 100vh;
+    }
+
+    /* ──────────────────── HEADER ──────────────────── */
+    .header {
+      grid-column: 1 / -1;
+      background: rgba(8, 24, 14, 0.95);
+      border-bottom: 1px solid var(--border-default);
+      backdrop-filter: blur(10px);
+      padding: 0 var(--content-padding);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: var(--z-fixed);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-family: var(--font-head);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-decoration: none;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+      font-size: var(--text-small);
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .status-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-success);
+    }
+
+    .status-indicator.offline {
+      background: var(--color-error);
+    }
+
+    /* ──────────────────── SIDEBAR ──────────────────── */
+    .sidebar {
+      grid-row: 2;
+      grid-column: 1;
+      background: rgba(15, 61, 46, 0.35);
+      border-right: 1px solid var(--border-default);
+      padding: var(--spacing-lg) 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .sidebar-title {
+      padding: var(--spacing-sm) var(--spacing-lg);
+      font-size: var(--text-tiny);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+    }
+
+    .sidebar-menu {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+    }
+
+    .sidebar-item {
+      padding: 0;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm) var(--spacing-lg);
+      font-size: var(--text-small);
+      color: var(--text-secondary);
+      text-decoration: none;
+      cursor: pointer;
+      border-left: 2px solid transparent;
+      transition: var(--transition-fast);
+    }
+
+    .sidebar-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .sidebar-link.active {
+      color: var(--accent-primary);
+      border-left-color: var(--accent-primary);
+      background: rgba(111, 207, 151, 0.08);
+    }
+
+    /* ──────────────────── MAIN CONTENT ──────────────────── */
+    .main {
+      grid-row: 2;
+      grid-column: 2;
+      overflow-y: auto;
+      padding: var(--spacing-xl) var(--content-padding);
+    }
+
+    .page-title {
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .page-title h1 {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    /* ──────────────────── CONTROLS ──────────────────── */
+    .controls-bar {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .control-group label {
+      font-size: var(--text-small);
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ──────────────────── DEVICE GRID ──────────────────── */
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    /* ──────────────────── DEVICE CARD ──────────────────── */
+    .device-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      transition: var(--transition-normal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .device-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .device-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-md);
+      padding-bottom: var(--spacing-md);
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .device-title {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      font-size: var(--text-label);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .device-icon {
+      font-size: 20px;
+    }
+
+    .device-status {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: var(--text-tiny);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .device-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-success);
+    }
+
+    .device-status-dot.inactive {
+      background: var(--text-disabled);
+    }
+
+    .device-status-dot.error {
+      background: var(--color-error);
+    }
+
+    .device-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+      flex: 1;
+    }
+
+    .device-metric {
+      background: var(--bg-hover);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      text-align: center;
+    }
+
+    .device-metric-label {
+      display: block;
+      font-size: var(--text-tiny);
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xs);
+      text-transform: uppercase;
+    }
+
+    .device-metric-value {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-primary);
+      word-break: break-all;
+    }
+
+    .device-metric-unit {
+      font-size: var(--text-tiny);
+      color: var(--text-secondary);
+      margin-top: var(--spacing-xs);
+    }
+
+    .device-footer {
+      display: flex;
+      gap: var(--spacing-sm);
+      border-top: 1px solid var(--border-default);
+      padding-top: var(--spacing-md);
+    }
+
+    .device-control {
+      flex: 1;
+    }
+
+    .device-control button {
+      width: 100%;
+    }
+
+    /* ──────────────────── SENSOR MONITOR ──────────────────── */
+    .sensors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--spacing-md);
+    }
+
+    .sensor-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      text-align: center;
+    }
+
+    .sensor-icon {
+      font-size: 32px;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .sensor-name {
+      font-size: var(--text-small);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .sensor-value {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .sensor-unit {
+      font-size: var(--text-tiny);
+      color: var(--text-secondary);
+    }
+
+    .sensor-status {
+      margin-top: var(--spacing-sm);
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* ──────────────────── SECTIONS ──────────────────── */
+    .section {
+      margin-bottom: var(--spacing-3xl);
+    }
+
+    .section-title {
+      font-size: var(--text-h3);
+      font-weight: 700;
+      margin-bottom: var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 24px;
+      background: var(--accent-primary);
+      border-radius: 2px;
+    }
+
+    /* ──────────────────── TOGGLE CONTROL ──────────────────── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+    }
+
+    .toggle-label {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ──────────────────── RESPONSIVE ──────────────────── */
+    @media (max-width: 1024px) {
+      .devices-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+
+      .device-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        grid-column: 1;
+        padding: var(--spacing-lg) var(--spacing-md);
+      }
+
+      .devices-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls-bar {
+        flex-direction: column;
+      }
+
+      .control-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .sensors-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#" class="logo">
+      <span class="logo-dot"></span>
+      <span>GG Dashboard</span>
+    </a>
+    
+    <div class="status-bar">
+      <div class="status-item">
+        <span class="status-indicator" id="systemStatus"></span>
+        <span id="systemStatusText">Система в сети</span>
+      </div>
+      <div class="status-item" style="font-size: var(--text-tiny);">
+        <span id="lastUpdate">Обновлено: сейчас</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Меню</div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="#dashboard" class="sidebar-link active" onclick="Dashboard.goToPage('dashboard', event)">
+          📊 Обзор
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#devices" class="sidebar-link" onclick="Dashboard.goToPage('devices', event)">
+          🔧 Устройства
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#sensors" class="sidebar-link" onclick="Dashboard.goToPage('sensors', event)">
+          📈 Датчики
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#automation" class="sidebar-link" onclick="Dashboard.goToPage('automation', event)">
+          🤖 Автоматизация
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#cycle" class="sidebar-link" onclick="Dashboard.goToPage('cycle', event)">
+          🌱 Цикл роста
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-title" style="margin-top: var(--spacing-lg);">Действия</div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item">
+        <a href="#" class="sidebar-link" onclick="Dashboard.emergencyStop(event)">
+          🛑 Экстренный стоп
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a href="#" class="sidebar-link" onclick="Dashboard.showSettings(event)">
+          ⚙️ Настройки
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+    <!-- DASHBOARD PAGE -->
+    <div id="page-dashboard" class="page" style="display: block;">
+      <div class="page-title">
+        <h1>Обзор системы</h1>
+        <p style="color: var(--text-secondary); margin: 0;">Мониторинг и управление всеми компонентами автоматизации</p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label>Автоматизация:</label>
+          <label class="toggle">
+            <input type="checkbox" id="autoMode" onchange="Dashboard.toggleAutoMode()">
+            <span class="slider"></span>
+          </label>
+          <span id="autoModeStatus" style="font-size: var(--text-small); color: var(--accent-primary); font-weight: 600;">Включена</span>
+        </div>
+
+        <div class="control-group">
+          <button class="btn-secondary btn-small" onclick="Dashboard.refreshData()">🔄 Обновить</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ключевые датчики</div>
+        <div class="sensors-grid" id="keyMetrics">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Критические устройства</div>
+        <div class="devices-grid" id="criticalDevices" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- DEVICES PAGE -->
+    <div id="page-devices" class="page" style="display: none;">
+      <div class="page-title">
+        <h1>Управление устройствами</h1>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Осветительные панели</div>
+        <div class="devices-grid" id="lightPlanks">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Насосы и клапаны</div>
+        <div class="devices-grid" id="pumpValves">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Реле и переключатели</div>
+        <div class="devices-grid" id="relays">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- SENSORS PAGE -->
+    <div id="page-sensors" class="page" style="display: none;">
+      <div class="page-title">
+        <h1>Мониторинг датчиков</h1>
+      </div>
+
+      <div class="devices-grid" id="sensorsList">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- AUTOMATION PAGE -->
+    <div id="page-automation" class="page" style="display: none;">
+      <div class="page-title">
+        <h1>Автоматизация и режимы</h1>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Режимы управления</div>
+        <div class="devices-grid" id="automationModes">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- CYCLE PAGE -->
+    <div id="page-cycle" class="page" style="display: none;">
+      <div class="page-title">
+        <h1>Управление циклом роста</h1>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Текущий цикл</div>
+        <div class="card" style="padding: var(--spacing-lg); max-width: 600px;">
+          <div id="cycleInfo">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Осветление (Photoperiod)</div>
+        <div class="card" style="padding: var(--spacing-lg); max-width: 600px;">
+          <div id="photoperiodControl">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL OVERLAY -->
+  <div class="overlay" id="overlay" onclick="Dashboard.closeModal()"></div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-header">
+      <h2 class="modal-title">Настройки системы</h2>
+      <button class="modal-close" onclick="Dashboard.closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="settingsContent">
+      <!-- Rendered by JS -->
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="Dashboard.closeModal()">Отмена</button>
+      <button class="btn-primary" onclick="Dashboard.saveSettings()">Сохранить</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD JAVASCRIPT -->
+  <script src="dashboard.js"></script>
+</body>
+</html>

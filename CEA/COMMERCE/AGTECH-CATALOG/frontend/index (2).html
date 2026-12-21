@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgTech Catalog - Genetic Registry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            border-bottom: 2px solid #0ea5e9;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1 {
+            color: #0ea5e9;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .filters-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: rgba(30, 41, 59, 0.8);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #334155;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 0.875rem;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.75rem;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 0.5rem;
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 8px rgba(14, 165, 233, 0.3);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #334155;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: #0ea5e9;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(14, 165, 233, 0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .rarity-badge {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .rarity-legendary {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #000;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.5);
+        }
+
+        .rarity-epic {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+
+        .rarity-rare {
+            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+            color: #fff;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+        }
+
+        .rarity-common {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+            color: #fff;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #0ea5e9;
+        }
+
+        .card-type {
+            display: inline-block;
+            background: rgba(14, 165, 233, 0.2);
+            color: #0ea5e9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: #cbd5e1;
+        }
+
+        .card-meta-item {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-meta-label {
+            color: #94a3b8;
+        }
+
+        .card-meta-value {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .card-description {
+            font-size: 0.875rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            max-height: 80px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            background: rgba(14, 165, 233, 0.15);
+            color: #0ea5e9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .stat {
+            background: rgba(14, 165, 233, 0.1);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid #0ea5e9;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 0.75rem;
+            border: 2px dashed #334155;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state-text {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #0ea5e9;
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #dc2626;
+            color: #fca5a5;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid #334155;
+            padding: 2rem;
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 3rem;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pagination button {
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.2);
+            border: 1px solid #0ea5e9;
+            color: #0ea5e9;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover {
+            background: rgba(14, 165, 233, 0.3);
+        }
+
+        .pagination button.active {
+            background: #0ea5e9;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🧬 AgTech Genetic Catalog</h1>
+            <p style="color: #94a3b8;">Explore our complete registry of seeds, lines, hybrids, and reproductions</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="error-message"></div>
+
+        <div class="filters-section">
+            <div class="filter-group">
+                <label>Search</label>
+                <input type="text" id="searchInput" placeholder="Type name...">
+            </div>
+            <div class="filter-group">
+                <label>Type</label>
+                <select id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="genetics">Genetics</option>
+                    <option value="culture">Culture</option>
+                    <option value="product">Product</option>
+                    <option value="equipment">Equipment</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>School</label>
+                <select id="schoolFilter">
+                    <option value="">All Schools</option>
+                    <option value="Skunk">Skunk</option>
+                    <option value="Kush">Kush</option>
+                    <option value="Tropical">Tropical</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Z">Z</option>
+                    <option value="Exotic">Exotic</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Rarity</label>
+                <select id="rarityFilter">
+                    <option value="">All Rarities</option>
+                    <option value="Legendary">Legendary</option>
+                    <option value="Epic">Epic</option>
+                    <option value="Rare">Rare</option>
+                    <option value="Common">Common</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">Loading entities...</div>
+        <div id="catalog" class="catalog-grid"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AgTech Platform. Unified genetics, cultures, and automation system.</p>
+    </footer>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api';
+        let allEntities = [];
+        let currentPage = 1;
+        const itemsPerPage = 50;
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('typeFilter').addEventListener('change', applyFilters);
+        document.getElementById('schoolFilter').addEventListener('change', applyFilters);
+        document.getElementById('rarityFilter').addEventListener('change', applyFilters);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadEntities);
+
+        async function loadEntities() {
+            const loading = document.getElementById('loading');
+            const catalog = document.getElementById('catalog');
+            loading.style.display = 'block';
+            catalog.innerHTML = '';
+
+            try {
+                const response = await fetch(`${API_URL}/entities?limit=1000`);
+                if (!response.ok) throw new Error('Failed to load entities');
+                
+                allEntities = await response.json();
+                applyFilters();
+            } catch (error) {
+                showError('Failed to load catalog: ' + error.message);
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function applyFilters() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const type = document.getElementById('typeFilter').value;
+            const school = document.getElementById('schoolFilter').value;
+            const rarity = document.getElementById('rarityFilter').value;
+
+            let filtered = allEntities.filter(entity => {
+                const matchesSearch = entity.name.toLowerCase().includes(search) ||
+                                     (entity.description || '').toLowerCase().includes(search);
+                const matchesType = !type || entity.type === type;
+                const matchesSchool = !school || entity.school === school;
+                const matchesRarity = !rarity || entity.rarity === rarity;
+
+                return matchesSearch && matchesType && matchesSchool && matchesRarity;
+            });
+
+            renderCatalog(filtered);
+        }
+
+        function renderCatalog(entities) {
+            const catalog = document.getElementById('catalog');
+            
+            if (entities.length === 0) {
+                catalog.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔍</div>
+                        <div class="empty-state-text">No entities found matching your filters</div>
+                    </div>
+                `;
+                return;
+            }
+
+            catalog.innerHTML = entities.map(entity => {
+                const rarityClass = `rarity-${entity.rarity.toLowerCase()}`;
+                const emoji = getEntityEmoji(entity.type);
+                
+                return `
+                    <div class="card">
+                        <div class="card-image">
+                            ${emoji}
+                            <div class="rarity-badge ${rarityClass}">${entity.rarity}</div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-type">${entity.type.toUpperCase()}</div>
+                            <div class="card-title">${entity.name}</div>
+                            
+                            <div class="card-meta">
+                                ${entity.school ? `<div class="card-meta-item"><span class="card-meta-label">School:</span><span class="card-meta-value">${entity.school}</span></div>` : ''}
+                                ${entity.line ? `<div class="card-meta-item"><span class="card-meta-label">Line:</span><span class="card-meta-value">${entity.line}</span></div>` : ''}
+                                ${entity.generation ? `<div class="card-meta-item"><span class="card-meta-label">Generation:</span><span class="card-meta-value">${entity.generation}</span></div>` : ''}
+                            </div>
+
+                            ${entity.description ? `<div class="card-description">${entity.description}</div>` : ''}
+
+                            ${entity.tags && entity.tags.length > 0 ? `
+                                <div class="card-tags">
+                                    ${entity.tags.slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('')}
+                                </div>
+                            ` : ''}
+
+                            <div class="stats">
+                                <div class="stat">
+                                    <div class="stat-label">Status</div>
+                                    <div class="stat-value">${entity.status}</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-label">Featured</div>
+                                    <div class="stat-value">${entity.is_featured ? '⭐' : '-'}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getEntityEmoji(type) {
+            const emojis = {
+                'genetics': '🧬',
+                'culture': '🌿',
+                'product': '📦',
+                'equipment': '⚙️',
+                'consumable': '🧴'
+            };
+            return emojis[type] || '📋';
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.innerHTML = `<div class="error">${message}</div>`;
+            setTimeout(() => {
+                errorDiv.innerHTML = '';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

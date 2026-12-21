@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # Node.js приложение
+  web:
+    build: .
+    container_name: tvoi-sad-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    networks:
+      - tvoi-sad-network
+
+  # Примечание: Вы можете добавить MongoDB здесь позже
+  # mongodb:
+  #   image: mongo:5
+  #   container_name: tvoi-sad-db
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - mongo-data:/data/db
+  #   networks:
+  #     - tvoi-sad-network
+
+networks:
+  tvoi-sad-network:
+    driver: bridge
+
+# volumes:
+#   mongo-data:

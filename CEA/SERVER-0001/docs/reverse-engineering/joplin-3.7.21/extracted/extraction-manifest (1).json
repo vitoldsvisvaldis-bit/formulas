@@ -1,0 +1,158 @@
+{
+  "source_archive": "/usr/lib/joplin-desktop/app.asar",
+  "source_archive_sha256": "9b54dce7dfeca5c02d52aeb5d18c2e097bef391560b53e33c2b8f54c5a24bfe8",
+  "file_count": 25,
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 141,
+      "sha256": "73b7b26176ca98fdcd04cad38022aa0a0130bee4294733684bd61abdeeceef53",
+      "unpacked": false
+    },
+    {
+      "path": "package.json",
+      "size_bytes": 898,
+      "sha256": "640a07770b235dab5266bf2a4ee52ad501e43cf93d55c9bd58f74ee09a438857",
+      "unpacked": false
+    },
+    {
+      "path": "main.ts",
+      "size_bytes": 3809,
+      "sha256": "ec4fcbd91645dfa2b16ad2c90888485b84294716a9cbc2bed1d10f2e559773ee",
+      "unpacked": false
+    },
+    {
+      "path": "app.ts",
+      "size_bytes": 32888,
+      "sha256": "d384559aeeaf2939532a555ae4f011a176dceec94a44e06e0c02511a9a6487a0",
+      "unpacked": false
+    },
+    {
+      "path": "bridge.ts",
+      "size_bytes": 22042,
+      "sha256": "de88aa47184028f897a118820c6dc34e1355b01853535132f9774b01ac5e498e",
+      "unpacked": false
+    },
+    {
+      "path": "InteropServiceHelper.ts",
+      "size_bytes": 9081,
+      "sha256": "5deac91427234d4f8dab50f238aa5dd74234f012d5b6b0df88c2901985f6bec4",
+      "unpacked": false
+    },
+    {
+      "path": "bridge.js.map",
+      "size_bytes": 17244,
+      "sha256": "df47544db5ab82b395e936f1473c7877451ffaca9e7e812004a7ada7031440af",
+      "unpacked": false
+    },
+    {
+      "path": "main.bundle.js.map",
+      "size_bytes": 3318633,
+      "sha256": "c8b86f372d4cbcefd6819faabac7fb70f152d553e51711d4f5f3c8ec18a094cb",
+      "unpacked": false
+    },
+    {
+      "path": "main-html.bundle.js.map",
+      "size_bytes": 5287421,
+      "sha256": "4563e7701b8b016795c1ef947788d009ecfcba9d67e69a0f293dc9f21621d7e0",
+      "unpacked": false
+    },
+    {
+      "path": "gui/NoteSearchBar.tsx",
+      "size_bytes": 5688,
+      "sha256": "7018cea50c1831eaf207d9e4c9968a81b9fb4c25761ffef18651008a6085cbb2",
+      "unpacked": false
+    },
+    {
+      "path": "gui/NoteSearchBar.js.map",
+      "size_bytes": 5581,
+      "sha256": "d95aea55dbd810a55219573ace0203e727de9685f38ac58a28f851caa13ab48c",
+      "unpacked": false
+    },
+    {
+      "path": "gui/SearchBar/SearchBar.tsx",
+      "size_bytes": 6284,
+      "sha256": "476665eae94e51fcb0a456824c504ffea0cd9378531704d02789405f964ebcf5",
+      "unpacked": false
+    },
+    {
+      "path": "gui/SearchBar/SearchBar.js.map",
+      "size_bytes": 5145,
+      "sha256": "a83594735c8900fd1941fd8c07ca5205f0107db14b31c0ae0667c308da1c2f9e",
+      "unpacked": false
+    },
+    {
+      "path": "gui/NoteEditor/NoteEditor.tsx",
+      "size_bytes": 35400,
+      "sha256": "cb05860085dc137c95b988f5b2076f2429e52517a1c6a78213e653aa66c9e8e0",
+      "unpacked": false
+    },
+    {
+      "path": "gui/NoteEditor/NoteEditor.js.map",
+      "size_bytes": 27540,
+      "sha256": "03f3e321acd0a89571f62f4c3fe83f93f0a0f610f3c9ee7f364767b3b27cf843",
+      "unpacked": false
+    },
+    {
+      "path": "gui/NoteEditor/editorCommandDeclarations.ts",
+      "size_bytes": 4434,
+      "sha256": "141b1e406cfaab7b268e47022b6b3b601e962d89695fd3aefd454fd714bba37f",
+      "unpacked": false
+    },
+    {
+      "path": "services/plugins/README.md",
+      "size_bytes": 75,
+      "sha256": "94f8454a7dbbba4f6f989ea9cc87568aeae8169c3796e0387ad4658e4648ac9f",
+      "unpacked": false
+    },
+    {
+      "path": "services/plugins/PluginRunner.ts",
+      "size_bytes": 6671,
+      "sha256": "a8d4c3fe518a766edd191993bd03110857f23a7ade924a12c104b86d9a238d03",
+      "unpacked": false
+    },
+    {
+      "path": "services/plugins/PlatformImplementation.ts",
+      "size_bytes": 3607,
+      "sha256": "8cb87156b3d07a3ba0a2641c536d903db622903fba7607c54753e3315e435c41",
+      "unpacked": false
+    },
+    {
+      "path": "services/plugins/BackOffHandler.ts",
+      "size_bytes": 3042,
+      "sha256": "3a3c3b18cc5f309bda275a727e450997c75aaec0c4e821e6a403d9e66c8be80e",
+      "unpacked": false
+    },
+    {
+      "path": "integration-tests/pluginApi.spec.ts",
+      "size_bytes": 9843,
+      "sha256": "6e7fcef1121ea4b4941f0353981e2b036736c7f2d11a2242b5b7ef83af2e4431",
+      "unpacked": false
+    },
+    {
+      "path": "integration-tests/markdownEditor.spec.ts",
+      "size_bytes": 21140,
+      "sha256": "55ba3187f2ebdedd8c9a34e9d7690f4e0e67d5fb23ba5f05dbe4bbd9f7df1b23",
+      "unpacked": false
+    },
+    {
+      "path": "commands/exportNotes.ts",
+      "size_bytes": 791,
+      "sha256": "653b7149e9beea8e72036135d2232a81c4fb91e6a9dfd15fb692f18d91e42a5b",
+      "unpacked": false
+    },
+    {
+      "path": "commands/exportFolders.ts",
+      "size_bytes": 1285,
+      "sha256": "2158767cbe4a26db3c4b088cecc69ec63890b506b9d8c5dbdea90c6f6168872b",
+      "unpacked": false
+    },
+    {
+      "path": "gui/WindowCommandsAndDialogs/commands/importFrom.ts",
+      "size_bytes": 6616,
+      "sha256": "edb7eb883b0f82066afb1cc93548d09ce7f18c498c346141971be69a653ecd29",
+      "unpacked": false
+    }
+  ],
+  "errors": []
+}

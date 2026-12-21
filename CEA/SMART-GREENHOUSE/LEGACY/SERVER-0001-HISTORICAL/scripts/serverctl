@@ -1,0 +1,242 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SERVER="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENTRYPOINT="$SERVER/scripts/start-base.sh"
+
+RUN_DIR="$SERVER/run"
+PID_FILE="$RUN_DIR/server.pid"
+LOG_FILE="$RUN_DIR/server.log"
+SOCKET_PATH="$RUN_DIR/server.sock"
+
+EXPECTED_CMD="python3 $SERVER/app/server.py"
+
+mkdir -p "$RUN_DIR"
+umask 077
+
+process_exists() {
+    local pid="${1:-}"
+
+    [[ -n "$pid" ]] || return 1
+    [[ -r "/proc/$pid/cmdline" ]] || return 1
+
+    local cmdline
+    cmdline="$(tr '\0' ' ' < "/proc/$pid/cmdline")"
+    cmdline="${cmdline% }"
+    [[ "$cmdline" == "$EXPECTED_CMD" ]]
+}
+
+discover_pid() {
+    local pid
+
+    while read -r pid; do
+        if process_exists "$pid"; then
+            printf '%s\n' "$pid"
+            return 0
+        fi
+    done < <(pgrep -f -- "$EXPECTED_CMD" 2>/dev/null || true)
+
+    return 1
+}
+
+pid_from_file() {
+    [[ -f "$PID_FILE" ]] || return 1
+
+    local pid
+    pid="$(cat "$PID_FILE" 2>/dev/null || true)"
+
+    process_exists "$pid" || return 1
+    printf '%s\n' "$pid"
+}
+
+current_pid() {
+    pid_from_file || discover_pid || return 1
+}
+
+cmd_start() {
+    local pid=""
+
+    if pid="$(pid_from_file 2>/dev/null)"; then
+        printf 'server-0001 already running: PID %s\n' "$pid"
+        return 0
+    fi
+
+    if pid="$(discover_pid 2>/dev/null)"; then
+        printf '%s\n' "$pid" > "$PID_FILE"
+        printf 'server-0001 already running; adopted PID %s\n' "$pid"
+        return 0
+    fi
+
+    rm -f "$PID_FILE"
+
+    printf 'starting server-0001...\n'
+
+    nohup "$ENTRYPOINT" >>"$LOG_FILE" 2>&1 </dev/null &
+    pid=$!
+
+    printf '%s\n' "$pid" > "$PID_FILE"
+
+    for _ in $(seq 1 40); do
+        if process_exists "$pid"; then
+            if kill -0 "$pid" 2>/dev/null; then
+                printf 'started: PID %s\n' "$pid"
+                return 0
+            fi
+        fi
+
+        if ! kill -0 "$pid" 2>/dev/null; then
+            break
+        fi
+
+        sleep 0.25
+    done
+
+    printf 'ERROR: server failed to start\n' >&2
+
+    if [[ -f "$LOG_FILE" ]]; then
+        printf '%s\n' '===== LAST LOG =====' >&2
+        tail -40 "$LOG_FILE" >&2 || true
+    fi
+
+    rm -f "$PID_FILE"
+    return 1
+}
+
+cmd_stop() {
+    local pid=""
+
+    if ! pid="$(current_pid 2>/dev/null)"; then
+        printf 'server-0001 is not running\n'
+        rm -f "$PID_FILE"
+        return 0
+    fi
+
+    printf 'stopping server-0001 PID %s...\n' "$pid"
+
+    kill -TERM "$pid"
+
+    for _ in $(seq 1 40); do
+        if ! process_exists "$pid"; then
+            rm -f "$PID_FILE"
+            printf 'stopped\n'
+            return 0
+        fi
+
+        sleep 0.25
+    done
+
+    printf 'ERROR: server did not stop after SIGTERM\n' >&2
+    printf 'PID %s remains running\n' "$pid" >&2
+    return 1
+}
+
+cmd_force_stop() {
+    local pid=""
+
+    if ! pid="$(current_pid 2>/dev/null)"; then
+        printf 'server-0001 is not running\n'
+        rm -f "$PID_FILE"
+        return 0
+    fi
+
+    printf 'FORCE stopping server-0001 PID %s...\n' "$pid"
+
+    kill -KILL "$pid"
+
+    for _ in $(seq 1 20); do
+        if ! process_exists "$pid"; then
+            rm -f "$PID_FILE"
+            printf 'force-stopped\n'
+            return 0
+        fi
+
+        sleep 0.25
+    done
+
+    printf 'ERROR: PID %s still exists after SIGKILL\n' "$pid" >&2
+    return 1
+}
+
+cmd_status() {
+    local pid=""
+
+    if pid="$(pid_from_file 2>/dev/null)"; then
+        printf 'STATUS: RUNNING\n'
+        printf 'PID: %s\n' "$pid"
+    elif pid="$(discover_pid 2>/dev/null)"; then
+        printf 'STATUS: RUNNING (UNMANAGED)\n'
+        printf 'PID: %s\n' "$pid"
+        printf 'PID_FILE: MISSING\n'
+    else
+        printf 'STATUS: STOPPED\n'
+    fi
+
+    printf 'PROJECT: %s\n' "$SERVER"
+    printf 'ENTRYPOINT: %s\n' "$ENTRYPOINT"
+    printf 'PID_FILE: %s\n' "$PID_FILE"
+    printf 'LOG_FILE: %s\n' "$LOG_FILE"
+    printf 'SOCKET: %s\n' "$SOCKET_PATH"
+    printf 'TCP: 127.0.0.1:8000\n'
+}
+
+cmd_health() {
+    if ! curl --fail --silent --show-error \
+        --max-time 3 \
+        http://127.0.0.1:8000/health; then
+        printf '\nHEALTH: FAIL\n' >&2
+        return 1
+    fi
+
+    printf '\nHEALTH: OK\n'
+}
+
+cmd_restart() {
+    cmd_stop
+    cmd_start
+}
+
+cmd_logs() {
+    touch "$LOG_FILE"
+    exec tail -f "$LOG_FILE"
+}
+
+usage() {
+    cat <<USAGE
+Usage:
+  $0 start
+  $0 stop
+  $0 force-stop
+  $0 restart
+  $0 status
+  $0 health
+  $0 logs
+USAGE
+}
+
+case "${1:-}" in
+    start)
+        cmd_start
+        ;;
+    stop)
+        cmd_stop
+        ;;
+    force-stop)
+        cmd_force_stop
+        ;;
+    restart)
+        cmd_restart
+        ;;
+    status)
+        cmd_status
+        ;;
+    health)
+        cmd_health
+        ;;
+    logs)
+        cmd_logs
+        ;;
+    *)
+        usage
+        exit 2
+        ;;
+esac

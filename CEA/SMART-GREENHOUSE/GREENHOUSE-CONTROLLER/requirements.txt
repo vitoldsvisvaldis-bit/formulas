@@ -1,0 +1,6 @@
+flask
+flask-socketio
+eventlet
+pyserial
+python-telegram-bot==20.3
+

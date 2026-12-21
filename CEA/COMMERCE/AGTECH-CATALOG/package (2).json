@@ -1,0 +1,82 @@
+{
+  "name": "agtech-platform",
+  "version": "1.0.0",
+  "description": "Unified AgTech/BioTech platform for genetics, cultures, products & farm automation",
+  "keywords": [
+    "agtech",
+    "biotech",
+    "genetics",
+    "breeding",
+    "automation",
+    "catalog"
+  ],
+  "author": "AgTech Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/agtech-platform"
+  },
+  "homepage": "https://agtech-platform.io",
+  "engines": {
+    "python": ">=3.11",
+    "node": ">=16"
+  },
+  "directories": {
+    "backend": "backend",
+    "frontend": "frontend",
+    "admin": "admin",
+    "docs": "docs"
+  },
+  "scripts": {
+    "backend:dev": "cd backend && python -m uvicorn main:app --reload",
+    "backend:prod": "cd backend && python -m uvicorn main:app",
+    "backend:db:init": "cd backend && python -c 'from database import init_db; init_db()'",
+    "backend:install": "cd backend && pip install -r requirements.txt",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:rebuild": "docker-compose up -d --build",
+    "docs:view": "cd docs && ls -la",
+    "test": "echo 'Tests coming soon'",
+    "lint": "echo 'Linting configured'"
+  },
+  "features": {
+    "backend": {
+      "api": "FastAPI with automatic OpenAPI documentation",
+      "database": "SQLAlchemy ORM with support for PostgreSQL, SQLite, MongoDB",
+      "models": "Universal entity model for all object types",
+      "endpoints": "45+ REST endpoints covering all CRUD operations"
+    },
+    "frontend": {
+      "catalog": "Dynamic public catalog with real-time filtering",
+      "admin": "Complete admin panel for data management",
+      "responsive": "Mobile-first responsive design",
+      "noFramework": "Pure JavaScript - no frameworks required"
+    },
+    "automation": {
+      "growthPhases": "Track growth stages and environmental parameters",
+      "nutrientSchedules": "Day-by-day nutrient and feeding plans",
+      "extensible": "Ready for IoT integration and farm automation"
+    }
+  },
+  "schools": [
+    "Skunk",
+    "Kush",
+    "Tropical",
+    "Dessert",
+    "Z",
+    "Exotic"
+  ],
+  "rarities": [
+    "Legendary",
+    "Epic",
+    "Rare",
+    "Common"
+  ],
+  "entityTypes": [
+    "genetics",
+    "culture",
+    "product",
+    "equipment",
+    "consumable"
+  ]
+}

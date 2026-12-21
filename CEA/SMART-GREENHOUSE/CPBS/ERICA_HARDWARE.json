@@ -1,0 +1,481 @@
+{
+  "project": {
+    "id": "ERICAOS-CTRL",
+    "name": "ERICA Industrial Controller",
+    "revision": "0.1",
+    "description": "Single-board, single-enclosure PLC-like controller with distributed local MCU I/O."
+  },
+  "power": {
+    "architecture": "230VAC -> certified isolated 24VDC -> 12V -> 5V -> 3V3",
+    "mains_present_on_pcb": false,
+    "rails": [
+      {
+        "id": "+24V_FIELD",
+        "voltage": "24V",
+        "role": "field_power"
+      },
+      {
+        "id": "+12V",
+        "voltage": "12V",
+        "role": "intermediate"
+      },
+      {
+        "id": "+5V",
+        "voltage": "5V",
+        "role": "logic_and_sensors"
+      },
+      {
+        "id": "+3V3",
+        "voltage": "3.3V",
+        "role": "digital_logic"
+      },
+      {
+        "id": "GND",
+        "voltage": "0V",
+        "role": "reference"
+      }
+    ]
+  },
+  "controllers": [
+    {
+      "id": "MASTER",
+      "role": "deterministic_controller",
+      "mcu": "ATmega4809",
+      "bus_role": "i2c_master",
+      "i2c_address": null,
+      "capacity": {
+        "gpio": 20,
+        "adc": 8,
+        "pwm": 6,
+        "uart": 2,
+        "i2c": 1
+      }
+    },
+    {
+      "id": "ENV01",
+      "role": "environment_node",
+      "mcu": "ATmega328P",
+      "bus_role": "i2c_slave",
+      "i2c_address": "0x10",
+      "capacity": {
+        "gpio": 8,
+        "adc": 4,
+        "pwm": 2,
+        "gpio_expander": 8
+      }
+    },
+    {
+      "id": "WATER01",
+      "role": "water_quality_node",
+      "mcu": "ATmega328P",
+      "bus_role": "i2c_slave",
+      "i2c_address": "0x11",
+      "capacity": {
+        "gpio": 8,
+        "adc": 8,
+        "pwm": 2,
+        "gpio_expander": 8
+      }
+    },
+    {
+      "id": "IO01",
+      "role": "digital_io_node",
+      "mcu": "ATmega328P",
+      "bus_role": "i2c_slave",
+      "i2c_address": "0x12",
+      "capacity": {
+        "gpio": 8,
+        "adc": 0,
+        "pwm": 0,
+        "gpio_expander": 48
+      }
+    },
+    {
+      "id": "ACT01",
+      "role": "actuator_node",
+      "mcu": "ATmega328P",
+      "bus_role": "i2c_slave",
+      "i2c_address": "0x13",
+      "capacity": {
+        "gpio": 8,
+        "adc": 2,
+        "pwm": 8,
+        "gpio_expander": 32
+      }
+    },
+    {
+      "id": "LIGHT01",
+      "role": "lighting_node",
+      "mcu": "ATmega328P",
+      "bus_role": "i2c_slave",
+      "i2c_address": "0x14",
+      "capacity": {
+        "gpio": 8,
+        "adc": 0,
+        "pwm": 16,
+        "gpio_expander": 16
+      }
+    }
+  ],
+  "buses": [
+    {
+      "id": "I2C_LOCAL",
+      "type": "I2C",
+      "role": "local_controller_bus",
+      "topology": "single_board"
+    },
+    {
+      "id": "UART_PI",
+      "type": "UART",
+      "role": "edge_gateway_to_master",
+      "topology": "point_to_point"
+    },
+    {
+      "id": "RS485_FIELD",
+      "type": "RS485",
+      "role": "field_expansion",
+      "topology": "multi_drop"
+    }
+  ],
+  "signals": [
+    {
+      "id": "DHT22_01",
+      "node": "ENV01",
+      "direction": "input",
+      "interface": "digital",
+      "electrical": "sensor",
+      "quantity": 1,
+      "domain": "environment"
+    },
+    {
+      "id": "DHT22_02",
+      "node": "ENV01",
+      "direction": "input",
+      "interface": "digital",
+      "electrical": "sensor",
+      "quantity": 1,
+      "domain": "environment"
+    },
+    {
+      "id": "DS18B20",
+      "node": "ENV01",
+      "direction": "input",
+      "interface": "onewire",
+      "electrical": "sensor",
+      "quantity": 4,
+      "domain": "temperature"
+    },
+    {
+      "id": "PH",
+      "node": "WATER01",
+      "direction": "input",
+      "interface": "analog",
+      "electrical": "analog_sensor",
+      "quantity": 2,
+      "domain": "water_quality"
+    },
+    {
+      "id": "TDS",
+      "node": "WATER01",
+      "direction": "input",
+      "interface": "analog",
+      "electrical": "analog_sensor",
+      "quantity": 2,
+      "domain": "water_quality"
+    },
+    {
+      "id": "EC",
+      "node": "WATER01",
+      "direction": "input",
+      "interface": "analog",
+      "electrical": "analog_sensor",
+      "quantity": 2,
+      "domain": "water_quality"
+    },
+    {
+      "id": "WATER_LEVEL",
+      "node": "WATER01",
+      "direction": "input",
+      "interface": "digital",
+      "electrical": "dry_contact",
+      "quantity": 4,
+      "domain": "safety",
+      "safety": true
+    },
+    {
+      "id": "GAS",
+      "node": "WATER01",
+      "direction": "input",
+      "interface": "analog",
+      "electrical": "analog_sensor",
+      "quantity": 2,
+      "domain": "environment"
+    },
+    {
+      "id": "BUTTON",
+      "node": "IO01",
+      "direction": "input",
+      "interface": "digital",
+      "electrical": "dry_contact",
+      "quantity": 24,
+      "domain": "operator"
+    },
+    {
+      "id": "LIMIT",
+      "node": "IO01",
+      "direction": "input",
+      "interface": "digital",
+      "electrical": "dry_contact",
+      "quantity": 16,
+      "domain": "safety",
+      "safety": true
+    },
+    {
+      "id": "DOOR",
+      "node": "IO01",
+      "direction": "input",
+      "interface": "digital",
+      "electrical": "dry_contact",
+      "quantity": 8,
+      "domain": "safety",
+      "safety": true
+    },
+    {
+      "id": "PUMP",
+      "node": "ACT01",
+      "direction": "output",
+      "interface": "pwm",
+      "electrical": "driver_input",
+      "quantity": 4,
+      "domain": "actuation",
+      "safety": true
+    },
+    {
+      "id": "VALVE",
+      "node": "ACT01",
+      "direction": "output",
+      "interface": "digital",
+      "electrical": "driver_input",
+      "quantity": 12,
+      "domain": "actuation"
+    },
+    {
+      "id": "RELAY",
+      "node": "ACT01",
+      "direction": "output",
+      "interface": "digital",
+      "electrical": "driver_input",
+      "quantity": 12,
+      "domain": "actuation"
+    },
+    {
+      "id": "THYRISTOR",
+      "node": "ACT01",
+      "direction": "output",
+      "interface": "pwm",
+      "electrical": "driver_input",
+      "quantity": 2,
+      "domain": "actuation"
+    },
+    {
+      "id": "LIGHT_PWM",
+      "node": "LIGHT01",
+      "direction": "output",
+      "interface": "pwm",
+      "electrical": "driver_input",
+      "quantity": 12,
+      "domain": "lighting"
+    },
+    {
+      "id": "STATUS",
+      "node": "LIGHT01",
+      "direction": "output",
+      "interface": "digital",
+      "electrical": "led_driver",
+      "quantity": 12,
+      "domain": "indication"
+    },
+    {
+      "id": "PI_LINK",
+      "node": "MASTER",
+      "direction": "bidirectional",
+      "interface": "uart",
+      "electrical": "logic",
+      "quantity": 1,
+      "domain": "control"
+    },
+    {
+      "id": "RS485_PORT",
+      "node": "MASTER",
+      "direction": "bidirectional",
+      "interface": "rs485",
+      "electrical": "field_bus",
+      "quantity": 1,
+      "domain": "expansion"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "J_PWR",
+      "role": "24V_FIELD_POWER",
+      "signals": [],
+      "family": "power"
+    },
+    {
+      "id": "J_PI",
+      "role": "Raspberry_Pi_UART",
+      "signals": [
+        "PI_LINK"
+      ],
+      "family": "service"
+    },
+    {
+      "id": "J_I2C",
+      "role": "LOCAL_I2C",
+      "signals": [],
+      "family": "expansion"
+    },
+    {
+      "id": "J_RS485",
+      "role": "FIELD_RS485",
+      "signals": [
+        "RS485_PORT"
+      ],
+      "family": "field"
+    },
+    {
+      "id": "J_ENV",
+      "role": "ENVIRONMENT",
+      "signals": [
+        "DHT22_01",
+        "DHT22_02",
+        "DS18B20"
+      ],
+      "family": "field"
+    },
+    {
+      "id": "J_WATER",
+      "role": "WATER_SENSORS",
+      "signals": [
+        "PH",
+        "TDS",
+        "EC",
+        "WATER_LEVEL",
+        "GAS"
+      ],
+      "family": "field"
+    },
+    {
+      "id": "J_DI",
+      "role": "DIGITAL_INPUTS",
+      "signals": [
+        "BUTTON",
+        "LIMIT",
+        "DOOR"
+      ],
+      "family": "field"
+    },
+    {
+      "id": "J_ACT",
+      "role": "ACTUATORS",
+      "signals": [
+        "PUMP",
+        "VALVE",
+        "RELAY",
+        "THYRISTOR"
+      ],
+      "family": "field"
+    },
+    {
+      "id": "J_LIGHT",
+      "role": "LIGHTING",
+      "signals": [
+        "LIGHT_PWM",
+        "STATUS"
+      ],
+      "family": "field"
+    }
+  ],
+  "components": [
+    {
+      "ref": "U1",
+      "value": "ATmega4809",
+      "role": "MASTER MCU",
+      "qty": 1
+    },
+    {
+      "ref": "U2",
+      "value": "ATmega328P",
+      "role": "ENV NODE MCU",
+      "qty": 1
+    },
+    {
+      "ref": "U3",
+      "value": "ATmega328P",
+      "role": "WATER NODE MCU",
+      "qty": 1
+    },
+    {
+      "ref": "U4",
+      "value": "ATmega328P",
+      "role": "DIGITAL IO NODE MCU",
+      "qty": 1
+    },
+    {
+      "ref": "U5",
+      "value": "ATmega328P",
+      "role": "ACTUATOR NODE MCU",
+      "qty": 1
+    },
+    {
+      "ref": "U6",
+      "value": "ATmega328P",
+      "role": "LIGHT NODE MCU",
+      "qty": 1
+    },
+    {
+      "ref": "U7",
+      "value": "MCP23017",
+      "role": "GPIO EXPANDER",
+      "qty": 6
+    },
+    {
+      "ref": "U8",
+      "value": "ADS1115",
+      "role": "PRECISION ADC",
+      "qty": 2
+    },
+    {
+      "ref": "U9",
+      "value": "RS485 Transceiver",
+      "role": "FIELD BUS",
+      "qty": 1
+    },
+    {
+      "ref": "D1",
+      "value": "24V TVS",
+      "role": "FIELD TRANSIENT PROTECTION",
+      "qty": 1
+    },
+    {
+      "ref": "F1",
+      "value": "Field Fuse/PTC",
+      "role": "24V INPUT PROTECTION",
+      "qty": 4
+    },
+    {
+      "ref": "J_PWR",
+      "value": "24V/GND",
+      "role": "POWER INPUT",
+      "qty": 1
+    }
+  ],
+  "rules": {
+    "max_i2c_nodes": 16,
+    "reserve_master_gpio_percent": 20,
+    "require_watchdog": true,
+    "require_debug_header": true,
+    "require_test_points": true,
+    "mains_on_pcb": false
+  }
+}

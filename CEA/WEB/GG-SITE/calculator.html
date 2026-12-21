@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crop Calculator — Golden Greens Crop®</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.calc-wrap{padding:40px 80px 80px;max-width:1100px;margin:0 auto}
+.calc-form{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:44px;backdrop-filter:blur(12px)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-top:32px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-label{font-family:var(--f-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);font-weight:500}
+.form-control{background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--frost);font-size:14px;transition:border-color .2s;appearance:none}
+.form-control:focus{outline:none;border-color:var(--sage)}
+.form-control option{background:#0E2518}
+.calc-btn{margin-top:32px;padding:16px 44px;font-size:16px}
+.results{display:none;margin-top:44px}
+.results.show{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.r-params{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:36px}
+.r-param{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center;backdrop-filter:blur(12px)}
+.r-param-icon{font-size:22px;margin-bottom:8px}
+.r-param-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--stone);margin-bottom:6px}
+.r-param-val{font-family:var(--f-mono);font-size:16px;color:var(--sage);font-weight:600}
+.r-table{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;backdrop-filter:blur(12px)}
+.r-thead{display:grid;grid-template-columns:1fr 130px 130px 120px 80px;background:rgba(42,138,78,.2);padding:14px 24px;font-family:var(--f-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--sage)}
+.r-row{display:grid;grid-template-columns:1fr 130px 130px 120px 80px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04);align-items:center;transition:background .15s;text-decoration:none;color:inherit}
+.r-row:hover{background:rgba(82,176,106,.04)}
+.r-row:last-child{border-bottom:none}
+.r-prod-name{font-size:13px;font-weight:500}
+.r-prod-line{font-size:10px;color:var(--stone)}
+.r-qty{font-family:var(--f-mono);font-size:14px;color:var(--sage);font-weight:600}
+.r-total{font-family:var(--f-mono);font-size:13px;color:var(--gold-lt)}
+.r-freq{font-size:11px;color:var(--stone)}
+.add-btn{background:transparent;border:1px solid rgba(82,176,106,.3);color:var(--sage);padding:6px 14px;border-radius:6px;font-size:11px;cursor:pointer;transition:all .2s;font-weight:600}
+.add-btn:hover{background:rgba(82,176,106,.15);border-color:var(--sage)}
+.r-divider{padding:12px 24px;background:rgba(184,150,46,.06);border-bottom:1px solid rgba(184,150,46,.15);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-lt)}
+@media(max-width:1024px){.calc-wrap{padding:24px}.form-grid{grid-template-columns:1fr 1fr}.r-params{grid-template-columns:repeat(3,1fr)}.r-thead,.r-row{grid-template-columns:1fr 90px 90px}}
+</style>
+</head>
+<body>
+<div id="nav-ph"></div>
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Главная</a><span>/</span><span>Crop Calculator</span></div>
+  <div class="section-label">Инструмент</div>
+  <div class="section-title" style="font-size:clamp(36px,4vw,64px)">CROP PROTOCOL<br><em>CALCULATOR</em></div>
+  <p class="section-sub">Введите культуру, стадию роста, объём и площадь — получите точный протокол питания с дозировками всех продуктов Golden Greens Crop®.</p>
+</div>
+<div class="calc-wrap">
+  <div class="calc-form">
+    <div class="section-label" style="margin-bottom:8px">Параметры расчёта</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Культура</label>
+        <select class="form-control" id="c-crop">
+          <option>Томат</option><option>Огурец</option><option>Клубника</option>
+          <option>Базилик</option><option>Салат</option><option>Перец</option>
+          <option>Манго</option><option>Cannabis / Herbs</option><option>Универсально</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Стадия роста</label>
+        <select class="form-control" id="c-stage">
+          <option value="0">🌱 Ювенильная (Seedling)</option>
+          <option value="1">🌿 Вегетация (Vegetative)</option>
+          <option value="2">🍃 Поздняя вега (Late Veg)</option>
+          <option value="3">🌸 Предцвет (Pre-flower)</option>
+          <option value="4">🌺 Раннее цветение</option>
+          <option value="5">🍈 Завязь плодов</option>
+          <option value="6">🍑 Налив плодов</option>
+          <option value="7">🍊 Созревание</option>
+          <option value="8">✅ Финиш / Санитария</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Система выращивания</label>
+        <select class="form-control" id="c-system">
+          <option>Гидропоника (DWC)</option><option>NFT</option>
+          <option>Капельное орошение</option><option>Аэропоника</option><option>Почва / субстрат</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Объём раствора (литры)</label>
+        <input class="form-control" type="number" id="c-vol" value="100" min="1" max="50000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Площадь (м²)</label>
+        <input class="form-control" type="number" id="c-area" value="10" min="1">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Частота полива</label>
+        <select class="form-control" id="c-freq">
+          <option>Ежедневно</option><option>2× в день</option>
+          <option>Через день</option><option>2× в неделю</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary calc-btn" onclick="calculate()">🔬 Рассчитать протокол</button>
+
+    <div class="results" id="results">
+      <div class="section-label" style="margin-bottom:16px">Результат расчёта</div>
+      <div class="r-params" id="r-params"></div>
+      <div style="font-family:var(--f-head);font-size:18px;font-weight:700;margin-bottom:16px">Дозировки продуктов</div>
+      <div class="r-table">
+        <div class="r-thead"><div>Продукт</div><div>Доза</div><div>На объём</div><div>Частота</div><div>Корзина</div></div>
+        <div id="r-rows"></div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:12px">
+        <a href="catalog.html" class="btn btn-ghost btn-sm">Открыть каталог →</a>
+        <a href="protocols.html" class="btn btn-ghost btn-sm">Протоколы роста →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="footer-ph"></div>
+<script src="assets/app.js"></script><script src="assets/layout.js"></script>
+<script>
+document.getElementById('nav-ph').innerHTML=Layout.nav('calculator');
+document.getElementById('footer-ph').innerHTML=Layout.footer();
+
+const DOSING={
+  0:[{sku:'ACT-BIO-001',ml:5,per10:true},{sku:'ACT-BIO-002',ml:10,per10:true},{sku:'HRM-TX-001',ml:3,per10:true},{sku:'ALC-BASE-001',g:5,perL:true,unit:'г'}],
+  1:[{sku:'ACT-BIO-001',ml:5,per10:true},{sku:'HRM-TX-003',ml:3,per10:true},{sku:'ALC-BASE-001',g:2,perL:true,unit:'г'},{sku:'ALC-CORR-001',ml:5,per10:true}],
+  2:[{sku:'ACT-BIO-001',ml:5,per10:true},{sku:'HRM-TX-003',ml:3,per10:true},{sku:'ALC-BASE-001',g:2,perL:true,unit:'г'},{sku:'ALC-CORR-001',ml:5,per10:true}],
+  3:[{sku:'HRM-TX-002',ml:4,per10:true},{sku:'ACT-BIO-001',ml:5,per10:true},{sku:'ALC-BASE-001',g:1.5,perL:true,unit:'г'},{sku:'ALC-CORR-001',ml:5,per10:true}],
+  4:[{sku:'HRM-TX-002',ml:4,per10:true},{sku:'ALC-BASE-001',g:1.5,perL:true,unit:'г'},{sku:'ALC-CORR-001',ml:5,per10:true}],
+  5:[{sku:'ALC-BASE-001',g:1.2,perL:true,unit:'г'},{sku:'ALC-CORR-001',ml:5,per10:true},{sku:'ALC-FOL-001',ml:3,perL:true}],
+  6:[{sku:'ALC-BASE-001',g:1.2,perL:true,unit:'г'},{sku:'ALC-CORR-001',ml:5,per10:true},{sku:'ACT-BIO-001',ml:5,per10:true}],
+  7:[{sku:'ALC-CORR-001',ml:3,per10:true},{sku:'STR-ENV-001',ml:100,perM2:true}],
+  8:[{sku:'STR-INF-001',ml:100,perM2:true},{sku:'HOCL-01',ml:5,perL:true},{sku:'STR-ENV-001',ml:100,perM2:true}],
+};
+
+function calculate(){
+  const stageIdx=parseInt(document.getElementById('c-stage').value);
+  const vol=parseFloat(document.getElementById('c-vol').value)||100;
+  const area=parseFloat(document.getElementById('c-area').value)||10;
+  const s=GG.stages[stageIdx];
+
+  document.getElementById('r-params').innerHTML=[
+    {icon:'🌿',label:'NPK',val:s.npk},{icon:'💧',label:'EC мС/см',val:s.ec},
+    {icon:'🧪',label:'pH',val:s.ph},{icon:'🌡️',label:'Темп. °C',val:s.temp},
+    {icon:'💨',label:'CO₂ ppm',val:s.co2},{icon:'☀️',label:'Свет µmol',val:s.light},
+  ].map(r=>`<div class="r-param"><div class="r-param-icon">${r.icon}</div><div class="r-param-label">${r.label}</div><div class="r-param-val">${r.val}</div></div>`).join('');
+
+  const doses=DOSING[stageIdx]||[];
+  const rows=document.getElementById('r-rows');
+  rows.innerHTML='';
+  doses.forEach(d=>{
+    const p=GG.products.find(x=>x.sku===d.sku);
+    if(!p) return;
+    let baseQty,baseUnit,totalQty,totalUnit;
+    if(d.perL){baseQty=d.g||d.ml;baseUnit=(d.unit||'мл')+'/л';totalQty=((d.g||d.ml)*vol).toFixed(0);totalUnit=(d.unit||'мл')}
+    else if(d.per10){baseQty=d.ml;baseUnit='мл/10л';totalQty=(d.ml*(vol/10)).toFixed(0);totalUnit='мл'}
+    else if(d.perM2){baseQty=d.ml;baseUnit='мл/м²';totalQty=(d.ml*area).toFixed(0);totalUnit='мл'}
+    rows.innerHTML+=`<a class="r-row" href="product.html?sku=${p.sku}">
+      <div><div class="r-prod-name">${p.name}</div><div class="r-prod-line">${p.line}</div></div>
+      <div class="r-qty">${baseQty} ${baseUnit}</div>
+      <div class="r-total">${totalQty} ${totalUnit}</div>
+      <div class="r-freq">${p.freq}</div>
+      <div><button class="add-btn" onclick="event.preventDefault();Cart.add('${p.sku}')">+ Корзина</button></div>
+    </a>`;
+  });
+
+  const res=document.getElementById('results');
+  res.classList.add('show');
+  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+Cart.updateUI();
+</script>
+</body></html>

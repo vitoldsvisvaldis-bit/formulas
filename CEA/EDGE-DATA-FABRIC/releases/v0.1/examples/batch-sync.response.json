@@ -1,0 +1,10 @@
+{
+  "batch_id": "pi-edge-01:batch:000001",
+  "status": "partial",
+  "persisted_event_ids": [],
+  "duplicate_event_ids": [
+    "ggc:atmega4809-01:boot-20261103-a1:42"
+  ],
+  "rejected": [],
+  "retryable": []
+}

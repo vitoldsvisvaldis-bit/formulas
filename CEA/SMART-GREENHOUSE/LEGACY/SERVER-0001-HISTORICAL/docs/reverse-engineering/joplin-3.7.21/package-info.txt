@@ -1,0 +1,22 @@
+Name            : joplin-desktop
+Version         : 3.7.21-1
+Description     : A note taking and to-do application with synchronization capabilities - Desktop
+Architecture    : x86_64
+URL             : https://joplinapp.org/
+Licenses        : AGPL-3.0-or-later
+Groups          : joplin
+Provides        : None
+Depends On      : electron42  nodejs  libvips
+Optional Deps   : libappindicator-gtk3: for tray icon [installed]
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 308.13 MiB
+Packager        : Unknown Packager
+Build Date      : trešdiena, 2026. gada  7. oktobris, 11:01:19
+Install Date    : trešdiena, 2026. gada  7. oktobris, 11:47:32
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+

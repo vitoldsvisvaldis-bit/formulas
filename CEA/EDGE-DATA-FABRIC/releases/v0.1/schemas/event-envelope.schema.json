@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://goldengreens.example/schemas/event-envelope.v1.json",
+  "title": "GG Edge Event Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope_version",
+    "event_id",
+    "event_type",
+    "schema_name",
+    "schema_version",
+    "source",
+    "occurred_at",
+    "received_at",
+    "clock",
+    "payload"
+  ],
+  "properties": {
+    "envelope_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96
+    },
+    "schema_name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "device_id",
+        "boot_id",
+        "sequence"
+      ],
+      "properties": {
+        "node_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "device_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96
+        },
+        "boot_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sequence": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "occurred_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "received_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp_source",
+        "sync_state",
+        "uncertainty_ms"
+      ],
+      "properties": {
+        "timestamp_source": {
+          "type": "string",
+          "enum": [
+            "mcu",
+            "edge_gateway",
+            "central_server",
+            "unknown"
+          ]
+        },
+        "sync_state": {
+          "type": "string",
+          "enum": [
+            "synced",
+            "unsynced",
+            "unknown"
+          ]
+        },
+        "uncertainty_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    },
+    "correlation_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "trace": {
+      "type": "object"
+    }
+  }
+}

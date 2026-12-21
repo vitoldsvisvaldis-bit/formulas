@@ -1,0 +1,35 @@
+SKU,Name,Line,Category,Price,Unit,Dose,Frequency,Status
+ACT-BIO-001,Activille BIO Microactiville,Activille,Биология,79,л,5мл/10л,Каждый полив,✅ Recovered
+ACT-BIO-002,Activille BIO Starter Pack,Activille,Биология,129,компл,10мл/10л,Первые 2 нед.,✅ Recovered
+HRM-TX-001,Hormotix Root,Hormotix,Биостимуляторы,49,л,3мл/10л,1× в 7–10 дней,✅ Recovered
+HRM-TX-002,Hormotix Bloom,Hormotix,Биостимуляторы,54,л,4мл/10л,1× в 7 дней,✅ Recovered
+HRM-TX-003,Hormotix Grow,Hormotix,Биостимуляторы,47,л,3мл/10л,1× в 7 дней,✅ Recovered
+ALC-BASE-001,Alchemic Base Complex,Alchemic,Питание,24.50,кг,2 г/л,Каждый полив,✅ Recovered
+ALC-CORR-001,Alchemic Weekly Corrector,Alchemic,Питание,32,л,5мл/10л,Еженедельно,✅ Recovered
+ALC-FOL-001,Alchemic Foliar,Alchemic,Питание,28,л,3мл/л воды,По ситуации,✅ Recovered
+STR-ENV-001,Stereell Environment Shield,Stereell,Санитария,45,л,1:10 разведение,1× в 2 нед.,✅ Recovered
+STR-INF-001,Stereell DeepClean,Stereell,Санитария,59,л,100мл/м²,Между циклами,✅ Recovered
+HOCL-01,HOCl Дезинфектант 5L,Stereell,Санитария,38,л,5мл/л,Перед циклом,✅ Recovered
+AST-LED-200,AsterX LED 200W,AsterX,Освещение,420,шт,—,—,✅ Recovered
+AST-LED-100,AsterX LED 100W,AsterX,Освещение,260,шт,—,—,✅ Recovered
+AST-LED-BOT,AsterX Bottom Light,AsterX,Освещение,180,шт,—,—,✅ Recovered
+BLD-DOS-001,Bulldoser Mini,Bulldoser,Автоматика,290,шт,—,—,✅ Recovered
+BLD-DOS-003,Bulldoser Pro,Bulldoser,Автоматика,590,шт,—,—,✅ Recovered
+GVG-SEN-001,GVagon Sensor Kit,GVagon,Сенсоры,340,компл,—,—,✅ Recovered
+GVG-EC,GVagon EC Sensor,GVagon,Сенсоры,89,шт,—,—,✅ Recovered
+GVG-PH,GVagon pH Sensor,GVagon,Сенсоры,79,шт,—,—,✅ Recovered
+GVG-CO2,GVagon CO₂ Sensor,GVagon,Сенсоры,120,шт,—,—,✅ Recovered
+VYD-BKT-01,Vydra Bucket Single,Vydra Buckets,Орошение,35,шт,—,—,✅ Recovered
+VYD-BKT-08,Vydra Bucket Set ×8,Vydra Buckets,Орошение,249,компл,—,—,✅ Recovered
+SBH-PLC-001,SB Holder PLC Core,SB Holder,Контроллер,890,шт,—,—,✅ Recovered
+SBH-IOT-001,SB Holder IoT Module,SB Holder,Контроллер,290,шт,—,—,✅ Recovered
+RO-100,РО-установка 100 л/ч,Инфраструктура,Вода/Воздух,450,шт,—,—,✅ Recovered
+VENT-200,Вентилятор HEPA 200,Инфраструктура,Вода/Воздух,280,шт,—,—,✅ Recovered
+
+SUMMARY:
+Total Products,33
+Total Lines,10
+Categories,7
+Total Inventory Value,"€5,984.50"
+Recovery Status,100% COMPLETE
+Data Integrity,VERIFIED

@@ -1,0 +1,349 @@
+openapi: 3.1.0
+info:
+  title: CPS Control Center API
+  version: 0.1.0-demo
+  description: >-
+    Local-first demonstration API. All device values are synthetic. No physical
+    adapter, authentication/RBAC or safety gateway is implemented. Do not expose
+    this prototype to an untrusted network.
+servers:
+  - url: http://127.0.0.1:8088
+    description: Default loopback-only listener
+security: []
+tags:
+  - name: Health
+  - name: State
+  - name: Spatial
+  - name: Devices
+  - name: Telemetry
+  - name: Safety
+  - name: Automation
+  - name: Configuration
+paths:
+  /healthz:
+    get:
+      tags: [Health]
+      summary: Liveness check
+      responses:
+        '200': { description: Process responds, content: { application/json: { schema: { type: object } } } }
+  /readyz:
+    get:
+      tags: [Health]
+      summary: Local demo-model readiness
+      responses:
+        '200': { description: Demo model loaded, content: { application/json: { schema: { type: object } } } }
+        '503': { description: Model not ready }
+  /api/state:
+    get:
+      tags: [State]
+      summary: Full dashboard snapshot
+      responses:
+        '200': { description: Current local state snapshot, content: { application/json: { schema: { type: object, required: [mode, site, rooms, devices, alarms, events, automations], properties: { mode: { const: DEMO }, site: { type: object }, rooms: { type: array, items: { $ref: '#/components/schemas/Room' } }, devices: { type: array, items: { $ref: '#/components/schemas/Device' } }, alarms: { type: array, items: { $ref: '#/components/schemas/Alarm' } }, events: { type: array, items: { $ref: '#/components/schemas/Event' } }, automations: { type: array, items: { $ref: '#/components/schemas/Automation' } } } } } } }
+  /api/site:
+    get:
+      tags: [Spatial]
+      summary: Current demo site
+      responses:
+        '200': { description: Site object }
+  /api/rooms:
+    get:
+      tags: [Spatial]
+      summary: List rooms
+      responses:
+        '200': { description: Room array }
+    post:
+      tags: [Spatial]
+      summary: Create a demo room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name]
+              properties:
+                name: { type: string, maxLength: 80 }
+                building: { type: string, maxLength: 80 }
+                floor: { type: string, maxLength: 40 }
+                type: { type: string, maxLength: 40 }
+                area_m2: { type: number, minimum: 0, maximum: 100000 }
+      responses:
+        '201': { description: Created demo room }
+        '400': { description: Invalid request }
+        '409': { description: Duplicate room }
+  /api/rooms/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    patch:
+      tags: [Spatial]
+      summary: Update demo room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                name: { type: string, maxLength: 80 }
+                building: { type: string, maxLength: 80 }
+                floor: { type: string, maxLength: 40 }
+                type: { type: string, maxLength: 40 }
+                area_m2: { type: number, minimum: 0, maximum: 100000 }
+      responses:
+        '200': { description: Updated room }
+        '400': { description: Invalid request }
+        '404': { description: Room not found }
+    delete:
+      tags: [Spatial]
+      summary: Delete an unused demo room
+      responses:
+        '200': { description: Deleted }
+        '404': { description: Room not found }
+        '409': { description: Room has associated devices }
+  /api/devices:
+    get:
+      tags: [Devices]
+      summary: List demo device records
+      responses:
+        '200': { description: Device array }
+    post:
+      tags: [Devices]
+      summary: Create a demo registry record (not network discovery)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, type]
+              properties:
+                name: { type: string, maxLength: 80 }
+                type: { type: string, maxLength: 60 }
+                room_id: { type: string, maxLength: 100 }
+                capability: { type: string, enum: [unknown, telemetry, binary_sensor, contact, switch, setpoint, camera, controller] }
+                protocol: { type: string, maxLength: 40, description: Input is currently normalized to DEMO. }
+      responses:
+        '201': { description: Created DEMO record; status UNKNOWN }
+        '400': { description: Invalid request }
+  /api/devices/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    patch:
+      tags: [Devices]
+      summary: Update demo device name or room assignment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                name: { type: string, maxLength: 80 }
+                room_id: { type: string, maxLength: 100 }
+      responses:
+        '200': { description: Updated device }
+        '400': { description: Invalid request }
+        '404': { description: Device not found }
+  /api/telemetry:
+    get:
+      tags: [Telemetry]
+      summary: Current per-device value snapshot (not a time series)
+      responses:
+        '200': { description: Snapshot marked DEMO and historical_series=false }
+  /api/commands:
+    get:
+      tags: [Devices]
+      summary: List recent simulated commands
+      responses:
+        '200': { description: Command records }
+    post:
+      tags: [Devices]
+      summary: Validate and execute a command against synthetic DEMO state only
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [device_id, action]
+              properties:
+                device_id: { type: string }
+                action: { type: string, maxLength: 32, description: ON/OFF for switch; numeric setpoint -10..60 for setpoint capability. }
+      responses:
+        '202': { description: Simulation accepted, physical_execution=false }
+        '400': { description: Invalid action or request }
+        '404': { description: Device not found }
+        '409': { description: Device is not online }
+        '422': { description: Device is not commandable }
+  /api/alarms:
+    get:
+      tags: [Safety]
+      summary: List alarms
+      responses:
+        '200': { description: Alarm array }
+  /api/alarms/{id}/ack:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    post:
+      tags: [Safety]
+      summary: Acknowledge alarm without marking it resolved
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, additionalProperties: false } } }
+      responses:
+        '200': { description: Alarm acknowledged; root cause may remain active }
+        '404': { description: Alarm not found }
+  /api/events:
+    get:
+      tags: [Safety]
+      summary: List audit/demo events
+      responses:
+        '200': { description: Event array }
+  /api/automations:
+    get:
+      tags: [Automation]
+      summary: List scenario configurations
+      responses:
+        '200': { description: Automation array }
+    post:
+      tags: [Automation]
+      summary: Create a paused demo scenario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name, trigger, rule, action]
+              properties:
+                name: { type: string, maxLength: 100 }
+                trigger: { type: string, maxLength: 120 }
+                rule: { type: string, maxLength: 240 }
+                action: { type: string, maxLength: 240 }
+      responses:
+        '201': { description: Created in PAUSED status }
+        '400': { description: Invalid request }
+  /api/automations/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string } }
+    patch:
+      tags: [Automation]
+      summary: Change scenario configuration or enabled flag; does not run an execution engine
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                enabled: { type: boolean }
+                name: { type: string, maxLength: 100 }
+                trigger: { type: string, maxLength: 120 }
+                rule: { type: string, maxLength: 240 }
+                action: { type: string, maxLength: 240 }
+      responses:
+        '200': { description: Configuration updated }
+        '404': { description: Scenario not found }
+  /api/resources:
+    get:
+      tags: [State]
+      summary: Demo resource metrics
+      responses:
+        '200': { description: Synthetic metrics }
+  /api/weather:
+    get:
+      tags: [State]
+      summary: Demo weather summary
+      responses:
+        '200': { description: Synthetic weather }
+  /api/system/health:
+    get:
+      tags: [Health]
+      summary: Platform module states and explicit integration/auth flags
+      responses:
+        '200': { description: System health snapshot }
+  /api/demo/reset:
+    post:
+      tags: [Configuration]
+      summary: Reset the persisted demo model (destructive to demo changes only)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, additionalProperties: false } } }
+      responses:
+        '200': { description: Seed demo state restored }
+components:
+  schemas:
+    Room:
+      type: object
+      required: [id, name, building, floor, status, demo]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        building: { type: string }
+        floor: { type: string }
+        type: { type: string }
+        area_m2: { type: number }
+        temperature: { type: [number, 'null'] }
+        humidity: { type: [number, 'null'] }
+        status: { type: string, enum: [ONLINE, OFFLINE, UNKNOWN, WARNING] }
+        demo: { type: boolean, const: true }
+    Device:
+      type: object
+      required: [id, name, type, status, value, protocol, demo]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        type: { type: string }
+        room_id: { type: string }
+        protocol: { type: string, const: DEMO }
+        status: { type: string }
+        value: { type: string }
+        last_seen: { type: [string, 'null'], format: date-time }
+        target: { type: string }
+        capability: { type: string }
+        commandable: { type: boolean }
+        demo: { type: boolean, const: true }
+    Alarm:
+      type: object
+      required: [id, severity, title, state, demo]
+      properties:
+        id: { type: string }
+        severity: { type: string }
+        title: { type: string }
+        description: { type: string }
+        source: { type: string }
+        state: { type: string }
+        raised_at: { type: string, format: date-time }
+        acknowledged_at: { type: [string, 'null'], format: date-time }
+        demo: { type: boolean, const: true }
+    Event:
+      type: object
+      required: [id, time, level, category, message, demo]
+      properties:
+        id: { type: string }
+        time: { type: string, format: date-time }
+        level: { type: string }
+        category: { type: string }
+        message: { type: string }
+        source: { type: string }
+        demo: { type: boolean, const: true }
+    Automation:
+      type: object
+      required: [id, name, trigger, rule, action, enabled, status, demo]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        trigger: { type: string }
+        rule: { type: string }
+        action: { type: string }
+        enabled: { type: boolean }
+        status: { type: string }
+        last_run: { type: string }
+        demo: { type: boolean, const: true }

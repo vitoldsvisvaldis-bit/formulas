@@ -1,0 +1,15 @@
+Project: Joplin Desktop
+Installed Arch package: joplin-desktop 3.7.21-1
+Upstream repository: https://github.com/laurent22/joplin.git
+Upstream tag: v3.7.21
+Upstream commit: e41516e669efb693b009bedb21f3eb1fcbea4fc9
+Checkout mode: shallow, sparse
+Included source trees:
+- packages/app-desktop
+- packages/lib
+- packages/renderer
+
+Installed app.asar SHA-256: 9b54dce7dfeca5c02d52aeb5d18c2e097bef391560b53e33c2b8f54c5a24bfe8
+Original installed archive is reference evidence; do not modify it.
+Upstream source checkout is for forensic/reference use, not canonical
+SERVER 0001 implementation.

@@ -1,0 +1,61 @@
+{{define "content"}}
+<main id="main">
+  <section class="hero-section">
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> GOLDEN GREENS <span class="eyebrow-separator">/</span> SYSTEMS FOR CEA</div>
+        <h1>Среда для роста.<br><em>Инженерия для результата.</em></h1>
+        <p class="hero-lead">Материалы, оборудование и технические знания для контролируемого выращивания — от отдельных компонентов до целостных систем.</p>
+        <div class="hero-actions"><a class="button button-primary" href="/catalog">Исследовать каталог <svg class="icon"><use href="/static/icons.svg#arrow-right"></use></svg></a><a class="button button-quiet" href="/knowledge">Открыть инженерный центр <svg class="icon"><use href="/static/icons.svg#arrow-up-right"></use></svg></a></div>
+        <div class="hero-meta"><span><svg class="icon"><use href="/static/icons.svg#check-circle"></use></svg> Фокус на инженерии</span><span><svg class="icon"><use href="/static/icons.svg#layers"></use></svg> Единая платформа</span><span><svg class="icon"><use href="/static/icons.svg#shield"></use></svg> Данные по факту</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Схематическое изображение контролируемой среды выращивания">
+        <div class="visual-topline"><span>CEA / ENVIRONMENT DESIGN</span><span class="visual-live"><i></i> SYSTEM CONCEPT</span></div>
+        <div class="visual-art"><img src="/static/greenhouse.svg" alt="Схема тепличного пространства, освещения, потока воды и датчиков" width="700" height="540"></div>
+        <div class="visual-coordinate coord-one"><span>01</span><div><b>ENVIRONMENT</b><small>Климат · Свет · Вода</small></div></div>
+        <div class="visual-coordinate coord-two"><span>02</span><div><b>CONTROL LAYER</b><small>Измерение → Решение</small></div></div>
+        <div class="visual-bottomline"><span>LOCAL FIRST · MODULAR BY DESIGN</span><span>GG—01</span></div>
+      </div>
+    </div>
+    <div class="container hero-rail"><span>01 / КАТАЛОГ И КОМПОНЕНТЫ</span><span>02 / ИНЖЕНЕРНЫЕ ЗНАНИЯ</span><span>03 / СИСТЕМНАЯ ИНТЕГРАЦИЯ</span><span class="rail-mark">DESIGNED FOR COMPLEXITY <b>↗</b></span></div>
+  </section>
+
+  <section class="section category-section">
+    <div class="container">
+      <div class="section-heading"><div><div class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> ОБЛАСТИ ПРИМЕНЕНИЯ</div><h2>От задачи — <span>к системе.</span></h2></div><p>Направления собраны в единую структуру. Конкретные позиции появятся в каталоге после проверки исходных данных.</p></div>
+      <div class="category-grid">
+        {{range .Categories}}
+        <a class="category-card" href="/catalog/{{.Slug}}">
+          <div class="category-card-top"><span class="category-icon"><svg class="icon"><use href="/static/icons.svg#{{.Icon}}"></use></svg></span><span class="card-arrow"><svg class="icon"><use href="/static/icons.svg#arrow-up-right"></use></svg></span></div>
+          <div class="category-card-copy"><span class="category-overline">{{.CountLabel}}</span><h3>{{.Name}}</h3><p>{{.Description}}</p></div>
+          <div class="category-card-footer"><span>Открыть направление</span><span class="footer-arrow">↗</span></div>
+        </a>
+        {{end}}
+      </div>
+      <div class="section-bottom-link"><span>ТАКСОНОМИЯ КАТАЛОГА</span><a href="/catalog">Все направления <svg class="icon"><use href="/static/icons.svg#arrow-right"></use></svg></a></div>
+    </div>
+  </section>
+
+  <section class="engineering-section">
+    <div class="container engineering-layout">
+      <div class="engineering-graphic">
+        <div class="engineering-graphic-label">ENGINEERING NOTE <span>№ 0001</span></div>
+        <div class="schematic-circle circle-large"></div><div class="schematic-circle circle-small"></div>
+        <svg class="schematic-lines" viewBox="0 0 540 390" role="img" aria-label="Абстрактная инженерная схема"><path d="M60 90H200V150H315V80H440M80 280H175V230H280V315H470M265 40V115M385 165V260M125 155H160M415 80V130H485"/><circle cx="200" cy="150" r="5"/><circle cx="315" cy="80" r="5"/><circle cx="175" cy="230" r="5"/><circle cx="280" cy="315" r="5"/><circle cx="385" cy="165" r="5"/></svg>
+        <div class="graphic-axis axis-x"></div><div class="graphic-axis axis-y"></div>
+        <div class="graphic-stamp"><b>GG</b><span>ENGINEERED<br>TO GROW</span></div>
+        <div class="graphic-coordinates">57° N / 24° E<br>LATVIA · EUROPE</div>
+      </div>
+      <div class="engineering-copy"><div class="eyebrow"><span class="eyebrow-line"></span> BEYOND THE CATALOG</div><h2>Не просто товары.<br><em>Понимание системы.</em></h2><p>Инженерный центр станет пространством для технической документации, схем, расчётных инструментов и материалов по CEA, автоматизации и интеграции оборудования.</p>
+        <div class="engineering-features"><div><span>01</span><p><b>Техническая библиотека</b><small>Материалы с источниками и статусом проверки</small></p><svg class="icon"><use href="/static/icons.svg#arrow-up-right"></use></svg></div><div><span>02</span><p><b>Схемы и инструменты</b><small>SVG, расчёты и интерактивные модели по мере разработки</small></p><svg class="icon"><use href="/static/icons.svg#arrow-up-right"></use></svg></div><div><span>03</span><p><b>Проектная интеграция</b><small>Связь физических систем, контроля и наблюдаемости</small></p><svg class="icon"><use href="/static/icons.svg#arrow-up-right"></use></svg></div></div>
+        <a class="text-link" href="/knowledge">Перейти в Engineering Center <svg class="icon"><use href="/static/icons.svg#arrow-right"></use></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="principles-section"><div class="container principles-layout"><div><div class="eyebrow"><span class="eyebrow-line"></span> ПОДХОД GOLDEN GREENS</div><h2>Сложные системы.<br><span>Понятные решения.</span></h2></div><div class="principle-list"><article><span class="principle-number">01</span><div><h3>Инженерная совместимость</h3><p>Компоненты рассматриваются в контексте всей системы: среды, измерений, управления и обслуживания.</p></div></article><article><span class="principle-number">02</span><div><h3>Проверяемая информация</h3><p>Характеристики, документы и коммерческие сведения не подменяются предположениями.</p></div></article><article><span class="principle-number">03</span><div><h3>Поэтапное развитие</h3><p>Каталог, знания и услуги развиваются на общей платформе без искусственной сложности.</p></div></article></div></div></section>
+
+  <section class="closing-cta"><div class="container closing-cta-inner"><div><span class="cta-tag">GOLDEN GREENS / NEXT STEP</span><h2>Есть система, которую<br>нужно спроектировать?</h2><p>Опишите задачу — структурируем её как инженерную проблему, без заранее придуманных решений.</p></div><a class="button button-light" href="/services">Инженерные направления <svg class="icon"><use href="/static/icons.svg#arrow-up-right"></use></svg></a><div class="cta-orbit" aria-hidden="true"></div></div></section>
+</main>
+{{end}}

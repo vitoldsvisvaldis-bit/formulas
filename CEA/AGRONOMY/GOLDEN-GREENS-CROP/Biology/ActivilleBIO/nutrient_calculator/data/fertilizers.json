@@ -1,0 +1,149 @@
+{
+  "KNO3": {
+    "name": "Калий селитра",
+    "elements": {
+      "N": 13.7,
+      "K": 38.2
+    },
+    "ions": {
+      "K+": 1.0,
+      "NO3-": 1.0
+    },
+    "molar_mass": 101.1,
+    "solubility_g_per_100ml": 13,
+    "tank": "A",
+    "category": "macronutrient"
+  },
+  "CaNO3": {
+    "name": "Кальциевая селитра",
+    "elements": {
+      "N": 15.5,
+      "Ca": 19.0
+    },
+    "ions": {
+      "Ca2+": 1.0,
+      "NO3-": 2.0
+    },
+    "molar_mass": 164.1,
+    "solubility_g_per_100ml": 90,
+    "tank": "A",
+    "category": "macronutrient"
+  },
+  "MKP": {
+    "name": "Монокалий фосфат (KH2PO4)",
+    "elements": {
+      "P": 22.7,
+      "K": 28.7
+    },
+    "ions": {
+      "K+": 1.0,
+      "H2PO4-": 1.0
+    },
+    "molar_mass": 136.1,
+    "solubility_g_per_100ml": 83,
+    "tank": "B",
+    "category": "macronutrient"
+  },
+  "MgSO4": {
+    "name": "Сульфат магния (Эпсом)",
+    "elements": {
+      "Mg": 9.8,
+      "S": 13.0
+    },
+    "ions": {
+      "Mg2+": 1.0,
+      "SO42-": 1.0
+    },
+    "molar_mass": 120.4,
+    "solubility_g_per_100ml": 26,
+    "tank": "B",
+    "category": "macronutrient"
+  },
+  "K2SO4": {
+    "name": "Сульфат калия",
+    "elements": {
+      "K": 44.9,
+      "S": 18.4
+    },
+    "ions": {
+      "K+": 2.0,
+      "SO42-": 1.0
+    },
+    "molar_mass": 174.3,
+    "solubility_g_per_100ml": 9.2,
+    "tank": "B",
+    "category": "macronutrient"
+  },
+  "NH4NO3": {
+    "name": "Аммоний селитра",
+    "elements": {
+      "N": 35.0
+    },
+    "ions": {
+      "NH4+": 1.0,
+      "NO3-": 1.0
+    },
+    "molar_mass": 80.0,
+    "solubility_g_per_100ml": 192,
+    "tank": "A",
+    "category": "macronutrient"
+  },
+  "Mg(NO3)2": {
+    "name": "Магниевая селитра",
+    "elements": {
+      "Mg": 9.4,
+      "N": 17.3
+    },
+    "ions": {
+      "Mg2+": 1.0,
+      "NO3-": 2.0
+    },
+    "molar_mass": 148.3,
+    "solubility_g_per_100ml": 71,
+    "tank": "A",
+    "category": "macronutrient"
+  },
+  "Fe_DTPA": {
+    "name": "Железо DTPA (микроэлемент)",
+    "elements": {
+      "Fe": 5.0
+    },
+    "ions": {
+      "Fe3+": 1.0
+    },
+    "molar_mass": 440.0,
+    "solubility_g_per_100ml": 100,
+    "tank": "B",
+    "category": "micronutrient"
+  },
+  "Zn_SO4": {
+    "name": "Сульфат цинка",
+    "elements": {
+      "Zn": 36.4,
+      "S": 16.0
+    },
+    "ions": {
+      "Zn2+": 1.0,
+      "SO42-": 1.0
+    },
+    "molar_mass": 161.4,
+    "solubility_g_per_100ml": 103,
+    "tank": "B",
+    "category": "micronutrient"
+  },
+  "Cu_SO4": {
+    "name": "Сульфат меди",
+    "elements": {
+      "Cu": 25.5,
+      "S": 16.0
+    },
+    "ions": {
+      "Cu2+": 1.0,
+      "SO42-": 1.0
+    },
+    "molar_mass": 159.6,
+    "solubility_g_per_100ml": 204,
+    "tank": "B",
+    "category": "micronutrient"
+  }
+}

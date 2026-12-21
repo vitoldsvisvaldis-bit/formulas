@@ -1,0 +1,12 @@
+{
+  "batch_id": "pi-edge-01:batch:000001",
+  "sender_node_id": "pi-edge-01",
+  "sent_at": "2026-11-03T11:05:00Z",
+  "envelope_version": "1.0",
+  "events": [
+    {
+      "event_id": "ggc:atmega4809-01:boot-20261103-a1:42",
+      "event_type": "sensor.sample"
+    }
+  ]
+}

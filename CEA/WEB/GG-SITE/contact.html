@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контакты — Golden Greens Crop®</title>
+<link rel="stylesheet" href="css/main.css">
+<style>
+.cont-wrap{padding:60px 80px;max-width:1200px;margin:0 auto}
+.cont-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:48px}
+.form-card{background:var(--g-card);border:1px solid var(--g-border);border-radius:18px;padding:40px;backdrop-filter:blur(12px)}
+.info-stack{display:flex;flex-direction:column;gap:18px}
+.iblock{background:var(--g-card);border:1px solid var(--g-border);border-radius:14px;padding:24px;backdrop-filter:blur(12px)}
+.iicon{font-size:26px;margin-bottom:8px}
+.ititle{font-family:var(--font-head);font-size:17px;font-weight:700;margin-bottom:6px}
+.itext{font-size:13.5px;color:var(--g-muted);line-height:1.7}
+.form-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sub-btn{background:linear-gradient(135deg,var(--g-light),var(--g-bright));border:none;color:#071510;padding:13px 32px;border-radius:10px;font-size:15px;font-weight:700;margin-top:16px;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:8px}
+.sub-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(111,207,151,.35)}
+.b2b-block{margin-top:64px;background:var(--g-card);border:1px solid rgba(200,169,110,.2);border-radius:20px;padding:48px;backdrop-filter:blur(12px);display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.b2b-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,169,110,.1);border:1px solid rgba(200,169,110,.25);padding:6px 16px;border-radius:100px;font-size:11px;color:var(--g-gold);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+.b2b-ul{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.b2b-ul li{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--g-muted)}
+.b2b-ul li::before{content:"✓";color:var(--g-bright);font-weight:700;flex-shrink:0}
+@media(max-width:900px){.cont-grid,.b2b-block{grid-template-columns:1fr}.cont-wrap{padding:40px 24px}.form-2col{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="page-body">
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-dot"></div>Golden Greens <span>Crop®</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Главная</a></li>
+    <li><a href="catalog.html">📦 Каталог</a></li>
+    <li><a href="lines.html">🌿 Линейки</a></li>
+    <li><a href="protocols.html">🔬 Протоколы</a></li>
+    <li><a href="calculator.html">🧮 Калькулятор</a></li>
+    <li><a href="solutions.html" >⚡ Решения</a></li>
+    <li><a href="dashboard.html" >📊 Ферма</a></li>
+    <li><a href="contact.html" class="active">✉️ Контакты</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav cart-btn-wrap" onclick="toggleCart()">🛒 <span class="cart-count-badge">0</span></button>
+    <a href="contact.html" class="btn-nav-solid">Связаться</a>
+  </div>
+</nav>
+<div class="cont-wrap">
+  <div class="section-eyebrow">Контакты</div>
+  <h1 class="section-title">Свяжитесь с нами</h1>
+  <p class="section-sub">Консультации, B2B заявки, технические вопросы и проектирование систем.</p>
+  <div class="cont-grid">
+    <div class="form-card">
+      <div class="section-eyebrow mb-16">Форма обратной связи</div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="form-2col">
+          <div class="form-group"><label class="form-label">Имя</label><input class="form-input" placeholder="Ваше имя" id="fn"></div>
+          <div class="form-group"><label class="form-label">Компания</label><input class="form-input" placeholder="Компания" id="fc"></div>
+        </div>
+        <div class="form-2col">
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="email@company.com" id="fe"></div>
+          <div class="form-group"><label class="form-label">Телефон</label><input class="form-input" placeholder="+7 (999) 000-00-00" id="fph"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Тип запроса</label>
+          <select class="form-select" id="ft">
+            <option>Консультация по продуктам</option>
+            <option>B2B — оптовый заказ</option>
+            <option>Проектирование системы</option>
+            <option>Техническая поддержка</option>
+            <option>Сотрудничество / дистрибуция</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Сообщение</label>
+          <textarea class="form-textarea" rows="4" placeholder="Опишите запрос, объём, культуры..." id="fm" style="resize:vertical"></textarea>
+        </div>
+        <div><button class="sub-btn" onclick="send()">📧 Отправить заявку</button></div>
+      </div>
+    </div>
+    <div class="info-stack">
+      <div class="iblock"><div class="iicon">💬</div><div class="ititle">Telegram</div>
+        <div class="itext">Основной канал связи. Быстро отвечаем, консультируем по продуктам.<br><br><span class="text-bright font-mono">@goldngreens_V</span></div>
+      </div>
+      <div class="iblock"><div class="iicon">🌿</div><div class="ititle">Продуктовый канал</div>
+        <div class="itext">Новости, протоколы, советы от команды Golden Greens.<br><br><span class="text-bright font-mono">@goldngreens</span></div>
+      </div>
+      <div class="iblock"><div class="iicon">📦</div><div class="ititle">Быстрый заказ</div>
+        <div class="itext">Добавьте продукты в корзину и оформите заявку. Менеджер подтвердит цену и доставку.</div>
+        <a href="catalog.html" class="btn-outline btn-sm" style="margin-top:12px;display:inline-flex">Перейти в каталог →</a>
+      </div>
+    </div>
+  </div>
+  <div id="b2b" class="b2b-block">
+    <div>
+      <div class="b2b-badge">⭐ B2B Партнёрство</div>
+      <h2 class="section-title" style="font-size:34px">Для оптовых<br><em>покупателей</em></h2>
+      <p class="text-muted" style="font-size:14.5px;line-height:1.75">Специальные условия для тепличных хозяйств, ситиферм, дистрибьюторов.</p>
+      <ul class="b2b-ul">
+        <li>Оптовые цены от 10+ единиц</li>
+        <li>Персональный менеджер</li>
+        <li>Техническое сопровождение</li>
+        <li>Протоколы под ваши культуры</li>
+        <li>Возможность дистрибуции в регионе</li>
+        <li>Экспорт прайс-листа CSV/XLSX</li>
+      </ul>
+    </div>
+    <div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="form-group"><label class="form-label">Тип бизнеса</label>
+          <select class="form-select" id="bt">
+            <option>Тепличное хозяйство</option><option>Вертикальная / ситиферма</option>
+            <option>Дистрибьютор</option><option>Агрономическая компания</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Ежемесячный объём</label>
+          <select class="form-select">
+            <option>10–50 единиц</option><option>50–200 единиц</option>
+            <option>200–1000 единиц</option><option>1000+ единиц</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="b2b@company.com" id="be">
+        </div>
+        <button class="sub-btn" onclick="b2b()">🤝 Подать B2B заявку</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-brand">Golden Greens <span>Crop®</span></div>
+    <p class="footer-tagline">Экосистема прогрессивных технологий для профессионального растениеводства.</p></div>
+    <div><div class="footer-col-title">Продукция</div>
+    <ul class="footer-links">
+      <li><a href="catalog.html">Каталог</a></li>
+      <li><a href="lines.html">Линейки</a></li>
+      <li><a href="protocols.html">Протоколы</a></li>
+    </ul></div>
+    <div><div class="footer-col-title">Инструменты</div>
+    <ul class="footer-links">
+      <li><a href="calculator.html">Калькулятор</a></li>
+      <li><a href="dashboard.html">Панель фермы</a></li>
+    </ul></div>
+    <div><div class="footer-col-title">Компания</div>
+    <ul class="footer-links">
+      <li><a href="contact.html">Контакты</a></li>
+      <li><a href="solutions.html">Решения</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Golden Greens Crop®</span></div>
+</footer><script src="js/app.js"></script><script src="js/nav.js"></script>
+<script>
+function send(){const n=document.getElementById('fn').value;if(!n){showToast('Введите имя');return;}showToast('✅ Заявка отправлена! Свяжемся в ближайшее время.');['fn','fc','fe','fph','fm'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});}
+function b2b(){const e=document.getElementById('be').value;if(!e){showToast('Введите email');return;}showToast('✅ B2B заявка принята! Менеджер свяжется в течение 24 часов.');document.getElementById('be').value='';}
+</script>
+</body></html>

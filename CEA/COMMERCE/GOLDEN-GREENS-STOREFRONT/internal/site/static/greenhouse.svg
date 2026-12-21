@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 540" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="120" y1="100" x2="540" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#deff9a" stop-opacity=".18"/><stop offset="1" stop-color="#009b7d" stop-opacity=".035"/></linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#deff9a"/><stop offset="1" stop-color="#1eae88"/></linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.1" cy="1.1" r="1" fill="#a5d99a" fill-opacity=".36"/></pattern>
+  </defs>
+  <circle cx="368" cy="270" r="204" stroke="#8bd5a4" stroke-opacity=".13"/>
+  <circle cx="368" cy="270" r="163" stroke="#8bd5a4" stroke-opacity=".18" stroke-dasharray="2 8"/>
+  <path d="M92 378V205L350 70l258 135v173" stroke="#9bdca6" stroke-opacity=".68" stroke-width="1.5"/>
+  <path d="M92 205h516M172 163v259M270 111v311M350 70v352M430 111v311M528 163v259M92 286h516M92 351h516" stroke="#9bdca6" stroke-opacity=".22"/>
+  <path d="M92 205 350 70l258 135v173H92V205Z" fill="url(#glass)"/>
+  <path d="M92 205 350 70l258 135-258 136L92 205Z" fill="url(#dots)" opacity=".28"/>
+  <path d="M117 378h464l40 35H77l40-35Z" fill="#123c32" stroke="#7ad49c" stroke-opacity=".68"/>
+  <path d="M144 413v31m410-31v31M196 413v31m358-31v31" stroke="#82bfa1" stroke-opacity=".7"/>
+  <path d="M132 307h437" stroke="#deff9a" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M155 307v29m391-29v29" stroke="#deff9a" stroke-opacity=".5"/>
+  <g stroke="url(#stem)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M205 306v-64m0 28c-25 1-35-12-37-31 21 0 36 9 37 31Zm0-12c22-1 33-15 34-34-20 2-33 13-34 34Z"/>
+    <path d="M275 306v-82m0 39c-30 1-43-16-44-38 25 1 43 13 44 38Zm0-20c26-2 39-19 40-42-24 3-39 17-40 42Z"/>
+    <path d="M350 306v-104m0 48c-31 0-45-17-46-41 26 1 44 14 46 41Zm0-22c29-2 43-20 44-45-27 4-43 18-44 45Z"/>
+    <path d="M425 306v-82m0 39c-30 1-43-16-44-38 25 1 43 13 44 38Zm0-20c26-2 39-19 40-42-24 3-39 17-40 42Z"/>
+    <path d="M495 306v-64m0 28c-25 1-35-12-37-31 21 0 36 9 37 31Zm0-12c22-1 33-15 34-34-20 2-33 13-34 34Z"/>
+  </g>
+  <path d="M140 330h427" stroke="#deff9a" stroke-opacity=".2" stroke-dasharray="4 6"/>
+  <path d="M128 447h444" stroke="#a8d9b2" stroke-opacity=".42"/>
+  <g fill="#deff9a"><circle cx="350" cy="70" r="4"/><circle cx="92" cy="205" r="3"/><circle cx="608" cy="205" r="3"/><circle cx="350" cy="341" r="3"/></g>
+  <g stroke="#deff9a" stroke-opacity=".8" stroke-width="1"><path d="M463 122h73l37-37h43"/><path d="M551 349h55l24 24h27"/><path d="M168 184h-55l-24-24H63"/></g>
+  <g fill="#deff9a"><circle cx="616" cy="85" r="3"/><circle cx="657" cy="373" r="3"/><circle cx="63" cy="160" r="3"/></g>
+  <g fill="#a9cfb2" font-family="monospace" font-size="10" letter-spacing="1.3"><text x="573" y="72">LIGHT / PPF</text><text x="569" y="395">FLOW / RH</text><text x="28" y="145">SENSOR / pH</text><text x="105" y="481">CONTROLLED ENVIRONMENT</text><text x="496" y="481">FIG. 01 — GG</text></g>
+</svg>

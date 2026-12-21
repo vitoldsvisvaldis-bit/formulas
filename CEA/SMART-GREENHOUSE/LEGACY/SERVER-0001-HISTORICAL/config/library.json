@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "id": "obsidian",
+      "role": "knowledge",
+      "root": "/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/KNOWLEDGE/OBSIDIAN"
+    },
+    {
+      "id": "knowledge-system",
+      "role": "evolution",
+      "root": "/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/KNOWLEDGE/KNOWLEDGE-SYSTEM"
+    },
+    {
+      "id": "server-evidence",
+      "role": "engineering-evidence",
+      "root": "/run/media/goldengc/old1/SERVER 0001/docs"
+    }
+  ],
+  "excluded_relative_roots": [
+    "01.Личное",
+    "07_Personal",
+    ".obsidian",
+    "TEMP",
+    "reverse-engineering"
+  ],
+  "catalog": "run/library/catalog.json"
+}

@@ -1,0 +1,10 @@
+# Database
+DATABASE_URL=postgresql://user:password@localhost/agtech_platform
+# DATABASE_URL=sqlite:///./agtech.db  # For development
+
+# API
+CORS_ORIGINS=http://localhost:3000,http://localhost:8080
+SQL_ECHO=False
+
+# Admin
+ADMIN_SECRET_KEY=your_secret_key_here

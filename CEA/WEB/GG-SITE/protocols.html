@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Протоколы роста — Golden Greens Crop®</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.proto-wrap{padding:40px 80px 80px;max-width:1300px;margin:0 auto}
+.cycle-nav{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:40px;background:var(--border)}
+.c-tab{flex:1;padding:18px 8px;text-align:center;background:var(--forest);cursor:pointer;transition:all .25s;border:none;color:var(--stone);font-family:var(--f-body);display:flex;flex-direction:column;align-items:center;gap:6px}
+.c-tab:hover{background:var(--moss);color:var(--mist)}
+.c-tab.active{background:var(--fern);color:var(--frost)}
+.c-tab-emoji{font-size:22px}
+.c-tab-name{font-size:11px;font-weight:600;letter-spacing:.3px}
+.c-tab-npk{font-family:var(--f-mono);font-size:9px;color:rgba(255,255,255,.5)}
+.stage-detail{display:none;animation:fadeUp .3s ease}
+.stage-detail.show{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.param-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:24px;backdrop-filter:blur(12px)}
+.param-card h3{font-family:var(--f-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.param-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.param-row:last-child{border-bottom:none}
+.pk{color:var(--stone);font-size:13px}
+.pv{font-family:var(--f-mono);font-size:12px;color:var(--frost)}
+.h-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.h-name{font-size:12px;color:var(--stone);width:95px;flex-shrink:0}
+.h-track{flex:1;height:7px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.h-fill{height:100%;border-radius:4px;transition:width .5s ease}
+.h-pct{font-family:var(--f-mono);font-size:10px;color:var(--stone);width:32px;text-align:right}
+.prod-rec{display:flex;flex-direction:column;gap:8px}
+.prod-rec-item{background:rgba(42,138,78,.1);border:1px solid rgba(82,176,106,.18);border-radius:8px;padding:12px 14px;text-decoration:none;color:inherit;transition:all .2s;display:block}
+.prod-rec-item:hover{border-color:var(--sage);background:rgba(82,176,106,.15)}
+.prod-rec-line{font-size:10px;color:var(--sage);font-weight:600;letter-spacing:.5px;margin-bottom:3px}
+.prod-rec-name{font-size:13px;font-weight:600}
+.bbch-section{margin-top:60px}
+.bbch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-top:24px}
+.bbch-item{background:var(--forest);padding:16px;transition:background .2s}
+.bbch-item:hover{background:var(--moss)}
+.bbch-code{font-family:var(--f-display);font-size:28px;letter-spacing:1px;color:rgba(82,176,106,.4);line-height:1;margin-bottom:6px}
+.bbch-name{font-size:12px;font-weight:600;color:var(--frost);margin-bottom:4px}
+.bbch-action{font-size:11px;color:var(--stone)}
+@media(max-width:1024px){.proto-wrap{padding:24px}.stage-detail.show{grid-template-columns:1fr}.cycle-nav{flex-wrap:wrap}.c-tab{flex:0 0 calc(33% - 1px)}}
+</style>
+</head>
+<body>
+<div id="nav-ph"></div>
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Главная</a><span>/</span><span>Протоколы роста</span></div>
+  <div class="section-label">Агрономия</div>
+  <div class="section-title" style="font-size:clamp(36px,4vw,64px)">ПРОТОКОЛ<br><em>РОСТА РАСТЕНИЯ</em></div>
+  <p class="section-sub">Полный цикл — от ювенильной стадии до финиша. Нажмите на стадию — получите NPK-профиль, параметры среды, гормональный протокол и рекомендованные продукты.</p>
+</div>
+<div class="proto-wrap">
+  <div class="cycle-nav" id="cycle-nav"></div>
+  <div class="stage-detail" id="stage-detail"></div>
+
+  <!-- BBCH -->
+  <div class="bbch-section">
+    <div class="section-label">Шкала BBCH</div>
+    <div class="section-title" style="font-size:36px">УНИВЕРСАЛЬНАЯ ШКАЛА<br><em>РАЗВИТИЯ РАСТЕНИЯ</em></div>
+    <div class="bbch-grid" id="bbch-grid"></div>
+  </div>
+</div>
+<div id="footer-ph"></div>
+<script src="assets/app.js"></script><script src="assets/layout.js"></script>
+<script>
+document.getElementById('nav-ph').innerHTML=Layout.nav('protocols');
+document.getElementById('footer-ph').innerHTML=Layout.footer();
+
+const HCOLORS={Ауксины:'#88D49A',Гиббереллины:'#90CAF9',Цитокинины:'#FFD54F',Этилен:'#F48FB1',АБК:'#CE93D8'};
+let activeStage=0;
+
+function buildNav(){
+  const nav=document.getElementById('cycle-nav');
+  GG.stages.forEach((s,i)=>{
+    const btn=document.createElement('button');
+    btn.className='c-tab'+(i===0?' active':'');
+    btn.innerHTML=`<span class="c-tab-emoji">${s.emoji}</span><span class="c-tab-name">${s.name}</span><span class="c-tab-npk">${s.npk}</span>`;
+    btn.onclick=()=>{ activeStage=i; buildNav(); showStage(i); };
+    nav.appendChild(btn);
+  });
+}
+
+function showStage(i){
+  const s=GG.stages[i];
+  const detail=document.getElementById('stage-detail');
+  detail.className='stage-detail show';
+
+  const hBars=Object.entries(s.hormones).map(([h,v])=>`<div class="h-bar-row">
+    <div class="h-name">${h}</div>
+    <div class="h-track"><div class="h-fill" style="width:${v}%;background:${HCOLORS[h]}"></div></div>
+    <div class="h-pct">${v}%</div>
+  </div>`).join('');
+
+  const prods=s.products.map(sku=>{
+    const p=GG.products.find(x=>x.sku===sku);
+    if(!p) return '';
+    return `<a class="prod-rec-item" href="product.html?sku=${p.sku}">
+      <div class="prod-rec-line">${p.line}</div>
+      <div class="prod-rec-name">${p.name}</div>
+    </a>`;
+  }).join('');
+
+  detail.innerHTML=`
+    <div class="param-card">
+      <h3>📊 Параметры среды</h3>
+      <div class="param-row"><span class="pk">NPK</span><span class="pv">${s.npk}</span></div>
+      <div class="param-row"><span class="pk">EC (мС/см)</span><span class="pv">${s.ec}</span></div>
+      <div class="param-row"><span class="pk">pH</span><span class="pv">${s.ph}</span></div>
+      <div class="param-row"><span class="pk">Температура °C</span><span class="pv">${s.temp}</span></div>
+      <div class="param-row"><span class="pk">Влажность %</span><span class="pv">${s.rh}</span></div>
+      <div class="param-row"><span class="pk">CO₂ ppm</span><span class="pv">${s.co2}</span></div>
+      <div class="param-row"><span class="pk">Свет µmol</span><span class="pv">${s.light}</span></div>
+      <div class="param-row"><span class="pk">Фотопериод</span><span class="pv">${s.photo}</span></div>
+    </div>
+    <div class="param-card">
+      <h3>⚗️ Гормональный протокол</h3>
+      ${hBars}
+    </div>
+    <div class="param-card">
+      <h3>🌿 Рекомендуемые продукты</h3>
+      <div class="prod-rec">${prods||'<span style="color:var(--stone);font-size:13px">Санитарные процедуры. Продукты Stereell Line®.</span>'}</div>
+      <div style="margin-top:16px">
+        <a href="calculator.html" class="btn btn-ghost btn-sm" style="display:inline-flex">Рассчитать дозировки →</a>
+      </div>
+    </div>`;
+}
+
+const BBCH_DATA=[
+  ['00','Семя','Хранение','🌾'],['01','Прорастание','Контроль влажности','💧'],['03','Корешок','Слабый раствор','🌱'],
+  ['05','Семядоли','Мягкое освещение','☀️'],['09','Всход','Начало питания','🌿'],
+  ['10','1 лист','Умеренное питание','🍃'],['12','2 листа','Усиление света','💡'],['14','4 листа','Рост корней','🌱'],
+  ['16','6 листьев','Вегетация','🌿'],['19','9 листьев','Стабильный рост','📈'],
+  ['21','Побеги','Формирование кроны','🌲'],['25','Ветвление','Вегетативная фаза','🌳'],
+  ['29','Конец веги','Подготовка к цветению','⚗️'],['31','Рост стебля','Контроль N','📊'],
+  ['51','Бутоны','Увеличить P','🌸'],['55','Бутоны видны','Снизить N','🌺'],['59','Готово','Гормоны','⚗️'],
+  ['60','Цветение','Контроль RH','🌸'],['65','Полн. цветение','Поддержка K','🌺'],['69','Конец цветения','Завязь','🍈'],
+  ['71','Завязь','Ca + B','🍈'],['75','Рост плодов','Увеличить K','🍑'],['79','Конец роста','Контроль воды','💧'],
+  ['81','Созревание','Снизить N','🍊'],['85','Окраска','Сахара','🍯'],['89','Зрелость','Уборка','✅'],
+  ['91','Уборка','Урожай','🏆'],['99','Конец цикла','Stereell санитария','🧹'],
+];
+
+const bbchG=document.getElementById('bbch-grid');
+BBCH_DATA.forEach(([code,name,action,em])=>{
+  bbchG.innerHTML+=`<div class="bbch-item">
+    <div class="bbch-code">${code}</div>
+    <div class="bbch-name">${em} ${name}</div>
+    <div class="bbch-action">${action}</div>
+  </div>`;
+});
+
+buildNav(); showStage(0); Cart.updateUI();
+</script>
+</body></html>

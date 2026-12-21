@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b100f">
+  <title>Engineering Library — SERVER 0001</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="SERVER 0001 home">
+        <span class="brand-mark">S<span>1</span></span>
+        <span class="brand-copy">
+          <strong>SERVER 0001</strong>
+          <small>ENGINEERING SYSTEMS</small>
+        </span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav id="views" class="nav-list" aria-label="Library sections">
+        <button class="nav-item active" data-view="all">
+          <span class="nav-icon">⌘</span><span>All documents</span>
+          <span class="nav-count" id="all-count">—</span>
+        </button>
+        <button class="nav-item" data-view="knowledge">
+          <span class="nav-icon">◇</span><span>Knowledge</span>
+        </button>
+        <button class="nav-item" data-view="procedures">
+          <span class="nav-icon">≡</span><span>Procedures</span>
+        </button>
+        <button class="nav-item" data-view="tools">
+          <span class="nav-icon">⌘</span><span>Tools &amp; macros</span>
+        </button>
+        <button class="nav-item" data-view="protocols">
+          <span class="nav-icon">⇄</span><span>Protocols</span>
+        </button>
+        <button class="nav-item" data-view="evidence">
+          <span class="nav-icon">▤</span><span>Evidence &amp; state</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-label source-heading">SOURCES <span id="source-count">—</span></div>
+      <nav id="sources" class="source-list" aria-label="Document sources">
+        <div class="sidebar-loading">Loading sources…</div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <div><strong>LOCAL RUNTIME</strong><small>Read-only library view</small></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <span>SERVER 0001</span><span class="crumb-separator">/</span>
+          <span id="breadcrumb-current">Library</span>
+        </div>
+        <div class="topbar-status"><span class="status-dot"></span> LOCAL · READ ONLY</div>
+      </header>
+
+      <section class="page-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ENGINEERING KNOWLEDGE SYSTEM</div>
+        <h1 id="page-title">Engineering Library<span class="title-period">.</span></h1>
+        <p id="page-description">
+          Knowledge, procedures, tools and evidence — connected through one workspace.
+        </p>
+        <div class="heading-meta">
+          <span class="meta-chip"><span class="mini-dot"></span><span id="index-status">CONNECTING TO INDEX</span></span>
+          <span class="meta-separator">/</span>
+          <span id="document-total">— documents</span>
+          <span class="meta-separator">/</span>
+          <span id="source-total">— sources</span>
+        </div>
+      </section>
+
+      <section class="library-workspace" aria-label="Library workspace">
+        <div class="document-panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-kicker">CATALOGUE</div>
+              <h2 id="list-title">All documents</h2>
+            </div>
+            <span class="result-count" id="result-count">—</span>
+          </div>
+
+          <label class="search-box" for="search-input">
+            <span class="search-icon">⌕</span>
+            <input id="search-input" type="search"
+                   placeholder="Search titles, tags, paths…"
+                   autocomplete="off">
+            <kbd> / </kbd>
+          </label>
+
+          <div class="filter-row">
+            <span id="filter-caption">INDEXED DOCUMENTS</span>
+            <button id="clear-filter" class="text-button" hidden>Clear filters</button>
+          </div>
+
+          <div id="document-list" class="document-list" aria-live="polite">
+            <div class="loading-state"><span class="spinner"></span>Reading library index…</div>
+          </div>
+
+          <div class="list-footer">
+            <span class="footer-indicator"></span>
+            <span id="list-footer-text">Waiting for the local index</span>
+          </div>
+        </div>
+
+        <article id="reader" class="reader-panel" aria-live="polite">
+          <div class="reader-empty">
+            <div class="empty-mark">S<span>1</span></div>
+            <div class="eyebrow">DOCUMENT READER</div>
+            <h2>Knowledge should be navigable.</h2>
+            <p>Select a source document to read it here. Original files remain in their source locations.</p>
+            <div class="empty-rule"></div>
+            <div class="reader-empty-note">
+              <span class="status-dot"></span>
+              <span>Read-only · Local API · Source provenance retained</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="main-footer">
+        <span>SERVER 0001 <span class="footer-slash">/</span> ENGINEERING LIBRARY</span>
+        <span>LOCAL-FIRST · PROVENANCE-AWARE</span>
+      </footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

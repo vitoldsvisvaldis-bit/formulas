@@ -1,0 +1,19 @@
+[Unit]
+Description=Greenhouse Sensor Server
+After=network.target
+StartLimitInterval=200
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/greenhouse-server
+Environment="PATH=/home/pi/greenhouse-server/venv/bin"
+ExecStart=/home/pi/greenhouse-server/venv/bin/python /home/pi/greenhouse-server/app.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

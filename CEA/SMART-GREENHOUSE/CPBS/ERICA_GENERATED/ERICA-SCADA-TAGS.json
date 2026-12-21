@@ -1,0 +1,1104 @@
+{
+  "schema": "ERICA-SCADA-TAGS/0.1",
+  "source": "canonical_hardware_model",
+  "tags": [
+    {
+      "tag": "ERICA.ENVIRONMENT.DHT22_01",
+      "node": "ENV01",
+      "signal": "DHT22_01",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ENVIRONMENT.DHT22_02",
+      "node": "ENV01",
+      "signal": "DHT22_02",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.TEMPERATURE.DS18B20_01",
+      "node": "ENV01",
+      "signal": "DS18B20_01",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "onewire",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.TEMPERATURE.DS18B20_02",
+      "node": "ENV01",
+      "signal": "DS18B20_02",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "onewire",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.TEMPERATURE.DS18B20_03",
+      "node": "ENV01",
+      "signal": "DS18B20_03",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "onewire",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.TEMPERATURE.DS18B20_04",
+      "node": "ENV01",
+      "signal": "DS18B20_04",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "onewire",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.WATER_QUALITY.PH_01",
+      "node": "WATER01",
+      "signal": "PH_01",
+      "datatype": "measurement",
+      "direction": "input",
+      "interface": "analog",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.WATER_QUALITY.PH_02",
+      "node": "WATER01",
+      "signal": "PH_02",
+      "datatype": "measurement",
+      "direction": "input",
+      "interface": "analog",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.WATER_QUALITY.TDS_01",
+      "node": "WATER01",
+      "signal": "TDS_01",
+      "datatype": "measurement",
+      "direction": "input",
+      "interface": "analog",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.WATER_QUALITY.TDS_02",
+      "node": "WATER01",
+      "signal": "TDS_02",
+      "datatype": "measurement",
+      "direction": "input",
+      "interface": "analog",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.WATER_QUALITY.EC_01",
+      "node": "WATER01",
+      "signal": "EC_01",
+      "datatype": "measurement",
+      "direction": "input",
+      "interface": "analog",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.WATER_QUALITY.EC_02",
+      "node": "WATER01",
+      "signal": "EC_02",
+      "datatype": "measurement",
+      "direction": "input",
+      "interface": "analog",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.SAFETY.WATER_LEVEL_01",
+      "node": "WATER01",
+      "signal": "WATER_LEVEL_01",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.WATER_LEVEL_02",
+      "node": "WATER01",
+      "signal": "WATER_LEVEL_02",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.WATER_LEVEL_03",
+      "node": "WATER01",
+      "signal": "WATER_LEVEL_03",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.WATER_LEVEL_04",
+      "node": "WATER01",
+      "signal": "WATER_LEVEL_04",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.ENVIRONMENT.GAS_01",
+      "node": "WATER01",
+      "signal": "GAS_01",
+      "datatype": "measurement",
+      "direction": "input",
+      "interface": "analog",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ENVIRONMENT.GAS_02",
+      "node": "WATER01",
+      "signal": "GAS_02",
+      "datatype": "measurement",
+      "direction": "input",
+      "interface": "analog",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_01",
+      "node": "IO01",
+      "signal": "BUTTON_01",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_02",
+      "node": "IO01",
+      "signal": "BUTTON_02",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_03",
+      "node": "IO01",
+      "signal": "BUTTON_03",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_04",
+      "node": "IO01",
+      "signal": "BUTTON_04",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_05",
+      "node": "IO01",
+      "signal": "BUTTON_05",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_06",
+      "node": "IO01",
+      "signal": "BUTTON_06",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_07",
+      "node": "IO01",
+      "signal": "BUTTON_07",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_08",
+      "node": "IO01",
+      "signal": "BUTTON_08",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_09",
+      "node": "IO01",
+      "signal": "BUTTON_09",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_10",
+      "node": "IO01",
+      "signal": "BUTTON_10",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_11",
+      "node": "IO01",
+      "signal": "BUTTON_11",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_12",
+      "node": "IO01",
+      "signal": "BUTTON_12",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_13",
+      "node": "IO01",
+      "signal": "BUTTON_13",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_14",
+      "node": "IO01",
+      "signal": "BUTTON_14",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_15",
+      "node": "IO01",
+      "signal": "BUTTON_15",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_16",
+      "node": "IO01",
+      "signal": "BUTTON_16",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_17",
+      "node": "IO01",
+      "signal": "BUTTON_17",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_18",
+      "node": "IO01",
+      "signal": "BUTTON_18",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_19",
+      "node": "IO01",
+      "signal": "BUTTON_19",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_20",
+      "node": "IO01",
+      "signal": "BUTTON_20",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_21",
+      "node": "IO01",
+      "signal": "BUTTON_21",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_22",
+      "node": "IO01",
+      "signal": "BUTTON_22",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_23",
+      "node": "IO01",
+      "signal": "BUTTON_23",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.OPERATOR.BUTTON_24",
+      "node": "IO01",
+      "signal": "BUTTON_24",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_01",
+      "node": "IO01",
+      "signal": "LIMIT_01",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_02",
+      "node": "IO01",
+      "signal": "LIMIT_02",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_03",
+      "node": "IO01",
+      "signal": "LIMIT_03",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_04",
+      "node": "IO01",
+      "signal": "LIMIT_04",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_05",
+      "node": "IO01",
+      "signal": "LIMIT_05",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_06",
+      "node": "IO01",
+      "signal": "LIMIT_06",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_07",
+      "node": "IO01",
+      "signal": "LIMIT_07",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_08",
+      "node": "IO01",
+      "signal": "LIMIT_08",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_09",
+      "node": "IO01",
+      "signal": "LIMIT_09",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_10",
+      "node": "IO01",
+      "signal": "LIMIT_10",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_11",
+      "node": "IO01",
+      "signal": "LIMIT_11",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_12",
+      "node": "IO01",
+      "signal": "LIMIT_12",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_13",
+      "node": "IO01",
+      "signal": "LIMIT_13",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_14",
+      "node": "IO01",
+      "signal": "LIMIT_14",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_15",
+      "node": "IO01",
+      "signal": "LIMIT_15",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.LIMIT_16",
+      "node": "IO01",
+      "signal": "LIMIT_16",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.DOOR_01",
+      "node": "IO01",
+      "signal": "DOOR_01",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.DOOR_02",
+      "node": "IO01",
+      "signal": "DOOR_02",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.DOOR_03",
+      "node": "IO01",
+      "signal": "DOOR_03",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.DOOR_04",
+      "node": "IO01",
+      "signal": "DOOR_04",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.DOOR_05",
+      "node": "IO01",
+      "signal": "DOOR_05",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.DOOR_06",
+      "node": "IO01",
+      "signal": "DOOR_06",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.DOOR_07",
+      "node": "IO01",
+      "signal": "DOOR_07",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.SAFETY.DOOR_08",
+      "node": "IO01",
+      "signal": "DOOR_08",
+      "datatype": "state",
+      "direction": "input",
+      "interface": "digital",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.ACTUATION.PUMP_01",
+      "node": "ACT01",
+      "signal": "PUMP_01",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.ACTUATION.PUMP_02",
+      "node": "ACT01",
+      "signal": "PUMP_02",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.ACTUATION.PUMP_03",
+      "node": "ACT01",
+      "signal": "PUMP_03",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.ACTUATION.PUMP_04",
+      "node": "ACT01",
+      "signal": "PUMP_04",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": true
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_01",
+      "node": "ACT01",
+      "signal": "VALVE_01",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_02",
+      "node": "ACT01",
+      "signal": "VALVE_02",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_03",
+      "node": "ACT01",
+      "signal": "VALVE_03",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_04",
+      "node": "ACT01",
+      "signal": "VALVE_04",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_05",
+      "node": "ACT01",
+      "signal": "VALVE_05",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_06",
+      "node": "ACT01",
+      "signal": "VALVE_06",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_07",
+      "node": "ACT01",
+      "signal": "VALVE_07",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_08",
+      "node": "ACT01",
+      "signal": "VALVE_08",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_09",
+      "node": "ACT01",
+      "signal": "VALVE_09",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_10",
+      "node": "ACT01",
+      "signal": "VALVE_10",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_11",
+      "node": "ACT01",
+      "signal": "VALVE_11",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.VALVE_12",
+      "node": "ACT01",
+      "signal": "VALVE_12",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_01",
+      "node": "ACT01",
+      "signal": "RELAY_01",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_02",
+      "node": "ACT01",
+      "signal": "RELAY_02",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_03",
+      "node": "ACT01",
+      "signal": "RELAY_03",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_04",
+      "node": "ACT01",
+      "signal": "RELAY_04",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_05",
+      "node": "ACT01",
+      "signal": "RELAY_05",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_06",
+      "node": "ACT01",
+      "signal": "RELAY_06",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_07",
+      "node": "ACT01",
+      "signal": "RELAY_07",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_08",
+      "node": "ACT01",
+      "signal": "RELAY_08",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_09",
+      "node": "ACT01",
+      "signal": "RELAY_09",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_10",
+      "node": "ACT01",
+      "signal": "RELAY_10",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_11",
+      "node": "ACT01",
+      "signal": "RELAY_11",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.RELAY_12",
+      "node": "ACT01",
+      "signal": "RELAY_12",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.THYRISTOR_01",
+      "node": "ACT01",
+      "signal": "THYRISTOR_01",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.ACTUATION.THYRISTOR_02",
+      "node": "ACT01",
+      "signal": "THYRISTOR_02",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_01",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_01",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_02",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_02",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_03",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_03",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_04",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_04",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_05",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_05",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_06",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_06",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_07",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_07",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_08",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_08",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_09",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_09",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_10",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_10",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_11",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_11",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.LIGHTING.LIGHT_PWM_12",
+      "node": "LIGHT01",
+      "signal": "LIGHT_PWM_12",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "pwm",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_01",
+      "node": "LIGHT01",
+      "signal": "STATUS_01",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_02",
+      "node": "LIGHT01",
+      "signal": "STATUS_02",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_03",
+      "node": "LIGHT01",
+      "signal": "STATUS_03",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_04",
+      "node": "LIGHT01",
+      "signal": "STATUS_04",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_05",
+      "node": "LIGHT01",
+      "signal": "STATUS_05",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_06",
+      "node": "LIGHT01",
+      "signal": "STATUS_06",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_07",
+      "node": "LIGHT01",
+      "signal": "STATUS_07",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_08",
+      "node": "LIGHT01",
+      "signal": "STATUS_08",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_09",
+      "node": "LIGHT01",
+      "signal": "STATUS_09",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_10",
+      "node": "LIGHT01",
+      "signal": "STATUS_10",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_11",
+      "node": "LIGHT01",
+      "signal": "STATUS_11",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.INDICATION.STATUS_12",
+      "node": "LIGHT01",
+      "signal": "STATUS_12",
+      "datatype": "command",
+      "direction": "output",
+      "interface": "digital",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.CONTROL.PI_LINK",
+      "node": "MASTER",
+      "signal": "PI_LINK",
+      "datatype": "state",
+      "direction": "bidirectional",
+      "interface": "uart",
+      "safety": false
+    },
+    {
+      "tag": "ERICA.EXPANSION.RS485_PORT",
+      "node": "MASTER",
+      "signal": "RS485_PORT",
+      "datatype": "state",
+      "direction": "bidirectional",
+      "interface": "rs485",
+      "safety": false
+    }
+  ]
+}

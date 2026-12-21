@@ -1,0 +1,549 @@
+============================================================
+SERVER 0001 — SERVER-PROJECT BASELINE REVIEW
+============================================================
+
+============================================================
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/ARCHITECTURE_BASELINE_2026-10-03.md
+============================================================
+     1	# ERICAOS / SERVER-PROJECT Architecture Baseline
+     2	
+     3	**Date:** 2026-10-03
+     4	**Status:** Architecture baseline / forensic consolidation decision
+     5	**Scope:** `server-project`, `ERICAOS-NEXT-CANON`, `03-GOLDEN_GREENS_CORP/core`, `ENGINEERING/AI-UNSORTED/fresh/models/ericaos`
+     6	
+     7	## 1. Purpose
+     8	
+     9	This document freezes the current architectural understanding obtained from source archaeology. It is a consolidation baseline, not a claim that all historical code is production-ready.
+    10	
+    11	The objective is to assemble the strongest existing primitives into one local-first server platform without copying historical monoliths wholesale.
+    12	
+    13	## 2. Target architecture
+    14	
+    15	```text
+    16	                         ERICAOS
+    17	              Governance / Intelligence
+    18	                            │
+    19	        ┌───────────────────┼───────────────────┐
+    20	        │                   │                   │
+    21	    GOVERNANCE          INTELLIGENCE        KNOWLEDGE
+    22	        │                   │                   │
+    23	    Kernel              Agent               Memory
+    24	    Broker              Router              Embeddings
+    25	    Policy              ModelManager        Scanner
+    26	    Approval            OpenRouter          Ingestion
+    27	    Verification
+    28	    State
+    29	    Audit
+    30	        │
+    31	        └───────────────────┬───────────────────┘
+    32	                            │
+    33	                       TASK ENGINE
+    34	                            │
+    35	                  ┌─────────┴─────────┐
+    36	                  │                   │
+    37	             PLATFORM RUNTIME      DIGITAL TWIN
+    38	                  │                   │
+    39	        Event / Command / FSM       Scenario
+    40	        EventStore / ACL            Expected
+    41	        Health / Metrics            Actual
+    42	                                    Deviation
+    43	                  │
+    44	                  └─────────┬─────────┘
+    45	                            │
+    46	                       DOMAIN LAYER
+    47	                            │
+    48	               ┌────────────┼────────────┐
+    49	               │            │            │
+    50	           Greenhouse      EcoHub     Other CPS
+    51	               │
+    52	          Adapters / Gateway
+    53	               │
+    54	       Serial / Modbus / MQTT
+    55	               │
+    56	              MCU/PLC
+    57	               │
+    58	        Physical Actuators
+    59	```
+    60	
+    61	## 3. Boundary rule
+    62	
+    63	The LLM is an intelligence component, not an actuator and not the owner of deterministic safety.
+    64	
+    65	```text
+    66	LLM / Agent
+    67	    ↓
+    68	Plan / Recommendation
+    69	    ↓
+    70	Task Planner
+    71	    ↓
+    72	Validation
+    73	    ↓
+    74	Approval / Policy
+    75	    ↓
+    76	Kernel
+    77	    ↓
+    78	Capability Broker
+    79	    ↓
+    80	Domain Runtime
+    81	    ↓
+    82	Deterministic Safety / Controller
+    83	    ↓
+    84	MCU / PLC
+    85	    ↓
+    86	Physical World
+    87	```
+    88	
+    89	The physical control loop remains deterministic and independently enforceable.
+    90	
+    91	## 4. Platform responsibilities
+    92	
+    93	### ERICA governance
+    94	
+    95	Owns authorization, task lifecycle, policy, state transitions, verification, audit, and recovery boundaries.
+    96	
+    97	### Intelligence
+    98	
+    99	Owns model discovery, routing, provider access, prompt/context assembly, inference, cost accounting, and AI-session behavior.
+   100	
+   101	### Knowledge
+   102	
+   103	Owns persistent AI memory, embeddings, corpus scanning, ingestion, retrieval, provenance, and knowledge classification.
+   104	
+   105	### Runtime
+   106	
+   107	Owns generic event/command contracts, durable event storage, entity FSM primitives, anti-corruption boundaries, health, metrics, and transport-independent lifecycle.
+   108	
+   109	### Digital Twin
+   110	
+   111	Owns expected-vs-observed state/trajectory comparison, scenarios, deviation and trajectory verification. Domain-specific biological models remain in domain modules.
+   112	
+   113	### Domain / adapters
+   114	
+   115	Own greenhouse, EcoHub, catalog, device, serial, Modbus, MQTT, simulator, and legacy integration behavior.
+   116	
+   117	## 5. Two FSM domains remain separate
+   118	
+   119	Do not merge these concepts:
+   120	
+   121	1. **Task FSM** — ERICA task lifecycle: planning, approval, execution, verification, success/failure/unknown.
+   122	2. **Domain/entity FSM** — industrial/CPS state machine owned by the domain runtime/device context.
+   123	
+   124	They have different state owners and different semantics.
+   125	
+   126	## 6. Verification rule
+   127	
+   128	`UNKNOWN != SUCCESS`.
+   129	
+   130	Capability verification, command execution verification, and physical/system-state verification are distinct layers.
+   131	
+   132	A capability returning a truthy value must not by itself establish successful physical state.
+   133	
+   134	## 7. Persistence rule
+   135	
+   136	For local-first baseline:
+   137	
+   138	```text
+   139	state-changing event
+   140	    ↓
+   141	durable local commit
+   142	    ↓
+   143	acknowledge
+   144	    ↓
+   145	optional asynchronous projection / notification
+   146	```
+   147	
+   148	SQLite is the default local persistence baseline. External Postgres/NATS/Redis/MQTT/Grafana/etc. are adapters or optional deployments, not mandatory dependencies of the local core.
+   149	
+   150	## 8. Consolidation rule
+   151	
+   152	Do not import `industrial-runtime`, historical greenhouse controller code, or the old ERICA Lite package as monolithic applications.
+   153	
+   154	Extract interfaces, contracts, algorithms, and validated patterns. Rewrite persistence/concurrency/safety-sensitive parts where the historical implementation is insufficient.
+
+============================================================
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/CONSOLIDATION_RULES.md
+============================================================
+     1	# ERICAOS Consolidation Rules
+     2	
+     3	**Status:** Frozen baseline, 2026-10-03
+     4	
+     5	## Rule 1 — Source provenance
+     6	
+     7	Historical code is evidence, not automatically canonical implementation.
+     8	
+     9	Every extracted component must retain source provenance in the consolidation notes or commit metadata.
+    10	
+    11	## Rule 2 — Architecture before implementation
+    12	
+    13	The target module boundary is decided before copying code.
+    14	
+    15	## Rule 3 — Deterministic control boundary
+    16	
+    17	AI may analyze, recommend and plan. AI must not bypass deterministic policy, safety, domain control, or device-level protection.
+    18	
+    19	## Rule 4 — Explicit state ownership
+    20	
+    21	Each state domain has one owner. Task state is owned by the task engine; domain/entity state is owned by the domain runtime/device context.
+    22	
+    23	## Rule 5 — Unknown is explicit
+    24	
+    25	Unknown, degraded, unavailable and failed are not aliases for success.
+    26	
+    27	## Rule 6 — Durable before asynchronous
+    28	
+    29	Audit/state/event changes that affect correctness must be durably committed before optional asynchronous fan-out.
+    30	
+    31	## Rule 7 — Adapters stay adapters
+    32	
+    33	MQTT, OpenRouter, Modbus, Serial, NATS, Postgres, Redis, Grafana and similar systems are integration boundaries. They are not the definition of the core runtime.
+    34	
+    35	## Rule 8 — Security by capability
+    36	
+    37	No generic arbitrary shell execution is introduced merely for convenience. Capabilities remain explicit and policy-controlled.
+    38	
+    39	## Rule 9 — Failure-first design
+    40	
+    41	Timeout, partial execution, stale telemetry, duplicate events, restart, unavailable providers, device loss and verification failure must have explicit semantics.
+    42	
+    43	## Rule 10 — No destructive archaeology
+    44	
+    45	Source archaeology is read-only. Original historical directories remain intact until a separately verified migration has been created.
+
+============================================================
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/SOURCE_DESTINATION_MANIFEST_2026-10-03.md
+============================================================
+     1	# Source → Destination Consolidation Manifest
+     2	
+     3	**Date:** 2026-10-03
+     4	**Status:** Frozen archaeology decision baseline
+     5	
+     6	| Source | Destination | Status | Decision |
+     7	|---|---|---|---|
+     8	| `ERICAOS-NEXT-CANON/src/erica/capability` | `server-project/erica/capability` | KEEP | Preserve capability allowlist, strict argument validation, workspace scoping, atomic writes, no arbitrary shell. |
+     9	| `ERICAOS-NEXT-CANON/src/erica/kernel` | `server-project/erica/kernel` | KEEP → ADAPT | Preserve orchestration boundary; strengthen verification semantics. |
+    10	| `ERICAOS-NEXT-CANON/src/erica/state` | `server-project/erica/state` | KEEP → ADAPT | Preserve UNKNOWN initialization, evidence-gated mutation and recovery snapshots. |
+    11	| `ERICAOS-NEXT-CANON/src/erica/audit` | `server-project/erica/audit` | KEEP | Preserve append-only audit behavior. |
+    12	| `ERICAOS-NEXT-CANON/src/erica/task` | `server-project/erica/task` | KEEP → ADAPT | Preserve planner/validator/approval/execution/verification lifecycle. Separate physical verification from capability verification. |
+    13	| `ERICAOS-NEXT-CANON/src/erica/control/policy.py` | `server-project/erica/policy` | KEEP → ADAPT | Preserve deterministic resource policy and explicit UNKNOWN handling. |
+    14	| `industrial-runtime/src/runtime/types.py` | `server-project/runtime/contracts` | EXTRACT → REWRITE | Preserve event/command/service envelope ideas; modernize UTC, immutability, schema versioning, provenance. |
+    15	| `industrial-runtime/src/runtime/contracts.py` | `server-project/runtime/contracts` | KEEP CONCEPT → REWRITE | Preserve service/event/command registry; remove domain-specific assumptions; enforce actual schema validation. |
+    16	| `industrial-runtime/src/runtime/event_sourcing.py` | `server-project/runtime/store` | KEEP CONCEPT → REWRITE | Preserve append/replay/snapshot/correlation/idempotency/sequence. Make durable local store source of truth. |
+    17	| `industrial-runtime/src/runtime/fsm.py` | `server-project/runtime/fsm` | KEEP CONCEPT → REWRITE | Preserve states/transitions/guards/actions/timeouts/recovery/history; fix queue startup, false-success, action-failure and idempotency semantics. |
+    18	| `industrial-runtime/src/runtime/acl.py` | `server-project/runtime/acl` | KEEP → ADAPT | Preserve bounded-context translation boundary; fix registry use and correlation/causation handling. |
+    19	| `industrial-runtime/src/runtime/app.py` | `server-project/runtime/lifecycle` | KEEP PATTERN → REWRITE | Preserve lifecycle, bounded queues, background workers and graceful shutdown; decouple infrastructure adapters. |
+    20	| `industrial-runtime/src/observability/*` | `server-project/runtime/observability` | EXTRACT | Keep health/metrics/tracing patterns as optional platform services. |
+    21	| `industrial-runtime/src/simulator/*` | `server-project/adapters/simulator` | EXTRACT | Keep simulation/fault-injection ideas outside core runtime. |
+    22	| `industrial-runtime/src/simulator/mqtt_publisher.py` | `server-project/adapters/mqtt` | ADAPTER | MQTT is transport, not core. |
+    23	| `fresh/models/ericaos/core/agent.py` | `server-project/intelligence/agent` | EXTRACT → ADAPT | Preserve LLM task pipeline, session accounting and memory integration; remove direct executor semantics. |
+    24	| `fresh/models/ericaos/models/router.py` | `server-project/intelligence/router` | EXTRACT → REWRITE | Preserve capability/complexity/cost routing; replace model-name heuristics with explicit model metadata. |
+    25	| `fresh/models/ericaos/models/model_manager.py` | `server-project/intelligence/models` | EXTRACT → ADAPT | Preserve discovery/cache/fallback/cost estimation; support local and remote providers generically. |
+    26	| `fresh/models/ericaos/models/openrouter.py` | `server-project/intelligence/providers/openrouter` | EXTRACT | Provider adapter only. |
+    27	| `fresh/models/ericaos/models/schemas.py` | `server-project/intelligence/contracts` | EXTRACT → ADAPT | Preserve TaskType/ModelCapability/TaskRequest/TaskResult concepts; modernize timestamps and execution semantics. |
+    28	| `fresh/models/ericaos/memory/store.py` | `server-project/knowledge/memory` | EXTRACT → REWRITE | Preserve Session/Task/Pattern/Learning entities; make persistence truly durable and align with provenance/evidence. |
+    29	| `fresh/models/ericaos/memory/embeddings.py` | `server-project/knowledge/embeddings` | EXTRACT → ADAPT | Keep vector abstraction; backend should remain replaceable. |
+    30	| `fresh/models/ericaos/project/scanner.py` | `server-project/knowledge/scanner` | KEEP → ADAPT | Reuse file metadata/classification/priority/tag concepts. |
+    31	| `fresh/models/ericaos/project/knowledge_ingestion.py` | `server-project/knowledge/ingestion` | KEEP → ADAPT | Reuse KnowledgeBase/ArchitectureAnalyzer/KnowledgeRouter concepts; preserve provenance. |
+    32	| `03-GOLDEN_GREENS_CORP/core/food_truck_system.py` | `server-project/domains` + `adapters` | DOMAIN REFERENCE | Reuse safety/control architecture, BBCH and energy patterns only where domain contracts require them. |
+    33	| `03-GOLDEN_GREENS_CORP/core/digital_twin.py` | `server-project/digital_twin` | EXTRACT CONCEPT | Reuse trajectory/expected-vs-actual/deviation/scenario primitives. Keep crop-specific models domain-local. |
+    34	| `03-GOLDEN_GREENS_CORP/core/greenhouse-controller` | `server-project/domains/greenhouse` + `adapters` | LEGACY / ADAPTER SOURCE | Reuse proven protocol/API/driver knowledge; do not copy historical Flask/thread monolith wholesale. |
+    35	| `fresh/models/ericaos/ericaos/llm/*` | none initially | INVESTIGATE / HOLD | Treat as a mixed LLM corpus. Security tests may inform API hardening; do not import wholesale. |
+    36	
+    37	## Priority order
+    38	
+    39	### P0 — Foundation
+    40	
+    41	- ERICA CapabilityBroker
+    42	- Kernel
+    43	- StateStore
+    44	- AuditLog
+    45	- Task lifecycle
+    46	- Runtime contracts
+    47	- SQLite persistence
+    48	
+    49	### P1 — Intelligence
+    50	
+    51	- Model abstraction
+    52	- Provider interface
+    53	- SmartRouter
+    54	- Agent/LLM service
+    55	- Memory
+    56	
+    57	### P2 — Runtime
+    58	
+    59	- EventStore
+    60	- FSM
+    61	- ACL
+    62	- health/metrics
+    63	
+    64	### P3 — Knowledge / Digital Twin
+    65	
+    66	- Scanner
+    67	- ingestion
+    68	- embeddings
+    69	- trajectory/expected-vs-observed
+    70	
+    71	### P4 — Domain integration
+    72	
+    73	- greenhouse
+    74	- EcoHub
+    75	- serial
+    76	- Modbus
+    77	- MQTT
+    78	- simulator
+    79	
+    80	## Non-goals
+    81	
+    82	- Do not create a second monolithic ERICAOS application.
+    83	- Do not make Postgres/NATS/Redis mandatory for local operation.
+    84	- Do not let the LLM directly control actuators.
+    85	- Do not merge Task FSM with domain/entity FSM.
+    86	- Do not treat historical files as current truth solely because they exist.
+
+============================================================
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/README.md
+============================================================
+     1	# Server Project Bootstrap
+     2	
+     3	> BOOTSTRAP-GENERATED
+     4	
+     5	Local-first Linux server scaffold with separate FastAPI/ASGI and Flask/WSGI runtimes behind Nginx.
+     6	
+     7	## Architecture
+     8	
+     9	```text
+    10	Client
+    11	  |
+    12	  v
+    13	Nginx
+    14	  |
+    15	  +--> /api/*      -> FastAPI / ASGI / Uvicorn
+    16	  +--> /ws         -> FastAPI WebSocket
+    17	  +--> /legacy/*   -> Flask / WSGI / Gunicorn
+    18	  +--> /static/*   -> static/
+    19	  +--> /           -> FastAPI
+    20	```
+    21	
+    22	Application processes bind only to `127.0.0.1`. Nginx is the network-facing component.
+    23	
+    24	## Directory structure
+    25	
+    26	```text
+    27	app/
+    28	  fastapi_app/
+    29	    main.py
+    30	    routes/{health.py,api.py}
+    31	    websocket/handlers.py
+    32	  flask_app/
+    33	    app.py
+    34	    routes.py
+    35	  common/
+    36	    config.py
+    37	    logging.py
+    38	
+    39	tests/
+    40	deploy/systemd/
+    41	deploy/nginx/
+    42	config/
+    43	logs/
+    44	run/
+    45	static/
+    46	scripts/
+    47	```
+    48	
+    49	## Installation / bootstrap
+    50	
+    51	Inspect first:
+    52	
+    53	```bash
+    54	./bootstrap_server_project.sh --dry-run
+    55	```
+    56	
+    57	Create the project:
+    58	
+    59	```bash
+    60	./bootstrap_server_project.sh --project ./server-project --name erica-server --user "$USER"
+    61	```
+    62	
+    63	For a system deployment under `/opt`:
+    64	
+    65	```bash
+    66	sudo ./bootstrap_server_project.sh \
+    67	  --project /opt/server-project \
+    68	  --name erica-server \
+    69	  --user "$USER" \
+    70	  --activate
+    71	```
+    72	
+    73	Missing OS dependencies are not installed automatically. Use `--install-deps` explicitly on supported distributions.
+    74	
+    75	## Python environment
+    76	
+    77	```bash
+    78	source .venv/bin/activate
+    79	python --version
+    80	python -m pip install -r requirements.txt
+    81	```
+    82	
+    83	`requirements.txt` is pinned to the versions actually installed by the bootstrap run. Secrets are intentionally absent.
+    84	
+    85	## Development
+    86	
+    87	Run both application processes with one controlled foreground supervisor:
+    88	
+    89	```bash
+    90	./scripts/start-dev.sh
+    91	```
+    92	
+    93	PID files are stored under `run/`. Ctrl-C stops both child processes and removes the PID files.
+    94	
+    95	Direct backends:
+    96	
+    97	```bash
+    98	curl http://127.0.0.1:8000/health
+    99	curl http://127.0.0.1:8000/api/health
+   100	curl http://127.0.0.1:8001/health
+   101	```
+   102	
+   103	## Tests
+   104	
+   105	```bash
+   106	source .venv/bin/activate
+   107	pytest
+   108	```
+   109	
+   110	WebSocket test coverage uses FastAPI's TestClient.
+   111	
+   112	## Nginx
+   113	
+   114	Project configuration:
+   115	
+   116	```text
+   117	deploy/nginx/server-project.conf
+   118	```
+   119	
+   120	Requirements implemented:
+   121	
+   122	- `/api/` -> FastAPI
+   123	- `/ws` -> FastAPI WebSocket with HTTP/1.1 Upgrade headers
+   124	- `/legacy/` -> Flask
+   125	- `/static/` -> project static directory
+   126	- `/` -> FastAPI
+   127	- `Host`, `X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto` forwarded upstream
+   128	
+   129	Check syntax before activation:
+   130	
+   131	```bash
+   132	nginx -t
+   133	```
+   134	
+   135	When using `--activate`, the bootstrap backs up an existing generated target and validates the resulting host Nginx configuration before reload/start.
+   136	
+   137	## systemd
+   138	
+   139	Units:
+   140	
+   141	```text
+   142	deploy/systemd/server-fastapi.service
+   143	deploy/systemd/server-flask.service
+   144	```
+   145	
+   146	They use the target non-root user, the project `.venv`, `config/.env`, journald stdout/stderr, restart-on-failure, `NoNewPrivileges`, `PrivateTmp`, `ProtectSystem=strict`, and path-specific writable directories.
+   147	
+   148	For projects below `/home`, `ProtectHome=read-only` is used to preserve service access to the application directory. For projects outside `/home`, `ProtectHome=true` is used.
+   149	
+   150	Verify units:
+   151	
+   152	```bash
+   153	systemd-analyze verify deploy/systemd/server-fastapi.service deploy/systemd/server-flask.service
+   154	```
+   155	
+   156	After activation:
+   157	
+   158	```bash
+   159	systemctl status server-fastapi
+   160	systemctl status server-flask
+   161	journalctl -u server-fastapi -n 100 --no-pager
+   162	journalctl -u server-flask -n 100 --no-pager
+   163	```
+   164	
+   165	## Environment
+   166	
+   167	Runtime configuration lives in `config/.env` and is intentionally non-secret by default. The tracked template is `config/.env.example`.
+   168	
+   169	```text
+   170	APP_ENV=development
+   171	FASTAPI_HOST=127.0.0.1
+   172	FASTAPI_PORT=8000
+   173	FLASK_HOST=127.0.0.1
+   174	FLASK_PORT=8001
+   175	NGINX_PORT=80
+   176	LOG_LEVEL=INFO
+   177	```
+   178	
+   179	Do not commit credentials, tokens, or passwords.
+   180	
+   181	## Logging
+   182	
+   183	Application logs are structured JSON lines emitted to stdout, where systemd/journald can collect them. Nginx access/error logs stay under the host Nginx logging subsystem. No custom log rotation is implemented here.
+   184	
+   185	## Verification
+   186	
+   187	Run:
+   188	
+   189	```bash
+   190	./scripts/verify.sh
+   191	pytest
+   192	nginx -t
+   193	systemd-analyze verify deploy/systemd/server-fastapi.service
+   194	systemd-analyze verify deploy/systemd/server-flask.service
+   195	```
+   196	
+   197	The `verify.sh` script reports `PASS`, `FAIL`, `SKIPPED`, and prints `KNOWN-GOOD SERVER PROJECT` only when its checks pass.
+   198	
+   199	## Rollback / removal
+   200	
+   201	The bootstrap never deletes user files. Existing bootstrap-managed files are backed up before replacement as `*.bootstrap-backup.<timestamp>`.
+   202	
+   203	For an activated system deployment, inspect the backups before restoring. A conservative rollback is:
+   204	
+   205	```bash
+   206	sudo systemctl disable --now server-fastapi server-flask
+   207	sudo rm -f /etc/systemd/system/server-fastapi.service /etc/systemd/system/server-flask.service
+   208	sudo systemctl daemon-reload
+   209	```
+   210	
+   211	Restore the backed-up Nginx file/symlink only after validating it with `nginx -t`, then reload Nginx.
+   212	
+   213	For project-only rollback, delete nothing automatically; remove only files you have inspected and no longer need.
+   214	
+   215	## Troubleshooting
+   216	
+   217	Backend unavailable:
+   218	
+   219	```bash
+   220	systemctl status server-fastapi server-flask
+   221	journalctl -u server-fastapi -u server-flask -n 200 --no-pager
+   222	curl -v http://127.0.0.1:8000/health
+   223	curl -v http://127.0.0.1:8001/health
+   224	```
+   225	
+   226	Nginx routing issue:
+   227	
+   228	```bash
+   229	nginx -t
+   230	curl -v http://127.0.0.1/health
+   231	curl -v http://127.0.0.1/legacy/example
+   232	```
+   233	
+   234	WebSocket check with a compatible client:
+   235	
+   236	```text
+   237	ws://127.0.0.1/ws
+   238	```
+   239	
+   240	When systemd is not PID 1, service activation cannot be tested or performed; use `systemd-analyze verify` and direct development-mode runtime tests instead.
+
+============================================================
+SERVER-PROJECT HISTORICAL VENV
+============================================================
+[NO .venv]

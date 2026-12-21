@@ -1,0 +1,58 @@
+{
+  "extraction_monolith_v1": {
+    "source_folder": "05_AgTech",
+    "extraction_date": "2026-07-03",
+    "total_files": 16,
+    "total_files_archived": 16,
+    "note": "All .ino files appear to be duplicates (same size 13KB each) - requires hash verification",
+    "files_identified": {
+      "crop_steering_controller": {
+        "canonical_filename": "CropSteeringController.ino",
+        "size_bytes": 13312,
+        "versions_found": [
+          "CropSteeringController.ino",
+          "CropSteeringController (1).ino",
+          "CropSteeringController (2).ino",
+          "CropSteeringController (3).ino",
+          "CropSteeringController (4).ino",
+          "CropSteeringController (5).ino",
+          "CropSteeringController (6).ino",
+          "CropSteeringController (7).ino"
+        ],
+        "total_versions": 8,
+        "status": "DUPLICATE_DETECTED",
+        "recommendation": "Keep canonical version, delete 7 copies after hash verification"
+      },
+      "integrated_controller": {
+        "canonical_filename": "IntegratedController.ino",
+        "size_bytes": 13312,
+        "versions_found": [
+          "IntegratedController.ino",
+          "IntegratedController (1).ino",
+          "IntegratedController (2).ino",
+          "IntegratedController (3).ino",
+          "IntegratedController (4).ino",
+          "IntegratedController (5).ino",
+          "IntegratedController (6).ino",
+          "IntegratedController (7).ino"
+        ],
+        "total_versions": 8,
+        "status": "DUPLICATE_DETECTED",
+        "recommendation": "Keep canonical version, delete 7 copies after hash verification"
+      }
+    },
+    "extraction_strategy": "No content extraction performed - all files are manifest duplicates (same filename + size). Archive entire folder for later content-based deduplication.",
+    "deduplication_candidates": {
+      "candidates_for_deletion": 14,
+      "candidates_to_keep": 2,
+      "method": "Hash-based verification required before deletion",
+      "estimated_savings": "182 KB disk space (14 files × 13 KB)"
+    },
+    "next_steps": [
+      "Move all 05_AgTech files to burnfire with CSV index",
+      "Hash verification for duplicate confirmation",
+      "Create consolidated AGTECH_CONTROLLER_SPEC.md with single canonical code",
+      "Continue with 06_Research and 07_Personal folders"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+api:
+  key: "your_api_key_here"
+  secret: "your_secret_here"
+  passphrase: "your_passphrase_here"
+  sandbox: true  # Set to false for production
+
+portfolio:
+  initial_usd: 50000
+  base_allocation:
+    ETH: 0.50
+    SOL: 0.30
+    MATIC: 0.10
+    USD: 0.10
+
+thresholds:
+  momentum_positive: 1.05
+  momentum_negative: 0.98
+  relative_strength_threshold: 3.0
+  volatility_low: 2.0
+  volatility_high: 3.5
+  rebalance_deviation: 7.0  # percentage
+  max_drawdown: -25.0
+  dd_control_threshold: -10.0
+
+execution:
+  limit_order_spread: 0.02  # 2% spread
+  order_timeout_minutes: 10
+  max_trades_per_day: 2
+  slice_threshold: 50000  # Split orders above $50k
+
+scheduling:
+  check_interval_hours: 4
+  market_analysis_interval_minutes: 60

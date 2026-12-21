@@ -1,0 +1,212 @@
+> Current catalog description retained as the primary source. Imported historical sections require review against the implementation.
+
+# Golden Greens Crop Catalog
+
+Catalog prototype for products, equipment, consumables, cultures, genetics, and cultivation metadata. The system includes a public inquiry storefront, a token-protected administration page, a FastAPI API, and PostgreSQL persistence for Compose deployments.
+
+**Current boundary:** this is not a checkout system. It does not process payments, reserve inventory, manage customers, calculate shipping/tax, or prove commercial product availability. Catalog content must be supplied and reviewed by an authorized operator.
+
+## Project map
+
+```text
+backend/       FastAPI, Pydantic contracts, SQLAlchemy models, isolated API tests
+frontend/      Public responsive catalog and inquiry list
+admin/         Token-protected entry/category editor
+docs/          Architecture, API contract, operations and verification
+docker-compose.yml  PostgreSQL + API + Nginx deployment
+```
+
+## Local verification
+
+Requires Python 3.11+ and `uv` or an equivalent virtual-environment workflow.
+
+```sh
+cd backend
+uv run --with-requirements requirements-dev.txt python -m unittest -v test_api
+```
+
+Run the API directly with SQLite:
+
+```sh
+cd backend
+ADMIN_API_TOKEN='local-development-token' uv run --with-requirements requirements-dev.txt python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Serve the public UI and admin at the same origin through the Compose Nginx service; direct file opening cannot reach a database-backed API.
+
+## Compose deployment
+
+1. Copy `.env.example` to `.env`.
+2. Replace `POSTGRES_PASSWORD` and `ADMIN_API_TOKEN` with separate random URL-safe secrets. Keep `.env` private.
+3. Validate and launch:
+
+```sh
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps
+```
+
+Browse `http://127.0.0.1:8080/`; administration is at `/admin/`. The API is proxied at `/api`, OpenAPI at `/docs`, and readiness at `/health`. The web port binds to loopback by default. Use a reviewed TLS proxy and firewall policy before any external exposure.
+
+## Documentation
+
+- [Architecture and boundaries](docs/ARCHITECTURE.md)
+- [API reference](docs/API_REFERENCE.md)
+- [Deployment and recovery](docs/DEPLOYMENT.md)
+- [Operational verification](docs/VERIFICATION.md)
+
+## Data and security boundaries
+
+- Public catalog list returns active records only and uses bounded server-side pagination.
+- All writes require a bearer token; an unset token disables writes.
+- Database uniqueness and validation errors are returned as explicit HTTP errors.
+- Browser-rendered catalog content is assigned as text, not injected as HTML.
+- Inquiry lists are stored in browser `localStorage`; customer details are not collected or submitted automatically.
+- Schema bootstrap creates missing tables and adds a legacy `currency` column. This is not a versioned migration framework; back up existing data before upgrading.
+
+## Maturity
+
+Backend model/API contracts have isolated tests. Static UI scripts and Compose wiring are checked separately. The application has not been field-tested, security-certified, load-tested, or verified against a live business inventory. See [verification](docs/VERIFICATION.md) and the Golden Greens [claim register](../../10-EVIDENCE/CLAIM_REGISTER.md).
+
+
+
+## 🧬 Universal Entity Model
+
+```
+Entity = {
+  id, name, type (genetics | culture | product | equipment | consumable)
+  school (Skunk, Kush, Tropical, Dessert, Z, Exotic)
+  rarity (Legendary, Epic, Rare, Common)
+  genetics (parents, breeder, breeding_method)
+  properties (terpenes, traits, growth_params)
+  metadata (description, images, tags, status)
+}
+```
+
+One schema. One CRUD interface. All object types covered.
+
+---
+
+
+
+## 🔒 Schools & Rarity
+
+### Schools (UX Navigation)
+Used to categorize genetics by lineage/breeding school:
+- **Skunk** — Classic hybrid lines
+- **Kush** — Indica-dominant lines
+- **Tropical** — Equatorial/humid climate adapted
+- **Dessert** — Fruity/sweet terpene profiles
+- **Z** — Complex/hybrid crosses
+- **Exotic** — Rare/specialty lineages
+
+### Rarity (Collectibility)
+Gamification layer for catalog value:
+- **Legendary** — Unique/limited production ⭐⭐⭐⭐⭐
+- **Epic** — Complex breeding, high effort
+- **Rare** — Stable, hard to find
+- **Common** — Base varieties
+
+---
+
+
+
+## 💡 Example Workflow
+
+### Create Complete Genetics Record
+
+```bash
+# 1. Create genetic line
+curl -X POST http://localhost:8000/api/entities \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Blue Dream F1",
+    "type": "genetics",
+    "school": "Skunk",
+    "generation": "F1",
+    "rarity": "Epic",
+    "breeder": "Dutch Passion"
+  }'
+# Returns: {id: 1}
+
+# 2. Add growth phase
+curl -X POST http://localhost:8000/api/entities/1/phases \
+  -H "Content-Type: application/json" \
+  -d '{
+    "phase_name": "Vegetative",
+    "duration_days": 30,
+    "temperature_min": 18,
+    "temperature_max": 25,
+    "humidity": 65,
+    "lighting_hours": 18,
+    "npk": {"N": 10, "P": 5, "K": 8}
+  }'
+
+# 3. Add nutrient schedule
+curl -X POST http://localhost:8000/api/entities/1/nutrients \
+  -H "Content-Type: application/json" \
+  -d '{
+    "day": 1,
+    "n": 10, "p": 5, "k": 8,
+    "ca": 2, "mg": 1, "fe": 0.05
+  }'
+
+# 4. View in catalog
+# → Open http://127.0.0.1:8080
+# → See "Blue Dream F1" card with all filters applied
+```
+
+---
+
+
+
+## 🔧 Configuration
+
+### Environment Variables (.env)
+```env
+# Database
+DATABASE_URL=postgresql://user:password@localhost/agtech_platform
+# Or for development:
+# DATABASE_URL=sqlite:///./agtech.db
+
+# CORS
+# CORS_ORIGINS is only needed for direct cross-origin development; same-origin Nginx access does not require it.
+
+# Debug
+SQL_ECHO=False
+```
+
+### Database Options
+- **PostgreSQL** (production) — Scalable, robust
+- **SQLite** (development) — Zero-config, file-based
+- **MongoDB** (optional) — Document-based flexibility
+
+---
+
+
+
+## 🆘 Troubleshooting
+
+| Issue | Solution |
+|-------|----------|
+| Port 8000 already in use | `lsof -i :8000 && kill -9 <PID>` |
+| Database connection error | Check PostgreSQL running, verify DATABASE_URL |
+| ModuleNotFoundError | Activate venv: `source venv/bin/activate` |
+| CORS blocked | Update CORS_ORIGINS in .env |
+| No entities showing | Create entities via API or admin panel |
+
+---
+
+
+
+## 📊 Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Backend | Python 3.11 + FastAPI + SQLAlchemy |
+| Frontend | Vanilla JavaScript + HTML5 + CSS3 |
+| Database | PostgreSQL 13+ (or SQLite/MongoDB) |
+| Documentation | Markdown + Swagger/OpenAPI |
+| Deployment | Docker + Docker Compose |
+
+---

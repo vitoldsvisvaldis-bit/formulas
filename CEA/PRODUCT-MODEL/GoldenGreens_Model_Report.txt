@@ -1,0 +1,215 @@
+FREECAD MODEL EXTRACTION REPORT
+==============================================================================
+Document : Golden_Greens_Logo_3D
+Internal : GoldenGreensLogo3D
+FCStd    : C:\EXPORT\PROJECT\GOLDEN_GREENS_CORP\marketing\Golden_Greens_Logo_3D.FCStd
+Output   : C:\EXPORT\PROJECT\GOLDEN_GREENS_CORP\marketing
+
+Shape-bearing objects: 9
+
+[1] SVG_Source
+  Label        : 01 - SVG Source
+  TypeId       : App::DocumentObjectGroup
+  ShapeType    : Compound
+  Solids       : 0
+  Shells       : 2
+  Faces        : 2
+  Wires        : 8
+  Edges        : 78
+  Vertices     : 81
+  BBox         : X=131.439013 Y=132.449727 Z=0.000000
+  BBox Min     : 0.539402, -132.900222, 0.000000
+  BBox Max     : 131.978416, -0.450495, 0.000000
+  Volume       : 0.000000 mm^3
+  Area         : 16972.261186 mm^2
+  Properties:
+    ExpressionEngine = []
+    Group = [<Part::Feature>, <Part::Feature>, <Part::Feature>, <Part::Feature>, <Part::Feature>, <Part::Feature>]
+    Label2 = 
+    Visibility = True
+    _GroupTouched = False
+    _Part_ShapeCache = [('', <Compound object at 000002759C0FB230>)]
+
+[2] Logo_3D
+  Label        : 02 - GOLDEN GREENS 3D
+  TypeId       : App::DocumentObjectGroup
+  ShapeType    : Compound
+  Solids       : 2
+  Shells       : 2
+  Faces        : 75
+  Wires        : 81
+  Edges        : 213
+  Vertices     : 142
+  BBox         : X=131.439013 Y=132.457495 Z=3.000000
+  BBox Min     : 0.539402, -132.900222, 0.000000
+  BBox Max     : 131.978416, -0.442728, 3.000000
+  Volume       : 50916.632004 mm^3
+  Area         : 37759.833043 mm^2
+  Properties:
+    ExpressionEngine = []
+    Group = [<Part::Feature>]
+    Label2 = 
+    Visibility = True
+    _GroupTouched = False
+    _Part_ShapeCache = [('', <Compound object at 000002759C0FD3E0>)]
+
+[3] Path_6
+  Label        : Path_6
+  TypeId       : Part::Feature
+  ShapeType    : Shell
+  Solids       : 0
+  Shells       : 1
+  Faces        : 1
+  Wires        : 2
+  Edges        : 51
+  Vertices     : 51
+  BBox         : X=88.851475 Y=90.484721 Z=0.000000
+  BBox Min     : 20.062843, -111.786248, 0.000000
+  BBox Max     : 108.914318, -21.301527, 0.000000
+  Volume       : 0.000000 mm^3
+  Area         : 3847.954346 mm^2
+  Placement    : App.Placement(App.Vector(0,0,0), App.Rotation(0,0,0,1))
+  Properties:
+    ExpressionEngine = []
+    Label2 = 
+    ShapeMaterial = <Material at 000002759BCB5780>
+    Visibility = True
+    _ElementMapVersion = 15.70200.5
+
+[4] Path_7
+  Label        : Path_7
+  TypeId       : Part::Feature
+  ShapeType    : Compound
+  Solids       : 0
+  Shells       : 1
+  Faces        : 1
+  Wires        : 3
+  Edges        : 20
+  Vertices     : 20
+  BBox         : X=131.439013 Y=132.449727 Z=0.000000
+  BBox Min     : 0.539402, -132.900222, 0.000000
+  BBox Max     : 131.978416, -0.450495, 0.000000
+  Volume       : 0.000000 mm^3
+  Area         : 13124.306840 mm^2
+  Placement    : App.Placement(App.Vector(0,0,0), App.Rotation(0,0,0,1))
+  Properties:
+    ExpressionEngine = []
+    Label2 = 
+    ShapeMaterial = <Material at 000002759BCB5780>
+    Visibility = True
+    _ElementMapVersion = 15.70200.5
+
+[5] Path_w
+  Label        : Path_w
+  TypeId       : Part::Feature
+  ShapeType    : Wire
+  Solids       : 0
+  Shells       : 0
+  Faces        : 0
+  Wires        : 1
+  Edges        : 5
+  Vertices     : 6
+  BBox         : X=3.046587 Y=2.730711 Z=0.000000
+  BBox Min     : 101.467517, -102.525848, 0.000000
+  BBox Max     : 104.514104, -99.795137, 0.000000
+  Volume       : 0.000000 mm^3
+  Area         : 0.000000 mm^2
+  Placement    : App.Placement(App.Vector(0,0,0), App.Rotation(0,0,0,1))
+  Properties:
+    ExpressionEngine = []
+    Label2 = 
+    ShapeMaterial = <Material at 000002759BCB5780>
+    Visibility = True
+    _ElementMapVersion = 15.70200.5
+
+[6] Path_1_w
+  Label        : Path_1_w
+  TypeId       : Part::Feature
+  ShapeType    : Wire
+  Solids       : 0
+  Shells       : 0
+  Faces        : 0
+  Wires        : 1
+  Edges        : 1
+  Vertices     : 2
+  BBox         : X=1.719788 Y=2.381246 Z=0.000000
+  BBox Min     : 103.055014, -104.907094, 0.000000
+  BBox Max     : 104.774802, -102.525848, 0.000000
+  Volume       : 0.000000 mm^3
+  Area         : 0.000000 mm^2
+  Placement    : App.Placement(App.Vector(0,0,0), App.Rotation(0,0,0,1))
+  Properties:
+    ExpressionEngine = []
+    Label2 = 
+    ShapeMaterial = <Material at 000002759BCB5780>
+    Visibility = True
+    _ElementMapVersion = 15.70200.5
+
+[7] Path_2_w
+  Label        : Path_2_w
+  TypeId       : Part::Feature
+  ShapeType    : Wire
+  Solids       : 0
+  Shells       : 0
+  Faces        : 0
+  Wires        : 1
+  Edges        : 1
+  Vertices     : 2
+  BBox         : X=1.455206 Y=0.000000 Z=0.000000
+  BBox Min     : 101.599808, -102.525848, 0.000000
+  BBox Max     : 103.055014, -102.525848, 0.000000
+  Volume       : 0.000000 mm^3
+  Area         : 0.000000 mm^2
+  Placement    : App.Placement(App.Vector(0,0,0), App.Rotation(0,0,0,1))
+  Properties:
+    ExpressionEngine = []
+    Label2 = 
+    ShapeMaterial = <Material at 000002759BCB5780>
+    Visibility = True
+    _ElementMapVersion = 15.70200.5
+
+[8] Path_3_w
+  Label        : Path_3_w
+  TypeId       : Part::Feature
+  ShapeType    : Wire
+  Solids       : 0
+  Shells       : 0
+  Faces        : 0
+  Wires        : 1
+  Edges        : 1
+  Vertices     : 2
+  BBox         : X=0.132291 Y=2.778120 Z=0.000000
+  BBox Min     : 101.599808, -105.303968, 0.000000
+  BBox Max     : 101.732100, -102.525848, 0.000000
+  Volume       : 0.000000 mm^3
+  Area         : 0.000000 mm^2
+  Placement    : App.Placement(App.Vector(0,0,0), App.Rotation(0,0,0,1))
+  Properties:
+    ExpressionEngine = []
+    Label2 = 
+    ShapeMaterial = <Material at 000002759BCB5780>
+    Visibility = False
+    _ElementMapVersion = 15.70200.5
+
+[9] GoldenGreensLogo3D
+  Label        : GOLDEN GREENS CROP - 3D LOGO
+  TypeId       : Part::Feature
+  ShapeType    : Compound
+  Solids       : 2
+  Shells       : 2
+  Faces        : 75
+  Wires        : 81
+  Edges        : 213
+  Vertices     : 142
+  BBox         : X=131.439013 Y=132.457495 Z=3.000000
+  BBox Min     : 0.539402, -132.900222, 0.000000
+  BBox Max     : 131.978416, -0.442728, 3.000000
+  Volume       : 50916.632004 mm^3
+  Area         : 37759.833043 mm^2
+  Placement    : App.Placement(App.Vector(0,0,0), App.Rotation(0,0,0,1))
+  Properties:
+    ExpressionEngine = []
+    Label2 = 
+    ShapeMaterial = <Material at 000002759BCB5780>
+    Visibility = True
+    _ElementMapVersion = 15.70200.5

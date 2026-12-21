@@ -1,0 +1,214 @@
+{
+  "format": "Electron ASAR",
+  "archive": "/usr/lib/joplin-desktop/app.asar",
+  "archive_size_bytes": 232003035,
+  "header_size_bytes": 1682364,
+  "file_count": 6320,
+  "directory_count": 1294,
+  "link_count": 0,
+  "unpacked_file_count": 46,
+  "sha256": "9b54dce7dfeca5c02d52aeb5d18c2e097bef391560b53e33c2b8f54c5a24bfe8",
+  "extension_counts": [
+    {
+      "extension": ".js",
+      "count": 2479
+    },
+    {
+      "extension": ".map",
+      "count": 1693
+    },
+    {
+      "extension": ".ts",
+      "count": 669
+    },
+    {
+      "extension": ".json",
+      "count": 298
+    },
+    {
+      "extension": "[none]",
+      "count": 208
+    },
+    {
+      "extension": ".rs",
+      "count": 170
+    },
+    {
+      "extension": ".tsx",
+      "count": 154
+    },
+    {
+      "extension": ".css",
+      "count": 135
+    },
+    {
+      "extension": ".scss",
+      "count": 89
+    },
+    {
+      "extension": ".md",
+      "count": 70
+    },
+    {
+      "extension": ".woff2",
+      "count": 65
+    },
+    {
+      "extension": ".py",
+      "count": 49
+    },
+    {
+      "extension": ".mjs",
+      "count": 42
+    },
+    {
+      "extension": ".woff",
+      "count": 26
+    },
+    {
+      "extension": ".flow",
+      "count": 25
+    },
+    {
+      "extension": ".html",
+      "count": 16
+    },
+    {
+      "extension": ".mts",
+      "count": 15
+    },
+    {
+      "extension": ".txt",
+      "count": 12
+    },
+    {
+      "extension": ".h",
+      "count": 10
+    },
+    {
+      "extension": ".cjs",
+      "count": 7
+    },
+    {
+      "extension": ".toml",
+      "count": 7
+    },
+    {
+      "extension": ".png",
+      "count": 6
+    },
+    {
+      "extension": ".proto",
+      "count": 6
+    },
+    {
+      "extension": ".gypi",
+      "count": 5
+    },
+    {
+      "extension": ".one",
+      "count": 5
+    },
+    {
+      "extension": ".sh",
+      "count": 5
+    },
+    {
+      "extension": ".svg",
+      "count": 5
+    },
+    {
+      "extension": ".eot",
+      "count": 4
+    },
+    {
+      "extension": ".ttf",
+      "count": 4
+    },
+    {
+      "extension": ".wasm",
+      "count": 4
+    },
+    {
+      "extension": ".gyp",
+      "count": 3
+    },
+    {
+      "extension": ".node",
+      "count": 3
+    },
+    {
+      "extension": ".bnf",
+      "count": 2
+    },
+    {
+      "extension": ".el",
+      "count": 2
+    },
+    {
+      "extension": ".yaml",
+      "count": 2
+    },
+    {
+      "extension": ".1",
+      "count": 1
+    },
+    {
+      "extension": ".apache2",
+      "count": 1
+    },
+    {
+      "extension": ".bat",
+      "count": 1
+    },
+    {
+      "extension": ".bsd",
+      "count": 1
+    },
+    {
+      "extension": ".c",
+      "count": 1
+    },
+    {
+      "extension": ".cmd",
+      "count": 1
+    },
+    {
+      "extension": ".cs",
+      "count": 1
+    },
+    {
+      "extension": ".fontified",
+      "count": 1
+    },
+    {
+      "extension": ".gif",
+      "count": 1
+    },
+    {
+      "extension": ".gz",
+      "count": 1
+    },
+    {
+      "extension": ".jpg",
+      "count": 1
+    },
+    {
+      "extension": ".jsdoc",
+      "count": 1
+    },
+    {
+      "extension": ".lock",
+      "count": 1
+    },
+    {
+      "extension": ".markdown",
+      "count": 1
+    },
+    {
+      "extension": ".md~",
+      "count": 1
+    }
+  ],
+  "candidate_file_count": 600
+}

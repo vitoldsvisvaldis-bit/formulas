@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Продукт — Golden Greens Crop®</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.prod-layout{display:grid;grid-template-columns:1fr 400px;gap:60px;padding:40px 80px 80px;max-width:1300px;margin:0 auto}
+.prod-visual{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:60px;display:flex;align-items:center;justify-content:center;min-height:360px;font-size:100px;position:sticky;top:88px;height:fit-content;backdrop-filter:blur(12px)}
+.prod-info{}
+.prod-meta{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.prod-sku{font-family:var(--f-mono);font-size:12px;color:var(--stone);background:var(--ghost);padding:4px 12px;border-radius:100px}
+.prod-title{font-family:var(--f-display);font-size:clamp(36px,5vw,60px);letter-spacing:2px;line-height:.92;margin-bottom:20px}
+.prod-desc{font-size:15px;color:var(--stone);line-height:1.8;margin-bottom:32px}
+.prod-price-block{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:24px;backdrop-filter:blur(12px)}
+.prod-price{font-family:var(--f-display);font-size:52px;letter-spacing:1px;color:var(--sage);line-height:1}
+.prod-price-unit{font-size:13px;color:var(--stone);margin-top:4px}
+.prod-actions{display:flex;gap:12px;margin-top:20px}
+.specs-table{width:100%;border-collapse:collapse;margin-top:16px}
+.specs-table tr{border-bottom:1px solid var(--border)}
+.specs-table td{padding:12px 4px;font-size:13px}
+.specs-table td:first-child{color:var(--stone);width:45%}
+.specs-table td:last-child{font-family:var(--f-mono);color:var(--frost)}
+.dosing-block{background:rgba(42,138,78,.07);border:1px solid rgba(82,176,106,.2);border-radius:var(--r);padding:20px;margin-bottom:24px}
+.dosing-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:14px}
+.dosing-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px}
+.dosing-row:last-child{border-bottom:none}
+.dosing-key{color:var(--stone)}
+.dosing-val{font-family:var(--f-mono);color:var(--frost)}
+.related-title{font-family:var(--f-head);font-size:18px;font-weight:700;margin-bottom:20px;margin-top:60px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.related-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:20px;text-decoration:none;color:inherit;transition:all .3s;display:block}
+.related-card:hover{border-color:rgba(82,176,106,.4);transform:translateY(-2px)}
+.related-name{font-family:var(--f-head);font-size:14px;font-weight:600;margin-bottom:6px}
+.related-price{font-family:var(--f-display);font-size:20px;color:var(--sage)}
+@media(max-width:1024px){.prod-layout{grid-template-columns:1fr;padding:24px}.prod-visual{position:static;min-height:200px;font-size:64px}.related-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="nav-ph"></div>
+<div class="page-hero" id="prod-hero">
+  <div class="breadcrumb"><a href="index.html">Главная</a><span>/</span><a href="catalog.html">Каталог</a><span>/</span><span id="bc-name">...</span></div>
+</div>
+<div class="prod-layout">
+  <div>
+    <div class="prod-meta">
+      <span class="tag" id="prod-badge"></span>
+      <span class="prod-sku" id="prod-sku"></span>
+    </div>
+    <div class="prod-title" id="prod-title"></div>
+    <div class="prod-desc" id="prod-desc"></div>
+    <div id="prod-dosing"></div>
+    <div class="prod-price-block">
+      <div class="prod-price" id="prod-price"></div>
+      <div class="prod-price-unit" id="prod-unit"></div>
+      <div class="prod-actions">
+        <button class="btn btn-primary" id="btn-cart" onclick="">+ В корзину</button>
+        <button class="btn btn-ghost" onclick="window.history.back()">← Назад</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:var(--f-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:12px">Характеристики</div>
+      <table class="specs-table" id="specs-table"></table>
+    </div>
+    <div class="related-title">Похожие продукты</div>
+    <div class="related-grid" id="related-grid"></div>
+  </div>
+  <div>
+    <div class="prod-visual" id="prod-visual">🌿</div>
+  </div>
+</div>
+<div id="footer-ph"></div>
+<script src="assets/app.js"></script><script src="assets/layout.js"></script>
+<script>
+document.getElementById('nav-ph').innerHTML=Layout.nav('catalog');
+document.getElementById('footer-ph').innerHTML=Layout.footer();
+
+const EMOJIS={Activille:'🦠',Hormotix:'⚗️',Alchemic:'🧪',Stereell:'🛡️',AsterX:'💡',Bulldoser:'⚙️',GVagon:'📡','Vydra Buckets':'💧','SB Holder':'🖥️',Инфраструктура:'🔧'};
+
+const sku=new URLSearchParams(location.search).get('sku');
+const p=GG.products.find(x=>x.sku===sku);
+if(p){
+  document.title=`${p.name} — Golden Greens Crop®`;
+  document.getElementById('bc-name').textContent=p.name;
+  document.getElementById('prod-badge').className=`tag ${p.lineCls}`;
+  document.getElementById('prod-badge').textContent=p.line;
+  document.getElementById('prod-sku').textContent=p.sku;
+  document.getElementById('prod-title').textContent=p.name;
+  document.getElementById('prod-desc').textContent=p.desc;
+  document.getElementById('prod-price').textContent=`€${p.price}`;
+  document.getElementById('prod-unit').textContent=`за ${p.unit}`;
+  document.getElementById('prod-visual').textContent=EMOJIS[p.line]||'📦';
+  document.getElementById('btn-cart').onclick=()=>Cart.add(p.sku);
+
+  if(p.dose&&p.dose!=='—'){
+    document.getElementById('prod-dosing').innerHTML=`<div class="dosing-block">
+      <div class="dosing-title">Дозировка и применение</div>
+      <div class="dosing-row"><span class="dosing-key">Доза</span><span class="dosing-val">${p.dose}</span></div>
+      <div class="dosing-row"><span class="dosing-key">Частота</span><span class="dosing-val">${p.freq}</span></div>
+    </div>`;
+  }
+
+  const st=document.getElementById('specs-table');
+  Object.entries(p.specs).forEach(([k,v])=>{
+    const r=st.insertRow(); r.insertCell().textContent=k.replace(/_/g,' '); r.insertCell().textContent=v;
+  });
+
+  // related by line
+  const related=GG.products.filter(x=>x.sku!==p.sku&&x.line===p.line).slice(0,3);
+  const rg=document.getElementById('related-grid');
+  related.forEach(r=>{
+    rg.innerHTML+=`<a class="related-card" href="product.html?sku=${r.sku}">
+      <span class="tag ${r.lineCls}" style="margin-bottom:10px">${r.line}</span>
+      <div class="related-name">${r.name}</div>
+      <div class="related-price">€${r.price}</div>
+    </a>`;
+  });
+} else {
+  document.querySelector('.prod-layout').innerHTML='<div style="padding:40px;color:var(--stone)">Продукт не найден. <a href="catalog.html" style="color:var(--sage)">В каталог →</a></div>';
+}
+Cart.updateUI();
+</script>
+</body></html>

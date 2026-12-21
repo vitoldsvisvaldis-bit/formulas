@@ -1,0 +1,70 @@
+{{define "base.html"}}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{.Description}}">
+  <meta name="theme-color" content="#071b18">
+  <title>{{.Title}} — Golden Greens</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<div class="utility-bar">
+  <div class="container utility-inner">
+    <div class="utility-note"><span class="status-dot"></span><span>CEA · ЛАБОРАТОРИЯ · ИНЖЕНЕРИЯ</span></div>
+    <nav class="utility-links" aria-label="Служебная навигация">
+      <a href="/contact">Контакты</a><a href="/payment">Оплата</a><a href="/delivery">Доставка</a><a href="/cooperation">Сотрудничество</a>
+    </nav>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container header-main">
+    <a class="brand" href="/" aria-label="Golden Greens — главная">
+      <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/static/icons.svg#brand-mark"></use></svg></span>
+      <span class="brand-copy"><strong>GOLDEN <i>GREENS</i></strong><small>ENGINEERED TO GROW</small></span>
+    </a>
+    <form class="search-form" action="/search" method="get" role="search">
+      <label class="sr-only" for="site-search">Поиск по каталогу</label>
+      <svg class="icon search-icon" aria-hidden="true"><use href="/static/icons.svg#search"></use></svg>
+      <input id="site-search" type="search" name="q" value="{{.Query}}" maxlength="120" placeholder="Поиск материалов, систем, компонентов…">
+      <button type="submit">Найти <span aria-hidden="true">↗</span></button>
+    </form>
+    <div class="header-actions">
+      <a href="/account" class="action-link" aria-label="Личный кабинет"><svg class="icon"><use href="/static/icons.svg#user"></use></svg><span>Профиль</span></a>
+      <a href="/favorites" class="action-link" aria-label="Избранное"><svg class="icon"><use href="/static/icons.svg#heart"></use></svg><span>Избранное</span></a>
+      <a href="/cart" class="cart-link"><span class="cart-icon-wrap"><svg class="icon"><use href="/static/icons.svg#cart"></use></svg><b>0</b></span><span><strong>Корзина</strong><small>Пока пуста</small></span></a>
+    </div>
+  </div>
+  <div class="nav-border">
+    <div class="container nav-inner">
+      <a class="nav-catalog" href="/catalog"><svg class="icon"><use href="/static/icons.svg#grid"></use></svg> Каталог <span aria-hidden="true">⌄</span></a>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="/catalog">Магазин</a><a href="/knowledge">Инженерный центр</a><a href="/services">Услуги и разработка</a><a href="/blog">Журнал</a>
+      </nav>
+      <a class="nav-help" href="/help">Центр помощи <svg class="icon"><use href="/static/icons.svg#arrow-up-right"></use></svg></a>
+    </div>
+  </div>
+</header>
+{{template "content" .}}
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand-block">
+      <a class="brand brand-footer" href="/" aria-label="Golden Greens — главная">
+        <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="/static/icons.svg#brand-mark"></use></svg></span>
+        <span class="brand-copy"><strong>GOLDEN <i>GREENS</i></strong><small>ENGINEERED TO GROW</small></span>
+      </a>
+      <p>Материалы, системы и инженерные знания для контролируемого выращивания.</p>
+      <span class="footer-note"><span class="status-dot"></span> Платформа развивается поэтапно</span>
+    </div>
+    <div class="footer-column"><h2>Каталог</h2><a href="/catalog">Все направления</a><a href="/catalog/agrochemistry">Агрохимия</a><a href="/catalog/hydroponics">CEA и гидропоника</a><a href="/catalog/automation">Автоматизация</a></div>
+    <div class="footer-column"><h2>Инженерный центр</h2><a href="/knowledge">База знаний</a><a href="/blog">Статьи и заметки</a><a href="/services">Услуги и разработка</a><a href="/cooperation">Сотрудничество</a></div>
+    <div class="footer-column"><h2>Информация</h2><a href="/about">О проекте</a><a href="/contact">Контакты</a><a href="/delivery">Доставка</a><a href="/payment">Оплата</a><a href="/guarantee">Гарантия и возврат</a><a href="/help">Помощь</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© {{nowYear}} Golden Greens</span><span>Информация о товарах и услугах публикуется после проверки.</span><a href="/help">Условия работы платформы</a></div>
+</footer>
+</body>
+</html>
+{{end}}

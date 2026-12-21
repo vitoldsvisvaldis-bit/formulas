@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgTech Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(15, 23, 42, 0.95);
+            border-right: 2px solid #0ea5e9;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-title {
+            color: #0ea5e9;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .menu-item {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            color: #cbd5e1;
+        }
+
+        .menu-item:hover {
+            background: rgba(14, 165, 233, 0.1);
+            border-left-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+
+        .menu-item.active {
+            background: rgba(14, 165, 233, 0.2);
+            border-left-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+
+        .main-content {
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: rgba(30, 41, 59, 0.8);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #334155;
+        }
+
+        h1 {
+            color: #0ea5e9;
+            font-size: 2rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            background: rgba(14, 165, 233, 0.2);
+            border: 2px solid #0ea5e9;
+            color: #0ea5e9;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: rgba(14, 165, 233, 0.3);
+            transform: translateY(-2px);
+        }
+
+        button.primary {
+            background: #0ea5e9;
+            color: #000;
+            border-color: #0ea5e9;
+        }
+
+        button.primary:hover {
+            background: #06b6d4;
+            border-color: #06b6d4;
+        }
+
+        .table-container {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: rgba(14, 165, 233, 0.1);
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #334155;
+            color: #0ea5e9;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        tr:hover {
+            background: rgba(14, 165, 233, 0.05);
+        }
+
+        .form-container {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            max-width: 800px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 0.5rem;
+            color: #e2e8f0;
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 8px rgba(14, 165, 233, 0.3);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0f172a;
+            border: 2px solid #0ea5e9;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #0ea5e9;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: #06b6d4;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-active {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+        }
+
+        .badge-archived {
+            background: rgba(156, 163, 175, 0.2);
+            color: #d1d5db;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #334155;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #0ea5e9;
+            border-bottom-color: #0ea5e9;
+        }
+
+        .tab.active {
+            color: #0ea5e9;
+            border-bottom-color: #0ea5e9;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #dc2626;
+            color: #fca5a5;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar">
+            <div class="sidebar-title">⚙️ AgTech Admin</div>
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="switchTab('entities')">📋 Entities</div>
+                <div class="menu-item" onclick="switchTab('filters')">🔽 Filters</div>
+                <div class="menu-item" onclick="switchTab('categories')">📁 Categories</div>
+                <div class="menu-item" onclick="switchTab('automation')">🤖 Automation</div>
+                <div class="menu-item" onclick="switchTab('settings')">⚙️ Settings</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div id="message"></div>
+
+            <!-- ENTITIES TAB -->
+            <div id="entities-tab" class="tab-content active">
+                <div class="header">
+                    <h1>🧬 Entities Management</h1>
+                    <div class="button-group">
+                        <button class="primary" onclick="openEntityModal()">+ New Entity</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="entitiesTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>School</th>
+                                <th>Rarity</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- FILTERS TAB -->
+            <div id="filters-tab" class="tab-content">
+                <div class="header">
+                    <h1>🔽 Filter Configuration</h1>
+                    <div class="button-group">
+                        <button class="primary" onclick="openFilterModal()">+ New Filter</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="filtersTable">
+                        <thead>
+                            <tr>
+                                <th>Filter Name</th>
+                                <th>Key</th>
+                                <th>Values</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CATEGORIES TAB -->
+            <div id="categories-tab" class="tab-content">
+                <div class="header">
+                    <h1>📁 Catalog Categories</h1>
+                    <div class="button-group">
+                        <button class="primary" onclick="openCategoryModal()">+ New Category</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="categoriesTable">
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Slug</th>
+                                <th>Position</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- AUTOMATION TAB -->
+            <div id="automation-tab" class="tab-content">
+                <div class="header">
+                    <h1>🤖 Growth Automation</h1>
+                </div>
+                <div class="form-container">
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">Define growth phases and nutrient schedules for entities</p>
+                    <button class="primary" onclick="openGrowthPhaseModal()">+ Add Growth Phase</button>
+                </div>
+            </div>
+
+            <!-- SETTINGS TAB -->
+            <div id="settings-tab" class="tab-content">
+                <div class="header">
+                    <h1>⚙️ System Settings</h1>
+                </div>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>API Base URL</label>
+                        <input type="text" id="apiUrl" value="http://localhost:8000/api" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>System Status</label>
+                        <p style="color: #86efac; margin-top: 0.5rem;">✓ Running</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ENTITY MODAL -->
+    <div id="entityModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 style="color: #0ea5e9;">Create/Edit Entity</h2>
+                <button class="modal-close" onclick="closeModal('entityModal')">×</button>
+            </div>
+            <form id="entityForm" onsubmit="saveEntity(event)">
+                <div class="form-group">
+                    <label>Name *</label>
+                    <input type="text" id="entityName" required>
+                </div>
+                <div class="form-group">
+                    <label>Type *</label>
+                    <select id="entityType" required>
+                        <option value="">Select type</option>
+                        <option value="genetics">Genetics</option>
+                        <option value="culture">Culture</option>
+                        <option value="product">Product</option>
+                        <option value="equipment">Equipment</option>
+                        <option value="consumable">Consumable</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>School</label>
+                    <select id="entitySchool">
+                        <option value="">Select school</option>
+                        <option value="Skunk">Skunk</option>
+                        <option value="Kush">Kush</option>
+                        <option value="Tropical">Tropical</option>
+                        <option value="Dessert">Dessert</option>
+                        <option value="Z">Z</option>
+                        <option value="Exotic">Exotic</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Rarity</label>
+                    <select id="entityRarity">
+                        <option value="Common">Common</option>
+                        <option value="Rare">Rare</option>
+                        <option value="Epic">Epic</option>
+                        <option value="Legendary">Legendary</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="entityDescription"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Line</label>
+                    <input type="text" id="entityLine">
+                </div>
+                <div class="form-group">
+                    <label>Generation</label>
+                    <select id="entityGeneration">
+                        <option value="">Select generation</option>
+                        <option value="F1">F1</option>
+                        <option value="F2">F2</option>
+                        <option value="IBL">IBL</option>
+                        <option value="BX">BX</option>
+                        <option value="S-line">S-line</option>
+                        <option value="Clone">Clone</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+                    <button type="button" onclick="closeModal('entityModal')">Cancel</button>
+                    <button type="submit" class="primary">Save Entity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api';
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+
+            // Load data
+            if (tabName === 'entities') loadEntities();
+            if (tabName === 'filters') loadFilters();
+            if (tabName === 'categories') loadCategories();
+        }
+
+        // Modal management
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Entity functions
+        async function loadEntities() {
+            try {
+                const response = await fetch(`${API_URL}/entities?limit=100`);
+                const entities = await response.json();
+                
+                const tbody = document.querySelector('#entitiesTable tbody');
+                tbody.innerHTML = entities.map(entity => `
+                    <tr>
+                        <td>${entity.name}</td>
+                        <td>${entity.type}</td>
+                        <td>${entity.school || '-'}</td>
+                        <td><span class="badge badge-active">${entity.rarity}</span></td>
+                        <td><span class="badge badge-${entity.status}">${entity.status}</span></td>
+                        <td>
+                            <button onclick="editEntity(${entity.id})" style="padding: 0.5rem;">Edit</button>
+                            <button onclick="deleteEntity(${entity.id})" style="padding: 0.5rem; color: #ff6b6b; border-color: #ff6b6b;">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                showMessage('Error loading entities: ' + error.message, 'error');
+            }
+        }
+
+        function openEntityModal() {
+            document.getElementById('entityForm').reset();
+            openModal('entityModal');
+        }
+
+        async function saveEntity(event) {
+            event.preventDefault();
+
+            const entity = {
+                name: document.getElementById('entityName').value,
+                type: document.getElementById('entityType').value,
+                school: document.getElementById('entitySchool').value || null,
+                rarity: document.getElementById('entityRarity').value,
+                description: document.getElementById('entityDescription').value,
+                line: document.getElementById('entityLine').value || null,
+                generation: document.getElementById('entityGeneration').value || null
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/entities`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(entity)
+                });
+
+                if (response.ok) {
+                    showMessage('Entity created successfully!', 'success');
+                    closeModal('entityModal');
+                    loadEntities();
+                } else {
+                    showMessage('Error creating entity', 'error');
+                }
+            } catch (error) {
+                showMessage('Error: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteEntity(id) {
+            if (confirm('Delete this entity?')) {
+                try {
+                    const response = await fetch(`${API_URL}/entities/${id}`, {
+                        method: 'DELETE'
+                    });
+                    if (response.ok) {
+                        showMessage('Entity deleted!', 'success');
+                        loadEntities();
+                    }
+                } catch (error) {
+                    showMessage('Error: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // Filter functions
+        async function loadFilters() {
+            try {
+                const response = await fetch(`${API_URL}/filters`);
+                const filters = await response.json();
+
+                const tbody = document.querySelector('#filtersTable tbody');
+                tbody.innerHTML = filters.map(filter => `
+                    <tr>
+                        <td>${filter.name}</td>
+                        <td>${filter.filter_key}</td>
+                        <td>${filter.values.join(', ')}</td>
+                        <td><button onclick="alert('Edit filter')" style="padding: 0.5rem;">Edit</button></td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                showMessage('Error loading filters: ' + error.message, 'error');
+            }
+        }
+
+        // Category functions
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_URL}/categories`);
+                const categories = await response.json();
+
+                const tbody = document.querySelector('#categoriesTable tbody');
+                tbody.innerHTML = categories.map(cat => `
+                    <tr>
+                        <td>${cat.name}</td>
+                        <td>${cat.slug}</td>
+                        <td>${cat.position}</td>
+                        <td><button onclick="alert('Edit category')" style="padding: 0.5rem;">Edit</button></td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                showMessage('Error loading categories: ' + error.message, 'error');
+            }
+        }
+
+        // Utility
+        function showMessage(message, type) {
+            const div = document.getElementById('message');
+            div.className = type;
+            div.innerHTML = message;
+            setTimeout(() => div.innerHTML = '', 5000);
+        }
+
+        function openFilterModal() { alert('Filter configuration modal'); }
+        function openCategoryModal() { alert('Category creation modal'); }
+        function openGrowthPhaseModal() { alert('Growth phase modal'); }
+        function editEntity(id) { alert('Edit entity ' + id); }
+
+        // Load on page open
+        loadEntities();
+    </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+============================================================
+SERVER 0001 — CORE FORK ANALYSIS
+============================================================
+Generated: 2026-10-09T00:13:30+03:00
+
+
+############################################################
+FAMILY: control_algorithm.py
+############################################################
+SHA256=81309192a73eeca6f0a8114e83f00d34307739506259239b29b5a838fbac23a3
+SIZE=19560  LINES=516  MODIFIED=2026-05-15 00:33:03
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_algorithm.py
+
+SHA256=bf32dcad3b732304c9cbb5528070853ede003078ef7109cd8dd54f9790fd4ada
+SIZE=21248  LINES=543  MODIFIED=2026-10-01 05:36:24
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py
+
+NO MATCH
+
+############################################################
+FAMILY: control_stability.py
+############################################################
+SHA256=ddeb22d23f1f8ea79e1957d559d969016ce1f6a151dfa1f34a0445bf2efea2e7
+SIZE=18228  LINES=540  MODIFIED=2026-05-15 00:27:33
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_stability.py
+
+SHA256=752fe48b680e019c939b441b698b435e7667bbb8902f0e0b44c57138df0dc819
+SIZE=18227  LINES=540  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py
+
+NO MATCH
+
+############################################################
+FAMILY: sensor_pipeline.py
+############################################################
+SHA256=31ed5bb71b29799d26eddae59aeb44cfddcf82a5eef8e480c56826189ac86bf3
+SIZE=17983  LINES=529  MODIFIED=2026-05-15 00:27:33
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/sensor_pipeline.py
+
+SHA256=abecf00cb02a6ab8807c1ee433219e380ce5191ca1b232cec3d93ca06be8d6c2
+SIZE=17982  LINES=529  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/sensor_pipeline.py
+
+NO MATCH
+
+############################################################
+FAMILY: system_state.py
+############################################################
+SHA256=6d0aefb7e9901cc24f5041af112502afe4f6ee05d16b76002c4df137182cf28d
+SIZE=15428  LINES=469  MODIFIED=2026-05-15 00:27:33
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/system_state.py
+
+SHA256=12cd9706fc864f2cc09f7956025b26671c9ae428cb09fe868eaa99874b94901c
+SIZE=15427  LINES=469  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/system_state.py
+
+NO MATCH
+
+############################################################
+FAMILY: bio_system.py
+############################################################
+SHA256=b9d8fad1414bab43f6baea1e352b64e40de425319258ba7a19b83526bdfd6398
+SIZE=23335  LINES=638  MODIFIED=2026-05-12 14:55:56
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_system.py
+
+SHA256=85f384ff967addef70ae1071b947651c3b472f263612a15354eac4ed423d5506
+SIZE=23334  LINES=638  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_system.py
+
+NO MATCH
+
+############################################################
+FAMILY: bio_grow_system.py
+############################################################
+SHA256=75623499379ef5745c979b7b110fa5cc78d69a2aec0856eeb29e9bb4c93371c4
+SIZE=15927  LINES=411  MODIFIED=2026-05-12 14:55:52
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_grow_system.py
+
+SHA256=1e0658afad0e86081f0c76e17ca90d78dd29ed965076a29e3b0bcb8a0450f0fd
+SIZE=15926  LINES=411  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py
+
+NO MATCH
+
+############################################################
+FAMILY: crop_steering.py
+############################################################
+SHA256=437e9f4ddb1ccb79079deb6e483ec3a88e647c31e7e48f783baecccda9ed5bd3
+SIZE=29288  LINES=649  MODIFIED=2026-05-15 00:33:03
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/crop_steering.py
+
+SHA256=eef28542dacc711814ed93ce6f6af4512ccc961a1c8aa14d43a40e61f6975a9d
+SIZE=29287  LINES=649  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/crop_steering.py
+
+NO MATCH
+
+############################################################
+FAMILY: constraint_orchestration.py
+############################################################
+SHA256=ae7686c57ae734784e609a02994721ae264b40aeee2a935e4a843af7c418b6ef
+SIZE=17122  LINES=443  MODIFIED=2026-05-15 00:27:33
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/constraint_orchestration.py
+
+SHA256=cb8463f9f83b58364803db4a4e08b853ea94399a131a44a81703e4aba0804804
+SIZE=17121  LINES=443  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py
+
+NO MATCH
+
+############################################################
+FAMILY: limiting_factor_engine.py
+############################################################
+SHA256=2921393b388dcab67a0fed4e162031dfb19e38238fe56bdabe8e04fa8f43d6b9
+SIZE=20509  LINES=537  MODIFIED=2026-05-15 00:27:33
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/limiting_factor_engine.py
+
+SHA256=ced8c96beaa4b94da4632e7f8f5d64a3654fcd0feec7ab14a432e70c52141af6
+SIZE=20508  LINES=537  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/limiting_factor_engine.py
+
+NO MATCH
+
+############################################################
+FAMILY: rule_engine.py
+############################################################
+SHA256=d08fad4f7b94badde0e812f2d916c80797808ec8d986db9f47c8d42beeac4451
+SIZE=18182  LINES=535  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/rule_engine.py
+
+NO MATCH
+
+############################################################
+FAMILY: mode_engine.py
+############################################################
+SHA256=cf6221c7192a95c44137b057adc8ee06b262bd09eca2400648ba750b7af8791a
+SIZE=2144  LINES=61  MODIFIED=2026-05-12 14:55:56
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/mode_engine.py
+
+SHA256=390018e8de1379c029ba99b3a98dec6e25abbf095de8cfaf6525fe446a19b68d
+SIZE=2143  LINES=61  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/mode_engine.py
+
+NO MATCH
+
+############################################################
+FAMILY: cycle_engine.py
+############################################################
+SHA256=2d901621224029d13e17dfeea98b6f571ed51e8bad6a860ee587be685b5197c7
+SIZE=2586  LINES=71  MODIFIED=2026-05-12 14:55:56
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/cycle_engine.py
+
+SHA256=c4183f25e0744e71f2986034bb1d0f4fe6010dd9d3cfa6d668b587bd93f4f21d
+SIZE=2585  LINES=71  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/cycle_engine.py
+
+NO MATCH
+
+############################################################
+FAMILY: serial_device.py
+############################################################
+SHA256=2f53ce8ef6f16b3e221e4d026a89aa605deccc4a117c4217492c047c3c5006db
+SIZE=2569  LINES=81  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/serial_device.py
+
+NO MATCH
+
+############################################################
+FAMILY: automation.py
+############################################################
+SHA256=912bf416a14fea85ab2658be4b8805b57bdaa5aaf3acefcb753149710bad9c4f
+SIZE=3860  LINES=127  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/automation.py
+
+NO MATCH
+
+############################################################
+FAMILY: health_engine.py
+############################################################
+SHA256=3e8912bb6d5c5cbe759627a162684222dfc37c5039cd84ac3f1f4f8647a94a3d
+SIZE=19492  LINES=545  MODIFIED=2026-05-12 14:55:57
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/health_engine.py
+
+SHA256=2780aeca24baed7149b2dfbb5a54d51beb072a5ba99557b2580f3edc9adcec0f
+SIZE=19491  LINES=545  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/health_engine.py
+
+NO MATCH
+
+############################################################
+FAMILY: symbol_registry.py
+############################################################
+SHA256=1cac6de01e91f385687fd6a042827281ded989a7fb6c3a712fa1376336d3525c
+SIZE=32095  LINES=821  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/symbol_registry.py
+
+NO MATCH
+
+############################################################
+FAMILY: extraction_engine.py
+############################################################
+SHA256=f5f628fbc1e37a41ddaf2109218d43bc0d856ec56480acfb98f60bc7cabb4d4f
+SIZE=11029  LINES=258  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/extraction_engine.py
+
+SHA256=f5f628fbc1e37a41ddaf2109218d43bc0d856ec56480acfb98f60bc7cabb4d4f
+SIZE=11029  LINES=258  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py
+
+NO MATCH
+
+############################################################
+FAMILY: plant_database.py
+############################################################
+SHA256=672aee154254f414bfad4a6b9290c541d0a6e88f525d87ba2ce63f9ae031cf21
+SIZE=18547  LINES=423  MODIFIED=2026-05-12 14:56:00
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/plant_database.py
+
+SHA256=d93b00bbde77f440126e1567e5bb5a310eccb912be3139f62d4f85be7819775f
+SIZE=18546  LINES=423  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/plant_database.py
+
+SHA256=d93b00bbde77f440126e1567e5bb5a310eccb912be3139f62d4f85be7819775f
+SIZE=18546  LINES=423  MODIFIED=2026-10-01 05:31:18
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/plant_database.py
+
+NO MATCH
+
+############################################################
+FAMILY: IntegratedController.ino
+############################################################
+SHA256=2328f65339c83fa7bf9fe6f0934e91233b548d169fecff7cd701b57f892b8b6c
+SIZE=13445  LINES=379  MODIFIED=2026-04-20 10:02:10
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino
+
+SHA256=2328f65339c83fa7bf9fe6f0934e91233b548d169fecff7cd701b57f892b8b6c
+SIZE=13445  LINES=379  MODIFIED=2026-04-20 10:02:10
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino
+
+NO MATCH
+
+############################################################
+FAMILY: CropSteeringController.ino
+############################################################
+SHA256=6fa87a0b31ae17b5dcc16a034ee16348e40aba5ad5848f1649c746369ef986e1
+SIZE=12994  LINES=385  MODIFIED=2026-04-20 21:28:54
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino
+
+SHA256=6fa87a0b31ae17b5dcc16a034ee16348e40aba5ad5848f1649c746369ef986e1
+SIZE=12994  LINES=385  MODIFIED=2026-04-20 21:28:54
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino
+
+NO MATCH
+
+############################################################
+FAMILY: BIOCONTROLLER_SPEC.md
+############################################################
+SHA256=78b84f89a582a0e9e8d1e8554400d41f458ad2c5e69bb6ddc4ab9b365b523f42
+SIZE=19258  LINES=367  MODIFIED=2026-04-20 21:11:08
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIOCONTROLLER_SPEC.md
+
+SHA256=78b84f89a582a0e9e8d1e8554400d41f458ad2c5e69bb6ddc4ab9b365b523f42
+SIZE=19258  LINES=367  MODIFIED=2026-04-20 21:11:08
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIOCONTROLLER_SPEC.md
+
+NO MATCH
+
+############################################################
+FAMILY: BIO_SYSTEM_API.md
+############################################################
+SHA256=e430a9dd6efc1e6f64668be5e0acd13e69846501a592cbf0391229f3edf4bf6b
+SIZE=9122  LINES=397  MODIFIED=2026-04-20 21:53:15
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_API.md
+
+SHA256=e430a9dd6efc1e6f64668be5e0acd13e69846501a592cbf0391229f3edf4bf6b
+SIZE=9122  LINES=397  MODIFIED=2026-04-20 21:53:15
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_API.md
+
+NO MATCH
+
+############################################################
+FAMILY: BIO_SYSTEM_INTEGRATION.md
+############################################################
+SHA256=943f160f79fd007ac0c7e3c369bdc0cc9138c3100332231dcbf87718f2d331c9
+SIZE=6604  LINES=224  MODIFIED=2026-04-20 22:00:13
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_INTEGRATION.md
+
+SHA256=943f160f79fd007ac0c7e3c369bdc0cc9138c3100332231dcbf87718f2d331c9
+SIZE=6604  LINES=224  MODIFIED=2026-04-20 22:00:13
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_INTEGRATION.md
+
+NO MATCH
+
+############################################################
+FAMILY: BIO_SYSTEM_README.md
+############################################################
+SHA256=7bb581409d35027a66198f63a71cf57f7614c67496713d992c9932bbadfccdc5
+SIZE=16363  LINES=390  MODIFIED=2026-04-21 10:41:21
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_README.md
+
+SHA256=7bb581409d35027a66198f63a71cf57f7614c67496713d992c9932bbadfccdc5
+SIZE=16363  LINES=390  MODIFIED=2026-04-21 10:41:21
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_README.md
+
+NO MATCH
+
+############################################################
+FAMILY: CROP_STEERING.md
+############################################################
+SHA256=6ebe958a3cebed86a0a45c05f57a08395426b9d8fba520499f12138b2750da55
+SIZE=18449  LINES=635  MODIFIED=2026-04-20 21:27:54
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING.md
+
+SHA256=6ebe958a3cebed86a0a45c05f57a08395426b9d8fba520499f12138b2750da55
+SIZE=18449  LINES=635  MODIFIED=2026-04-20 21:27:54
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING.md
+
+NO MATCH
+
+############################################################
+FAMILY: CROP_STEERING_SYSTEM.md
+############################################################
+SHA256=2d88f7d6323e1c4de448ba8a25ddcc57279137c239c84098b1c043f02b33940f
+SIZE=26698  LINES=824  MODIFIED=2026-04-28 13:49:50
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING_SYSTEM.md
+
+SHA256=2d88f7d6323e1c4de448ba8a25ddcc57279137c239c84098b1c043f02b33940f
+SIZE=26698  LINES=824  MODIFIED=2026-04-28 13:49:50
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING_SYSTEM.md
+
+NO MATCH
+
+############################################################
+FAMILY: OPERATOR_PROTOCOL.md
+############################################################
+SHA256=5f6a7d26c6d1471709dc7b079c28e3ef12aca04fef02684b2282c121f4123a4f
+SIZE=30786  LINES=567  MODIFIED=2026-04-20 21:27:53
+PATH=/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/OPERATOR_PROTOCOL.md
+
+NO MATCH

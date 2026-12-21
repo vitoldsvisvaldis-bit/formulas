@@ -1,0 +1,161 @@
+============================================================
+SERVER 0001 — VERSION ARCHAEOLOGY
+============================================================
+Generated: 2026-10-09T00:13:01+03:00
+Scope: GOLDEN-GREENS + SMART-GREENHOUSE
+
+
+============================================================
+FILE TYPE: .py
+============================================================
+
+-- EXACT DUPLICATE GROUPS --
+
+[5 copies] SHA256=4c6958da1bf4473a389a788f6a89e175d667fc382e759732de5387813c2385d9
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/risk/__init__.py
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/execution/__init__.py
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/__init__.py
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/__init__.py
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/__init__.py
+
+[2 copies] SHA256=f5f628fbc1e37a41ddaf2109218d43bc0d856ec56480acfb98f60bc7cabb4d4f
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/extraction_engine.py
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py
+
+[2 copies] SHA256=d93b00bbde77f440126e1567e5bb5a310eccb912be3139f62d4f85be7819775f
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/plant_database.py
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/plant_database.py
+
+[2 copies] SHA256=877a74c8ba9df1d2e7c1ceeb2a58eeed7540f2f11eb044c910ea98bf83428656
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/utils.py
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/utils.py
+
+[2 copies] SHA256=4c64f0204142a53a036ef2415582b43d29d45f064f3d9485da7db3a96e52f6d9
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/demo.py
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/demo.py
+
+-- UNIQUE FILE COUNT --
+130 /tmp/tmp.QhXgnd8ESr
+
+============================================================
+FILE TYPE: .ino
+============================================================
+
+-- EXACT DUPLICATE GROUPS --
+
+[2 copies] SHA256=6fa87a0b31ae17b5dcc16a034ee16348e40aba5ad5848f1649c746369ef986e1
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino
+
+[2 copies] SHA256=2328f65339c83fa7bf9fe6f0934e91233b548d169fecff7cd701b57f892b8b6c
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino
+
+-- UNIQUE FILE COUNT --
+6 /tmp/tmp.Ec1UJhesvF
+
+============================================================
+FILE TYPE: .md
+============================================================
+
+-- EXACT DUPLICATE GROUPS --
+
+[2 copies] SHA256=e430a9dd6efc1e6f64668be5e0acd13e69846501a592cbf0391229f3edf4bf6b
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_API.md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_API.md
+
+[2 copies] SHA256=943f160f79fd007ac0c7e3c369bdc0cc9138c3100332231dcbf87718f2d331c9
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_INTEGRATION.md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_INTEGRATION.md
+
+[2 copies] SHA256=7bb581409d35027a66198f63a71cf57f7614c67496713d992c9932bbadfccdc5
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_README.md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_README.md
+
+[2 copies] SHA256=78b84f89a582a0e9e8d1e8554400d41f458ad2c5e69bb6ddc4ab9b365b523f42
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIOCONTROLLER_SPEC.md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIOCONTROLLER_SPEC.md
+
+[2 copies] SHA256=6ebe958a3cebed86a0a45c05f57a08395426b9d8fba520499f12138b2750da55
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING.md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING.md
+
+[2 copies] SHA256=305012be1d4088b6526e2fd50fe685f7f890e8202179e1f9c56206595ca972b0
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/QUICKSTART (2).md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/QUICKSTART.md
+
+[2 copies] SHA256=2d88f7d6323e1c4de448ba8a25ddcc57279137c239c84098b1c043f02b33940f
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING_SYSTEM.md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING_SYSTEM.md
+
+[2 copies] SHA256=1828590187fef3ee312eff9d615d00656712fb883ef0205a3c7d2bf9ba6bc9e7
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/API_REFERENCE (2).md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/API_REFERENCE.md
+
+[2 copies] SHA256=15823e99d4b4e482ac009462028eb2d0992f1dabb3a637b30d621a24f71f91cb
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/ERICA-HARDWARE-MODEL.md
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/ERICA-VALIDATION.md
+
+-- UNIQUE FILE COUNT --
+72 /tmp/tmp.FKkMxtRXoQ
+
+============================================================
+FILE TYPE: .ts
+============================================================
+
+-- EXACT DUPLICATE GROUPS --
+
+-- UNIQUE FILE COUNT --
+19 /tmp/tmp.Nk9cCi4uP0
+
+============================================================
+FILE TYPE: .js
+============================================================
+
+-- EXACT DUPLICATE GROUPS --
+
+-- UNIQUE FILE COUNT --
+8 /tmp/tmp.VeQi1UB1qo
+
+============================================================
+FILE TYPE: .json
+============================================================
+
+-- EXACT DUPLICATE GROUPS --
+
+[2 copies] SHA256=769d485ad1209ec08eb590d73f204bd074c231bb330df0565a1bd2c8870665b2
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/energy-config.json
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/energy-config (1).json
+
+[2 copies] SHA256=504f24b2f0e85949155985c0fb9a560388dc77f2666947523f27fe589648911f
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/tsconfig (1).json
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/tsconfig.json
+
+[2 copies] SHA256=2303c3e6a0cfaf0a2b1b1b48fde3f997cb4a005434cd7e9a8f2d82b19748b250
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/tsconfig (1).json
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/tsconfig.json
+
+-- UNIQUE FILE COUNT --
+30 /tmp/tmp.cVZoT0ekWP
+
+============================================================
+FILE TYPE: .yaml
+============================================================
+
+-- EXACT DUPLICATE GROUPS --
+
+[2 copies] SHA256=3cfbfe7c1d2bcace9a26c686def4e8dc9e1f14f25289c8f3f0cf54aa6d93a802
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/config (1).yaml
+  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/config.yaml
+
+-- UNIQUE FILE COUNT --
+2 /tmp/tmp.ZGA4uyq9wp
+
+============================================================
+FILE TYPE: .yml
+============================================================
+
+-- EXACT DUPLICATE GROUPS --
+
+-- UNIQUE FILE COUNT --
+5 /tmp/tmp.e3iIhuK0ML

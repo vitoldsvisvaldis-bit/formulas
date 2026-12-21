@@ -1,0 +1,1115 @@
+# ERICAOS Dependency / Interface Import Report
+
+This is an extracted dependency/import inventory. It is not proof that a package is used at runtime.
+
+## c_cpp_include
+
+- **Adafruit_CCS811.h** — `core/server-legacy/Desktop/sketch_oct26a/sketch_oct26a.ino:5` — `#include "Adafruit_CCS811.h"`
+- **Adafruit_CCS811.h** — `core/server-legacy/sketch_oct26a.ino:5` — `#include "Adafruit_CCS811.h"`
+- **DallasTemperature.h** — `core/greenhouse-controller/firmware/IntegratedController.ino:13` — `#include <DallasTemperature.h>`
+- **DallasTemperature.h** — `core/server-legacy/Desktop/sketch_oct26a/sketch_oct26a.ino:3` — `#include <DallasTemperature.h>`
+- **DallasTemperature.h** — `core/server-legacy/sketch_oct26a.ino:3` — `#include <DallasTemperature.h>`
+- **DallasTemperature.h** — `greenhouse-controller/firmware/IntegratedController.ino:13` — `#include <DallasTemperature.h>`
+- **DHT.h** — `core/greenhouse-controller/firmware/CropSteeringController.ino:23` — `#include <DHT.h>`
+- **DHT.h** — `core/greenhouse-controller/firmware/IntegratedController.ino:11` — `#include <DHT.h>`
+- **DHT.h** — `core/server-legacy/Desktop/sketch_oct26a/sketch_oct26a.ino:1` — `#include <DHT.h>`
+- **DHT.h** — `core/server-legacy/sketch_oct26a.ino:1` — `#include <DHT.h>`
+- **DHT.h** — `greenhouse-controller/firmware/CropSteeringController.ino:23` — `#include <DHT.h>`
+- **DHT.h** — `greenhouse-controller/firmware/IntegratedController.ino:11` — `#include <DHT.h>`
+- **OneWire.h** — `core/greenhouse-controller/firmware/IntegratedController.ino:12` — `#include <OneWire.h>`
+- **OneWire.h** — `core/server-legacy/Desktop/sketch_oct26a/sketch_oct26a.ino:2` — `#include <OneWire.h>`
+- **OneWire.h** — `core/server-legacy/sketch_oct26a.ino:2` — `#include <OneWire.h>`
+- **OneWire.h** — `greenhouse-controller/firmware/IntegratedController.ino:12` — `#include <OneWire.h>`
+- **Python.h** — `venvs/industrial-runtime-venv/Include/site/python3.12/greenlet/greenlet.h:10` — `#include <Python.h>`
+- **Python.h** — `venvs/root-venv/Include/site/python3.12/greenlet/greenlet.h:10` — `#include <Python.h>`
+- **Wire.h** — `core/greenhouse-controller/firmware/CropSteeringController.ino:24` — `#include <Wire.h>`
+- **Wire.h** — `core/server-legacy/Desktop/sketch_oct26a/sketch_oct26a.ino:4` — `#include <Wire.h>`
+- **Wire.h** — `core/server-legacy/sketch_oct26a.ino:4` — `#include <Wire.h>`
+- **Wire.h** — `greenhouse-controller/firmware/CropSteeringController.ino:24` — `#include <Wire.h>`
+
+## js_ts_import
+
+- **../device/simulator** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:14` — `import { DeviceSimulator } from '../device/simulator';`
+- **../modules/audit-logger** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:12` — `import { AuditLogger } from '../modules/audit-logger';`
+- **../modules/scenario-engine** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:13` — `import { ScenarioEngine } from '../modules/scenario-engine';`
+- **./alert-system** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:11` — `import { AlertSystem } from './alert-system';`
+- **./App** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/index.tsx:3` — `import App from './App';`
+- **./App.css** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/App.tsx:9` — `import './App.css';`
+- **./App.css** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/index.tsx:4` — `import './App.css';`
+- **./app.module** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/main.ts:7` — `import { AppModule } from './app.module';`
+- **./components/Mandala** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/App.tsx:8` — `import Mandala from './components/Mandala';`
+- **./core/scada-system** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.service.ts:6` — `import ScadaSystem from './core/scada-system';`
+- **./device-manager** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:9` — `import { DeviceManager } from './device-manager';`
+- **./device-manager** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/sensor-processor.ts:7` — `import { DeviceManager } from './device-manager';`
+- **./device-manager** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/modules/scenario-engine.ts:13` — `import { DeviceManager } from './device-manager';`
+- **./Mandala.css** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/components/Mandala.tsx:7` — `import './Mandala.css';`
+- **./multi-loop-controller** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:8` — `import { MultiLoopController } from './multi-loop-controller';`
+- **./scada.controller** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.module.ts:7` — `import { ScadaController } from './scada.controller';`
+- **./scada.gateway** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.module.ts:8` — `import { ScadaGateway } from './scada.gateway';`
+- **./scada.module** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/app.module.ts:6` — `import { ScadaModule } from './scada.module';`
+- **./scada.service** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.controller.ts:7` — `import { ScadaService } from './scada.service';`
+- **./scada.service** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.gateway.ts:15` — `import { ScadaService } from './scada.service';`
+- **./scada.service** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.module.ts:6` — `import { ScadaService } from './scada.service';`
+- **./sensor-processor** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:10` — `import { SensorStreamProcessor } from './sensor-processor';`
+- **./state-engine** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/multi-loop-controller.ts:8` — `import { StateEngine } from './state-engine';`
+- **./state-engine** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:6` — `import { StateEngine } from './state-engine';`
+- **./time-engine** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/multi-loop-controller.ts:9` — `import { TimeEngine } from './time-engine';`
+- **./time-engine** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts:7` — `import { TimeEngine } from './time-engine';`
+- **./types** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/alert-system.ts:5` — `import { Alert, AlertLevel, SystemState, AlchemicSymbols } from './types';`
+- **./types** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/multi-loop-controller.ts:7` — `import { LoopType, SystemState, MultiLoopState, LoopState, AlchemicSymbols } from './types';`
+- **./types** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/sensor-processor.ts:6` — `import { SensorReading, AlchemicSymbols } from './types';`
+- **./types** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/state-engine.ts:6` — `import { SystemState, StateMetadata, TransitionState, AlchemicSymbols } from './types';`
+- **./types** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/device/simulator.ts:6` — `import { SensorReading, DeviceType, LoopType, AlchemicSymbols } from './types';`
+- **./types** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/modules/audit-logger.ts:6` — `import { AuditLog, AlchemicSymbols } from './types';`
+- **@nestjs/common** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/app.module.ts:5` — `import { Module } from '@nestjs/common';`
+- **@nestjs/common** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.controller.ts:5` — `import { Controller, Get, Post, Put, Body, Param, Query } from '@nestjs/common';`
+- **@nestjs/common** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.gateway.ts:14` — `import { Injectable } from '@nestjs/common';`
+- **@nestjs/common** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.module.ts:5` — `import { Module } from '@nestjs/common';`
+- **@nestjs/common** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.service.ts:5` — `import { Injectable } from '@nestjs/common';`
+- **@nestjs/core** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/main.ts:5` — `import { NestFactory } from '@nestjs/core';`
+- **@nestjs/swagger** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/main.ts:6` — `import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';`
+- **@nestjs/swagger** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.controller.ts:6` — `import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';`
+- **axios** — `core/project/utilities/device-simulator.ts:1` — `import axios from 'axios';`
+- **react** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/App.tsx:6` — `import React, { useState, useEffect } from 'react';`
+- **react** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/components/Mandala.tsx:6` — `import React, { useState, useEffect } from 'react';`
+- **react** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/index.tsx:1` — `import React from 'react';`
+- **react-dom/client** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/index.tsx:2` — `import ReactDOM from 'react-dom/client';`
+- **socket.io** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.gateway.ts:13` — `import { Server, Socket } from 'socket.io';`
+- **socket.io-client** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/src/App.tsx:7` — `import { io, Socket } from 'socket.io-client';`
+- **socket.io-client** — `core/project/utilities/device-simulator.ts:2` — `import { io } from 'socket.io-client';`
+
+## node_dependency
+
+- **@nestjs/cli** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: @nestjs/cli = ^10.0.0`
+- **@nestjs/common** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: @nestjs/common = ^10.0.0`
+- **@nestjs/core** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: @nestjs/core = ^10.0.0`
+- **@nestjs/platform-express** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: @nestjs/platform-express = ^10.0.0`
+- **@nestjs/platform-socket.io** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: @nestjs/platform-socket.io = ^10.0.0`
+- **@nestjs/schematics** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: @nestjs/schematics = ^10.0.0`
+- **@nestjs/swagger** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: @nestjs/swagger = ^7.0.0`
+- **@nestjs/websockets** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: @nestjs/websockets = ^10.0.0`
+- **@types/express** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: @types/express = ^4.17.17`
+- **@types/jest** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: @types/jest = ^29.5.1`
+- **@types/node** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: @types/node = ^20.1.0`
+- **@types/node** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `devDependencies: @types/node = ^20.0.0`
+- **@types/react** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `devDependencies: @types/react = ^18.2.0`
+- **@types/react-dom** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `devDependencies: @types/react-dom = ^18.2.0`
+- **@types/supertest** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: @types/supertest = ^2.0.12`
+- **@typescript-eslint/eslint-plugin** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: @typescript-eslint/eslint-plugin = ^5.59.0`
+- **@typescript-eslint/parser** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: @typescript-eslint/parser = ^5.59.0`
+- **axios** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `dependencies: axios = ^1.4.0`
+- **body-parser** — `core/project/package.json` — `dependencies: body-parser = ^1.20.2`
+- **class-transformer** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: class-transformer = ^0.5.1`
+- **class-validator** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: class-validator = ^0.14.0`
+- **cors** — `core/project/package.json` — `dependencies: cors = ^2.8.5`
+- **dayjs** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `dependencies: dayjs = ^1.11.9`
+- **dotenv** — `core/project/package.json` — `dependencies: dotenv = ^16.0.3`
+- **eslint** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: eslint = ^8.40.0`
+- **express** — `core/project/package.json` — `dependencies: express = ^4.18.2`
+- **jest** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: jest = ^29.5.0`
+- **nodemon** — `core/project/package.json` — `devDependencies: nodemon = ^2.0.20`
+- **prettier** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: prettier = ^2.8.8`
+- **react** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `dependencies: react = ^18.2.0`
+- **react-dom** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `dependencies: react-dom = ^18.2.0`
+- **react-scripts** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `dependencies: react-scripts = 5.0.1`
+- **recharts** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `dependencies: recharts = ^2.8.0`
+- **reflect-metadata** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: reflect-metadata = ^0.1.13`
+- **rimraf** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: rimraf = ^5.0.0`
+- **rxjs** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: rxjs = ^7.8.0`
+- **socket.io** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: socket.io = ^4.7.0`
+- **socket.io-client** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `dependencies: socket.io-client = ^4.7.0`
+- **supertest** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: supertest = ^6.3.3`
+- **swagger-ui-express** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `dependencies: swagger-ui-express = ^5.0.0`
+- **ts-jest** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: ts-jest = ^29.1.0`
+- **ts-loader** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: ts-loader = ^9.4.2`
+- **ts-node** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: ts-node = ^10.9.1`
+- **tsconfig-paths** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: tsconfig-paths = ^4.2.0`
+- **typescript** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json` — `devDependencies: typescript = ^5.0.0`
+- **typescript** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `devDependencies: typescript = ^5.0.0`
+- **zustand** — `brand-packaging/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json` — `dependencies: zustand = ^4.3.0`
+
+## python_import
+
+- **abc** — `.industrial-runtime/src/runtime/acl.py:5` — `from abc import ABC, abstractmethod`
+- **abc** — `food_truck_system.py:13` — `from abc import ABC, abstractmethod`
+- **abc** — `industrial-runtime/src/runtime/acl.py:5` — `from abc import ABC, abstractmethod`
+- **agtech_analytics** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:228` — `from agtech_analytics import ReportGenerator`
+- **agtech_analytics** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_main.py:19` — `from agtech_analytics import (`
+- **agtech_config** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:11` — `from agtech_config import SystemConfiguration`
+- **agtech_config** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:45` — `from agtech_config import RuleFactory, AutomationRule, RuleCondition`
+- **agtech_config** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:88` — `from agtech_config import SensorCalibration`
+- **agtech_config** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_main.py:16` — `from agtech_config import (`
+- **agtech_main** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:12` — `from agtech_main import AgTechApplication`
+- **agtech_system** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:191` — `from agtech_system import GrowthPhase`
+- **agtech_system** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_main.py:12` — `from agtech_system import (`
+- **api** — `core/greenhouse-controller/app_new.py:34` — `from api import app, socketio`
+- **api** — `core/greenhouse-controller/app_new.py:35` — `from api.routes import register_routes`
+- **api** — `greenhouse-controller/app_new.py:34` — `from api import app, socketio`
+- **api** — `greenhouse-controller/app_new.py:35` — `from api.routes import register_routes`
+- **application_layer** — `plant-chemistry/system.py:8` — `from application_layer import ApplicationProtocolGenerator`
+- **application_layer** — `system.py:8` — `from application_layer import ApplicationProtocolGenerator`
+- **asyncio** — `.industrial-runtime/src/runtime/app.py:4` — `import asyncio`
+- **asyncio** — `.industrial-runtime/src/runtime/fsm.py:9` — `import asyncio`
+- **asyncio** — `.industrial-runtime/src/simulator/devices.py:4` — `import asyncio`
+- **asyncio** — `.industrial-runtime/src/simulator/mqtt_publisher.py:4` — `import asyncio`
+- **asyncio** — `.industrial-runtime/tests/conftest.py:5` — `import asyncio`
+- **asyncio** — `.industrial-runtime/tests/test_event_sourcing.py:58` — `import asyncio`
+- **asyncio** — `.industrial-runtime/tests/test_fsm.py:5` — `import asyncio`
+- **asyncio** — `core/greenhouse-controller/app.py:59` — `import asyncio`
+- **asyncio** — `greenhouse-controller/app.py:59` — `import asyncio`
+- **asyncio** — `industrial-runtime/src/runtime/app.py:4` — `import asyncio`
+- **asyncio** — `industrial-runtime/src/runtime/fsm.py:9` — `import asyncio`
+- **asyncio** — `industrial-runtime/src/simulator/devices.py:4` — `import asyncio`
+- **asyncio** — `industrial-runtime/src/simulator/mqtt_publisher.py:4` — `import asyncio`
+- **asyncio** — `industrial-runtime/tests/conftest.py:5` — `import asyncio`
+- **asyncio** — `industrial-runtime/tests/test_event_sourcing.py:58` — `import asyncio`
+- **asyncio** — `industrial-runtime/tests/test_fsm.py:5` — `import asyncio`
+- **base64** — `marketing/GoldenGreens_Model_Geometry.py:8` — `import base64`
+- **bio_grow_system** — `bio_grow_mvp_validation.py:343` — `from bio_grow_system import create_example_system`
+- **config** — `core/greenhouse-controller/api/__init__.py:11` — `from config import logger, HOST, PORT, API_PREFIX, LOG_LEVEL`
+- **config** — `core/greenhouse-controller/api/routes.py:11` — `from config import (`
+- **config** — `core/greenhouse-controller/app_new.py:33` — `from config import logger, HOST, PORT, CYCLE_ENGINE_ENABLED`
+- **config** — `core/greenhouse-controller/drivers/__init__.py:13` — `from config import SERIAL_READER_SLEEP_S, logger`
+- **config** — `core/greenhouse-controller/drivers/cycle_engine.py:11` — `from config import CYCLE_ENGINE_SLEEP_S, logger`
+- **config** — `core/greenhouse-controller/drivers/mode_engine.py:11` — `from config import MODE_ENGINE_SLEEP_S, PIN_MODES, logger`
+- **config** — `core/greenhouse-controller/models/__init__.py:8` — `from config import PIN_MODES`
+- **config** — `core/greenhouse-controller/models/automation.py:7` — `from config import PIN_MODES, logger`
+- **config** — `core/greenhouse-controller/models/bio_system.py:19` — `from config import logger`
+- **config** — `core/greenhouse-controller/models/cycle.py:10` — `from config import logger`
+- **config** — `core/greenhouse-controller/models/light.py:7` — `from config import (`
+- **config** — `core/greenhouse-controller/models/serial_device.py:13` — `from config import SERIAL_BAUD, SERIAL_TIMEOUT, logger`
+- **config** — `greenhouse-controller/api/__init__.py:11` — `from config import logger, HOST, PORT, API_PREFIX, LOG_LEVEL`
+- **config** — `greenhouse-controller/api/routes.py:11` — `from config import (`
+- **config** — `greenhouse-controller/app_new.py:33` — `from config import logger, HOST, PORT, CYCLE_ENGINE_ENABLED`
+- **config** — `greenhouse-controller/drivers/__init__.py:13` — `from config import SERIAL_READER_SLEEP_S, logger`
+- **config** — `greenhouse-controller/drivers/cycle_engine.py:11` — `from config import CYCLE_ENGINE_SLEEP_S, logger`
+- **config** — `greenhouse-controller/drivers/mode_engine.py:11` — `from config import MODE_ENGINE_SLEEP_S, PIN_MODES, logger`
+- **config** — `greenhouse-controller/models/__init__.py:8` — `from config import PIN_MODES`
+- **config** — `greenhouse-controller/models/automation.py:7` — `from config import PIN_MODES, logger`
+- **config** — `greenhouse-controller/models/bio_system.py:19` — `from config import logger`
+- **config** — `greenhouse-controller/models/cycle.py:10` — `from config import logger`
+- **config** — `greenhouse-controller/models/light.py:7` — `from config import (`
+- **config** — `greenhouse-controller/models/serial_device.py:13` — `from config import SERIAL_BAUD, SERIAL_TIMEOUT, logger`
+- **constraint_orchestration** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:26` — `from constraint_orchestration import (`
+- **contextlib** — `core/greenhouse-controller/registry/database.py:7` — `from contextlib import contextmanager`
+- **contextlib** — `greenhouse-controller/registry/database.py:7` — `from contextlib import contextmanager`
+- **control_stability** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:34` — `from control_stability import ControlStabilityEngine, ActuatorState, ActuatorType, ControlMode`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/__init__.py:7` — `from core.chemistry_engine import ChemistryEngine`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/__init__.py:8` — `from core.ion_solver import IonSolver`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/__init__.py:9` — `from core.ec_model import ECModel`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py:16` — `from core.chemistry_engine import ChemistryEngine`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py:17` — `from core.ion_solver import IonSolver`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py:18` — `from core.ec_model import ECModel`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/validation.py:13` — `from core.ion_solver import IonSolver`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/validation.py:14` — `from core.ec_model import ECModel`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_chemistry_engine.py:12` — `from core.chemistry_engine import ChemistryEngine`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ec_model.py:11` — `from core.ec_model import ECModel`
+- **core** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ion_solver.py:11` — `from core.ion_solver import IonSolver`
+- **csv** — `core/greenhouse-controller/drivers/__init__.py:8` — `import csv`
+- **csv** — `greenhouse-controller/drivers/__init__.py:8` — `import csv`
+- **csv** — `plant-chemistry/system.py:226` — `import csv`
+- **csv** — `plant-chemistry/utils.py:7` — `import csv`
+- **csv** — `system.py:226` — `import csv`
+- **csv** — `utils.py:7` — `import csv`
+- **data** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/execution/trader.py:7` — `from data.market_data import MarketDataFetcher`
+- **data** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:15` — `from data.market_data import MarketDataFetcher`
+- **data_logger** — `legacy-crop-steering/crop-steering-system/backend/app.py:9` — `from data_logger import DataLogger`
+- **database** — `.agtech-catalog/backend/load_samples.py:7` — `from database import SessionLocal`
+- **database** — `.agtech-catalog/backend/main.py:13` — `from database import init_db, get_db, SessionLocal`
+- **database** — `agtech-catalog/backend/load_samples.py:7` — `from database import SessionLocal`
+- **database** — `agtech-catalog/backend/main.py:13` — `from database import init_db, get_db, SessionLocal`
+- **dataclasses** — `.industrial-runtime/src/observability/health.py:5` — `from dataclasses import dataclass`
+- **dataclasses** — `.industrial-runtime/src/runtime/fsm.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `.industrial-runtime/src/simulator/devices.py:9` — `from dataclasses import dataclass`
+- **dataclasses** — `astro_event_model.py:4` — `from dataclasses import dataclass`
+- **dataclasses** — `bio_grow_mvp_validation.py:7` — `from dataclasses import dataclass`
+- **dataclasses** — `bio_grow_system.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/ion_solver.py:8` — `from dataclasses import dataclass`
+- **dataclasses** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_analytics.py:7` — `from dataclasses import dataclass, field, asdict`
+- **dataclasses** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_config.py:8` — `from dataclasses import dataclass, field`
+- **dataclasses** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_system.py:8` — `from dataclasses import dataclass, field`
+- **dataclasses** — `constraint_orchestration.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `control_stability.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `core/greenhouse-controller/models/control_algorithm.py:24` — `from dataclasses import dataclass, field`
+- **dataclasses** — `core/greenhouse-controller/models/crop_steering.py:32` — `from dataclasses import dataclass, field, asdict`
+- **dataclasses** — `core/greenhouse-controller/registry/influx_client.py:11` — `from dataclasses import asdict`
+- **dataclasses** — `digital_twin.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `event_system.py:8` — `from dataclasses import dataclass, field`
+- **dataclasses** — `food_truck_system.py:9` — `from dataclasses import dataclass, asdict, field`
+- **dataclasses** — `greenhouse-controller/models/control_algorithm.py:24` — `from dataclasses import dataclass, field`
+- **dataclasses** — `greenhouse-controller/models/crop_steering.py:32` — `from dataclasses import dataclass, field, asdict`
+- **dataclasses** — `greenhouse-controller/registry/influx_client.py:11` — `from dataclasses import asdict`
+- **dataclasses** — `industrial-runtime/src/observability/health.py:5` — `from dataclasses import dataclass`
+- **dataclasses** — `industrial-runtime/src/runtime/fsm.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `industrial-runtime/src/simulator/devices.py:9` — `from dataclasses import dataclass`
+- **dataclasses** — `legacy-crop-steering/crop-steering-control-system/backend/steering_engine.py:9` — `from dataclasses import dataclass`
+- **dataclasses** — `limiting_factor_engine.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `models.py:6` — `from dataclasses import dataclass, field`
+- **dataclasses** — `plant-chemistry/models.py:6` — `from dataclasses import dataclass, field`
+- **dataclasses** — `rule_engine.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `sensor_pipeline.py:7` — `from dataclasses import dataclass, field`
+- **dataclasses** — `symbol_registry.py:15` — `from dataclasses import dataclass`
+- **dataclasses** — `system_state.py:7` — `from dataclasses import dataclass, field, asdict`
+- **datetime** — `.agtech-catalog/backend/models.py:10` — `from datetime import datetime`
+- **datetime** — `.agtech-catalog/backend/schemas.py:8` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/src/observability/health.py:7` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/src/observability/logging.py:7` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/src/observability/tracing.py:5` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/src/runtime/acl.py:6` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/src/runtime/event_sourcing.py:5` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/src/runtime/fsm.py:6` — `from datetime import datetime, timedelta`
+- **datetime** — `.industrial-runtime/src/runtime/types.py:6` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/src/simulator/devices.py:8` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/src/simulator/mqtt_publisher.py:8` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/tests/conftest.py:6` — `from datetime import datetime`
+- **datetime** — `.industrial-runtime/tests/test_event_sourcing.py:5` — `from datetime import datetime, timedelta`
+- **datetime** — `.industrial-runtime/tests/test_fsm.py:6` — `from datetime import datetime, timedelta`
+- **datetime** — `agtech-catalog/backend/models.py:10` — `from datetime import datetime`
+- **datetime** — `agtech-catalog/backend/schemas.py:8` — `from datetime import datetime`
+- **datetime** — `astro_event_model.py:5` — `from datetime import datetime, timedelta`
+- **datetime** — `bio_grow_system.py:10` — `from datetime import datetime, timedelta`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py:6` — `from datetime import datetime, timedelta`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/execution/trader.py:5` — `from datetime import datetime, timedelta`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:6` — `from datetime import datetime, timedelta`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/logger.py:6` — `from datetime import datetime`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_analytics.py:9` — `from datetime import datetime, timedelta`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_config.py:10` — `from datetime import datetime, timedelta`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:89` — `from datetime import datetime`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:118` — `from datetime import datetime, timedelta`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_main.py:8` — `from datetime import datetime, timedelta`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_system.py:10` — `from datetime import datetime`
+- **datetime** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:9` — `from datetime import datetime, timedelta`
+- **datetime** — `constraint_orchestration.py:10` — `from datetime import datetime`
+- **datetime** — `control_stability.py:9` — `from datetime import datetime, timedelta`
+- **datetime** — `core/greenhouse-controller/api/crop_steering_routes.py:11` — `from datetime import datetime`
+- **datetime** — `core/greenhouse-controller/api/routes.py:9` — `import datetime`
+- **datetime** — `core/greenhouse-controller/app.py:62` — `import datetime`
+- **datetime** — `core/greenhouse-controller/models/bio_system.py:15` — `import datetime`
+- **datetime** — `core/greenhouse-controller/models/crop_steering.py:36` — `import datetime`
+- **datetime** — `core/greenhouse-controller/models/cycle.py:7` — `import datetime`
+- **datetime** — `core/greenhouse-controller/registry/api.py:8` — `from datetime import datetime, timedelta`
+- **datetime** — `core/greenhouse-controller/registry/health_engine.py:7` — `from datetime import datetime, timedelta`
+- **datetime** — `core/greenhouse-controller/registry/influx_client.py:9` — `from datetime import datetime, timedelta`
+- **datetime** — `core/greenhouse-controller/registry/models.py:8` — `from datetime import datetime`
+- **datetime** — `core/greenhouse-controller/registry/schemas.py:7` — `from datetime import datetime`
+- **datetime** — `demo.py:12` — `from datetime import datetime`
+- **datetime** — `digital_twin.py:9` — `from datetime import datetime, timedelta`
+- **datetime** — `event_system.py:10` — `from datetime import datetime`
+- **datetime** — `extraction_engine.py:11` — `from datetime import datetime, timedelta`
+- **datetime** — `food_truck_system.py:11` — `from datetime import datetime, timedelta`
+- **datetime** — `greenhouse-controller/api/crop_steering_routes.py:11` — `from datetime import datetime`
+- **datetime** — `greenhouse-controller/api/routes.py:9` — `import datetime`
+- **datetime** — `greenhouse-controller/app.py:62` — `import datetime`
+- **datetime** — `greenhouse-controller/models/bio_system.py:15` — `import datetime`
+- **datetime** — `greenhouse-controller/models/crop_steering.py:36` — `import datetime`
+- **datetime** — `greenhouse-controller/models/cycle.py:7` — `import datetime`
+- **datetime** — `greenhouse-controller/registry/api.py:8` — `from datetime import datetime, timedelta`
+- **datetime** — `greenhouse-controller/registry/health_engine.py:7` — `from datetime import datetime, timedelta`
+- **datetime** — `greenhouse-controller/registry/influx_client.py:9` — `from datetime import datetime, timedelta`
+- **datetime** — `greenhouse-controller/registry/models.py:8` — `from datetime import datetime`
+- **datetime** — `greenhouse-controller/registry/schemas.py:7` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/src/observability/health.py:7` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/src/observability/logging.py:7` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/src/observability/tracing.py:5` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/src/runtime/acl.py:6` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/src/runtime/event_sourcing.py:5` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/src/runtime/fsm.py:6` — `from datetime import datetime, timedelta`
+- **datetime** — `industrial-runtime/src/runtime/types.py:6` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/src/simulator/devices.py:8` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/src/simulator/mqtt_publisher.py:8` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/tests/conftest.py:6` — `from datetime import datetime`
+- **datetime** — `industrial-runtime/tests/test_event_sourcing.py:5` — `from datetime import datetime, timedelta`
+- **datetime** — `industrial-runtime/tests/test_fsm.py:6` — `from datetime import datetime, timedelta`
+- **datetime** — `legacy-crop-steering/crop-steering-control-system/backend/app.py:11` — `from datetime import datetime`
+- **datetime** — `legacy-crop-steering/crop-steering-control-system/backend/steering_engine.py:12` — `from datetime import datetime, timedelta`
+- **datetime** — `legacy-crop-steering/crop-steering-system/backend/app.py:4` — `from datetime import datetime, timedelta`
+- **datetime** — `limiting_factor_engine.py:9` — `from datetime import datetime, timedelta`
+- **datetime** — `plant-chemistry/demo.py:12` — `from datetime import datetime`
+- **datetime** — `plant-chemistry/extraction_engine.py:11` — `from datetime import datetime, timedelta`
+- **datetime** — `plant-chemistry/system.py:15` — `from datetime import datetime, timedelta`
+- **datetime** — `plant-chemistry/utils.py:9` — `from datetime import datetime`
+- **datetime** — `rule_engine.py:10` — `from datetime import datetime, timedelta`
+- **datetime** — `sensor_pipeline.py:9` — `from datetime import datetime, timedelta`
+- **datetime** — `system.py:15` — `from datetime import datetime, timedelta`
+- **datetime** — `system_state.py:9` — `from datetime import datetime`
+- **datetime** — `utils.py:9` — `from datetime import datetime`
+- **digital_twin** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:36` — `from digital_twin import DigitalTwinFoundation, TrajectoryType, DigitalTwinScenario`
+- **dotenv** — `.agtech-catalog/backend/database.py:10` — `from dotenv import load_dotenv`
+- **dotenv** — `agtech-catalog/backend/database.py:10` — `from dotenv import load_dotenv`
+- **drivers** — `core/greenhouse-controller/app_new.py:37` — `from drivers import serial_reader`
+- **drivers** — `core/greenhouse-controller/app_new.py:38` — `from drivers.mode_engine import mode_engine`
+- **drivers** — `core/greenhouse-controller/app_new.py:39` — `from drivers.cycle_engine import cycle_engine`
+- **drivers** — `greenhouse-controller/app_new.py:37` — `from drivers import serial_reader`
+- **drivers** — `greenhouse-controller/app_new.py:38` — `from drivers.mode_engine import mode_engine`
+- **drivers** — `greenhouse-controller/app_new.py:39` — `from drivers.cycle_engine import cycle_engine`
+- **enum** — `.agtech-catalog/backend/models.py:11` — `from enum import Enum`
+- **enum** — `.industrial-runtime/src/observability/health.py:6` — `from enum import Enum`
+- **enum** — `.industrial-runtime/src/runtime/contracts.py:6` — `from enum import Enum`
+- **enum** — `.industrial-runtime/src/runtime/fsm.py:4` — `from enum import Enum`
+- **enum** — `.industrial-runtime/src/runtime/types.py:4` — `from enum import Enum`
+- **enum** — `.industrial-runtime/src/simulator/devices.py:10` — `from enum import Enum`
+- **enum** — `.industrial-runtime/test_manual.py:63` — `from enum import Enum`
+- **enum** — `agtech-catalog/backend/models.py:11` — `from enum import Enum`
+- **enum** — `bio_grow_mvp_validation.py:9` — `from enum import Enum`
+- **enum** — `bio_grow_system.py:9` — `from enum import Enum`
+- **enum** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_config.py:7` — `from enum import Enum`
+- **enum** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_system.py:7` — `from enum import Enum`
+- **enum** — `constraint_orchestration.py:9` — `from enum import Enum`
+- **enum** — `control_stability.py:10` — `from enum import Enum`
+- **enum** — `core/greenhouse-controller/models/bio_system.py:16` — `from enum import Enum`
+- **enum** — `core/greenhouse-controller/models/control_algorithm.py:25` — `from enum import Enum`
+- **enum** — `core/greenhouse-controller/models/crop_steering.py:33` — `from enum import Enum`
+- **enum** — `core/greenhouse-controller/registry/health_engine.py:9` — `from enum import Enum`
+- **enum** — `core/greenhouse-controller/registry/models.py:9` — `from enum import Enum`
+- **enum** — `core/greenhouse-controller/registry/schemas.py:9` — `from enum import Enum`
+- **enum** — `digital_twin.py:10` — `from enum import Enum`
+- **enum** — `event_system.py:7` — `from enum import Enum`
+- **enum** — `food_truck_system.py:12` — `from enum import Enum`
+- **enum** — `greenhouse-controller/models/bio_system.py:16` — `from enum import Enum`
+- **enum** — `greenhouse-controller/models/control_algorithm.py:25` — `from enum import Enum`
+- **enum** — `greenhouse-controller/models/crop_steering.py:33` — `from enum import Enum`
+- **enum** — `greenhouse-controller/registry/health_engine.py:9` — `from enum import Enum`
+- **enum** — `greenhouse-controller/registry/models.py:9` — `from enum import Enum`
+- **enum** — `greenhouse-controller/registry/schemas.py:9` — `from enum import Enum`
+- **enum** — `industrial-runtime/src/observability/health.py:6` — `from enum import Enum`
+- **enum** — `industrial-runtime/src/runtime/contracts.py:6` — `from enum import Enum`
+- **enum** — `industrial-runtime/src/runtime/fsm.py:4` — `from enum import Enum`
+- **enum** — `industrial-runtime/src/runtime/types.py:4` — `from enum import Enum`
+- **enum** — `industrial-runtime/src/simulator/devices.py:10` — `from enum import Enum`
+- **enum** — `industrial-runtime/test_manual.py:63` — `from enum import Enum`
+- **enum** — `legacy-crop-steering/crop-steering-control-system/backend/steering_engine.py:11` — `from enum import Enum`
+- **enum** — `limiting_factor_engine.py:10` — `from enum import Enum`
+- **enum** — `models.py:8` — `from enum import Enum`
+- **enum** — `plant-chemistry/models.py:8` — `from enum import Enum`
+- **enum** — `rule_engine.py:9` — `from enum import Enum`
+- **enum** — `sensor_pipeline.py:10` — `from enum import Enum`
+- **enum** — `symbol_registry.py:14` — `from enum import Enum`
+- **enum** — `system_state.py:10` — `from enum import Enum`
+- **event_system** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:12` — `from event_system import (`
+- **eventlet** — `core/greenhouse-controller/app.py:65` — `import eventlet`
+- **eventlet** — `core/greenhouse-controller/app_new.py:29` — `import eventlet`
+- **eventlet** — `core/server-legacy/app.py:9` — `import eventlet`
+- **eventlet** — `core/server-legacy/myproject/app.py:2` — `import eventlet`
+- **eventlet** — `greenhouse-controller/app.py:65` — `import eventlet`
+- **eventlet** — `greenhouse-controller/app_new.py:29` — `import eventlet`
+- **execution** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:19` — `from execution.trader import PortfolioTrader`
+- **extraction_engine** — `application_layer.py:11` — `from extraction_engine import ExtractionEngine`
+- **extraction_engine** — `demo.py:11` — `from extraction_engine import engine`
+- **extraction_engine** — `plant-chemistry/application_layer.py:11` — `from extraction_engine import ExtractionEngine`
+- **extraction_engine** — `plant-chemistry/demo.py:11` — `from extraction_engine import engine`
+- **extraction_engine** — `plant-chemistry/system.py:7` — `from extraction_engine import ExtractionEngine, engine`
+- **extraction_engine** — `system.py:7` — `from extraction_engine import ExtractionEngine, engine`
+- **fastapi** — `.agtech-catalog/backend/main.py:7` — `from fastapi import FastAPI, Depends, HTTPException, Query`
+- **fastapi** — `.agtech-catalog/backend/main.py:8` — `from fastapi.middleware.cors import CORSMiddleware`
+- **fastapi** — `agtech-catalog/backend/main.py:7` — `from fastapi import FastAPI, Depends, HTTPException, Query`
+- **fastapi** — `agtech-catalog/backend/main.py:8` — `from fastapi.middleware.cors import CORSMiddleware`
+- **fastapi** — `core/greenhouse-controller/registry/api.py:11` — `from fastapi import APIRouter, Depends, HTTPException, Query, Body, status`
+- **fastapi** — `greenhouse-controller/registry/api.py:11` — `from fastapi import APIRouter, Depends, HTTPException, Query, Body, status`
+- **flask** — `core/greenhouse-controller/api/__init__.py:7` — `from flask import Flask, jsonify, request`
+- **flask** — `core/greenhouse-controller/api/__init__.py:46` — `from flask import render_template`
+- **flask** — `core/greenhouse-controller/api/crop_steering_routes.py:9` — `from flask import request, jsonify`
+- **flask** — `core/greenhouse-controller/api/routes.py:7` — `from flask import request, jsonify, current_app`
+- **flask** — `core/greenhouse-controller/app.py:69` — `from flask import Flask, render_template, request, jsonify`
+- **flask** — `core/greenhouse-controller/app_new.py:32` — `from flask import render_template`
+- **flask** — `core/server-legacy/app.py:12` — `from flask import Flask, render_template, jsonify`
+- **flask** — `core/server-legacy/myproject/app.py:5` — `from flask import Flask, render_template`
+- **flask** — `greenhouse-controller/api/__init__.py:7` — `from flask import Flask, jsonify, request`
+- **flask** — `greenhouse-controller/api/__init__.py:46` — `from flask import render_template`
+- **flask** — `greenhouse-controller/api/crop_steering_routes.py:9` — `from flask import request, jsonify`
+- **flask** — `greenhouse-controller/api/routes.py:7` — `from flask import request, jsonify, current_app`
+- **flask** — `greenhouse-controller/app.py:69` — `from flask import Flask, render_template, request, jsonify`
+- **flask** — `greenhouse-controller/app_new.py:32` — `from flask import render_template`
+- **flask** — `legacy-crop-steering/crop-steering-control-system/backend/app.py:7` — `from flask import Flask, jsonify, request`
+- **flask** — `legacy-crop-steering/crop-steering-system/backend/app.py:2` — `from flask import Flask, jsonify, request`
+- **flask_cors** — `legacy-crop-steering/crop-steering-control-system/backend/app.py:8` — `from flask_cors import CORS`
+- **flask_cors** — `legacy-crop-steering/crop-steering-system/backend/app.py:3` — `from flask_cors import CORS`
+- **flask_socketio** — `core/greenhouse-controller/api/__init__.py:8` — `from flask_socketio import SocketIO`
+- **flask_socketio** — `core/greenhouse-controller/app.py:70` — `from flask_socketio import SocketIO`
+- **flask_socketio** — `core/server-legacy/app.py:13` — `from flask_socketio import SocketIO`
+- **flask_socketio** — `core/server-legacy/myproject/app.py:6` — `from flask_socketio import SocketIO`
+- **flask_socketio** — `greenhouse-controller/api/__init__.py:8` — `from flask_socketio import SocketIO`
+- **flask_socketio** — `greenhouse-controller/app.py:70` — `from flask_socketio import SocketIO`
+- **FreeCAD** — `marketing/GoldenGreens_CURRENT_SNAPSHOT.py:3` — `import FreeCAD as App`
+- **FreeCAD** — `marketing/GoldenGreens_Model_Geometry.py:9` — `import FreeCAD as App`
+- **hashlib** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py:10` — `import hashlib`
+- **hmac** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py:9` — `import hmac`
+- **influxdb_client** — `core/greenhouse-controller/registry/influx_client.py:13` — `from influxdb_client import InfluxDBClient, Point`
+- **influxdb_client** — `core/greenhouse-controller/registry/influx_client.py:14` — `from influxdb_client.client.write_api import SYNCHRONOUS, ASYNCHRONOUS`
+- **influxdb_client** — `greenhouse-controller/registry/influx_client.py:13` — `from influxdb_client import InfluxDBClient, Point`
+- **influxdb_client** — `greenhouse-controller/registry/influx_client.py:14` — `from influxdb_client.client.write_api import SYNCHRONOUS, ASYNCHRONOUS`
+- **irrigation_controller** — `legacy-crop-steering/crop-steering-system/backend/app.py:8` — `from irrigation_controller import IrrigationController`
+- **json** — `.agtech-catalog/backend/test_api.py:7` — `import json`
+- **json** — `.industrial-runtime/src/observability/logging.py:5` — `import json`
+- **json** — `.industrial-runtime/src/runtime/event_sourcing.py:7` — `import json`
+- **json** — `.industrial-runtime/src/simulator/devices.py:11` — `import json`
+- **json** — `.industrial-runtime/src/simulator/mqtt_publisher.py:5` — `import json`
+- **json** — `agtech-catalog/backend/test_api.py:7` — `import json`
+- **json** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/main.py:6` — `import json`
+- **json** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py:7` — `import json`
+- **json** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py:7` — `import json`
+- **json** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_analytics.py:10` — `import json`
+- **json** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_config.py:11` — `import json`
+- **json** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_main.py:7` — `import json`
+- **json** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_system.py:11` — `import json`
+- **json** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:761` — `import json`
+- **json** — `constraint_orchestration.py:11` — `import json`
+- **json** — `core/greenhouse-controller/app.py:58` — `import json`
+- **json** — `core/greenhouse-controller/models/crop_steering.py:35` — `import json`
+- **json** — `core/greenhouse-controller/registry/influx_client.py:8` — `import json`
+- **json** — `digital_twin.py:11` — `import json`
+- **json** — `event_system.py:12` — `import json`
+- **json** — `food_truck_system.py:8` — `import json`
+- **json** — `greenhouse-controller/app.py:58` — `import json`
+- **json** — `greenhouse-controller/models/crop_steering.py:35` — `import json`
+- **json** — `greenhouse-controller/registry/influx_client.py:8` — `import json`
+- **json** — `industrial-runtime/src/observability/logging.py:5` — `import json`
+- **json** — `industrial-runtime/src/runtime/event_sourcing.py:7` — `import json`
+- **json** — `industrial-runtime/src/simulator/devices.py:11` — `import json`
+- **json** — `industrial-runtime/src/simulator/mqtt_publisher.py:5` — `import json`
+- **json** — `legacy-crop-steering/crop-steering-control-system/backend/app.py:10` — `import json`
+- **json** — `legacy-crop-steering/crop-steering-system/backend/app.py:5` — `import json`
+- **json** — `limiting_factor_engine.py:11` — `import json`
+- **json** — `plant-chemistry/system.py:14` — `import json`
+- **json** — `plant-chemistry/utils.py:8` — `import json`
+- **json** — `rule_engine.py:11` — `import json`
+- **json** — `sensor_pipeline.py:11` — `import json`
+- **json** — `system.py:14` — `import json`
+- **json** — `system_state.py:11` — `import json`
+- **json** — `utils.py:8` — `import json`
+- **limiting_factor_engine** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:24` — `from limiting_factor_engine import LimitingFactorEngineV2`
+- **logging** — `.industrial-runtime/src/observability/health.py:8` — `import logging`
+- **logging** — `.industrial-runtime/src/observability/logging.py:4` — `import logging`
+- **logging** — `.industrial-runtime/src/observability/metrics.py:6` — `import logging`
+- **logging** — `.industrial-runtime/src/runtime/acl.py:7` — `import logging`
+- **logging** — `.industrial-runtime/src/runtime/app.py:5` — `import logging`
+- **logging** — `.industrial-runtime/src/runtime/event_sourcing.py:8` — `import logging`
+- **logging** — `.industrial-runtime/src/runtime/fsm.py:10` — `import logging`
+- **logging** — `.industrial-runtime/src/simulator/mqtt_publisher.py:6` — `import logging`
+- **logging** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/logger.py:4` — `import logging`
+- **logging** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:7` — `import logging`
+- **logging** — `core/greenhouse-controller/api/__init__.py:9` — `import logging`
+- **logging** — `core/greenhouse-controller/api/crop_steering_routes.py:10` — `import logging`
+- **logging** — `core/greenhouse-controller/api/routes.py:8` — `import logging`
+- **logging** — `core/greenhouse-controller/app.py:63` — `import logging`
+- **logging** — `core/greenhouse-controller/app_new.py:23` — `import logging`
+- **logging** — `core/greenhouse-controller/config.py:8` — `import logging`
+- **logging** — `core/greenhouse-controller/drivers/__init__.py:9` — `import logging`
+- **logging** — `core/greenhouse-controller/drivers/cycle_engine.py:8` — `import logging`
+- **logging** — `core/greenhouse-controller/drivers/mode_engine.py:8` — `import logging`
+- **logging** — `core/greenhouse-controller/models/bio_system.py:14` — `import logging`
+- **logging** — `core/greenhouse-controller/models/control_algorithm.py:23` — `import logging`
+- **logging** — `core/greenhouse-controller/models/crop_steering.py:31` — `import logging`
+- **logging** — `core/greenhouse-controller/models/cycle.py:8` — `import logging`
+- **logging** — `core/greenhouse-controller/models/serial_device.py:8` — `import logging`
+- **logging** — `core/server-legacy/app.py:19` — `import logging`
+- **logging** — `food_truck_system.py:14` — `import logging`
+- **logging** — `greenhouse-controller/api/__init__.py:9` — `import logging`
+- **logging** — `greenhouse-controller/api/crop_steering_routes.py:10` — `import logging`
+- **logging** — `greenhouse-controller/api/routes.py:8` — `import logging`
+- **logging** — `greenhouse-controller/app.py:63` — `import logging`
+- **logging** — `greenhouse-controller/app_new.py:23` — `import logging`
+- **logging** — `greenhouse-controller/config.py:8` — `import logging`
+- **logging** — `greenhouse-controller/drivers/__init__.py:9` — `import logging`
+- **logging** — `greenhouse-controller/drivers/cycle_engine.py:8` — `import logging`
+- **logging** — `greenhouse-controller/drivers/mode_engine.py:8` — `import logging`
+- **logging** — `greenhouse-controller/models/bio_system.py:14` — `import logging`
+- **logging** — `greenhouse-controller/models/control_algorithm.py:23` — `import logging`
+- **logging** — `greenhouse-controller/models/crop_steering.py:31` — `import logging`
+- **logging** — `greenhouse-controller/models/cycle.py:8` — `import logging`
+- **logging** — `greenhouse-controller/models/serial_device.py:8` — `import logging`
+- **logging** — `industrial-runtime/src/observability/health.py:8` — `import logging`
+- **logging** — `industrial-runtime/src/observability/logging.py:4` — `import logging`
+- **logging** — `industrial-runtime/src/observability/metrics.py:6` — `import logging`
+- **logging** — `industrial-runtime/src/runtime/acl.py:7` — `import logging`
+- **logging** — `industrial-runtime/src/runtime/app.py:5` — `import logging`
+- **logging** — `industrial-runtime/src/runtime/event_sourcing.py:8` — `import logging`
+- **logging** — `industrial-runtime/src/runtime/fsm.py:10` — `import logging`
+- **logging** — `industrial-runtime/src/simulator/mqtt_publisher.py:6` — `import logging`
+- **math** — `.industrial-runtime/src/simulator/devices.py:6` — `import math`
+- **math** — `bio_grow_mvp_validation.py:10` — `import math`
+- **math** — `core/greenhouse-controller/models/control_algorithm.py:27` — `import math`
+- **math** — `digital_twin.py:12` — `import math`
+- **math** — `greenhouse-controller/models/control_algorithm.py:27` — `import math`
+- **math** — `industrial-runtime/src/simulator/devices.py:6` — `import math`
+- **models** — `.agtech-catalog/backend/database.py:8` — `from models import Base`
+- **models** — `.agtech-catalog/backend/load_samples.py:8` — `from models import Entity, FilterConfig, CatalogCategory, GrowthPhase, NutrientSchedule`
+- **models** — `.agtech-catalog/backend/main.py:14` — `from models import Entity, FilterConfig, CatalogCategory, GrowthPhase, NutrientSchedule`
+- **models** — `agtech-catalog/backend/database.py:8` — `from models import Base`
+- **models** — `agtech-catalog/backend/load_samples.py:8` — `from models import Entity, FilterConfig, CatalogCategory, GrowthPhase, NutrientSchedule`
+- **models** — `agtech-catalog/backend/main.py:14` — `from models import Entity, FilterConfig, CatalogCategory, GrowthPhase, NutrientSchedule`
+- **models** — `application_layer.py:6` — `from models import (`
+- **models** — `core/greenhouse-controller/api/routes.py:15` — `from models import pin_states, cycle_state, latest_sensor_data, auto_mode`
+- **models** — `core/greenhouse-controller/api/routes.py:16` — `from models.automation import set_auto_mode`
+- **models** — `core/greenhouse-controller/api/routes.py:17` — `from models.light import apply_light_mode, apply_light_mode_all, set_all_lights_off`
+- **models** — `core/greenhouse-controller/api/routes.py:18` — `from models.cycle import _stage_index_for_elapsed_days`
+- **models** — `core/greenhouse-controller/api/routes.py:19` — `from models.serial_device import send_cmd`
+- **models** — `core/greenhouse-controller/api/routes.py:20` — `import models`
+- **models** — `core/greenhouse-controller/app.py:357` — `from models.bio_system import BioSystem`
+- **models** — `core/greenhouse-controller/app_new.py:36` — `from models.serial_device import open_serial_with_retry, close_serial`
+- **models** — `core/greenhouse-controller/app_new.py:40` — `import models`
+- **models** — `core/greenhouse-controller/drivers/__init__.py:14` — `from models import latest_sensor_data, ser_lock`
+- **models** — `core/greenhouse-controller/drivers/__init__.py:15` — `import models`
+- **models** — `core/greenhouse-controller/drivers/cycle_engine.py:12` — `from models.cycle import evaluate_cycle`
+- **models** — `core/greenhouse-controller/drivers/cycle_engine.py:13` — `import models`
+- **models** — `core/greenhouse-controller/drivers/mode_engine.py:12` — `from models import pin_states, auto_mode`
+- **models** — `core/greenhouse-controller/drivers/mode_engine.py:13` — `from models.automation import evaluate_mode`
+- **models** — `core/greenhouse-controller/drivers/mode_engine.py:14` — `from models.serial_device import send_cmd`
+- **models** — `core/greenhouse-controller/drivers/mode_engine.py:15` — `import models`
+- **models** — `core/greenhouse-controller/models/__init__.py:78` — `from models.bio_system import BioSystem`
+- **models** — `core/greenhouse-controller/models/automation.py:8` — `from models import pin_states, latest_sensor_data`
+- **models** — `core/greenhouse-controller/models/automation.py:9` — `from models.serial_device import send_cmd`
+- **models** — `core/greenhouse-controller/models/automation.py:10` — `import models`
+- **models** — `core/greenhouse-controller/models/cycle.py:11` — `from models import cycle_state`
+- **models** — `core/greenhouse-controller/models/cycle.py:12` — `from models.light import apply_light_mode_all, set_all_lights_off`
+- **models** — `core/greenhouse-controller/models/light.py:15` — `from models.serial_device import send_cmd`
+- **models** — `core/greenhouse-controller/models/light.py:16` — `import models`
+- **models** — `core/greenhouse-controller/models/serial_device.py:14` — `from models import ser_lock`
+- **models** — `core/greenhouse-controller/models/serial_device.py:15` — `import models`
+- **models** — `demo.py:10` — `from models import PlantFunction, ExtractionMode, ApplicationContext`
+- **models** — `extraction_engine.py:6` — `from models import (`
+- **models** — `greenhouse-controller/api/routes.py:15` — `from models import pin_states, cycle_state, latest_sensor_data, auto_mode`
+- **models** — `greenhouse-controller/api/routes.py:16` — `from models.automation import set_auto_mode`
+- **models** — `greenhouse-controller/api/routes.py:17` — `from models.light import apply_light_mode, apply_light_mode_all, set_all_lights_off`
+- **models** — `greenhouse-controller/api/routes.py:18` — `from models.cycle import _stage_index_for_elapsed_days`
+- **models** — `greenhouse-controller/api/routes.py:19` — `from models.serial_device import send_cmd`
+- **models** — `greenhouse-controller/api/routes.py:20` — `import models`
+- **models** — `greenhouse-controller/app.py:357` — `from models.bio_system import BioSystem`
+- **models** — `greenhouse-controller/app_new.py:36` — `from models.serial_device import open_serial_with_retry, close_serial`
+- **models** — `greenhouse-controller/app_new.py:40` — `import models`
+- **models** — `greenhouse-controller/drivers/__init__.py:14` — `from models import latest_sensor_data, ser_lock`
+- **models** — `greenhouse-controller/drivers/__init__.py:15` — `import models`
+- **models** — `greenhouse-controller/drivers/cycle_engine.py:12` — `from models.cycle import evaluate_cycle`
+- **models** — `greenhouse-controller/drivers/cycle_engine.py:13` — `import models`
+- **models** — `greenhouse-controller/drivers/mode_engine.py:12` — `from models import pin_states, auto_mode`
+- **models** — `greenhouse-controller/drivers/mode_engine.py:13` — `from models.automation import evaluate_mode`
+- **models** — `greenhouse-controller/drivers/mode_engine.py:14` — `from models.serial_device import send_cmd`
+- **models** — `greenhouse-controller/drivers/mode_engine.py:15` — `import models`
+- **models** — `greenhouse-controller/models/__init__.py:78` — `from models.bio_system import BioSystem`
+- **models** — `greenhouse-controller/models/automation.py:8` — `from models import pin_states, latest_sensor_data`
+- **models** — `greenhouse-controller/models/automation.py:9` — `from models.serial_device import send_cmd`
+- **models** — `greenhouse-controller/models/automation.py:10` — `import models`
+- **models** — `greenhouse-controller/models/cycle.py:11` — `from models import cycle_state`
+- **models** — `greenhouse-controller/models/cycle.py:12` — `from models.light import apply_light_mode_all, set_all_lights_off`
+- **models** — `greenhouse-controller/models/light.py:15` — `from models.serial_device import send_cmd`
+- **models** — `greenhouse-controller/models/light.py:16` — `import models`
+- **models** — `greenhouse-controller/models/serial_device.py:14` — `from models import ser_lock`
+- **models** — `greenhouse-controller/models/serial_device.py:15` — `import models`
+- **models** — `plant-chemistry/application_layer.py:6` — `from models import (`
+- **models** — `plant-chemistry/demo.py:10` — `from models import PlantFunction, ExtractionMode, ApplicationContext`
+- **models** — `plant-chemistry/extraction_engine.py:6` — `from models import (`
+- **models** — `plant-chemistry/plant_database.py:6` — `from models import (`
+- **models** — `plant-chemistry/system.py:9` — `from models import (`
+- **models** — `plant-chemistry/utils.py:12` — `from models import PlantFunction, ApplicationContext, ExtractionMode`
+- **models** — `plant_database.py:6` — `from models import (`
+- **models** — `system.py:9` — `from models import (`
+- **models** — `utils.py:12` — `from models import PlantFunction, ApplicationContext, ExtractionMode`
+- **numpy** — `legacy-crop-steering/crop-steering-control-system/backend/steering_engine.py:8` — `import numpy as np`
+- **observability** — `.industrial-runtime/test_direct.py:33` — `from observability.metrics import RuntimeMetrics`
+- **observability** — `.industrial-runtime/test_manual.py:50` — `from observability.metrics import RuntimeMetrics`
+- **observability** — `industrial-runtime/test_direct.py:33` — `from observability.metrics import RuntimeMetrics`
+- **observability** — `industrial-runtime/test_manual.py:50` — `from observability.metrics import RuntimeMetrics`
+- **opentelemetry** — `.industrial-runtime/src/observability/tracing.py:9` — `from opentelemetry import trace, metrics`
+- **opentelemetry** — `.industrial-runtime/src/observability/tracing.py:10` — `from opentelemetry.sdk.trace import TracerProvider`
+- **opentelemetry** — `.industrial-runtime/src/observability/tracing.py:11` — `from opentelemetry.sdk.trace.export import BatchSpanProcessor`
+- **opentelemetry** — `.industrial-runtime/src/observability/tracing.py:12` — `from opentelemetry.exporter.jaeger.thrift import JaegerExporter`
+- **opentelemetry** — `.industrial-runtime/src/observability/tracing.py:13` — `from opentelemetry.sdk.resources import Resource`
+- **opentelemetry** — `industrial-runtime/src/observability/tracing.py:9` — `from opentelemetry import trace, metrics`
+- **opentelemetry** — `industrial-runtime/src/observability/tracing.py:10` — `from opentelemetry.sdk.trace import TracerProvider`
+- **opentelemetry** — `industrial-runtime/src/observability/tracing.py:11` — `from opentelemetry.sdk.trace.export import BatchSpanProcessor`
+- **opentelemetry** — `industrial-runtime/src/observability/tracing.py:12` — `from opentelemetry.exporter.jaeger.thrift import JaegerExporter`
+- **opentelemetry** — `industrial-runtime/src/observability/tracing.py:13` — `from opentelemetry.sdk.resources import Resource`
+- **os** — `.agtech-catalog/backend/database.py:9` — `import os`
+- **os** — `.agtech-catalog/backend/main.py:11` — `import os`
+- **os** — `.industrial-runtime/migrations/env.py:4` — `import os`
+- **os** — `.industrial-runtime/src/runtime/config.py:7` — `import os`
+- **os** — `.industrial-runtime/test_direct.py:6` — `import os`
+- **os** — `.industrial-runtime/test_manual.py:6` — `import os`
+- **os** — `.industrial-runtime/tests/test_config.py:5` — `import os`
+- **os** — `agtech-catalog/backend/database.py:9` — `import os`
+- **os** — `agtech-catalog/backend/main.py:11` — `import os`
+- **os** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py:8` — `import os`
+- **os** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:4` — `import os`
+- **os** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/config.py:4` — `import os`
+- **os** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/logger.py:5` — `import os`
+- **os** — `core/greenhouse-controller/app.py:56` — `import os`
+- **os** — `core/greenhouse-controller/app_new.py:18` — `import os`
+- **os** — `core/greenhouse-controller/config.py:7` — `import os`
+- **os** — `core/greenhouse-controller/registry/database.py:6` — `import os`
+- **os** — `core/greenhouse-controller/registry/influx_client.py:7` — `import os`
+- **os** — `core/server-legacy/app.py:20` — `import os`
+- **os** — `greenhouse-controller/app.py:56` — `import os`
+- **os** — `greenhouse-controller/app_new.py:18` — `import os`
+- **os** — `greenhouse-controller/config.py:7` — `import os`
+- **os** — `greenhouse-controller/registry/database.py:6` — `import os`
+- **os** — `greenhouse-controller/registry/influx_client.py:7` — `import os`
+- **os** — `industrial-runtime/migrations/env.py:4` — `import os`
+- **os** — `industrial-runtime/src/runtime/config.py:7` — `import os`
+- **os** — `industrial-runtime/test_direct.py:6` — `import os`
+- **os** — `industrial-runtime/test_manual.py:6` — `import os`
+- **os** — `industrial-runtime/tests/test_config.py:5` — `import os`
+- **os** — `legacy-crop-steering/crop-steering-system/backend/app.py:6` — `import os`
+- **paho** — `.industrial-runtime/src/simulator/mqtt_publisher.py:11` — `import paho.mqtt.client as mqtt`
+- **paho** — `industrial-runtime/src/simulator/mqtt_publisher.py:11` — `import paho.mqtt.client as mqtt`
+- **Part** — `marketing/GoldenGreens_CURRENT_SNAPSHOT.py:4` — `import Part`
+- **Part** — `marketing/GoldenGreens_Model_Geometry.py:10` — `import Part`
+- **pathlib** — `.industrial-runtime/migrations/env.py:6` — `from pathlib import Path`
+- **pathlib** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/main.py:7` — `from pathlib import Path`
+- **pathlib** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py:9` — `from pathlib import Path`
+- **pathlib** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py:11` — `from pathlib import Path as PathLib`
+- **pathlib** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/validation.py:8` — `from pathlib import Path`
+- **pathlib** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_chemistry_engine.py:7` — `from pathlib import Path`
+- **pathlib** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ec_model.py:7` — `from pathlib import Path`
+- **pathlib** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ion_solver.py:7` — `from pathlib import Path`
+- **pathlib** — `industrial-runtime/migrations/env.py:6` — `from pathlib import Path`
+- **pathlib** — `legacy-crop-steering/crop-steering-control-system/backend/app.py:12` — `from pathlib import Path`
+- **pathlib** — `plant-chemistry/utils.py:10` — `from pathlib import Path`
+- **pathlib** — `utils.py:10` — `from pathlib import Path`
+- **plant_database** — `plant-chemistry/system.py:6` — `from plant_database import PlantDatabase, db`
+- **plant_database** — `system.py:6` — `from plant_database import PlantDatabase, db`
+- **pprint** — `.agtech-catalog/backend/test_api.py:8` — `from pprint import pprint`
+- **pprint** — `agtech-catalog/backend/test_api.py:8` — `from pprint import pprint`
+- **prometheus_client** — `.industrial-runtime/src/observability/metrics.py:4` — `from prometheus_client import Counter, Gauge, Histogram, CollectorRegistry`
+- **prometheus_client** — `industrial-runtime/src/observability/metrics.py:4` — `from prometheus_client import Counter, Gauge, Histogram, CollectorRegistry`
+- **pydantic** — `.agtech-catalog/backend/schemas.py:6` — `from pydantic import BaseModel, Field`
+- **pydantic** — `.industrial-runtime/src/runtime/config.py:5` — `from pydantic import Field`
+- **pydantic** — `.industrial-runtime/src/runtime/contracts.py:5` — `from pydantic import BaseModel, Field`
+- **pydantic** — `.industrial-runtime/src/runtime/types.py:8` — `from pydantic import BaseModel, Field`
+- **pydantic** — `agtech-catalog/backend/schemas.py:6` — `from pydantic import BaseModel, Field`
+- **pydantic** — `core/greenhouse-controller/registry/schemas.py:11` — `from pydantic import BaseModel, Field, validator`
+- **pydantic** — `greenhouse-controller/registry/schemas.py:11` — `from pydantic import BaseModel, Field, validator`
+- **pydantic** — `industrial-runtime/src/runtime/config.py:5` — `from pydantic import Field`
+- **pydantic** — `industrial-runtime/src/runtime/contracts.py:5` — `from pydantic import BaseModel, Field`
+- **pydantic** — `industrial-runtime/src/runtime/types.py:8` — `from pydantic import BaseModel, Field`
+- **pydantic_settings** — `.industrial-runtime/src/runtime/config.py:4` — `from pydantic_settings import BaseSettings`
+- **pydantic_settings** — `industrial-runtime/src/runtime/config.py:4` — `from pydantic_settings import BaseSettings`
+- **pytest** — `.industrial-runtime/tests/conftest.py:4` — `import pytest`
+- **pytest** — `.industrial-runtime/tests/test_acl.py:4` — `import pytest`
+- **pytest** — `.industrial-runtime/tests/test_config.py:4` — `import pytest`
+- **pytest** — `.industrial-runtime/tests/test_contracts.py:4` — `import pytest`
+- **pytest** — `.industrial-runtime/tests/test_event_sourcing.py:4` — `import pytest`
+- **pytest** — `.industrial-runtime/tests/test_fsm.py:4` — `import pytest`
+- **pytest** — `.industrial-runtime/tests/test_observability.py:4` — `import pytest`
+- **pytest** — `.industrial-runtime/tests/test_simulator.py:4` — `import pytest`
+- **pytest** — `industrial-runtime/tests/conftest.py:4` — `import pytest`
+- **pytest** — `industrial-runtime/tests/test_acl.py:4` — `import pytest`
+- **pytest** — `industrial-runtime/tests/test_config.py:4` — `import pytest`
+- **pytest** — `industrial-runtime/tests/test_contracts.py:4` — `import pytest`
+- **pytest** — `industrial-runtime/tests/test_event_sourcing.py:4` — `import pytest`
+- **pytest** — `industrial-runtime/tests/test_fsm.py:4` — `import pytest`
+- **pytest** — `industrial-runtime/tests/test_observability.py:4` — `import pytest`
+- **pytest** — `industrial-runtime/tests/test_simulator.py:4` — `import pytest`
+- **pythonjsonlogger** — `.industrial-runtime/src/observability/logging.py:11` — `from pythonjsonlogger import jsonlogger`
+- **pythonjsonlogger** — `industrial-runtime/src/observability/logging.py:11` — `from pythonjsonlogger import jsonlogger`
+- **random** — `.industrial-runtime/src/simulator/devices.py:5` — `import random`
+- **random** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_main.py:162` — `import random`
+- **random** — `industrial-runtime/src/simulator/devices.py:5` — `import random`
+- **requests** — `.agtech-catalog/backend/test_api.py:6` — `import requests`
+- **requests** — `agtech-catalog/backend/test_api.py:6` — `import requests`
+- **requests** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py:4` — `import requests`
+- **risk** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:20` — `from risk.risk_manager import RiskManager`
+- **rule_engine** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:30` — `from rule_engine import RuleEngine, Rule`
+- **rule_engine** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:727` — `from rule_engine import (`
+- **runtime** — `.industrial-runtime/test_direct.py:18` — `from runtime.types import RuntimeState, Event`
+- **runtime** — `.industrial-runtime/test_direct.py:19` — `from runtime.fsm import Transition, FiniteStateMachine`
+- **runtime** — `.industrial-runtime/test_direct.py:24` — `from runtime.event_sourcing import EventStore`
+- **runtime** — `.industrial-runtime/test_direct.py:27` — `from runtime.contracts import ServiceDefinition`
+- **runtime** — `.industrial-runtime/test_direct.py:30` — `from runtime.acl import AntiCorruptionLayer`
+- **runtime** — `.industrial-runtime/test_manual.py:14` — `from runtime.types import RuntimeState, Event`
+- **runtime** — `.industrial-runtime/test_manual.py:15` — `from runtime.fsm import Transition`
+- **runtime** — `.industrial-runtime/test_manual.py:22` — `from runtime.fsm import FiniteStateMachine`
+- **runtime** — `.industrial-runtime/test_manual.py:29` — `from runtime.event_sourcing import EventStore`
+- **runtime** — `.industrial-runtime/test_manual.py:36` — `from runtime.contracts import ServiceDefinition`
+- **runtime** — `.industrial-runtime/test_manual.py:43` — `from runtime.acl import AntiCorruptionLayer`
+- **runtime** — `.industrial-runtime/test_manual.py:61` — `from runtime.types import RuntimeState, Event`
+- **runtime** — `.industrial-runtime/test_manual.py:62` — `from runtime.fsm import Transition`
+- **runtime** — `industrial-runtime/test_direct.py:18` — `from runtime.types import RuntimeState, Event`
+- **runtime** — `industrial-runtime/test_direct.py:19` — `from runtime.fsm import Transition, FiniteStateMachine`
+- **runtime** — `industrial-runtime/test_direct.py:24` — `from runtime.event_sourcing import EventStore`
+- **runtime** — `industrial-runtime/test_direct.py:27` — `from runtime.contracts import ServiceDefinition`
+- **runtime** — `industrial-runtime/test_direct.py:30` — `from runtime.acl import AntiCorruptionLayer`
+- **runtime** — `industrial-runtime/test_manual.py:14` — `from runtime.types import RuntimeState, Event`
+- **runtime** — `industrial-runtime/test_manual.py:15` — `from runtime.fsm import Transition`
+- **runtime** — `industrial-runtime/test_manual.py:22` — `from runtime.fsm import FiniteStateMachine`
+- **runtime** — `industrial-runtime/test_manual.py:29` — `from runtime.event_sourcing import EventStore`
+- **runtime** — `industrial-runtime/test_manual.py:36` — `from runtime.contracts import ServiceDefinition`
+- **runtime** — `industrial-runtime/test_manual.py:43` — `from runtime.acl import AntiCorruptionLayer`
+- **runtime** — `industrial-runtime/test_manual.py:61` — `from runtime.types import RuntimeState, Event`
+- **runtime** — `industrial-runtime/test_manual.py:62` — `from runtime.fsm import Transition`
+- **schemas** — `.agtech-catalog/backend/main.py:15` — `from schemas import (`
+- **schemas** — `agtech-catalog/backend/main.py:15` — `from schemas import (`
+- **sensor_pipeline** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:32` — `from sensor_pipeline import SensorPipeline, SensorFrame, TelemetryFrame, SensorType`
+- **serial** — `core/greenhouse-controller/app.py:72` — `import serial`
+- **serial** — `core/greenhouse-controller/app.py:73` — `import serial.tools.list_ports`
+- **serial** — `core/greenhouse-controller/models/serial_device.py:9` — `import serial`
+- **serial** — `core/greenhouse-controller/models/serial_device.py:10` — `import serial.tools.list_ports`
+- **serial** — `core/server-legacy/app.py:14` — `import serial`
+- **serial** — `core/server-legacy/app.py:15` — `import serial.tools.list_ports`
+- **serial** — `core/server-legacy/Desktop/test.py:2` — `import serial`
+- **serial** — `core/server-legacy/myproject/app.py:8` — `import serial`
+- **serial** — `core/server-legacy/myproject/app.py:9` — `import serial.tools.list_ports`
+- **serial** — `core/server-legacy/test.py:7` — `import serial`
+- **serial** — `core/server-legacy/test.py:8` — `import serial.tools.list_ports`
+- **serial** — `greenhouse-controller/app.py:72` — `import serial`
+- **serial** — `greenhouse-controller/app.py:73` — `import serial.tools.list_ports`
+- **serial** — `greenhouse-controller/models/serial_device.py:9` — `import serial`
+- **serial** — `greenhouse-controller/models/serial_device.py:10` — `import serial.tools.list_ports`
+- **services** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/__init__.py:10` — `from services.recipe_engine import RecipeEngine`
+- **services** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/__init__.py:11` — `from services.validation import Validator`
+- **services** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/main.py:8` — `from services.recipe_engine import RecipeEngine, load_data`
+- **services** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/main.py:9` — `from services.validation import Validator`
+- **signal** — `.industrial-runtime/src/runtime/app.py:6` — `import signal`
+- **signal** — `core/greenhouse-controller/app.py:1329` — `import signal`
+- **signal** — `core/greenhouse-controller/app_new.py:20` — `import signal`
+- **signal** — `greenhouse-controller/app.py:1329` — `import signal`
+- **signal** — `greenhouse-controller/app_new.py:20` — `import signal`
+- **signal** — `industrial-runtime/src/runtime/app.py:6` — `import signal`
+- **sqlalchemy** — `.agtech-catalog/backend/database.py:6` — `from sqlalchemy import create_engine`
+- **sqlalchemy** — `.agtech-catalog/backend/database.py:7` — `from sqlalchemy.orm import sessionmaker, Session`
+- **sqlalchemy** — `.agtech-catalog/backend/main.py:9` — `from sqlalchemy.orm import Session`
+- **sqlalchemy** — `.agtech-catalog/backend/models.py:7` — `from sqlalchemy import Column, String, Integer, Float, Text, DateTime, JSON, ForeignKey, Table, Boolean`
+- **sqlalchemy** — `.agtech-catalog/backend/models.py:8` — `from sqlalchemy.ext.declarative import declarative_base`
+- **sqlalchemy** — `.agtech-catalog/backend/models.py:9` — `from sqlalchemy.orm import relationship`
+- **sqlalchemy** — `agtech-catalog/backend/database.py:6` — `from sqlalchemy import create_engine`
+- **sqlalchemy** — `agtech-catalog/backend/database.py:7` — `from sqlalchemy.orm import sessionmaker, Session`
+- **sqlalchemy** — `agtech-catalog/backend/main.py:9` — `from sqlalchemy.orm import Session`
+- **sqlalchemy** — `agtech-catalog/backend/models.py:7` — `from sqlalchemy import Column, String, Integer, Float, Text, DateTime, JSON, ForeignKey, Table, Boolean`
+- **sqlalchemy** — `agtech-catalog/backend/models.py:8` — `from sqlalchemy.ext.declarative import declarative_base`
+- **sqlalchemy** — `agtech-catalog/backend/models.py:9` — `from sqlalchemy.orm import relationship`
+- **sqlalchemy** — `core/greenhouse-controller/registry/api.py:12` — `from sqlalchemy.orm import Session`
+- **sqlalchemy** — `core/greenhouse-controller/registry/database.py:10` — `from sqlalchemy import create_engine, event`
+- **sqlalchemy** — `core/greenhouse-controller/registry/database.py:11` — `from sqlalchemy.engine import Engine`
+- **sqlalchemy** — `core/greenhouse-controller/registry/database.py:12` — `from sqlalchemy.orm import sessionmaker, Session`
+- **sqlalchemy** — `core/greenhouse-controller/registry/database.py:13` — `from sqlalchemy.pool import QueuePool, NullPool`
+- **sqlalchemy** — `core/greenhouse-controller/registry/health_engine.py:11` — `from sqlalchemy.orm import Session`
+- **sqlalchemy** — `core/greenhouse-controller/registry/models.py:12` — `from sqlalchemy import (`
+- **sqlalchemy** — `core/greenhouse-controller/registry/models.py:16` — `from sqlalchemy.dialects.postgresql import UUID`
+- **sqlalchemy** — `core/greenhouse-controller/registry/models.py:17` — `from sqlalchemy.orm import declarative_base, relationship`
+- **sqlalchemy** — `greenhouse-controller/registry/api.py:12` — `from sqlalchemy.orm import Session`
+- **sqlalchemy** — `greenhouse-controller/registry/database.py:10` — `from sqlalchemy import create_engine, event`
+- **sqlalchemy** — `greenhouse-controller/registry/database.py:11` — `from sqlalchemy.engine import Engine`
+- **sqlalchemy** — `greenhouse-controller/registry/database.py:12` — `from sqlalchemy.orm import sessionmaker, Session`
+- **sqlalchemy** — `greenhouse-controller/registry/database.py:13` — `from sqlalchemy.pool import QueuePool, NullPool`
+- **sqlalchemy** — `greenhouse-controller/registry/health_engine.py:11` — `from sqlalchemy.orm import Session`
+- **sqlalchemy** — `greenhouse-controller/registry/models.py:12` — `from sqlalchemy import (`
+- **sqlalchemy** — `greenhouse-controller/registry/models.py:16` — `from sqlalchemy.dialects.postgresql import UUID`
+- **sqlalchemy** — `greenhouse-controller/registry/models.py:17` — `from sqlalchemy.orm import declarative_base, relationship`
+- **src** — `.industrial-runtime/src/__init__.py:7` — `from src.runtime.types import (`
+- **src** — `.industrial-runtime/src/observability/__init__.py:4` — `from src.observability.metrics import RuntimeMetrics, get_metrics`
+- **src** — `.industrial-runtime/src/observability/__init__.py:5` — `from src.observability.logging import configure_logging, get_logger`
+- **src** — `.industrial-runtime/src/observability/__init__.py:6` — `from src.observability.tracing import Tracer, get_tracer`
+- **src** — `.industrial-runtime/src/observability/__init__.py:7` — `from src.observability.health import RuntimeHealthMonitor, get_health_monitor, HealthStatus`
+- **src** — `.industrial-runtime/src/runtime/acl.py:9` — `from src.runtime.types import Event, Command`
+- **src** — `.industrial-runtime/src/runtime/acl.py:10` — `from src.runtime.contracts import ServiceRegistry`
+- **src** — `.industrial-runtime/src/runtime/app.py:9` — `from src.runtime.config import get_config`
+- **src** — `.industrial-runtime/src/runtime/app.py:10` — `from src.observability import configure_logging, get_logger, get_metrics, get_health_monitor`
+- **src** — `.industrial-runtime/src/runtime/app.py:11` — `from src.runtime.event_sourcing import EventStore`
+- **src** — `.industrial-runtime/src/runtime/app.py:12` — `from src.simulator.devices import EdgeDeviceCluster`
+- **src** — `.industrial-runtime/src/runtime/app.py:13` — `from src.simulator.mqtt_publisher import MQTTTelemetryPublisher`
+- **src** — `.industrial-runtime/src/runtime/event_sourcing.py:10` — `from src.runtime.types import Event`
+- **src** — `.industrial-runtime/src/runtime/fsm.py:12` — `from src.runtime.types import Event, RuntimeState, EntityState`
+- **src** — `.industrial-runtime/src/simulator/mqtt_publisher.py:16` — `from src.runtime.config import get_config`
+- **src** — `.industrial-runtime/src/simulator/mqtt_publisher.py:17` — `from src.simulator.devices import EdgeDeviceCluster, TelemetryPoint`
+- **src** — `.industrial-runtime/tests/conftest.py:9` — `from src.runtime.types import Event, Command`
+- **src** — `.industrial-runtime/tests/conftest.py:10` — `from src.runtime.fsm import FiniteStateMachine, StateDefinition, Transition`
+- **src** — `.industrial-runtime/tests/conftest.py:11` — `from src.runtime.event_sourcing import EventStore`
+- **src** — `.industrial-runtime/tests/test_acl.py:5` — `from src.runtime.types import Event, Command`
+- **src** — `.industrial-runtime/tests/test_acl.py:6` — `from src.runtime.acl import (`
+- **src** — `.industrial-runtime/tests/test_config.py:6` — `from src.runtime.config import RuntimeConfig, get_config, set_config`
+- **src** — `.industrial-runtime/tests/test_config.py:82` — `import src.runtime.config as cfg_module`
+- **src** — `.industrial-runtime/tests/test_contracts.py:5` — `from src.runtime.contracts import (`
+- **src** — `.industrial-runtime/tests/test_event_sourcing.py:7` — `from src.runtime.types import Event`
+- **src** — `.industrial-runtime/tests/test_event_sourcing.py:8` — `from src.runtime.event_sourcing import EventStore, EventProjection`
+- **src** — `.industrial-runtime/tests/test_fsm.py:8` — `from src.runtime.types import Event`
+- **src** — `.industrial-runtime/tests/test_fsm.py:9` — `from src.runtime.fsm import FiniteStateMachine, StateDefinition, Transition`
+- **src** — `.industrial-runtime/tests/test_observability.py:5` — `from src.observability.metrics import RuntimeMetrics`
+- **src** — `.industrial-runtime/tests/test_observability.py:6` — `from src.observability.logging import configure_logging, get_logger, ContextLoggerAdapter`
+- **src** — `.industrial-runtime/tests/test_observability.py:7` — `from src.observability.health import RuntimeHealthMonitor, HealthStatus`
+- **src** — `.industrial-runtime/tests/test_simulator.py:5` — `from src.simulator.devices import DeviceType, SimulatedDevice, EdgeDeviceCluster`
+- **src** — `industrial-runtime/src/__init__.py:7` — `from src.runtime.types import (`
+- **src** — `industrial-runtime/src/observability/__init__.py:4` — `from src.observability.metrics import RuntimeMetrics, get_metrics`
+- **src** — `industrial-runtime/src/observability/__init__.py:5` — `from src.observability.logging import configure_logging, get_logger`
+- **src** — `industrial-runtime/src/observability/__init__.py:6` — `from src.observability.tracing import Tracer, get_tracer`
+- **src** — `industrial-runtime/src/observability/__init__.py:7` — `from src.observability.health import RuntimeHealthMonitor, get_health_monitor, HealthStatus`
+- **src** — `industrial-runtime/src/runtime/acl.py:9` — `from src.runtime.types import Event, Command`
+- **src** — `industrial-runtime/src/runtime/acl.py:10` — `from src.runtime.contracts import ServiceRegistry`
+- **src** — `industrial-runtime/src/runtime/app.py:9` — `from src.runtime.config import get_config`
+- **src** — `industrial-runtime/src/runtime/app.py:10` — `from src.observability import configure_logging, get_logger, get_metrics, get_health_monitor`
+- **src** — `industrial-runtime/src/runtime/app.py:11` — `from src.runtime.event_sourcing import EventStore`
+- **src** — `industrial-runtime/src/runtime/app.py:12` — `from src.simulator.devices import EdgeDeviceCluster`
+- **src** — `industrial-runtime/src/runtime/app.py:13` — `from src.simulator.mqtt_publisher import MQTTTelemetryPublisher`
+- **src** — `industrial-runtime/src/runtime/event_sourcing.py:10` — `from src.runtime.types import Event`
+- **src** — `industrial-runtime/src/runtime/fsm.py:12` — `from src.runtime.types import Event, RuntimeState, EntityState`
+- **src** — `industrial-runtime/src/simulator/mqtt_publisher.py:16` — `from src.runtime.config import get_config`
+- **src** — `industrial-runtime/src/simulator/mqtt_publisher.py:17` — `from src.simulator.devices import EdgeDeviceCluster, TelemetryPoint`
+- **src** — `industrial-runtime/tests/conftest.py:9` — `from src.runtime.types import Event, Command`
+- **src** — `industrial-runtime/tests/conftest.py:10` — `from src.runtime.fsm import FiniteStateMachine, StateDefinition, Transition`
+- **src** — `industrial-runtime/tests/conftest.py:11` — `from src.runtime.event_sourcing import EventStore`
+- **src** — `industrial-runtime/tests/test_acl.py:5` — `from src.runtime.types import Event, Command`
+- **src** — `industrial-runtime/tests/test_acl.py:6` — `from src.runtime.acl import (`
+- **src** — `industrial-runtime/tests/test_config.py:6` — `from src.runtime.config import RuntimeConfig, get_config, set_config`
+- **src** — `industrial-runtime/tests/test_config.py:82` — `import src.runtime.config as cfg_module`
+- **src** — `industrial-runtime/tests/test_contracts.py:5` — `from src.runtime.contracts import (`
+- **src** — `industrial-runtime/tests/test_event_sourcing.py:7` — `from src.runtime.types import Event`
+- **src** — `industrial-runtime/tests/test_event_sourcing.py:8` — `from src.runtime.event_sourcing import EventStore, EventProjection`
+- **src** — `industrial-runtime/tests/test_fsm.py:8` — `from src.runtime.types import Event`
+- **src** — `industrial-runtime/tests/test_fsm.py:9` — `from src.runtime.fsm import FiniteStateMachine, StateDefinition, Transition`
+- **src** — `industrial-runtime/tests/test_observability.py:5` — `from src.observability.metrics import RuntimeMetrics`
+- **src** — `industrial-runtime/tests/test_observability.py:6` — `from src.observability.logging import configure_logging, get_logger, ContextLoggerAdapter`
+- **src** — `industrial-runtime/tests/test_observability.py:7` — `from src.observability.health import RuntimeHealthMonitor, HealthStatus`
+- **src** — `industrial-runtime/tests/test_simulator.py:5` — `from src.simulator.devices import DeviceType, SimulatedDevice, EdgeDeviceCluster`
+- **statistics** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/signals.py:5` — `import statistics`
+- **statistics** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_analytics.py:11` — `import statistics`
+- **statistics** — `sensor_pipeline.py:12` — `import statistics`
+- **steering_engine** — `legacy-crop-steering/crop-steering-control-system/backend/app.py:9` — `from steering_engine import SteeringController, GrowthMode`
+- **steering_engine** — `legacy-crop-steering/crop-steering-system/backend/app.py:7` — `from steering_engine import SteeringEngine`
+- **strategy** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:16` — `from strategy.signals import SignalCalculator`
+- **strategy** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:17` — `from strategy.regime import RegimeDetector`
+- **strategy** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:18` — `from strategy.allocation import AllocationCalculator`
+- **sys** — `.industrial-runtime/migrations/env.py:5` — `import sys`
+- **sys** — `.industrial-runtime/src/observability/logging.py:6` — `import sys`
+- **sys** — `.industrial-runtime/test_direct.py:5` — `import sys`
+- **sys** — `.industrial-runtime/test_manual.py:5` — `import sys`
+- **sys** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py:10` — `import sys`
+- **sys** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/validation.py:7` — `import sys`
+- **sys** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_chemistry_engine.py:6` — `import sys`
+- **sys** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ec_model.py:6` — `import sys`
+- **sys** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ion_solver.py:6` — `import sys`
+- **sys** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:5` — `import sys`
+- **sys** — `core/greenhouse-controller/app_new.py:19` — `import sys`
+- **sys** — `core/server-legacy/myproject/app.py:13` — `import sys`
+- **sys** — `demo.py:332` — `import sys`
+- **sys** — `greenhouse-controller/app_new.py:19` — `import sys`
+- **sys** — `industrial-runtime/migrations/env.py:5` — `import sys`
+- **sys** — `industrial-runtime/src/observability/logging.py:6` — `import sys`
+- **sys** — `industrial-runtime/test_direct.py:5` — `import sys`
+- **sys** — `industrial-runtime/test_manual.py:5` — `import sys`
+- **sys** — `plant-chemistry/demo.py:332` — `import sys`
+- **sys** — `plant-chemistry/utils.py:309` — `import sys`
+- **sys** — `utils.py:309` — `import sys`
+- **system** — `demo.py:9` — `from system import system`
+- **system** — `plant-chemistry/demo.py:9` — `from system import system`
+- **system** — `plant-chemistry/utils.py:11` — `from system import system`
+- **system** — `utils.py:11` — `from system import system`
+- **system_state** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:18` — `from system_state import (`
+- **system_state** — `constraint_orchestration.py:12` — `from system_state import SystemState, Constraint, Recommendation`
+- **system_state** — `limiting_factor_engine.py:12` — `from system_state import (`
+- **system_state** — `rule_engine.py:12` — `from system_state import SystemState`
+- **telegram** — `core/greenhouse-controller/app.py:75` — `from telegram.ext import ApplicationBuilder, CommandHandler`
+- **telegram** — `core/greenhouse-controller/app.py:76` — `from telegram import Update`
+- **telegram** — `greenhouse-controller/app.py:75` — `from telegram.ext import ApplicationBuilder, CommandHandler`
+- **telegram** — `greenhouse-controller/app.py:76` — `from telegram import Update`
+- **threading** — `core/greenhouse-controller/app.py:60` — `import threading`
+- **threading** — `core/greenhouse-controller/app_new.py:21` — `import threading`
+- **threading** — `core/greenhouse-controller/drivers/__init__.py:11` — `import threading`
+- **threading** — `core/greenhouse-controller/models/__init__.py:7` — `import threading`
+- **threading** — `core/server-legacy/app.py:16` — `import threading`
+- **threading** — `core/server-legacy/myproject/app.py:11` — `from threading import Thread`
+- **threading** — `greenhouse-controller/app.py:60` — `import threading`
+- **threading** — `greenhouse-controller/app_new.py:21` — `import threading`
+- **threading** — `greenhouse-controller/drivers/__init__.py:11` — `import threading`
+- **threading** — `greenhouse-controller/models/__init__.py:7` — `import threading`
+- **time** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/execution/trader.py:199` — `import time`
+- **time** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:8` — `import time`
+- **time** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/risk/risk_manager.py:5` — `import time`
+- **time** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py:151` — `import time`
+- **time** — `control_stability.py:11` — `import time`
+- **time** — `core/greenhouse-controller/app.py:57` — `import time`
+- **time** — `core/greenhouse-controller/app_new.py:22` — `import time`
+- **time** — `core/greenhouse-controller/drivers/__init__.py:7` — `import time`
+- **time** — `core/greenhouse-controller/drivers/cycle_engine.py:7` — `import time`
+- **time** — `core/greenhouse-controller/drivers/mode_engine.py:7` — `import time`
+- **time** — `core/greenhouse-controller/models/bio_system.py:13` — `import time`
+- **time** — `core/greenhouse-controller/models/control_algorithm.py:22` — `import time`
+- **time** — `core/greenhouse-controller/models/crop_steering.py:30` — `import time`
+- **time** — `core/greenhouse-controller/models/serial_device.py:7` — `import time`
+- **time** — `core/server-legacy/app.py:17` — `import time`
+- **time** — `core/server-legacy/myproject/app.py:10` — `import time`
+- **time** — `core/server-legacy/test.py:9` — `import time`
+- **time** — `greenhouse-controller/app.py:57` — `import time`
+- **time** — `greenhouse-controller/app_new.py:22` — `import time`
+- **time** — `greenhouse-controller/drivers/__init__.py:7` — `import time`
+- **time** — `greenhouse-controller/drivers/cycle_engine.py:7` — `import time`
+- **time** — `greenhouse-controller/drivers/mode_engine.py:7` — `import time`
+- **time** — `greenhouse-controller/models/bio_system.py:13` — `import time`
+- **time** — `greenhouse-controller/models/control_algorithm.py:22` — `import time`
+- **time** — `greenhouse-controller/models/crop_steering.py:30` — `import time`
+- **time** — `greenhouse-controller/models/serial_device.py:7` — `import time`
+- **traceback** — `.industrial-runtime/test_direct.py:73` — `import traceback`
+- **traceback** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/main.py:230` — `import traceback`
+- **traceback** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_chemistry_engine.py:102` — `import traceback`
+- **traceback** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ec_model.py:89` — `import traceback`
+- **traceback** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ion_solver.py:106` — `import traceback`
+- **traceback** — `core/greenhouse-controller/app.py:61` — `import traceback`
+- **traceback** — `core/greenhouse-controller/drivers/__init__.py:10` — `import traceback`
+- **traceback** — `core/greenhouse-controller/drivers/cycle_engine.py:9` — `import traceback`
+- **traceback** — `core/greenhouse-controller/drivers/mode_engine.py:9` — `import traceback`
+- **traceback** — `core/greenhouse-controller/models/serial_device.py:11` — `import traceback`
+- **traceback** — `core/server-legacy/app.py:18` — `import traceback`
+- **traceback** — `core/server-legacy/myproject/app.py:12` — `import traceback`
+- **traceback** — `demo.py:301` — `import traceback`
+- **traceback** — `greenhouse-controller/app.py:61` — `import traceback`
+- **traceback** — `greenhouse-controller/drivers/__init__.py:10` — `import traceback`
+- **traceback** — `greenhouse-controller/drivers/cycle_engine.py:9` — `import traceback`
+- **traceback** — `greenhouse-controller/drivers/mode_engine.py:9` — `import traceback`
+- **traceback** — `greenhouse-controller/models/serial_device.py:11` — `import traceback`
+- **traceback** — `industrial-runtime/test_direct.py:73` — `import traceback`
+- **traceback** — `plant-chemistry/demo.py:301` — `import traceback`
+- **typing** — `.agtech-catalog/backend/main.py:10` — `from typing import List, Optional`
+- **typing** — `.agtech-catalog/backend/schemas.py:7` — `from typing import Optional, List, Dict, Any`
+- **typing** — `.industrial-runtime/src/observability/health.py:4` — `from typing import Dict, Any, List, Optional`
+- **typing** — `.industrial-runtime/src/observability/logging.py:8` — `from typing import Any, Dict`
+- **typing** — `.industrial-runtime/src/observability/metrics.py:5` — `from typing import Dict, Any`
+- **typing** — `.industrial-runtime/src/observability/tracing.py:4` — `from typing import Optional, Any, Dict`
+- **typing** — `.industrial-runtime/src/runtime/acl.py:4` — `from typing import Any, Dict, Optional, Callable`
+- **typing** — `.industrial-runtime/src/runtime/app.py:7` — `from typing import Dict, Any, Optional`
+- **typing** — `.industrial-runtime/src/runtime/config.py:6` — `from typing import Optional`
+- **typing** — `.industrial-runtime/src/runtime/contracts.py:4` — `from typing import List, Optional, Dict, Any`
+- **typing** — `.industrial-runtime/src/runtime/event_sourcing.py:4` — `from typing import Any, Dict, List, Optional, Tuple`
+- **typing** — `.industrial-runtime/src/runtime/fsm.py:5` — `from typing import Any, Callable, Dict, List, Optional, Set, Tuple`
+- **typing** — `.industrial-runtime/src/runtime/types.py:5` — `from typing import Any, Dict, Optional, List, Literal`
+- **typing** — `.industrial-runtime/src/simulator/devices.py:7` — `from typing import Dict, Any, Optional`
+- **typing** — `.industrial-runtime/src/simulator/mqtt_publisher.py:7` — `from typing import Optional, Callable, Dict, Any`
+- **typing** — `agtech-catalog/backend/main.py:10` — `from typing import List, Optional`
+- **typing** — `agtech-catalog/backend/schemas.py:7` — `from typing import Optional, List, Dict, Any`
+- **typing** — `application_layer.py:10` — `from typing import List, Optional`
+- **typing** — `astro_event_model.py:6` — `from typing import List, Optional`
+- **typing** — `bio_grow_mvp_validation.py:8` — `from typing import List, Dict, Tuple`
+- **typing** — `bio_grow_system.py:8` — `from typing import List, Dict, Optional`
+- **typing** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/chemistry_engine.py:7` — `from typing import Dict, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/ec_model.py:7` — `from typing import Dict, Optional`
+- **typing** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/ion_solver.py:7` — `from typing import Dict, List, Tuple, Optional`
+- **typing** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py:8` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/validation.py:6` — `from typing import Dict, List, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py:5` — `from typing import Dict, List, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/execution/trader.py:4` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:7` — `from typing import Dict, List`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/risk/risk_manager.py:4` — `from typing import Dict, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/allocation.py:4` — `from typing import Dict, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/regime.py:4` — `from typing import Dict, List, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/signals.py:4` — `from typing import List, Dict, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/config.py:5` — `from typing import Dict, Any`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/logger.py:7` — `from typing import Dict, Any`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_analytics.py:8` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_config.py:9` — `from typing import Dict, List, Callable, Any, Optional`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_main.py:9` — `from typing import Dict, List, Optional`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_system.py:9` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:8` — `from typing import Dict, List, Optional`
+- **typing** — `constraint_orchestration.py:8` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `control_stability.py:8` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `core/greenhouse-controller/models/bio_system.py:17` — `from typing import Dict, Any, Tuple, Optional, List`
+- **typing** — `core/greenhouse-controller/models/control_algorithm.py:26` — `from typing import Dict, Optional, Tuple`
+- **typing** — `core/greenhouse-controller/models/crop_steering.py:34` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `core/greenhouse-controller/registry/api.py:9` — `from typing import Optional, List`
+- **typing** — `core/greenhouse-controller/registry/database.py:8` — `from typing import Generator`
+- **typing** — `core/greenhouse-controller/registry/health_engine.py:8` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `core/greenhouse-controller/registry/influx_client.py:10` — `from typing import Dict, List, Optional, Any, Tuple`
+- **typing** — `core/greenhouse-controller/registry/models.py:10` — `from typing import Optional, List`
+- **typing** — `core/greenhouse-controller/registry/schemas.py:8` — `from typing import Optional, List, Dict, Any`
+- **typing** — `digital_twin.py:8` — `from typing import Dict, List, Optional, Tuple, Callable`
+- **typing** — `event_system.py:9` — `from typing import Dict, List, Optional, Any`
+- **typing** — `extraction_engine.py:10` — `from typing import List, Dict, Tuple`
+- **typing** — `food_truck_system.py:10` — `from typing import Dict, List, Tuple, Optional`
+- **typing** — `greenhouse-controller/models/bio_system.py:17` — `from typing import Dict, Any, Tuple, Optional, List`
+- **typing** — `greenhouse-controller/models/control_algorithm.py:26` — `from typing import Dict, Optional, Tuple`
+- **typing** — `greenhouse-controller/models/crop_steering.py:34` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `greenhouse-controller/registry/api.py:9` — `from typing import Optional, List`
+- **typing** — `greenhouse-controller/registry/database.py:8` — `from typing import Generator`
+- **typing** — `greenhouse-controller/registry/health_engine.py:8` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `greenhouse-controller/registry/influx_client.py:10` — `from typing import Dict, List, Optional, Any, Tuple`
+- **typing** — `greenhouse-controller/registry/models.py:10` — `from typing import Optional, List`
+- **typing** — `greenhouse-controller/registry/schemas.py:8` — `from typing import Optional, List, Dict, Any`
+- **typing** — `industrial-runtime/src/observability/health.py:4` — `from typing import Dict, Any, List, Optional`
+- **typing** — `industrial-runtime/src/observability/logging.py:8` — `from typing import Any, Dict`
+- **typing** — `industrial-runtime/src/observability/metrics.py:5` — `from typing import Dict, Any`
+- **typing** — `industrial-runtime/src/observability/tracing.py:4` — `from typing import Optional, Any, Dict`
+- **typing** — `industrial-runtime/src/runtime/acl.py:4` — `from typing import Any, Dict, Optional, Callable`
+- **typing** — `industrial-runtime/src/runtime/app.py:7` — `from typing import Dict, Any, Optional`
+- **typing** — `industrial-runtime/src/runtime/config.py:6` — `from typing import Optional`
+- **typing** — `industrial-runtime/src/runtime/contracts.py:4` — `from typing import List, Optional, Dict, Any`
+- **typing** — `industrial-runtime/src/runtime/event_sourcing.py:4` — `from typing import Any, Dict, List, Optional, Tuple`
+- **typing** — `industrial-runtime/src/runtime/fsm.py:5` — `from typing import Any, Callable, Dict, List, Optional, Set, Tuple`
+- **typing** — `industrial-runtime/src/runtime/types.py:5` — `from typing import Any, Dict, Optional, List, Literal`
+- **typing** — `industrial-runtime/src/simulator/devices.py:7` — `from typing import Dict, Any, Optional`
+- **typing** — `industrial-runtime/src/simulator/mqtt_publisher.py:7` — `from typing import Optional, Callable, Dict, Any`
+- **typing** — `legacy-crop-steering/crop-steering-control-system/backend/steering_engine.py:10` — `from typing import Dict, List, Tuple`
+- **typing** — `limiting_factor_engine.py:8` — `from typing import Dict, List, Optional, Tuple`
+- **typing** — `models.py:7` — `from typing import List, Dict, Tuple, Optional`
+- **typing** — `plant-chemistry/application_layer.py:10` — `from typing import List, Optional`
+- **typing** — `plant-chemistry/extraction_engine.py:10` — `from typing import List, Dict, Tuple`
+- **typing** — `plant-chemistry/models.py:7` — `from typing import List, Dict, Tuple, Optional`
+- **typing** — `plant-chemistry/plant_database.py:10` — `from typing import List, Dict`
+- **typing** — `plant-chemistry/system.py:13` — `from typing import List, Dict, Tuple`
+- **typing** — `plant_database.py:10` — `from typing import List, Dict`
+- **typing** — `rule_engine.py:8` — `from typing import Dict, List, Optional, Callable, Any`
+- **typing** — `sensor_pipeline.py:8` — `from typing import Dict, List, Optional, Any`
+- **typing** — `symbol_registry.py:16` — `from typing import List, Optional, Dict`
+- **typing** — `system.py:13` — `from typing import List, Dict, Tuple`
+- **typing** — `system_state.py:8` — `from typing import Dict, List, Optional, Any`
+- **urllib** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py:11` — `from urllib.parse import urlencode`
+- **utils** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:13` — `from utils.config import Config`
+- **utils** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py:14` — `from utils.logger import PortfolioLogger`
+- **uuid** — `.industrial-runtime/src/observability/tracing.py:6` — `from uuid import uuid4`
+- **uuid** — `.industrial-runtime/src/runtime/event_sourcing.py:6` — `from uuid import UUID`
+- **uuid** — `.industrial-runtime/src/runtime/fsm.py:8` — `from uuid import uuid4`
+- **uuid** — `.industrial-runtime/src/runtime/types.py:7` — `from uuid import UUID, uuid4`
+- **uuid** — `.industrial-runtime/tests/conftest.py:7` — `from uuid import uuid4`
+- **uuid** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/execution/trader.py:6` — `import uuid`
+- **uuid** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py:10` — `from uuid import uuid4`
+- **uuid** — `core/greenhouse-controller/registry/api.py:7` — `from uuid import UUID`
+- **uuid** — `core/greenhouse-controller/registry/models.py:7` — `from uuid import uuid4`
+- **uuid** — `core/greenhouse-controller/registry/schemas.py:6` — `from uuid import UUID`
+- **uuid** — `event_system.py:11` — `from uuid import UUID, uuid4`
+- **uuid** — `greenhouse-controller/registry/api.py:7` — `from uuid import UUID`
+- **uuid** — `greenhouse-controller/registry/models.py:7` — `from uuid import uuid4`
+- **uuid** — `greenhouse-controller/registry/schemas.py:6` — `from uuid import UUID`
+- **uuid** — `industrial-runtime/src/observability/tracing.py:6` — `from uuid import uuid4`
+- **uuid** — `industrial-runtime/src/runtime/event_sourcing.py:6` — `from uuid import UUID`
+- **uuid** — `industrial-runtime/src/runtime/fsm.py:8` — `from uuid import uuid4`
+- **uuid** — `industrial-runtime/src/runtime/types.py:7` — `from uuid import UUID, uuid4`
+- **uuid** — `industrial-runtime/tests/conftest.py:7` — `from uuid import uuid4`
+- **uvicorn** — `.agtech-catalog/backend/main.py:224` — `import uvicorn`
+- **uvicorn** — `agtech-catalog/backend/main.py:224` — `import uvicorn`
+- **yaml** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/config.py:6` — `import yaml`
+
+## python_requirement
+
+- **eventlet** — `core/greenhouse-controller/requirements.txt:3` — `eventlet`
+- **eventlet** — `core/server-legacy/requirements.txt:7` — `eventlet==0.33.3`
+- **eventlet** — `greenhouse-controller/requirements.txt:3` — `eventlet`
+- **fastapi** — `.agtech-catalog/backend/requirements.txt:1` — `fastapi==0.104.1`
+- **fastapi** — `agtech-catalog/backend/requirements.txt:1` — `fastapi==0.104.1`
+- **flask** — `core/greenhouse-controller/requirements.txt:1` — `flask`
+- **flask** — `core/server-legacy/requirements.txt:1` — `flask==2.3.3`
+- **flask** — `greenhouse-controller/requirements.txt:1` — `flask`
+- **Flask** — `legacy-crop-steering/crop-steering-control-system/backend/requirements.txt:1` — `Flask==2.3.3`
+- **Flask-CORS** — `legacy-crop-steering/crop-steering-control-system/backend/requirements.txt:2` — `Flask-CORS==4.0.0`
+- **flask-socketio** — `core/greenhouse-controller/requirements.txt:2` — `flask-socketio`
+- **flask-socketio** — `core/server-legacy/requirements.txt:2` — `flask-socketio==5.3.4`
+- **flask-socketio** — `greenhouse-controller/requirements.txt:2` — `flask-socketio`
+- **gunicorn** — `legacy-crop-steering/crop-steering-control-system/backend/requirements.txt:5` — `gunicorn==21.2.0`
+- **numpy** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/requirements.txt:3` — `numpy>=1.20.0`
+- **numpy** — `legacy-crop-steering/crop-steering-control-system/backend/requirements.txt:3` — `numpy==1.24.3`
+- **pandas** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/requirements.txt:2` — `pandas>=1.3.0`
+- **psycopg2-binary** — `.agtech-catalog/backend/requirements.txt:6` — `psycopg2-binary==2.9.9`
+- **psycopg2-binary** — `agtech-catalog/backend/requirements.txt:6` — `psycopg2-binary==2.9.9`
+- **pydantic** — `.agtech-catalog/backend/requirements.txt:4` — `pydantic==2.5.0`
+- **pydantic** — `agtech-catalog/backend/requirements.txt:4` — `pydantic==2.5.0`
+- **pyserial** — `core/greenhouse-controller/requirements.txt:4` — `pyserial`
+- **pyserial** — `core/server-legacy/requirements.txt:6` — `pyserial==3.5`
+- **pyserial** — `greenhouse-controller/requirements.txt:4` — `pyserial`
+- **python-dotenv** — `.agtech-catalog/backend/requirements.txt:5` — `python-dotenv==1.0.0`
+- **python-dotenv** — `agtech-catalog/backend/requirements.txt:5` — `python-dotenv==1.0.0`
+- **python-dotenv** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/requirements.txt:5` — `python-dotenv>=0.19.0`
+- **python-dotenv** — `legacy-crop-steering/crop-steering-control-system/backend/requirements.txt:4` — `python-dotenv==1.0.0`
+- **python-engineio** — `core/server-legacy/requirements.txt:4` — `python-engineio==4.7.1`
+- **python-socketio** — `core/server-legacy/requirements.txt:3` — `python-socketio==5.9.0`
+- **python-socketio-client** — `core/server-legacy/requirements.txt:5` — `python-socketio-client==0.0.8`
+- **python-telegram-bot** — `core/greenhouse-controller/requirements.txt:5` — `python-telegram-bot==20.3`
+- **python-telegram-bot** — `greenhouse-controller/requirements.txt:5` — `python-telegram-bot==20.3`
+- **pyyaml** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/requirements.txt:4` — `pyyaml>=6.0`
+- **requests** — `brand-packaging/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/requirements.txt:1` — `requests>=2.28.0`
+- **sqlalchemy** — `.agtech-catalog/backend/requirements.txt:3` — `sqlalchemy==2.0.23`
+- **sqlalchemy** — `agtech-catalog/backend/requirements.txt:3` — `sqlalchemy==2.0.23`
+- **uvicorn** — `.agtech-catalog/backend/requirements.txt:2` — `uvicorn==0.24.0`
+- **uvicorn** — `agtech-catalog/backend/requirements.txt:2` — `uvicorn==0.24.0`
+

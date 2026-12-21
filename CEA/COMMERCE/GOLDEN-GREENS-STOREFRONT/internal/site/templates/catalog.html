@@ -1,0 +1,12 @@
+{{define "content"}}
+<main id="main" class="page-main"><div class="container">
+  <div class="breadcrumbs"><a href="/">Главная</a><span>/</span><span>Каталог</span></div>
+  <section class="page-intro catalog-intro"><div><div class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> STORE / DIRECTORY</div><h1>Каталог <em>направлений.</em></h1><p>Структура будущего ассортимента Golden Greens. Публикация конкретных товаров включается только после проверки идентичности, характеристик и коммерческих условий.</p></div><div class="catalog-count"><span>СТАТУС КАТАЛОГА</span><strong><i></i> Подготовка</strong><small>Реальные товарные позиции пока не опубликованы</small></div></section>
+  <div class="catalog-layout"><aside class="catalog-sidebar"><h2>Направления</h2><nav aria-label="Направления каталога">{{range .Categories}}<a href="/catalog/{{.Slug}}"><svg class="icon"><use href="/static/icons.svg#{{.Icon}}"></use></svg><span>{{.Name}}</span><svg class="icon sidebar-arrow"><use href="/static/icons.svg#chevron-right"></use></svg></a>{{end}}</nav><div class="sidebar-note"><svg class="icon"><use href="/static/icons.svg#shield"></use></svg><p>Проверяем состав, характеристики и исходные документы до публикации позиции.</p></div></aside>
+    <section class="catalog-main"><div class="catalog-toolbar"><div><span class="small-overline">НАВИГАЦИЯ</span><h2>Выберите направление</h2></div><span class="sort-placeholder">8 направлений <svg class="icon"><use href="/static/icons.svg#sliders"></use></svg></span></div>
+      <div class="catalog-category-grid">{{range .Categories}}<a href="/catalog/{{.Slug}}" class="catalog-category-card"><div class="catalog-category-icon"><svg class="icon"><use href="/static/icons.svg#{{.Icon}}"></use></svg></div><div><span>{{.CountLabel}}</span><h3>{{.Name}}</h3><p>{{.Description}}</p></div><div class="catalog-category-link">Изучить <svg class="icon"><use href="/static/icons.svg#arrow-right"></use></svg></div></a>{{end}}</div>
+      <div class="empty-catalog"><div class="empty-icon"><svg class="icon"><use href="/static/icons.svg#package-search"></use></svg></div><div><span class="small-overline">NO PUBLISHED PRODUCTS</span><h3>Каталог формируется</h3><p>Пока нет опубликованных товарных позиций. Это намеренное состояние: цены, наличие и свойства будут отображаться только после подтверждения данных.</p></div></div>
+    </section>
+  </div>
+</div></main>
+{{end}}

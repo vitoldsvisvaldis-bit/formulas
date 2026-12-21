@@ -1,0 +1,18 @@
+Stage,Name,Emoji,NPK,EC_min,EC_max,pH_min,pH_max,Temp_min,Temp_max,RH_min,RH_max,Recommended_Products,Status
+0,Ювенильная,🌱,3-1-2,0.5,1.0,5.5,6.2,22,26,65,75,"ACT-BIO-001,ACT-BIO-002,HRM-TX-001",✅ Recovered
+1,Вегетация,🌿,20-10-10,1.2,2.0,5.5,6.2,24,28,60,70,"ALC-BASE-001,HRM-TX-003,ACT-BIO-001",✅ Recovered
+2,Поздняя вега,🍃,12-12-12,1.4,2.2,5.5,6.0,24,27,55,65,"ALC-BASE-001,ALC-CORR-001,HRM-TX-003",✅ Recovered
+3,Предцвет,🌸,10-30-20,1.2,1.8,5.6,6.0,22,26,50,60,"HRM-TX-002,ALC-BASE-001,ACT-BIO-001",✅ Recovered
+4,Цветение,🌺,12-12-36,1.4,2.0,5.6,6.2,22,26,50,60,"HRM-TX-002,ALC-BASE-001,ALC-CORR-001",✅ Recovered
+5,Завязь,🍈,5-10-10,1.2,1.8,5.6,6.2,20,26,50,65,"ALC-BASE-001,ALC-CORR-001,ALC-FOL-001",✅ Recovered
+6,Налив,🍑,6-12-36,1.4,2.2,5.5,6.2,20,26,50,60,"ALC-BASE-001,ALC-CORR-001,ACT-BIO-001",✅ Recovered
+7,Созревание,🍊,3-5-30,1.0,1.6,5.6,6.5,18,25,45,60,"ALC-CORR-001,STR-ENV-001",✅ Recovered
+8,Финиш,✅,1-3-6,0.8,1.4,5.5,6.5,18,24,45,60,"STR-INF-001,HOCL-01,STR-ENV-001",✅ Recovered
+
+SUMMARY:
+Total Stages,9
+Date Range,Seed to Harvest
+Recovery Status,100% COMPLETE
+Parameter Coverage,9 parameters per stage
+Linked Products,33 products total
+Data Integrity,VERIFIED

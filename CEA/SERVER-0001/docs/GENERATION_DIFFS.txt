@@ -1,0 +1,440 @@
+============================================================
+SERVER 0001 — GENERATION DIFFERENCES
+============================================================
+Generated: 2026-10-09T00:13:57+03:00
+
+############################################################
+FAMILY: control_algorithm
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_algorithm.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py
+############################################################
+
+-- HASH / SIZE --
+81309192a73eeca6f0a8114e83f00d34307739506259239b29b5a838fbac23a3  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_algorithm.py
+bf32dcad3b732304c9cbb5528070853ede003078ef7109cd8dd54f9790fd4ada  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py
+A: 19560 bytes, 2026-05-15 00:33:03.078020700 +0300
+B: 21248 bytes, 2026-10-01 05:36:24.259843640 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_algorithm.py	2026-05-15 00:33:03.078020700 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py	2026-10-01 05:36:24.259843640 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ models/control_algorithm.py
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+@@ -43,10 +43,22 @@
+     deadband: float = 0.05  # Ignore errors smaller than this
+     max_integral: float = 100.0  # Anti-windup
+     max_output: float = 100.0  # Output saturation
+-    min_output: float = 0.0
++    min_output: float = -100.0
+     
+     ramp_rate: Optional[float] = None  # Max change per second (None=unlimited)
+ 
++    def __post_init__(self):
++        values = (self.kp, self.ki, self.kd, self.deadband, self.max_integral,
++                  self.max_output, self.min_output)
++        if not all(math.isfinite(value) for value in values):
++            raise ValueError("PID parameters must be finite")
++        if self.deadband < 0 or self.max_integral < 0:
++            raise ValueError("PID deadband and integral limit cannot be negative")
++        if self.min_output >= self.max_output:
++            raise ValueError("min_output must be less than max_output")
++        if self.ramp_rate is not None and (not math.isfinite(self.ramp_rate) or self.ramp_rate <= 0):
++            raise ValueError("ramp_rate must be positive and finite")
++
+ 
+ class SimplePID:
+     """Simple PID controller with anti-windup"""
+@@ -58,7 +70,7 @@
+         self.last_error = 0.0
+         self.integral = 0.0
+         self.last_output = 0.0
+-        self.last_update = time.time()
++        self.last_update = time.monotonic()
+     
+     def update(self, setpoint: float, measured_value: float, dt: Optional[float] = None) -> float:
+         """
+@@ -72,9 +84,14 @@
+         Returns:
+             Control output [min_output, max_output]
+         """
+-        now = time.time()
++        if not math.isfinite(setpoint) or not math.isfinite(measured_value):
++            raise ValueError("PID inputs must be finite")
++
++        now = time.monotonic()
+         if dt is None:
+             dt = max(0.001, now - self.last_update)
++        elif not math.isfinite(dt) or dt <= 0:
++            raise ValueError("dt must be positive and finite")
+         self.last_update = now
+         
+         # Error calculation
+@@ -114,7 +131,7 @@
+         self.last_error = 0.0
+         self.integral = 0.0
+         self.last_output = 0.0
+-        self.last_update = time.time()
++        self.last_update = time.monotonic()
+ 
+ 
+ # ══════════════════════════════════════════════════════════════
+@@ -144,7 +161,8 @@
+     def update(self,
+                ppfd_target: float,
+                ppfd_current: float,
+-               spectrum_target: Dict[str, float]) -> LightCommand:
++               spectrum_target: Dict[str, float],
++               photoperiod_target: float = 16.0) -> LightCommand:
+         """
+         Generate light command
+         
+@@ -156,16 +174,24 @@
+         Returns:
+             LightCommand
+         """
+-        # PPFD feedback control
++        if not math.isfinite(ppfd_target) or ppfd_target < 0:
++            raise ValueError("ppfd_target must be nonnegative and finite")
++        if not math.isfinite(ppfd_current) or ppfd_current < 0:
++            raise ValueError("ppfd_current must be nonnegative and finite")
++        if not math.isfinite(photoperiod_target) or not 0 <= photoperiod_target <= 24:
++            raise ValueError("photoperiod_target must be between 0 and 24 hours")
++
++        # PID returns a signed correction around the requested setpoint.
+         ppfd_output = self.ppfd_pid.update(ppfd_target, ppfd_current)
+         ppfd_cmd = max(0, min(1500, ppfd_target + ppfd_output))
+         
+         # Spectrum direct mapping (no feedback loop)
+-        spectrum = {
+-            "blue": spectrum_target.get("blue", self.last_spectrum["blue"]),
+-            "red": spectrum_target.get("red", self.last_spectrum["red"]),
+-            "far_red": spectrum_target.get("far_red", self.last_spectrum["far_red"]),
+-        }
++        spectrum = {}
++        for channel in ("blue", "red", "far_red"):
+
+############################################################
+FAMILY: control_stability
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_stability.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py
+############################################################
+
+-- HASH / SIZE --
+ddeb22d23f1f8ea79e1957d559d969016ce1f6a151dfa1f34a0445bf2efea2e7  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_stability.py
+752fe48b680e019c939b441b698b435e7667bbb8902f0e0b44c57138df0dc819  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py
+A: 18228 bytes, 2026-05-15 00:27:33.867824100 +0300
+B: 18227 bytes, 2026-10-01 05:31:18.891028796 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_stability.py	2026-05-15 00:27:33.867824100 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py	2026-10-01 05:31:18.891028796 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ Control Stability Engine
+ Prevents oscillations, provides damping, and ensures stable actuator control
+
+############################################################
+FAMILY: sensor_pipeline
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/sensor_pipeline.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/sensor_pipeline.py
+############################################################
+
+-- HASH / SIZE --
+31ed5bb71b29799d26eddae59aeb44cfddcf82a5eef8e480c56826189ac86bf3  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/sensor_pipeline.py
+abecf00cb02a6ab8807c1ee433219e380ce5191ca1b232cec3d93ca06be8d6c2  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/sensor_pipeline.py
+A: 17983 bytes, 2026-05-15 00:27:33.938544700 +0300
+B: 17982 bytes, 2026-10-01 05:31:18.887483570 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/sensor_pipeline.py	2026-05-15 00:27:33.938544700 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/sensor_pipeline.py	2026-10-01 05:31:18.887483570 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ Typed Sensor Pipeline & Telemetry Refactor
+ Advanced sensor data processing with confidence, calibration, and anomaly detection
+
+############################################################
+FAMILY: system_state
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/system_state.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/system_state.py
+############################################################
+
+-- HASH / SIZE --
+6d0aefb7e9901cc24f5041af112502afe4f6ee05d16b76002c4df137182cf28d  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/system_state.py
+12cd9706fc864f2cc09f7956025b26671c9ae428cb09fe868eaa99874b94901c  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/system_state.py
+A: 15428 bytes, 2026-05-15 00:27:33.940543900 +0300
+B: 15427 bytes, 2026-10-01 05:31:18.892225516 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/system_state.py	2026-05-15 00:27:33.940543900 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/system_state.py	2026-10-01 05:31:18.892225516 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ Unified System State Engine
+ Canonical state representation for AgTech platform
+
+############################################################
+FAMILY: bio_system
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_system.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_system.py
+############################################################
+
+-- HASH / SIZE --
+b9d8fad1414bab43f6baea1e352b64e40de425319258ba7a19b83526bdfd6398  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_system.py
+85f384ff967addef70ae1071b947651c3b472f263612a15354eac4ed423d5506  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_system.py
+A: 23335 bytes, 2026-05-12 14:55:56.571810600 +0300
+B: 23334 bytes, 2026-10-01 05:31:18.891744450 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_system.py	2026-05-12 14:55:56.571810600 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_system.py	2026-10-01 05:31:18.891744450 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ models/bio_system.py
+ Bio-Process System Model: 6-layer abstraction, state machine, and control logic.
+
+############################################################
+FAMILY: bio_grow_system
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_grow_system.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py
+############################################################
+
+-- HASH / SIZE --
+75623499379ef5745c979b7b110fa5cc78d69a2aec0856eeb29e9bb4c93371c4  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_grow_system.py
+1e0658afad0e86081f0c76e17ca90d78dd29ed965076a29e3b0bcb8a0450f0fd  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py
+A: 15927 bytes, 2026-05-12 14:55:52.538163200 +0300
+B: 15926 bytes, 2026-10-01 05:31:18.891432364 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_grow_system.py	2026-05-12 14:55:52.538163200 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py	2026-10-01 05:31:18.891432364 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ Bio-Grow Plug System - Core Product Model
+ Модульная система пересадки растений с биологической активацией
+
+############################################################
+FAMILY: crop_steering
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/crop_steering.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/crop_steering.py
+############################################################
+
+-- HASH / SIZE --
+437e9f4ddb1ccb79079deb6e483ec3a88e647c31e7e48f783baecccda9ed5bd3  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/crop_steering.py
+eef28542dacc711814ed93ce6f6af4512ccc961a1c8aa14d43a40e61f6975a9d  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/crop_steering.py
+A: 29288 bytes, 2026-05-15 00:33:03.078020700 +0300
+B: 29287 bytes, 2026-10-01 05:31:18.893284791 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/crop_steering.py	2026-05-15 00:33:03.078020700 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/crop_steering.py	2026-10-01 05:31:18.893284791 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ models/crop_steering.py
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+############################################################
+FAMILY: constraint_orchestration
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/constraint_orchestration.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py
+############################################################
+
+-- HASH / SIZE --
+ae7686c57ae734784e609a02994721ae264b40aeee2a935e4a843af7c418b6ef  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/constraint_orchestration.py
+cb8463f9f83b58364803db4a4e08b853ea94399a131a44a81703e4aba0804804  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py
+A: 17122 bytes, 2026-05-15 00:27:33.860604000 +0300
+B: 17121 bytes, 2026-10-01 05:31:18.892909557 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/constraint_orchestration.py	2026-05-15 00:27:33.860604000 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py	2026-10-01 05:31:18.892909557 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ Constraint Orchestration Engine
+ Conflict resolution and multi-objective optimization for autonomous control
+
+############################################################
+FAMILY: limiting_factor_engine
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/limiting_factor_engine.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/limiting_factor_engine.py
+############################################################
+
+-- HASH / SIZE --
+2921393b388dcab67a0fed4e162031dfb19e38238fe56bdabe8e04fa8f43d6b9  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/limiting_factor_engine.py
+ced8c96beaa4b94da4632e7f8f5d64a3654fcd0feec7ab14a432e70c52141af6  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/limiting_factor_engine.py
+A: 20509 bytes, 2026-05-15 00:27:33.926887300 +0300
+B: 20508 bytes, 2026-10-01 05:31:18.888980854 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/limiting_factor_engine.py	2026-05-15 00:27:33.926887300 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/limiting_factor_engine.py	2026-10-01 05:31:18.888980854 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ Limiting Factor Engine V2
+ Probabilistic biological constraint analysis and causality modeling
+
+############################################################
+FAMILY: mode_engine
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/mode_engine.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/mode_engine.py
+############################################################
+
+-- HASH / SIZE --
+cf6221c7192a95c44137b057adc8ee06b262bd09eca2400648ba750b7af8791a  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/mode_engine.py
+390018e8de1379c029ba99b3a98dec6e25abbf095de8cfaf6525fe446a19b68d  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/mode_engine.py
+A: 2144 bytes, 2026-05-12 14:55:56.351430800 +0300
+B: 2143 bytes, 2026-10-01 05:31:18.886365623 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/mode_engine.py	2026-05-12 14:55:56.351430800 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/mode_engine.py	2026-10-01 05:31:18.886365623 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ drivers/mode_engine.py
+ Automation engine daemon thread for TIMER/SENSOR modes.
+
+############################################################
+FAMILY: cycle_engine
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/cycle_engine.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/cycle_engine.py
+############################################################
+
+-- HASH / SIZE --
+2d901621224029d13e17dfeea98b6f571ed51e8bad6a860ee587be685b5197c7  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/cycle_engine.py
+c4183f25e0744e71f2986034bb1d0f4fe6010dd9d3cfa6d668b587bd93f4f21d  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/cycle_engine.py
+A: 2586 bytes, 2026-05-12 14:55:56.348158200 +0300
+B: 2585 bytes, 2026-10-01 05:31:18.887907761 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/cycle_engine.py	2026-05-12 14:55:56.348158200 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/cycle_engine.py	2026-10-01 05:31:18.887907761 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ drivers/cycle_engine.py
+ Growth cycle automation daemon thread with bio-system integration.
+
+############################################################
+FAMILY: health_engine
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/health_engine.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/health_engine.py
+############################################################
+
+-- HASH / SIZE --
+3e8912bb6d5c5cbe759627a162684222dfc37c5039cd84ac3f1f4f8647a94a3d  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/health_engine.py
+2780aeca24baed7149b2dfbb5a54d51beb072a5ba99557b2580f3edc9adcec0f  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/health_engine.py
+A: 19492 bytes, 2026-05-12 14:55:57.588386000 +0300
+B: 19491 bytes, 2026-10-01 05:31:18.888372724 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/health_engine.py	2026-05-12 14:55:57.588386000 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/health_engine.py	2026-10-01 05:31:18.888372724 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ Plant Health Scoring Engine
+ Computes health metrics, stress indices, and growth trends
+
+############################################################
+FAMILY: plant_database
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/plant_database.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/plant_database.py
+############################################################
+
+-- HASH / SIZE --
+672aee154254f414bfad4a6b9290c541d0a6e88f525d87ba2ce63f9ae031cf21  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/plant_database.py
+d93b00bbde77f440126e1567e5bb5a310eccb912be3139f62d4f85be7819775f  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/plant_database.py
+A: 18547 bytes, 2026-05-12 14:56:00.222110400 +0300
+B: 18546 bytes, 2026-10-01 05:31:18.885126810 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/plant_database.py	2026-05-12 14:56:00.222110400 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/plant_database.py	2026-10-01 05:31:18.885126810 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ Plant Database - Ядро растений с функциональной классификацией
+ Каталогизация 10+ универсальных растений
+
+############################################################
+FAMILY: IntegratedController
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino
+############################################################
+
+-- HASH / SIZE --
+2328f65339c83fa7bf9fe6f0934e91233b548d169fecff7cd701b57f892b8b6c  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino
+2328f65339c83fa7bf9fe6f0934e91233b548d169fecff7cd701b57f892b8b6c  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino
+A: 13445 bytes, 2026-04-20 10:02:10.826144300 +0300
+B: 13445 bytes, 2026-04-20 10:02:10.826144300 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --
+
+############################################################
+FAMILY: CropSteeringController
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino
+############################################################
+
+-- HASH / SIZE --
+6fa87a0b31ae17b5dcc16a034ee16348e40aba5ad5848f1649c746369ef986e1  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino
+6fa87a0b31ae17b5dcc16a034ee16348e40aba5ad5848f1649c746369ef986e1  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino
+A: 12994 bytes, 2026-04-20 21:28:54.821378900 +0300
+B: 12994 bytes, 2026-04-20 21:28:54.821378900 +0300
+
+-- DIFF STAT --
+
+-- FIRST DIFFERENCES --

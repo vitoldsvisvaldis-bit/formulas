@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+web3/node_modules/
+__pycache__/
+*.py[cod]
+web3/artifacts/
+web3/cache/
+coverage/
+*.log
+.DS_Store
+.vscode/
+.idea/

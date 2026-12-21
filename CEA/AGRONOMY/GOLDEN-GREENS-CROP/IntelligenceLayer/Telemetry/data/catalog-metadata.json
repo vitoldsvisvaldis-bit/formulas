@@ -1,0 +1,185 @@
+{
+  "schools": [
+    {
+      "id": "skunk",
+      "name": "Skunk Line",
+      "description": "Классическая американская школа. Сильные генетики, стабильные урожаи.",
+      "icon": "🦨",
+      "color": "#8B7355"
+    },
+    {
+      "id": "z",
+      "name": "Z-Series",
+      "description": "Европейская школа. Интенсивные ароматы, морозоустойчивость.",
+      "icon": "⚡",
+      "color": "#FFD700"
+    },
+    {
+      "id": "haze",
+      "name": "Haze Class",
+      "description": "Тропическая школа. Длительное цветение, энергетические эффекты.",
+      "icon": "🌴",
+      "color": "#FF6B6B"
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese Dynasty",
+      "description": "Британская школа. Уникальные ароматы, быстрое цветение.",
+      "icon": "🧀",
+      "color": "#FFD700"
+    },
+    {
+      "id": "kush",
+      "name": "Kush Family",
+      "description": "Ближневосточная школа. Плотные шишки, гибридные свойства.",
+      "icon": "🏔️",
+      "color": "#8B4513"
+    }
+  ],
+  "lineages": [
+    {
+      "id": "reg",
+      "name": "Regular",
+      "description": "Классические семена (50% M/F)",
+      "abbr": "REG"
+    },
+    {
+      "id": "f1",
+      "name": "F1 Hybrid",
+      "description": "Первое поколение гибрида (гетерозис)",
+      "abbr": "F1"
+    },
+    {
+      "id": "f2",
+      "name": "F2 Hybrid",
+      "description": "Второе поколение (расщепление признаков)",
+      "abbr": "F2"
+    },
+    {
+      "id": "bx",
+      "name": "Backcross",
+      "description": "Возвратное скрещивание (восстановление признаков)",
+      "abbr": "BX"
+    },
+    {
+      "id": "ibl",
+      "name": "IBL",
+      "description": "Инбредная линия (стабилизация генетики)",
+      "abbr": "IBL"
+    },
+    {
+      "id": "s1",
+      "name": "S1 Self",
+      "description": "Самоопыление (клонирование генетики)",
+      "abbr": "S1"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "candy",
+      "name": "Сладкий",
+      "emoji": "🍬",
+      "keywords": ["sweet", "sugar", "fruity"]
+    },
+    {
+      "id": "gas",
+      "name": "Газовый",
+      "emoji": "⛽",
+      "keywords": ["fuel", "pungent", "diesel"]
+    },
+    {
+      "id": "citrus",
+      "name": "Цитрус",
+      "emoji": "🍊",
+      "keywords": ["lemon", "orange", "fresh"]
+    },
+    {
+      "id": "earth",
+      "name": "Земляной",
+      "emoji": "🌍",
+      "keywords": ["soil", "pine", "wood"]
+    },
+    {
+      "id": "spice",
+      "name": "Пряный",
+      "emoji": "🌶️",
+      "keywords": ["pepper", "spicy", "hash"]
+    },
+    {
+      "id": "berry",
+      "name": "Ягодный",
+      "emoji": "🫐",
+      "keywords": ["grape", "blueberry", "blackberry"]
+    },
+    {
+      "id": "menthol",
+      "name": "Ментоловый",
+      "emoji": "🌿",
+      "keywords": ["mint", "fresh", "cool"]
+    }
+  ],
+  "rarities": [
+    {
+      "id": "common",
+      "name": "Обычный",
+      "level": 1,
+      "color": "#808080",
+      "frame": "⬜",
+      "multiplier": 1.0
+    },
+    {
+      "id": "uncommon",
+      "name": "Необычный",
+      "level": 2,
+      "color": "#2ECC71",
+      "frame": "🟩",
+      "multiplier": 1.2
+    },
+    {
+      "id": "rare",
+      "name": "Редкий",
+      "level": 3,
+      "color": "#3498DB",
+      "frame": "🟦",
+      "multiplier": 1.5
+    },
+    {
+      "id": "epic",
+      "name": "Эпик",
+      "level": 4,
+      "color": "#9B59B6",
+      "frame": "🟪",
+      "multiplier": 2.0
+    },
+    {
+      "id": "legendary",
+      "name": "Легендарный",
+      "level": 5,
+      "color": "#FFD700",
+      "frame": "🟨",
+      "multiplier": 3.0
+    }
+  ],
+  "categories": [
+    {
+      "id": "food-item",
+      "name": "Food Item",
+      "description": "Основной продукт/сорт"
+    },
+    {
+      "id": "hybrid",
+      "name": "Hybrid",
+      "description": "Гибридная комбинация"
+    },
+    {
+      "id": "special",
+      "name": "Special",
+      "description": "Специальный/тестовый сорт"
+    },
+    {
+      "id": "limited",
+      "name": "Limited Edition",
+      "description": "Ограниченный выпуск"
+    }
+  ]
+}

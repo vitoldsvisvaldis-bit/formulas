@@ -1,0 +1,4 @@
+/build/
+/var/
+*.log
+.DS_Store

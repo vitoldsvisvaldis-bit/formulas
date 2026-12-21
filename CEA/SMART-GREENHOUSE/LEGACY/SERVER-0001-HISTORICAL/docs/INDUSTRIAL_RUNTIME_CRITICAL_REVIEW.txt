@@ -1,0 +1,703 @@
+============================================================
+SERVER 0001 — INDUSTRIAL-RUNTIME CRITICAL REVIEW
+============================================================
+
+===== types.py =====
+     1	# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+     2	"""Core type definitions for runtime system."""
+     3	
+     4	from enum import Enum
+     5	from typing import Any, Dict, Optional, List, Literal
+     6	from datetime import datetime, timezone
+     7	from uuid import UUID, uuid4
+     8	from pydantic import BaseModel, ConfigDict, Field, field_validator
+     9	
+    10	
+    11	class RuntimeState(str, Enum):
+    12	    """Service lifecycle state machine."""
+    13	    INIT = "init"
+    14	    STARTING = "starting"
+    15	    RUNNING = "running"
+    16	    DEGRADED = "degraded"
+    17	    RECOVERING = "recovering"
+    18	    FAILED = "failed"
+    19	    STOPPED = "stopped"
+    20	
+    21	
+    22	class EntityState(str, Enum):
+    23	    """Generic entity state enumeration."""
+    24	    ACTIVE = "active"
+    25	    IDLE = "idle"
+    26	    ERROR = "error"
+    27	    UNKNOWN = "unknown"
+    28	
+    29	
+    30	class Event(BaseModel):
+    31	    """Base event type for event-sourced system."""
+    32	    
+    33	    event_id: UUID = Field(default_factory=uuid4, description="Unique event identifier")
+    34	    event_type: str = Field(..., description="Event type")
+    35	    entity_id: str = Field(..., description="Associated entity ID")
+    36	    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), description="Event timestamp")
+    37	    correlation_id: str = Field(default_factory=lambda: str(uuid4()), description="Distributed trace correlation")
+    38	    causation_id: Optional[str] = Field(default=None, description="ID of causative event")
+    39	    
+    40	    # Payload
+    41	    data: Dict[str, Any] = Field(default_factory=dict, description="Event data")
+    42	    metadata: Dict[str, Any] = Field(default_factory=dict, description="Event metadata")
+    43	    
+    44	    # Observability
+    45	    source: str = Field(..., description="Event source (service/component)")
+    46	    severity: Literal["info", "warning", "error", "critical"] = Field(default="info")
+    47	
+    48	    @field_validator("timestamp")
+    49	    @classmethod
+    50	    def normalize_timestamp(cls, value: datetime) -> datetime:
+    51	        if value.tzinfo is None:
+    52	            return value.replace(tzinfo=timezone.utc)
+    53	        return value.astimezone(timezone.utc)
+    54	    
+    55	    model_config = ConfigDict(json_schema_extra={
+    56	            "example": {
+    57	                "event_id": "123e4567-e89b-12d3-a456-426614174000",
+    58	                "event_type": "device.telemetry",
+    59	                "entity_id": "sensor-001",
+    60	                "timestamp": "2024-05-12T10:00:00Z",
+    61	                "correlation_id": "trace-123",
+    62	                "data": {"temperature": 23.5, "humidity": 65},
+    63	                "source": "mqtt-ingest",
+    64	                "severity": "info",
+    65	            }
+    66	    })
+    67	
+    68	
+    69	class Command(BaseModel):
+    70	    """Base command type for imperative operations."""
+    71	    
+    72	    command_id: UUID = Field(default_factory=uuid4, description="Unique command identifier")
+    73	    command_type: str = Field(..., description="Command type")
+    74	    entity_id: str = Field(..., description="Target entity ID")
+    75	    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc), description="Command timestamp")
+    76	    correlation_id: str = Field(default_factory=lambda: str(uuid4()), description="Distributed trace correlation")
+    77	    
+    78	    # Payload
+    79	    payload: Dict[str, Any] = Field(default_factory=dict, description="Command parameters")
+    80	    
+    81	    # Idempotency
+    82	    idempotency_key: Optional[str] = Field(default=None, description="Idempotency key for deduplication")
+    83	
+    84	    @field_validator("timestamp")
+    85	    @classmethod
+    86	    def normalize_timestamp(cls, value: datetime) -> datetime:
+    87	        if value.tzinfo is None:
+    88	            return value.replace(tzinfo=timezone.utc)
+    89	        return value.astimezone(timezone.utc)
+    90	    
+    91	    model_config = ConfigDict(json_schema_extra={
+    92	            "example": {
+    93	                "command_id": "123e4567-e89b-12d3-a456-426614174000",
+    94	                "command_type": "device.restart",
+    95	                "entity_id": "device-001",
+    96	                "timestamp": "2024-05-12T10:00:00Z",
+    97	                "payload": {"timeout_seconds": 30},
+    98	            }
+    99	    })
+   100	
+   101	
+   102	class ServiceContract(BaseModel):
+   103	    """Service boundary and contract definition."""
+   104	    
+   105	    service_name: str = Field(..., description="Service identifier")
+   106	    version: str = Field(default="1.0.0", description="API version")
+   107	    
+   108	    # Responsibility
+   109	    responsibility: str = Field(..., description="Service domain and responsibility")
+   110	    owned_state: List[str] = Field(default_factory=list, description="State owned by service")
+   111	    
+   112	    # Interfaces
+   113	    emitted_events: List[str] = Field(default_factory=list, description="Event types emitted")
+   114	    consumed_events: List[str] = Field(default_factory=list, description="Event types consumed")
+   115	    exposed_commands: List[str] = Field(default_factory=list, description="Command types handled")
+   116	    
+   117	    # SLAs
+   118	    availability_target: float = Field(default=0.99, description="Availability target (0-1)")
+   119	    max_event_latency_ms: int = Field(default=5000, description="Max event processing latency (ms)")
+   120	    max_recovery_time_ms: int = Field(default=30000, description="Max recovery time (ms)")
+   121	    
+   122	    model_config = ConfigDict(json_schema_extra={
+   123	            "example": {
+   124	                "service_name": "thermal-control",
+   125	                "version": "1.0.0",
+   126	                "responsibility": "Manage temperature setpoints and cooling loops",
+   127	                "owned_state": ["setpoint", "mode", "loop_status"],
+   128	                "emitted_events": ["thermal.setpoint_changed", "thermal.mode_changed"],
+   129	                "consumed_events": ["sensor.temperature"],
+   130	                "exposed_commands": ["thermal.set_setpoint", "thermal.enable_loop"],
+   131	                "availability_target": 0.999,
+   132	                "max_event_latency_ms": 1000,
+   133	                "max_recovery_time_ms": 10000,
+   134	            }
+   135	    })
+
+===== contracts.py — validation / registry =====
+   121	class ServiceRegistry:
+   122	    """Registry of all service contracts."""
+   123	    
+   124	    def __init__(self):
+   125	        """Initialize registry."""
+   126	        self.services: Dict[str, ServiceDefinition] = {}
+   127	        self.events: Dict[str, EventSchema] = {}
+   128	        self.commands: Dict[str, CommandSchema] = {}
+   129	    
+   130	    def register_service(self, service: ServiceDefinition) -> None:
+   131	        """Register service contract.
+   132	        
+   133	        Args:
+   134	            service: Service definition
+   135	        """
+   136	        self.services[service.service_name] = service
+   137	    
+   138	    def register_event_schema(self, event_schema: EventSchema) -> None:
+   139	        """Register event schema.
+   140	        
+   141	        Args:
+   142	            event_schema: Event schema
+   143	        """
+   144	        self.events[event_schema.event_type] = event_schema
+   145	    
+   146	    def register_command_schema(self, command_schema: CommandSchema) -> None:
+   147	        """Register command schema.
+   148	        
+   149	        Args:
+   150	            command_schema: Command schema
+   151	        """
+   152	        self.commands[command_schema.command_type] = command_schema
+   153	    
+   154	    def get_service(self, service_name: str) -> Optional[ServiceDefinition]:
+   155	        """Get service definition.
+   156	        
+   157	        Args:
+   158	            service_name: Service name
+   159	            
+   160	        Returns:
+   161	            Service definition or None
+   162	        """
+   163	        return self.services.get(service_name)
+   164	    
+   165	    def get_event_schema(self, event_type: str) -> Optional[EventSchema]:
+   166	        """Get event schema.
+   167	        
+   168	        Args:
+   169	            event_type: Event type
+   170	            
+   171	        Returns:
+   172	            Event schema or None
+   173	        """
+   174	        return self.events.get(event_type)
+   175	    
+   176	    def get_command_schema(self, command_type: str) -> Optional[CommandSchema]:
+   177	        """Get command schema.
+   178	        
+   179	        Args:
+   180	            command_type: Command type
+   181	            
+   182	        Returns:
+   183	            Command schema or None
+   184	        """
+   185	        return self.commands.get(command_type)
+   186	    
+   187	    def get_services_by_domain(self, domain: ServiceDomain) -> List[ServiceDefinition]:
+   188	        """Get services in domain.
+   189	        
+   190	        Args:
+   191	            domain: Service domain
+   192	            
+   193	        Returns:
+   194	            Services in domain
+   195	        """
+   196	        return [s for s in self.services.values() if s.domain == domain]
+   197	    
+   198	    def validate_event(self, event_type: str, payload: Dict[str, Any]) -> bool:
+   199	        """Validate event against schema.
+   200	        
+   201	        Args:
+   202	            event_type: Event type
+   203	            payload: Event payload
+   204	            
+   205	        Returns:
+   206	            True if valid
+   207	        """
+   208	        schema = self.get_event_schema(event_type)
+   209	        if not schema:
+   210	            return False
+   211	        
+   212	        # Basic validation: check for required fields
+   213	        required = {k for k, v in schema.payload_schema.items() 
+   214	                   if v.get("required", False)}
+   215	        return all(k in payload for k in required)
+   216	    
+   217	    def get_service_graph(self) -> Dict[str, List[str]]:
+   218	        """Get service dependency graph.
+   219	        
+   220	        Returns:
+   221	            Dependency graph (service -> dependent services)
+   222	        """
+   223	        graph = {}
+   224	        for service_name, service in self.services.items():
+   225	            graph[service_name] = service.provides_to
+   226	        return graph
+   227	
+   228	
+   229	# Global registry
+   230	_registry: Optional[ServiceRegistry] = None
+   231	
+   232	
+   233	def get_service_registry() -> ServiceRegistry:
+   234	    """Get or create global service registry."""
+   235	    global _registry
+   236	    if _registry is None:
+   237	        _registry = ServiceRegistry()
+   238	    return _registry
+   239	
+   240	
+   241	def set_service_registry(registry: ServiceRegistry) -> None:
+   242	    """Override global registry."""
+   243	    global _registry
+   244	    _registry = registry
+
+===== event_sourcing.py =====
+    15	class EventStore:
+    16	    """Immutable event log for audit, replay, and debugging."""
+    17	    
+    18	    def __init__(self, persistent_backend: Optional[Any] = None):
+    19	        """Initialize event store.
+    20	        
+    21	        Args:
+    22	            persistent_backend: PostgreSQL or similar for persistence
+    23	        """
+    24	        self.persistent_backend = persistent_backend
+    25	        self._in_memory_log: List[Event] = []
+    26	        self._entity_snapshots: Dict[str, Tuple[int, Dict[str, Any]]] = {}
+    27	        self._event_sequences: Dict[UUID, int] = {}
+    28	        self._events_by_id: Dict[UUID, Event] = {}
+    29	        self._next_sequence = 0
+    30	    
+    31	    async def append(self, event: Event) -> UUID:
+    32	        """Append event to log (immutable).
+    33	        
+    34	        Args:
+    35	            event: Event to append
+    36	            
+    37	        Returns:
+    38	            Event ID
+    39	        """
+    40	        existing = self._events_by_id.get(event.event_id)
+    41	        if existing is not None:
+    42	            if existing != event:
+    43	                raise ValueError(f"Event ID {event.event_id} was reused with different content")
+    44	            return event.event_id
+    45	
+    46	        # The in-memory event log remains available during backend outages.
+    47	        self._in_memory_log.append(event)
+    48	        self._next_sequence += 1
+    49	        self._event_sequences[event.event_id] = self._next_sequence
+    50	        self._events_by_id[event.event_id] = event
+    51	        
+    52	        # Persist if backend available
+    53	        if self.persistent_backend:
+    54	            try:
+    55	                await self.persistent_backend.store_event(event)
+    56	            except Exception as e:
+    57	                logger.error(f"Event persistence failed: {e}")
+    58	                # Don't fail: in-memory log is source of truth during outage
+    59	        
+    60	        return event.event_id
+    61	    
+    62	    async def get_events(
+    63	        self,
+    64	        entity_id: Optional[str] = None,
+    65	        event_type: Optional[str] = None,
+    66	        since: Optional[datetime] = None,
+    67	        limit: Optional[int] = None,
+    68	    ) -> List[Event]:
+    69	        """Query event stream with filters.
+    70	        
+    71	        Args:
+    72	            entity_id: Filter by entity
+    73	            event_type: Filter by type
+    74	            since: Filter by timestamp
+    75	            limit: Max results
+    76	            
+    77	        Returns:
+    78	            Matching events
+    79	        """
+    80	        results = list(self._in_memory_log)
+    81	        
+    82	        if entity_id:
+    83	            results = [e for e in results if e.entity_id == entity_id]
+    84	        
+    85	        if event_type:
+    86	            results = [e for e in results if e.event_type == event_type]
+    87	        
+    88	        if since:
+    89	            if since.tzinfo is None:
+    90	                since = since.replace(tzinfo=timezone.utc)
+    91	            else:
+    92	                since = since.astimezone(timezone.utc)
+    93	            results = [e for e in results if e.timestamp >= since]
+    94	        
+    95	        if limit is not None:
+    96	            if limit < 0:
+    97	                raise ValueError("limit cannot be negative")
+    98	            if limit == 0:
+    99	                return []
+   100	            results = results[-limit:]
+   101	        
+   102	        return results
+   103	    
+   104	    async def replay_entity_state(
+   105	        self,
+   106	        entity_id: str,
+   107	        state_reducer: Any,
+   108	        until: Optional[datetime] = None,
+   109	    ) -> Dict[str, Any]:
+   110	        """Reconstruct entity state from events.
+   111	        
+   112	        Args:
+   113	            entity_id: Entity to reconstruct
+   114	            state_reducer: Function to apply events to state
+   115	            until: Replay until timestamp
+   116	            
+   117	        Returns:
+   118	            Reconstructed state
+   119	        """
+   120	        # Check for snapshot
+   121	        snapshot_seq, snapshot_state = self._entity_snapshots.get(
+   122	            entity_id, 
+   123	            (0, {})
+   124	        )
+   125	        
+   126	        state = snapshot_state.copy()
+   127	        
+   128	        # Get events after snapshot
+   129	        events = await self.get_events(entity_id=entity_id)
+   130	        
+   131	        for event in events:
+   132	            if self._event_sequences.get(event.event_id, 0) <= snapshot_seq:
+   133	                continue
+   134	            if until and event.timestamp > until:
+   135	                break
+   136	            
+   137	            # Apply event to state
+   138	            try:
+   139	                state = state_reducer(state, event)
+   140	            except Exception as e:
+   141	                logger.error(
+   142	                    f"State reduction failed for {entity_id}: {e}"
+   143	                )
+   144	                raise
+   145	        
+   146	        return state
+   147	    
+   148	    async def create_snapshot(
+   149	        self,
+   150	        entity_id: str,
+   151	        state: Dict[str, Any],
+   152	        at_event_sequence: int,
+   153	    ) -> None:
+   154	        """Create state snapshot for faster replay.
+   155	        
+   156	        Args:
+   157	            entity_id: Entity ID
+   158	            state: Current state
+   159	            at_event_sequence: Event sequence number
+   160	        """
+   161	        if at_event_sequence < 0 or at_event_sequence > self._next_sequence:
+   162	            raise ValueError("Snapshot sequence must refer to an existing event boundary")
+   163	        self._entity_snapshots[entity_id] = (at_event_sequence, dict(state))
+   164	        
+   165	        if self.persistent_backend:
+   166	            try:
+   167	                await self.persistent_backend.store_snapshot(
+   168	                    entity_id, state, at_event_sequence
+   169	                )
+   170	            except Exception as e:
+   171	                logger.error(f"Snapshot persistence failed: {e}")
+   172	    
+   173	    async def get_correlation_chain(self, correlation_id: str) -> List[Event]:
+   174	        """Get all events in correlation chain (for distributed tracing).
+   175	        
+   176	        Args:
+   177	            correlation_id: Correlation ID to trace
+   178	            
+   179	        Returns:
+   180	            All events in chain
+   181	        """
+   182	        return [
+   183	            e for e in self._in_memory_log
+   184	            if e.correlation_id == correlation_id
+   185	        ]
+   186	    
+   187	    def get_metrics(self) -> Dict[str, Any]:
+   188	        """Get event store metrics."""
+   189	        return {
+   190	            "total_events": len(self._in_memory_log),
+   191	            "unique_entities": len(set(e.entity_id for e in self._in_memory_log)),
+   192	            "event_types": len(set(e.event_type for e in self._in_memory_log)),
+   193	            "snapshots": len(self._entity_snapshots),
+   194	        }
+   195	
+   196	
+
+===== fsm.py — event processing / execution / recovery =====
+   135	    async def handle_event(self, event: Event) -> bool:
+   136	        """Process event and attempt transition.
+   137	        
+   138	        Args:
+   139	            event: Event to process
+   140	            
+   141	        Returns:
+   142	            True if transition successful, False otherwise
+   143	        """
+   144	        trans_event = TransitionEvent(event=event)
+   145	        await self._event_queue.put(trans_event)
+   146	        
+   147	        # Wait for processing
+   148	        max_wait = 30  # seconds
+   149	        for _ in range(max_wait * 10):
+   150	            if trans_event.processed:
+   151	                return trans_event.result == self.current_state
+   152	            await asyncio.sleep(0.1)
+   153	        
+   154	        logger.warning(f"Event processing timeout: {event.event_id}")
+   155	        return False
+   156	    
+   157	    async def _process_events(self) -> None:
+   158	        """Background task: process event queue."""
+   159	        while True:
+   160	            try:
+   161	                trans_event = await asyncio.wait_for(
+   162	                    self._event_queue.get(), 
+   163	                    timeout=1.0
+   164	                )
+   165	            except asyncio.TimeoutError:
+   166	                await asyncio.sleep(0.1)
+   167	                continue
+   168	            
+   169	            try:
+   170	                old_state = self.current_state
+   171	                
+   172	                # Find matching transition
+   173	                trans = self._find_applicable_transition(trans_event.event)
+   174	                
+   175	                if trans is None:
+   176	                    logger.warning(
+   177	                        f"No transition for {trans_event.event.event_type} "
+   178	                        f"in state {self.current_state}"
+   179	                    )
+   180	                    trans_event.processed = True
+   181	                    trans_event.result = self.current_state
+   182	                    continue
+   183	                
+   184	                # Check guard
+   185	                if not trans.can_transition(trans_event.event.data):
+   186	                    logger.debug(f"Guard rejected transition: {trans.source} → {trans.target}")
+   187	                    trans_event.processed = True
+   188	                    trans_event.result = self.current_state
+   189	                    continue
+   190	                
+   191	                # Execute transition
+   192	                await self._execute_transition(trans, trans_event.event)
+   193	                
+   194	                logger.info(
+   195	                    f"FSM transition: {self.entity_id} "
+   196	                    f"{old_state} → {self.current_state}"
+   197	                )
+   198	                
+   199	                trans_event.result = self.current_state
+   200	                self._metrics["transitions"] += 1
+   201	                
+   202	            except Exception as e:
+   203	                logger.error(f"Transition error: {e}")
+   204	                self._metrics["failed_transitions"] += 1
+   205	                trans_event.result = None
+   206	            
+   207	            finally:
+   208	                trans_event.processed = True
+   209	    
+   210	    def _find_applicable_transition(self, event: Event) -> Optional[Transition]:
+   211	        """Find transition applicable to event in current state."""
+   212	        for trans in self.get_valid_transitions(self.current_state):
+   213	            if trans.event_type is None or trans.event_type == event.event_type:
+   214	                return trans
+   215	        return None
+   216	    
+   217	    async def _execute_transition(self, trans: Transition, event: Event) -> None:
+   218	        """Execute state transition with actions."""
+   219	        lock = self._transition_locks.setdefault(self.entity_id, asyncio.Lock())
+   220	        
+   221	        async with lock:
+   222	            # Execute exit action
+   223	            state_def = self.states[self.current_state]
+   224	            if state_def.exit_action:
+   225	                try:
+   226	                    if asyncio.iscoroutinefunction(state_def.exit_action):
+   227	                        await state_def.exit_action(event.data)
+   228	                    else:
+   229	                        state_def.exit_action(event.data)
+   230	                except Exception as e:
+   231	                    logger.error(f"Exit action failed: {e}")
+   232	            
+   233	            # Execute transition action
+   234	            if trans.action:
+   235	                try:
+   236	                    if asyncio.iscoroutinefunction(trans.action):
+   237	                        await trans.action(event.data)
+   238	                    else:
+   239	                        trans.action(event.data)
+   240	                except Exception as e:
+   241	                    logger.error(f"Transition action failed: {e}")
+   242	            
+   243	            # Update state
+   244	            old_state = self.current_state
+   245	            self.current_state = trans.target
+   246	            self.state_entered_at = datetime.now(timezone.utc)
+   247	            self.last_event = TransitionEvent(event=event)
+   248	            self.transition_history.append((old_state, trans.target, datetime.now(timezone.utc)))
+   249	            
+   250	            # Execute entry action
+   251	            new_state_def = self.states[trans.target]
+   252	            if new_state_def.entry_action:
+   253	                try:
+   254	                    if asyncio.iscoroutinefunction(new_state_def.entry_action):
+   255	                        await new_state_def.entry_action(event.data)
+   256	                    else:
+   257	                        new_state_def.entry_action(event.data)
+   258	                except Exception as e:
+   259	                    logger.error(f"Entry action failed: {e}")
+   260	    
+   261	    async def check_timeout(self) -> bool:
+   262	        """Check if current state has timed out."""
+   263	        state_def = self.states.get(self.current_state)
+   264	        if not state_def or not state_def.timeout_ms:
+   265	            return False
+   266	        
+   267	        elapsed = (datetime.now(timezone.utc) - self.state_entered_at).total_seconds() * 1000
+   268	        if elapsed > state_def.timeout_ms:
+   269	            logger.warning(
+   270	                f"State timeout: {self.entity_id} in {self.current_state} "
+   271	                f"for {elapsed:.0f}ms (limit: {state_def.timeout_ms}ms)"
+   272	            )
+   273	            self._metrics["timeouts"] += 1
+   274	            return True
+   275	        
+   276	        return False
+   277	    
+   278	    async def attempt_recovery(self) -> bool:
+   279	        """Attempt to recover from failed state."""
+   280	        if not self.auto_recovery:
+   281	            return False
+   282	        
+   283	        # Look for recovery transition
+   284	        recovery_trans = self._find_recovery_transition()
+   285	        if not recovery_trans:
+   286	            return False
+   287	        
+   288	        logger.info(f"FSM recovery: {self.entity_id} → {recovery_trans.target}")
+   289	        
+   290	        # Create synthetic recovery event
+   291	        recovery_event = Event(
+   292	            event_type="fsm.recovery",
+   293	            entity_id=self.entity_id,
+   294	            data={"reason": "auto_recovery"},
+   295	            source="fsm-runtime",
+   296	            severity="warning",
+   297	        )
+   298	        
+   299	        await self._execute_transition(recovery_trans, recovery_event)
+   300	        self.recovery_attempts += 1
+   301	        self._metrics["recoveries"] += 1
+   302	        return True
+   303	    
+   304	    def _find_recovery_transition(self) -> Optional[Transition]:
+   305	        """Find recovery transition from failed state."""
+   306	        # Recovery transitions target INIT or IDLE states
+   307	        for trans in self.get_valid_transitions(self.current_state):
+   308	            if trans.target in ["init", "idle", "starting"]:
+   309	                return trans
+   310	        return None
+   311	    
+   312	    def get_state_info(self) -> Dict[str, Any]:
+
+===== acl.py — command translation =====
+   150	class CommandAntiCorruptionLayer(AntiCorruptionLayer):
+   151	    """ACL for command translation between services."""
+   152	    
+   153	    def __init__(self, source_service: str, target_service: str):
+   154	        """Initialize command ACL."""
+   155	        super().__init__(source_service, target_service)
+   156	        self._command_mappings: Dict[str, str] = {}
+   157	        self._validators: Dict[str, Callable] = {}
+   158	    
+   159	    def map_command_type(self, source_type: str, target_type: str) -> None:
+   160	        """Map command type across boundary.
+   161	        
+   162	        Args:
+   163	            source_type: Source command type
+   164	            target_type: Target command type
+   165	        """
+   166	        self._command_mappings[source_type] = target_type
+   167	    
+   168	    def add_validator(self, command_type: str, validator: Callable) -> None:
+   169	        """Add validator for command type.
+   170	        
+   171	        Args:
+   172	            command_type: Command type
+   173	            validator: Validator function (raises on invalid)
+   174	        """
+   175	        self._validators[command_type] = validator
+   176	    
+   177	    async def translate_command(self, command: Command) -> Optional[Command]:
+   178	        """Translate command across boundary.
+   179	        
+   180	        Args:
+   181	            command: Source command
+   182	            
+   183	        Returns:
+   184	            Translated command or None
+   185	        """
+   186	        # Validate
+   187	        if command.command_type in self._validators:
+   188	            try:
+   189	                self._validators[command.command_type](command.payload)
+   190	            except Exception as e:
+   191	                logger.warning(f"Command validation failed: {e}")
+   192	                return None
+   193	        
+   194	        # Translate type
+   195	        target_type = self._command_mappings.get(
+   196	            command.command_type, 
+   197	            command.command_type
+   198	        )
+   199	        
+   200	        # Create translated command
+   201	        translated = Command(
+   202	            command_type=target_type,
+   203	            entity_id=command.entity_id,
+   204	            payload=command.payload.copy(),
+   205	            idempotency_key=command.idempotency_key,
+   206	        )
+   207	        
+   208	        logger.debug(
+   209	            f"Command translated: {command.command_type} → {target_type} "
+   210	            f"({self.source_service} → {self.target_service})"
+   211	        )
+   212	        
+   213	        return translated
+   214	    
+   215	    async def translate_event(self, event: Event) -> Optional[Event]:
+   216	        """Events not translated in command ACL."""
+   217	        return None
+   218	
+   219	
+   220	class AntiCorruptionRegistry:

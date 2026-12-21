@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Решения — Golden Greens Crop®</title>
+<link rel="stylesheet" href="css/main.css">
+<style>
+.sol-wrap{padding:60px 80px;max-width:1300px;margin:0 auto}
+.sol-anchor{scroll-margin-top:90px}
+.sol-block{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;margin-bottom:60px;padding-bottom:60px;border-bottom:1px solid var(--g-border)}
+.sol-block:last-child{border-bottom:none;margin-bottom:0}
+.sol-block.rev{direction:rtl}
+.sol-block.rev>*{direction:ltr}
+.sol-visual{background:var(--g-card);border:1px solid var(--g-border);border-radius:18px;padding:36px;backdrop-filter:blur(12px);text-align:center}
+.sol-big-icon{font-size:72px;margin-bottom:16px}
+.sol-sys-list{display:flex;flex-direction:column;gap:9px;text-align:left;margin-top:12px}
+.sol-sys-item{display:flex;align-items:center;gap:11px;padding:10px 14px;background:rgba(0,0,0,.25);border-radius:8px;font-size:13px}
+.sol-prod-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.sprod{padding:5px 12px;border-radius:100px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid transparent}
+.sprod:hover{transform:translateY(-2px)}
+@media(max-width:900px){.sol-block,.sol-block.rev{grid-template-columns:1fr;direction:ltr}.sol-wrap{padding:40px 24px}}
+</style>
+</head>
+<body class="page-body">
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-dot"></div>Golden Greens <span>Crop®</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Главная</a></li>
+    <li><a href="catalog.html">📦 Каталог</a></li>
+    <li><a href="lines.html">🌿 Линейки</a></li>
+    <li><a href="protocols.html">🔬 Протоколы</a></li>
+    <li><a href="calculator.html">🧮 Калькулятор</a></li>
+    <li><a href="solutions.html" class="active">⚡ Решения</a></li>
+    <li><a href="dashboard.html" >📊 Ферма</a></li>
+    <li><a href="contact.html" >✉️ Контакты</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav cart-btn-wrap" onclick="toggleCart()">🛒 <span class="cart-count-badge">0</span></button>
+    <a href="contact.html" class="btn-nav-solid">Связаться</a>
+  </div>
+</nav>
+<section class="section-sm" style="padding:60px 80px 40px">
+  <div class="section-eyebrow">Применение</div>
+  <h1 class="section-title">Решения для каждого<br><em>типа объекта</em></h1>
+  <p class="section-sub">Комплексные системы Golden Greens для гидропоники, вертикальных ферм, теплиц и ситифермерства.</p>
+  <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+    <a href="#hydro" class="btn-outline btn-sm">💧 Гидропоника</a>
+    <a href="#vertical" class="btn-outline btn-sm">🏢 Вертикальные фермы</a>
+    <a href="#greenhouse" class="btn-outline btn-sm">🌡️ Теплицы</a>
+    <a href="#cityfarm" class="btn-outline btn-sm">🏙️ Ситифермы</a>
+  </div>
+</section>
+<div class="sol-wrap">
+  <div id="hydro" class="sol-anchor sol-block">
+    <div>
+      <div class="badge badge-green mb-16">💧 Гидропоника</div>
+      <h2 class="section-title" style="font-size:36px">Беспочвенное <em>выращивание</em></h2>
+      <p class="text-muted" style="font-size:15px;line-height:1.75;margin-bottom:16px">DWC, NFT, капельное орошение — полный комплект биологии, питания, автоматики и дозирования. Стабильный EC/pH, защита от патогенов, предсказуемый цикл.</p>
+      <div class="sol-prod-row" id="hp"></div>
+      <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Подобрать продукты</a>
+        <a href="calculator.html" class="btn-outline btn-sm">Рассчитать дозы</a>
+      </div>
+    </div>
+    <div class="sol-visual">
+      <div class="sol-big-icon">💧</div>
+      <div class="sol-sys-list">
+        <div class="sol-sys-item">🦠 Activille BIO — ризосфера</div>
+        <div class="sol-sys-item">🧪 Alchemic — питание NPK</div>
+        <div class="sol-sys-item">⚙️ Bulldoser — дозатор EC/pH</div>
+        <div class="sol-sys-item">📡 GVagon — мониторинг среды</div>
+        <div class="sol-sys-item">🖥️ SB Holder — PLC контроллер</div>
+      </div>
+    </div>
+  </div>
+  <div id="vertical" class="sol-anchor sol-block rev">
+    <div>
+      <div class="badge badge-gold mb-16">🏢 Вертикальные фермы</div>
+      <h2 class="section-title" style="font-size:36px">Максимум <em>на м²</em></h2>
+      <p class="text-muted" style="font-size:15px;line-height:1.75;margin-bottom:16px">Многоярусные стеллажи, LED-досветка, автоматизированный полив, климат-контроль. Год круглый, независимо от сезона.</p>
+      <div class="sol-prod-row" id="vp"></div>
+      <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Подобрать оборудование</a>
+        <a href="contact.html" class="btn-outline btn-sm">Консультация по проекту</a>
+      </div>
+    </div>
+    <div class="sol-visual">
+      <div class="sol-big-icon">🏢</div>
+      <div class="sol-sys-list">
+        <div class="sol-sys-item">💡 AsterX LED 200W + Bottom Light</div>
+        <div class="sol-sys-item">💧 Vydra Buckets — автоорошение</div>
+        <div class="sol-sys-item">⚙️ Bulldoser Pro — дозирование</div>
+        <div class="sol-sys-item">🖥️ SB Holder PLC — управление</div>
+        <div class="sol-sys-item">🛡️ Stereell — полная санитария</div>
+      </div>
+    </div>
+  </div>
+  <div id="greenhouse" class="sol-anchor sol-block">
+    <div>
+      <div class="badge mb-16" style="background:rgba(144,202,249,.1);color:#90CAF9;border-color:rgba(144,202,249,.25)">🌡️ Теплицы</div>
+      <h2 class="section-title" style="font-size:36px">Круглогодичный <em>урожай</em></h2>
+      <p class="text-muted" style="font-size:15px;line-height:1.75;margin-bottom:16px">Климат-контроль CO₂, температуры и влажности. Досветка в зимний период. Автополив и биозащита.</p>
+      <div class="sol-prod-row" id="gp"></div>
+      <div style="margin-top:20px">
+        <a href="contact.html" class="btn-primary btn-sm">Получить проект теплицы</a>
+      </div>
+    </div>
+    <div class="sol-visual">
+      <div class="sol-big-icon">🌡️</div>
+      <div class="sol-sys-list">
+        <div class="sol-sys-item">📡 GVagon — CO₂/Темп/RH/EC/pH</div>
+        <div class="sol-sys-item">💡 AsterX — досветка</div>
+        <div class="sol-sys-item">🦠 Activille — биозащита</div>
+        <div class="sol-sys-item">🛡️ Stereell — санитария среды</div>
+        <div class="sol-sys-item">💧 РО-установка — подготовка воды</div>
+      </div>
+    </div>
+  </div>
+  <div id="cityfarm" class="sol-anchor sol-block rev">
+    <div>
+      <div class="badge mb-16" style="background:rgba(244,143,177,.1);color:#F48FB1;border-color:rgba(244,143,177,.25)">🏙️ Ситифермы</div>
+      <h2 class="section-title" style="font-size:36px">Городское <em>производство</em></h2>
+      <p class="text-muted" style="font-size:15px;line-height:1.75;margin-bottom:16px">Компактные модули для коммерческого производства. Полная автоматизация, минимум площади, максимум эффективности.</p>
+      <div class="sol-prod-row" id="cp"></div>
+      <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+        <a href="contact.html" class="btn-primary btn-sm">Запросить модуль под ключ</a>
+        <a href="dashboard.html" class="btn-outline btn-sm">Демо панели фермы</a>
+      </div>
+    </div>
+    <div class="sol-visual">
+      <div class="sol-big-icon">🏙️</div>
+      <div class="sol-sys-list">
+        <div class="sol-sys-item">🖥️ SB Holder PLC — единый мозг</div>
+        <div class="sol-sys-item">💧 Vydra Buckets ×8 — модуль</div>
+        <div class="sol-sys-item">💡 AsterX 200W + Bottom Light</div>
+        <div class="sol-sys-item">⚙️ Bulldoser Pro — автодозатор</div>
+        <div class="sol-sys-item">🛡️ Полный протокол Stereell</div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-brand">Golden Greens <span>Crop®</span></div>
+    <p class="footer-tagline">Экосистема прогрессивных технологий для профессионального растениеводства.</p></div>
+    <div><div class="footer-col-title">Продукция</div>
+    <ul class="footer-links">
+      <li><a href="catalog.html">Каталог</a></li>
+      <li><a href="lines.html">Линейки</a></li>
+      <li><a href="protocols.html">Протоколы</a></li>
+    </ul></div>
+    <div><div class="footer-col-title">Инструменты</div>
+    <ul class="footer-links">
+      <li><a href="calculator.html">Калькулятор</a></li>
+      <li><a href="dashboard.html">Панель фермы</a></li>
+    </ul></div>
+    <div><div class="footer-col-title">Компания</div>
+    <ul class="footer-links">
+      <li><a href="contact.html">Контакты</a></li>
+      <li><a href="solutions.html">Решения</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Golden Greens Crop®</span></div>
+</footer><script src="js/app.js"></script><script src="js/nav.js"></script>
+<script>
+function addProds(ids,cid){const c=document.getElementById(cid);ids.forEach(sku=>{const p=GG_PRODUCTS.find(x=>x.sku===sku);if(!p)return;const lk=p.line.split(' ')[0];const el=document.createElement('span');el.className='sprod tag-'+lk;el.textContent=p.name;el.onclick=()=>openProductModal(sku);c.appendChild(el);});}
+addProds(['ACT-BIO-001','ALC-BASE-001','BLD-DOS-001','GVG-SEN-001','SBH-PLC-001'],'hp');
+addProds(['AST-LED-200','AST-LED-BOT','VYD-BKT-08','BLD-DOS-003','SBH-PLC-001'],'vp');
+addProds(['GVG-CO2','GVG-TEMP','AST-LED-100','STR-ENV-001','RO-100'],'gp');
+addProds(['SBH-PLC-001','VYD-BKT-08','AST-LED-200','BLD-DOS-003','ACT-BIO-001'],'cp');
+</script>
+</body></html>

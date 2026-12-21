@@ -1,0 +1,17 @@
+Sheet,Description,Domain
+01_POWER,"24V input, protection and 12V/5V/3V3 rails",power
+02_MASTER,"ATmega4809 master, clocks, reset, watchdog, service",controller
+03_NODES,Local MCU nodes and I2C topology,distributed_io
+04_SENSORS,"Environment, temperature and water-quality inputs",sensors
+05_ACTUATORS,"Pump, valve, relay and thyristor interfaces",actuators
+06_LIGHTING,PWM lighting and status indication,lighting
+07_CONNECTORS,"Field, service, power and expansion connectors",connectors
+08_SERVICE,"Debug, programming, test points",service
+03_NODES,BUS I2C_LOCAL: I2C / local_controller_bus,bus
+03_NODES,BUS UART_PI: UART / edge_gateway_to_master,bus
+03_NODES,BUS RS485_FIELD: RS485 / field_expansion,bus
+01_POWER,RAIL +24V_FIELD: 24V / field_power,power
+01_POWER,RAIL +12V: 12V / intermediate,power
+01_POWER,RAIL +5V: 5V / logic_and_sensors,power
+01_POWER,RAIL +3V3: 3.3V / digital_logic,power
+01_POWER,RAIL GND: 0V / reference,power

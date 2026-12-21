@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Продуктовые линейки — Golden Greens Crop®</title>
+<link rel="stylesheet" href="css/main.css">
+<style>
+.lines-wrap{padding:60px 80px;max-width:1300px;margin:0 auto}
+.line-anchor{scroll-margin-top:90px}
+.line-block{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:start;margin-bottom:72px;padding-bottom:72px;border-bottom:1px solid var(--g-border)}
+.line-block:last-child{border-bottom:none;margin-bottom:0}
+.line-block.rev{grid-template-columns:1.6fr 1fr}
+.line-side{position:sticky;top:calc(var(--nav-h) + 24px)}
+.line-icon-big{font-size:64px;margin-bottom:16px}
+.line-name-big{font-family:var(--font-head);font-size:38px;font-weight:800;letter-spacing:-1px;margin-bottom:6px;line-height:1.1}
+.line-tagline{color:var(--g-gold);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.line-desc-full{font-size:15px;color:var(--g-muted);line-height:1.8;margin-bottom:24px}
+.line-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.line-features li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--g-muted);line-height:1.55}
+.line-features li::before{content:'→';color:var(--g-bright);flex-shrink:0;font-weight:700;margin-top:1px}
+.line-products{display:flex;flex-direction:column;gap:14px}
+.lpcard{background:var(--g-card);border:1px solid var(--g-border);border-radius:12px;padding:18px 20px;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:space-between;gap:16px;backdrop-filter:blur(10px)}
+.lpcard:hover{border-color:rgba(111,207,151,.4);background:rgba(111,207,151,.06);transform:translateX(4px)}
+.lpcard-sku{font-family:var(--font-mono);font-size:11px;color:var(--g-muted);margin-bottom:3px}
+.lpcard-name{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.lpcard-desc{font-size:12px;color:var(--g-muted);line-height:1.5}
+.lpcard-price{font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--g-bright)}
+.lpcard-unit{font-size:11px;color:var(--g-muted)}
+.lpcard-btn{background:transparent;border:1px solid rgba(111,207,151,.25);color:var(--g-bright);padding:6px 14px;border-radius:6px;font-size:11.5px;font-weight:600;margin-top:6px;cursor:pointer;transition:all .2s}
+.lpcard-btn:hover{background:rgba(111,207,151,.12)}
+.quick-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+.qnav-btn{padding:8px 18px;border-radius:100px;background:var(--g-card);border:1px solid var(--g-border);color:var(--g-muted);font-size:13px;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px}
+.qnav-btn:hover{border-color:rgba(111,207,151,.35);color:var(--g-bright)}
+@media(max-width:1100px){.line-block,.line-block.rev{grid-template-columns:1fr}.line-side{position:static}.lines-wrap{padding:40px 24px}}
+</style>
+</head>
+<body class="page-body">
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-dot"></div>Golden Greens <span>Crop®</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Главная</a></li>
+    <li><a href="catalog.html">📦 Каталог</a></li>
+    <li><a href="lines.html" class="active">🌿 Линейки</a></li>
+    <li><a href="protocols.html">🔬 Протоколы</a></li>
+    <li><a href="calculator.html">🧮 Калькулятор</a></li>
+    <li><a href="solutions.html">⚡ Решения</a></li>
+    <li><a href="dashboard.html">📊 Ферма</a></li>
+    <li><a href="contact.html">✉️ Контакты</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-nav cart-btn-wrap" onclick="toggleCart()">🛒 <span class="cart-count-badge">0</span></button>
+    <a href="contact.html" class="btn-nav-solid">Связаться</a>
+  </div>
+</nav>
+<section class="section-sm" style="padding:60px 80px 32px">
+  <div class="section-eyebrow">Продуктовые линейки</div>
+  <h1 class="section-title">9 линеек — одна <em>экосистема</em></h1>
+  <p class="section-sub">Каждая линейка решает конкретную задачу. Вместе образуют замкнутую систему от корня до урожая.</p>
+</section>
+<div class="lines-wrap">
+  <div class="quick-nav">
+    <a href="#Activille" class="qnav-btn">🦠 Activille BIO</a>
+    <a href="#Hormotix" class="qnav-btn">⚗️ Hormotix</a>
+    <a href="#Alchemic" class="qnav-btn">🧪 Alchemic</a>
+    <a href="#Stereell" class="qnav-btn">🛡️ Stereell</a>
+    <a href="#AsterX" class="qnav-btn">💡 AsterX</a>
+    <a href="#Bulldoser" class="qnav-btn">⚙️ Bulldoser</a>
+    <a href="#GVagon" class="qnav-btn">📡 GVagon</a>
+    <a href="#Vydra" class="qnav-btn">💧 Vydra Buckets</a>
+    <a href="#SB" class="qnav-btn">🖥️ SB Holder</a>
+  </div>
+  <div id="Activille" class="line-anchor line-block">
+    <div class="line-side">
+      <div class="line-icon-big">🦠</div>
+      <div class="line-name-big">Activille <span class="text-bright">BIO®</span></div>
+      <div class="line-tagline">Биология ризосферы</div>
+      <p class="line-desc-full">Живая пробиотическая биосистема нового поколения. Симбиоз бактерий, грибков и микроводорослей. Формирует мощную, устойчивую, активную корневую среду — биоплёнку, которая защищает от патогенов и стимулирует рост.</p>
+      <ul class="line-features">
+        <li>Колонизация ризосферы — патогенам нет места</li>
+        <li>Природные антибиотики: подавляет Fusarium, Pythium, Botrytis</li>
+        <li>ISR — системная устойчивость к болезням и стрессу</li>
+        <li>Нормализует ОВП (REDOX) питательного раствора</li>
+        <li>Работает в гидропонике, почве, аэропонике, теплицах</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="calculator.html" class="btn-outline btn-sm">Рассчитать дозы</a>
+      </div>
+    </div>
+    <div class="line-products" id="prods-Activille"></div>
+  </div>
+  <div id="Hormotix" class="line-anchor line-block rev">
+    <div class="line-products" id="prods-Hormotix"></div>
+    <div class="line-side">
+      <div class="line-icon-big">⚗️</div>
+      <div class="line-name-big">Hormotix<span class="text-bright">®</span></div>
+      <div class="line-tagline">Фитогормональная архитектура роста</div>
+      <p class="line-desc-full">Рост растения — управляемая биохимия. Hormotix® использует природный язык гормонов, чтобы построить физиологию растения правильно на каждой стадии.</p>
+      <ul class="line-features">
+        <li>Ауксины, цитокинины, гиббереллины — точные смеси</li>
+        <li>Root: укоренение и ранняя вегетация</li>
+        <li>Grow: вегетативный рост и удлинение стебля</li>
+        <li>Bloom: индукция цветения и закладка бутонов</li>
+        <li>Витаминные матрицы и аминокислоты</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="protocols.html" class="btn-outline btn-sm">Гормональный протокол</a>
+      </div>
+    </div>
+  </div>
+  <div id="Alchemic" class="line-anchor line-block">
+    <div class="line-side">
+      <div class="line-icon-big">🧪</div>
+      <div class="line-name-big">Alchemic<span class="text-bright">®</span></div>
+      <div class="line-tagline">Структурированная система питания NPK</div>
+      <p class="line-desc-full">Не набор солей, а система питания. Каждый продукт выполняет свою задачу: pH-буферы, базовые комплексы, недельные корректоры, листовые обработки.</p>
+      <ul class="line-features">
+        <li>pH-буферы: стабильный кислотно-щелочной баланс</li>
+        <li>Base Complex: фундамент роста и азотного обмена</li>
+        <li>Weekly Correctors: точная настройка по фазам</li>
+        <li>Foliar: быстрая помощь при стрессе и дефицитах</li>
+        <li>Chelated микроэлементы — максимальное усвоение</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="protocols.html" class="btn-outline btn-sm">NPK матрица</a>
+      </div>
+    </div>
+    <div class="line-products" id="prods-Alchemic"></div>
+  </div>
+  <div id="Stereell" class="line-anchor line-block rev">
+    <div class="line-products" id="prods-Stereell"></div>
+    <div class="line-side">
+      <div class="line-icon-big">🛡️</div>
+      <div class="line-name-big">Stereell <span class="text-bright">Line®</span></div>
+      <div class="line-tagline">Профессиональная биобезопасность фермы</div>
+      <p class="line-desc-full">Трёхуровневая защита: среда, инфраструктура, корневая зона. HOCl и H₂O₂ протоколы. Предотвращает Botrytis, Fusarium, Pythium на всех этапах.</p>
+      <ul class="line-features">
+        <li>HOCl: мягкая дезинфекция поверхностей и воздуха</li>
+        <li>H₂O₂: глубокая санация труб и резервуаров</li>
+        <li>DeepClean™ и HeavyClean™ между циклами</li>
+        <li>Совместимо с Activille BIO® при интервале 24ч</li>
+        <li>CE-сертифицированные биоцидные средства</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="solutions.html" class="btn-outline btn-sm">Решения для ферм</a>
+      </div>
+    </div>
+  </div>
+  <div id="AsterX" class="line-anchor line-block">
+    <div class="line-side">
+      <div class="line-icon-big">💡</div>
+      <div class="line-name-big">AsterX<span class="text-bright">®</span></div>
+      <div class="line-tagline">Суперсвет с полным контролем спектра</div>
+      <p class="line-desc-full">Премиальные LED для максимальной эффективности фотопериода. Сверхточная настройка спектра, интеграция с Bulldoser® и Vydra Buckets®.</p>
+      <ul class="line-features">
+        <li>Регулируемый спектр — управление каждой стадией</li>
+        <li>DMX / 1-10V от SB Holder</li>
+        <li>КПД ≥ 2.7 µmol/J — класс A</li>
+        <li>Bottom Light — нижняя досветка для Vydra Buckets</li>
+        <li>Ресурс 50 000+ часов, IP54, CE/RoHS</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="solutions.html#vertical" class="btn-outline btn-sm">Вертикальные фермы</a>
+      </div>
+    </div>
+    <div class="line-products" id="prods-AsterX"></div>
+  </div>
+  <div id="Bulldoser" class="line-anchor line-block rev">
+    <div class="line-products" id="prods-Bulldoser"></div>
+    <div class="line-side">
+      <div class="line-icon-big">⚙️</div>
+      <div class="line-name-big">Bulldoser<span class="text-bright">®</span></div>
+      <div class="line-tagline">Интеллектуальный контроль питания</div>
+      <p class="line-desc-full">Умная система управления питательным раствором. Даёт растениям нужное питание в нужное время. Полноценный инструмент точного управления ростом.</p>
+      <ul class="line-features">
+        <li>4–8 каналов дозирования pH/EC/feeding</li>
+        <li>Реальное время: мониторинг и коррекция непрерывно</li>
+        <li>Modbus/REST интеграция с SB Holder PLC</li>
+        <li>WiFi-управление через мобильное приложение</li>
+        <li>CE, IP44/IP65</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="dashboard.html" class="btn-outline btn-sm">Демо управления</a>
+      </div>
+    </div>
+  </div>
+  <div id="GVagon" class="line-anchor line-block">
+    <div class="line-side">
+      <div class="line-icon-big">📡</div>
+      <div class="line-name-big">GVagon<span class="text-bright">®</span></div>
+      <div class="line-tagline">Силовые устройства и сенсоры</div>
+      <p class="line-desc-full">Умное оснащение фермы. Промышленные датчики температуры, EC, pH, CO₂. RS485/Modbus. Plug&Play для SB Holder.</p>
+      <ul class="line-features">
+        <li>Точность pH ±0.01, EC ±0.02 мС/см</li>
+        <li>RS485/Modbus — промышленный стандарт</li>
+        <li>IP68 зонды — непрерывная работа</li>
+        <li>Автокалибровка и температурная компенсация</li>
+        <li>Plug&Play для SB Holder PLC</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="dashboard.html" class="btn-outline btn-sm">Посмотреть данные</a>
+      </div>
+    </div>
+    <div class="line-products" id="prods-GVagon"></div>
+  </div>
+  <div id="Vydra" class="line-anchor line-block rev">
+    <div class="line-products" id="prods-Vydra"></div>
+    <div class="line-side">
+      <div class="line-icon-big">💧</div>
+      <div class="line-name-big">Vydra <span class="text-bright">Buckets®</span></div>
+      <div class="line-tagline">Гидросистема с автоматическим орошением</div>
+      <p class="line-desc-full">Гибридные посадочные места с автоматическим орошением снизу. Интеграция с Bulldoser® для дозирования и AsterX® Bottom Light.</p>
+      <ul class="line-features">
+        <li>Автономное орошение — исключает переполив</li>
+        <li>Корни сами забирают воду по потребности</li>
+        <li>Push-fit 3/4" — подключение к Bulldoser</li>
+        <li>Крепление AsterX Bottom Light снизу</li>
+        <li>Набор x8 — готовый модуль ситифермы</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="solutions.html#cityfarm" class="btn-outline btn-sm">Модули ситиферм</a>
+      </div>
+    </div>
+  </div>
+  <div id="SB" class="line-anchor line-block">
+    <div class="line-side">
+      <div class="line-icon-big">🖥️</div>
+      <div class="line-name-big">SB <span class="text-bright">Holder®</span></div>
+      <div class="line-tagline">Центральный мозг фермы</div>
+      <p class="line-desc-full">PLC + IoT сервер + SSD. Управляет всей фермой: освещением, поливом, дозированием, климатом. Удалённый доступ из любой точки мира.</p>
+      <ul class="line-features">
+        <li>Modbus / REST / MQTT — любые интеграции</li>
+        <li>32 цифровых входа, 16 выходов</li>
+        <li>Web/iOS/Android управление</li>
+        <li>SSD 256 ГБ — хранение логов</li>
+        <li>CE / EMC сертификация</li>
+      </ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="catalog.html" class="btn-primary btn-sm">Смотреть в каталоге</a>
+        <a href="contact.html#b2b" class="btn-outline btn-sm">Получить проект</a>
+      </div>
+    </div>
+    <div class="line-products" id="prods-SB"></div>
+  </div>
+</div>
+<footer>
+  <div class="footer-grid">
+    <div><div class="footer-brand">Golden Greens <span>Crop®</span></div><p class="footer-tagline">Экосистема прогрессивных технологий для профессионального растениеводства.</p></div>
+    <div><div class="footer-col-title">Продукция</div><ul class="footer-links"><li><a href="catalog.html">Каталог</a></li><li><a href="protocols.html">Протоколы</a></li></ul></div>
+    <div><div class="footer-col-title">Линейки</div><ul class="footer-links"><li><a href="#Activille">Activille BIO</a></li><li><a href="#AsterX">AsterX</a></li><li><a href="#SB">SB Holder</a></li></ul></div>
+    <div><div class="footer-col-title">Компания</div><ul class="footer-links"><li><a href="contact.html">Контакты</a></li><li><a href="solutions.html">Решения</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Golden Greens Crop®</span></div>
+</footer>
+<script src="js/app.js"></script>
+<script src="js/nav.js"></script>
+<script>
+const lineMap={'Activille':['ACT-BIO-001','ACT-BIO-002'],'Hormotix':['HRM-TX-001','HRM-TX-002','HRM-TX-003'],'Alchemic':['ALC-BASE-001','ALC-CORR-001','ALC-FOL-001'],'Stereell':['STR-ENV-001','STR-INF-001','HOCL-01'],'AsterX':['AST-LED-200','AST-LED-100','AST-LED-BOT'],'Bulldoser':['BLD-DOS-001','BLD-DOS-003'],'GVagon':['GVG-SEN-001','GVG-EC','GVG-PH','GVG-CO2'],'Vydra':['VYD-BKT-01','VYD-BKT-08'],'SB':['SBH-PLC-001','SBH-IOT-001']};
+Object.entries(lineMap).forEach(([lk,skus])=>{const c=document.getElementById('prods-'+lk);if(!c)return;skus.forEach(sku=>{const p=GG_PRODUCTS.find(x=>x.sku===sku);if(!p)return;const d=document.createElement('div');d.className='lpcard';d.onclick=()=>openProductModal(sku);d.innerHTML=`<div style="flex:1"><div class="lpcard-sku">${p.sku}</div><div class="lpcard-name">${p.name}</div><div class="lpcard-desc">${p.desc.substring(0,80)}…</div></div><div style="text-align:right;flex-shrink:0"><div class="lpcard-price">€${p.price}</div><div class="lpcard-unit">${p.unit}</div><button class="lpcard-btn" onclick="event.stopPropagation();addToCart('${sku}')">+ В корзину</button></div>`;c.appendChild(d);});});
+</script>
+</body>
+</html>

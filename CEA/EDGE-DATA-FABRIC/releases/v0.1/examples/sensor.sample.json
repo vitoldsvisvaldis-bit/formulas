@@ -1,0 +1,42 @@
+{
+  "envelope_version": "1.0",
+  "event_id": "ggc:atmega4809-01:boot-20261103-a1:42",
+  "event_type": "sensor.sample",
+  "schema_name": "ggc.sensor.sample",
+  "schema_version": 1,
+  "source": {
+    "node_id": "pi-edge-01",
+    "device_id": "atmega4809-01",
+    "boot_id": "boot-20261103-a1",
+    "sequence": 42
+  },
+  "occurred_at": null,
+  "received_at": "2026-11-03T11:00:00Z",
+  "clock": {
+    "timestamp_source": "edge_gateway",
+    "sync_state": "synced",
+    "uncertainty_ms": null
+  },
+  "payload": {
+    "temperature_air": {
+      "value": 23.4,
+      "unit": "degC",
+      "quality": "valid"
+    },
+    "temperature_water": {
+      "value": 20.8,
+      "unit": "degC",
+      "quality": "valid"
+    },
+    "ec": {
+      "value": 1.25,
+      "unit": "mS/cm",
+      "quality": "valid"
+    },
+    "ph": {
+      "value": 6.1,
+      "unit": "pH",
+      "quality": "valid"
+    }
+  }
+}

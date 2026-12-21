@@ -1,0 +1,306 @@
+// ═════════════════════════════════════════════════════════
+//   GOLDEN GREENS CROP® — FRONTEND v2.0
+//   Complete with 33 products, 10 lines, 9 stages
+// ═════════════════════════════════════════════════════════
+
+const GG = {
+  products: [
+    // ── ACTIVILLE (BIO) ──
+    {sku:"ACT-BIO-001",name:"Activille BIO Microactiville",line:"Activille",cat:"Биология",price:79,unit:"л",dose:"5мл/10л",freq:"Каждый полив",desc:"Живая пробиотическая биосистема для корней.",stageKeys:[0,1,2]},
+    {sku:"ACT-BIO-002",name:"Activille BIO Starter Pack",line:"Activille",cat:"Биология",price:129,unit:"компл",dose:"10мл/10л",freq:"Первые 2 нед.",desc:"Стартовый набор микробиоты для быстрого запуска ризосферы.",stageKeys:[0]},
+
+    // ── HORMOTIX ──
+    {sku:"HRM-TX-001",name:"Hormotix Root",line:"Hormotix",cat:"Биостимуляторы",price:49,unit:"л",dose:"3мл/10л",freq:"1× в 7–10 дней",desc:"Гормональная формула укоренения.",stageKeys:[0,1]},
+    {sku:"HRM-TX-002",name:"Hormotix Bloom",line:"Hormotix",cat:"Биостимуляторы",price:54,unit:"л",dose:"4мл/10л",freq:"1× в 7 дней",desc:"Гормональная архитектура цветения.",stageKeys:[3,4]},
+    {sku:"HRM-TX-003",name:"Hormotix Grow",line:"Hormotix",cat:"Биостимуляторы",price:47,unit:"л",dose:"3мл/10л",freq:"1× в 7 дней",desc:"Вегетативная гормональная поддержка.",stageKeys:[1,2]},
+
+    // ── ALCHEMIC ──
+    {sku:"ALC-BASE-001",name:"Alchemic Base Complex",line:"Alchemic",cat:"Питание",price:24.50,unit:"кг",dose:"2 г/л",freq:"Каждый полив",desc:"Базовое NPK питание.",stageKeys:[1,2,3,4,5,6]},
+    {sku:"ALC-CORR-001",name:"Alchemic Weekly Corrector",line:"Alchemic",cat:"Питание",price:32,unit:"л",dose:"5мл/10л",freq:"Еженедельно",desc:"Недельный корректор питания.",stageKeys:[0,1,2,3,4,5,6,7]},
+    {sku:"ALC-FOL-001",name:"Alchemic Foliar",line:"Alchemic",cat:"Питание",price:28,unit:"л",dose:"3мл/л воды",freq:"По ситуации",desc:"Листовая подкормка.",stageKeys:[1,2,3,4,5]},
+
+    // ── STEREELL ──
+    {sku:"STR-ENV-001",name:"Stereell Environment Shield",line:"Stereell",cat:"Санитария",price:45,unit:"л",dose:"1:10 разведение",freq:"1× в 2 нед.",desc:"Защита среды. HOCl дезинфекция.",stageKeys:[0,7,8]},
+    {sku:"STR-INF-001",name:"Stereell DeepClean",line:"Stereell",cat:"Санитария",price:59,unit:"л",dose:"100мл/м²",freq:"Между циклами",desc:"H₂O₂ протокол. Глубокая санитария.",stageKeys:[8]},
+    {sku:"HOCL-01",name:"HOCl Дезинфектант 5L",line:"Stereell",cat:"Санитария",price:38,unit:"л",dose:"5мл/л",freq:"Перед циклом",desc:"Мягкая биоцидная дезинфекция.",stageKeys:[0]},
+
+    // ── ASTERX ──
+    {sku:"AST-LED-200",name:"AsterX LED 200W",line:"AsterX",cat:"Освещение",price:420,unit:"шт",dose:"—",freq:"—",desc:"Премиальный LED с регулируемым спектром.",stageKeys:[0,1,2,3,4,5,6,7]},
+    {sku:"AST-LED-100",name:"AsterX LED 100W",line:"AsterX",cat:"Освещение",price:260,unit:"шт",dose:"—",freq:"—",desc:"Компактный LED для малых модулей.",stageKeys:[0,1]},
+    {sku:"AST-LED-BOT",name:"AsterX Bottom Light",line:"AsterX",cat:"Освещение",price:180,unit:"шт",dose:"—",freq:"—",desc:"Нижняя досветка.",stageKeys:[0,1,2,3,4,5,6]},
+
+    // ── BULLDOSER ──
+    {sku:"BLD-DOS-001",name:"Bulldoser Mini",line:"Bulldoser",cat:"Автоматика",price:290,unit:"шт",dose:"—",freq:"—",desc:"Умный 4-канальный дозатор.",stageKeys:[]},
+    {sku:"BLD-DOS-003",name:"Bulldoser Pro",line:"Bulldoser",cat:"Автоматика",price:590,unit:"шт",dose:"—",freq:"—",desc:"8-канальный профессиональный дозатор.",stageKeys:[]},
+
+    // ── GVAGON ──
+    {sku:"GVG-SEN-001",name:"GVagon Sensor Kit",line:"GVagon",cat:"Сенсоры",price:340,unit:"компл",dose:"—",freq:"—",desc:"Полный набор датчиков.",stageKeys:[]},
+    {sku:"GVG-EC",name:"GVagon EC Sensor",line:"GVagon",cat:"Сенсоры",price:89,unit:"шт",dose:"—",freq:"—",desc:"Высокоточный датчик EC.",stageKeys:[]},
+    {sku:"GVG-PH",name:"GVagon pH Sensor",line:"GVagon",cat:"Сенсоры",price:79,unit:"шт",dose:"—",freq:"—",desc:"Прецизионный датчик pH.",stageKeys:[]},
+    {sku:"GVG-CO2",name:"GVagon CO₂ Sensor",line:"GVagon",cat:"Сенсоры",price:120,unit:"шт",dose:"—",freq:"—",desc:"Датчик CO₂.",stageKeys:[]},
+
+    // ── VYDRA BUCKETS ──
+    {sku:"VYD-BKT-01",name:"Vydra Bucket Single",line:"Vydra Buckets",cat:"Орошение",price:35,unit:"шт",dose:"—",freq:"—",desc:"Гибридный горшок с автоорошением.",stageKeys:[]},
+    {sku:"VYD-BKT-08",name:"Vydra Bucket Set ×8",line:"Vydra Buckets",cat:"Орошение",price:249,unit:"компл",dose:"—",freq:"—",desc:"Модульный комплект ×8.",stageKeys:[]},
+
+    // ── SB HOLDER ──
+    {sku:"SBH-PLC-001",name:"SB Holder PLC Core",line:"SB Holder",cat:"Контроллер",price:890,unit:"шт",dose:"—",freq:"—",desc:"Центральный контроллер фермы.",stageKeys:[]},
+    {sku:"SBH-IOT-001",name:"SB Holder IoT Module",line:"SB Holder",cat:"Контроллер",price:290,unit:"шт",dose:"—",freq:"—",desc:"Модуль расширения IoT.",stageKeys:[]},
+
+    // ── ИНФРАСТРУКТУРА ──
+    {sku:"RO-100",name:"РО-установка 100 л/ч",line:"Инфраструктура",cat:"Вода/Воздух",price:450,unit:"шт",dose:"—",freq:"—",desc:"Система обратного осмоса.",stageKeys:[]},
+    {sku:"VENT-200",name:"Вентилятор HEPA 200",line:"Инфраструктура",cat:"Вода/Воздух",price:280,unit:"шт",dose:"—",freq:"—",desc:"Вентилятор с HEPA фильтром.",stageKeys:[]},
+  ],
+
+  stages: [
+    {key:0,name:"Ювенильная",emoji:"🌱",npk:"3-1-2",ec:"0.5–1.0",ph:"5.5–6.2",temp:"22–26",rh:"65–75"},
+    {key:1,name:"Вегетация",emoji:"🌿",npk:"20-10-10",ec:"1.2–2.0",ph:"5.5–6.2",temp:"24–28",rh:"60–70"},
+    {key:2,name:"Поздняя вега",emoji:"🍃",npk:"12-12-12",ec:"1.4–2.2",ph:"5.5–6.0",temp:"24–27",rh:"55–65"},
+    {key:3,name:"Предцвет",emoji:"🌸",npk:"10-30-20",ec:"1.2–1.8",ph:"5.6–6.0",temp:"22–26",rh:"50–60"},
+    {key:4,name:"Цветение",emoji:"🌺",npk:"12-12-36",ec:"1.4–2.0",ph:"5.6–6.2",temp:"22–26",rh:"50–60"},
+    {key:5,name:"Завязь",emoji:"🍈",npk:"5-10-10",ec:"1.2–1.8",ph:"5.6–6.2",temp:"20–26",rh:"50–65"},
+    {key:6,name:"Налив",emoji:"🍑",npk:"6-12-36",ec:"1.4–2.2",ph:"5.5–6.2",temp:"20–26",rh:"50–60"},
+    {key:7,name:"Созревание",emoji:"🍊",npk:"3-5-30",ec:"1.0–1.6",ph:"5.6–6.5",temp:"18–25",rh:"45–60"},
+    {key:8,name:"Финиш",emoji:"✅",npk:"1-3-6",ec:"0.8–1.4",ph:"5.5–6.5",temp:"18–24",rh:"45–60"},
+  ],
+
+  lines: ["Activille","Hormotix","Alchemic","Stereell","AsterX","Bulldoser","GVagon","Vydra Buckets","SB Holder","Инфраструктура"]
+};
+
+// ════════════════════════════════
+// CART
+// ════════════════════════════════
+const Cart = {
+  items: [],
+  load() { try { this.items = JSON.parse(localStorage.getItem('gg_cart')||'[]'); } catch(e){this.items=[];} },
+  save() { try { localStorage.setItem('gg_cart', JSON.stringify(this.items)); } catch(e){} },
+  add(sku) {
+    this.load();
+    const p = GG.products.find(x=>x.sku===sku);
+    if(!p) return false;
+    const ex = this.items.find(x=>x.sku===sku);
+    if(ex) ex.qty++; else this.items.push({sku,qty:1});
+    this.save(); this.updateUI(); this.toast(`✓ ${p.name} добавлен`);
+    return true;
+  },
+  remove(sku) { this.load(); this.items = this.items.filter(x=>x.sku!==sku); this.save(); this.updateUI(); this.renderDrawer(); },
+  count() { this.load(); return this.items.reduce((a,x)=>a+x.qty,0); },
+  total() { this.load(); return this.items.reduce((a,x)=>{ const p=GG.products.find(g=>g.sku===x.sku); return a+(p?p.price*x.qty:0); },0); },
+  updateUI() { const cnt = this.count(); document.querySelectorAll('.cart-count').forEach(el=>el.textContent=cnt); },
+  renderDrawer() {
+    this.load();
+    const el = document.getElementById('cart-items');
+    if(!el) return;
+    if(!this.items.length){ el.innerHTML='<div class="cart-empty-msg">🛒 Корзина пуста</div>'; }
+    else {
+      el.innerHTML = this.items.map(item=>{
+        const p = GG.products.find(x=>x.sku===item.sku);
+        if(!p) return '';
+        return `<div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${p.name} ×${item.qty}</div>
+            <div class="cart-item-sku">${p.sku}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="cart-item-price">€${(p.price*item.qty).toFixed(2)}</div>
+            <button class="cart-item-remove" onclick="Cart.remove('${p.sku}')">×</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    const tv = document.getElementById('cart-total-val');
+    if(tv) tv.textContent = `€${this.total().toFixed(2)}`;
+  },
+  toggle() { this.renderDrawer(); document.getElementById('cart-drawer').classList.toggle('open'); document.getElementById('drawer-overlay').classList.toggle('open'); },
+  close() { document.getElementById('cart-drawer').classList.remove('open'); document.getElementById('drawer-overlay').classList.remove('open'); },
+  toast(msg) { const t = document.getElementById('gg-toast'); if(!t) return; t.textContent = msg; t.classList.add('show'); clearTimeout(t._timer); t._timer = setTimeout(()=>t.classList.remove('show'), 2800); }
+};
+
+// ════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════
+function navigateTo(section) {
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById(section);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  if(event && event.target) event.target.classList.add('active');
+}
+
+// ════════════════════════════════
+// CATALOG
+// ════════════════════════════════
+let filteredProducts = [...GG.products];
+
+function renderCatalog() {
+  const grid = document.getElementById('product-grid');
+  if(!grid) return;
+  grid.innerHTML = filteredProducts.map(p => `
+    <div class="pcard" onclick="showProductModal('${p.sku}')">
+      <div class="pcard-line">${p.line}</div>
+      <div class="pcard-sku">${p.sku}</div>
+      <div class="pcard-name">${p.name}</div>
+      <div class="pcard-desc">${p.desc}</div>
+      <div class="pcard-bot">
+        <div class="pcard-price">€${p.price}</div>
+        <button class="btn-add" onclick="event.stopPropagation(); Cart.add('${p.sku}')">Добавить</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCatalog() {
+  const searchEl = document.getElementById('search-input');
+  const sortEl = document.getElementById('sort-select');
+  if(!searchEl || !sortEl) return;
+  
+  const search = searchEl.value.toLowerCase();
+  const sort = sortEl.value;
+  filteredProducts = GG.products.filter(p => p.name.toLowerCase().includes(search) || p.sku.toLowerCase().includes(search));
+  if(sort === 'name') filteredProducts.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort === 'price') filteredProducts.sort((a,b)=>a.price-b.price);
+  if(sort === 'price-desc') filteredProducts.sort((a,b)=>b.price-a.price);
+  renderCatalog();
+}
+
+function filterByLine(line) {
+  navigateTo('catalog');
+  filteredProducts = GG.products.filter(p=>p.line===line);
+  renderCatalog();
+}
+
+function showProductModal(sku) {
+  const p = GG.products.find(x=>x.sku===sku);
+  if(!p) return;
+  const modal = document.getElementById('product-modal');
+  const content = document.getElementById('modal-content');
+  if(!modal || !content) return;
+  
+  content.innerHTML = `
+    <h3>${p.name}</h3>
+    <p><strong>SKU:</strong> ${p.sku}</p>
+    <p><strong>Категория:</strong> ${p.cat}</p>
+    <p><strong>Цена:</strong> €${p.price} за ${p.unit}</p>
+    <p><strong>Описание:</strong> ${p.desc}</p>
+    <button class="btn-primary" style="margin-top:20px;width:100%;padding:12px" onclick="Cart.add('${p.sku}'); closeProductModal()">Добавить в корзину</button>
+  `;
+  modal.classList.add('open');
+}
+
+function closeProductModal() {
+  const modal = document.getElementById('product-modal');
+  if(modal) modal.classList.remove('open');
+}
+
+// ════════════════════════════════
+// PROTOCOLS
+// ════════════════════════════════
+function renderProtocols() {
+  const grid = document.getElementById('stages-grid');
+  if(!grid) return;
+  grid.innerHTML = GG.stages.map(s => `
+    <div class="stage-card" onclick="showStageDetail(${s.key})">
+      <div class="stage-emoji">${s.emoji}</div>
+      <div class="stage-name">${s.name}</div>
+      <div class="stage-npk"><strong>NPK:</strong> ${s.npk}<br><strong>EC:</strong> ${s.ec}</div>
+    </div>
+  `).join('');
+}
+
+function showStageDetail(key) {
+  const stage = GG.stages[key];
+  if(!stage) return;
+  const detail = document.getElementById('stage-detail');
+  if(!detail) return;
+  
+  detail.innerHTML = `
+    <h3>${stage.emoji} ${stage.name}</h3>
+    <div class="stage-params">
+      <div class="param-block"><div class="param-label">NPK</div><div class="param-value">${stage.npk}</div></div>
+      <div class="param-block"><div class="param-label">EC (мС/см)</div><div class="param-value">${stage.ec}</div></div>
+      <div class="param-block"><div class="param-label">pH</div><div class="param-value">${stage.ph}</div></div>
+      <div class="param-block"><div class="param-label">Температура (°C)</div><div class="param-value">${stage.temp}</div></div>
+      <div class="param-block"><div class="param-label">Влажность (%)</div><div class="param-value">${stage.rh}</div></div>
+    </div>
+  `;
+  detail.classList.add('active');
+}
+
+// ════════════════════════════════
+// CALCULATOR
+// ════════════════════════════════
+function setupCalculator() {
+  const select = document.getElementById('calc-stage');
+  if(!select) return;
+  GG.stages.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.key;
+    opt.textContent = `${s.emoji} ${s.name}`;
+    select.appendChild(opt);
+  });
+}
+
+function calculateDose() {
+  const volumeEl = document.getElementById('calc-volume');
+  const stageEl = document.getElementById('calc-stage');
+  if(!volumeEl || !stageEl) return;
+  
+  const volume = parseFloat(volumeEl.value) || 10;
+  const stageKey = parseInt(stageEl.value);
+  if(isNaN(stageKey)) return alert('Выберите фазу роста');
+  
+  const stage = GG.stages[stageKey];
+  const products = GG.products.filter(p => p.stageKeys.includes(stageKey)).slice(0, 3);
+  
+  const grid = document.getElementById('result-grid');
+  if(!grid) return;
+  grid.innerHTML = products.map(p => `
+    <div class="result-card">
+      <div class="result-label">${p.name}</div>
+      <div class="result-value">${p.dose}</div>
+      <div style="font-size:11px;color:var(--g-muted);margin-top:8px">€${p.price}</div>
+    </div>
+  `).join('');
+  
+  const resultsEl = document.getElementById('calc-results');
+  if(resultsEl) resultsEl.style.display = 'block';
+}
+
+function addCalcProductsToCart() {
+  const stageEl = document.getElementById('calc-stage');
+  if(!stageEl) return;
+  const stageKey = parseInt(stageEl.value);
+  const products = GG.products.filter(p => p.stageKeys.includes(stageKey)).slice(0, 3);
+  products.forEach(p => Cart.add(p.sku));
+  Cart.toggle();
+}
+
+// ════════════════════════════════
+// EXPORT
+// ════════════════════════════════
+function exportProductsAsCSV() {
+  let csv = 'SKU,Name,Line,Category,Price,Unit\n';
+  GG.products.forEach(p => { csv += `"${p.sku}","${p.name}","${p.line}","${p.cat}",${p.price},"${p.unit}"\n`; });
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'golden_greens_products.csv'; a.click();
+}
+
+function exportProductsAsJSON() {
+  const json = JSON.stringify(GG, null, 2);
+  const blob = new Blob([json], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'golden_greens_data.json'; a.click();
+}
+
+// ════════════════════════════════
+// INIT
+// ════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderCatalog();
+  renderProtocols();
+  setupCalculator();
+  Cart.updateUI();
+});

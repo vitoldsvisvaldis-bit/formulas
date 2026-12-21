@@ -1,0 +1,89 @@
+{
+  "systemConfig": {
+    "gridLimit": 11.0,
+    "maxPeakLoad": 8.0,
+    "baseLiveLoad": 3.5,
+    "gridPhases": 3,
+    "gridVoltage": 400,
+    "circuitCapacity": "3×16A"
+  },
+  "batteryOptions": [
+    {
+      "id": "battery-20k",
+      "name": "20 kWh Battery",
+      "capacity": 20,
+      "voltage": 400,
+      "chargeTime": 8,
+      "dischargeTime": 4,
+      "peakOutput": 10,
+      "cost": 8000,
+      "lifespan": 10,
+      "description": "Базовый буфер. Компактный, доступный."
+    },
+    {
+      "id": "battery-30k",
+      "name": "30 kWh Battery",
+      "capacity": 30,
+      "voltage": 400,
+      "chargeTime": 10,
+      "dischargeTime": 6,
+      "peakOutput": 12,
+      "cost": 11000,
+      "lifespan": 10,
+      "description": "Оптимальный вариант для фудтрака. 4-5 часов буфера."
+    },
+    {
+      "id": "battery-40k",
+      "name": "40 kWh Battery",
+      "capacity": 40,
+      "voltage": 400,
+      "chargeTime": 12,
+      "dischargeTime": 8,
+      "peakOutput": 15,
+      "cost": 15000,
+      "lifespan": 10,
+      "description": "Premium вариант. 5-6 часов буфера, высокая надёжность."
+    }
+  ],
+  "inverterOptions": [
+    {
+      "id": "inverter-10k",
+      "name": "10 kW Inverter",
+      "power": 10,
+      "efficiency": 0.96,
+      "cost": 2500,
+      "description": "Базовый инвертор"
+    },
+    {
+      "id": "inverter-15k",
+      "name": "15 kW Inverter",
+      "power": 15,
+      "efficiency": 0.97,
+      "cost": 4000,
+      "description": "Рекомендуемый для фудтрака"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scenario-peak",
+      "name": "Peak Usage",
+      "description": "Максимальная нагрузка кухни (завтрак/обед/ужин)",
+      "duration": 3,
+      "load": 7.5
+    },
+    {
+      "id": "scenario-normal",
+      "name": "Normal Operation",
+      "description": "Обычная рабочая нагрузка",
+      "duration": 8,
+      "load": 4.5
+    },
+    {
+      "id": "scenario-standby",
+      "name": "Standby",
+      "description": "Ночной режим, холодильники",
+      "duration": 8,
+      "load": 0.8
+    }
+  ]
+}

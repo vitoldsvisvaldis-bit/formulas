@@ -1,0 +1,51 @@
+{
+  "name": "golden-greens-crop-catalog",
+  "version": "2.0.0",
+  "description": "Golden Greens Crop catalog prototype with a FastAPI backend and inquiry storefront",
+  "keywords": [
+    "agtech",
+    "biotech",
+    "genetics",
+    "breeding",
+    "automation",
+    "catalog"
+  ],
+  "engines": {
+    "python": ">=3.11",
+    "node": ">=16"
+  },
+  "directories": {
+    "backend": "backend",
+    "frontend": "frontend",
+    "admin": "admin",
+    "docs": "docs"
+  },
+  "scripts": {
+    "backend:dev": "cd backend && uv run --with-requirements requirements-dev.txt python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000",
+    "backend:test": "cd backend && uv run --with-requirements requirements-dev.txt python -m unittest -v test_api",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:rebuild": "docker compose up -d --build"
+  },
+  "schools": [
+    "Skunk",
+    "Kush",
+    "Tropical",
+    "Dessert",
+    "Z",
+    "Exotic"
+  ],
+  "rarities": [
+    "Legendary",
+    "Epic",
+    "Rare",
+    "Common"
+  ],
+  "entityTypes": [
+    "genetics",
+    "culture",
+    "product",
+    "equipment",
+    "consumable"
+  ]
+}

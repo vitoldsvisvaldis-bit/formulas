@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Каталог — Golden Greens Crop®</title>
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+.cat-layout{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:40px 60px 80px;max-width:1400px;margin:0 auto}
+.sidebar{position:sticky;top:88px;height:fit-content;display:flex;flex-direction:column;gap:16px}
+.filter-block{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r);padding:20px;backdrop-filter:blur(12px)}
+.filter-title{font-family:var(--f-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:14px;font-weight:500}
+.search-box{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:8px;padding:11px 14px;color:var(--frost);font-size:14px;transition:border-color .2s}
+.search-box:focus{outline:none;border-color:var(--sage)}
+.search-box::placeholder{color:var(--stone)}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:transparent;border:1px solid rgba(255,255,255,.1);padding:5px 12px;border-radius:100px;font-size:12px;color:var(--stone);cursor:pointer;transition:all .2s}
+.chip:hover{border-color:rgba(82,176,106,.4);color:var(--mist)}
+.chip.active{background:rgba(82,176,106,.15);border-color:var(--sage);color:var(--sage)}
+.products-wrap{}
+.products-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.products-count{font-size:13px;color:var(--stone);font-family:var(--f-mono)}
+.view-btns{display:flex;gap:4px}
+.view-btn{background:transparent;border:1px solid var(--border);padding:7px 12px;border-radius:6px;color:var(--stone);cursor:pointer;font-size:14px;transition:all .2s}
+.view-btn.active{border-color:var(--sage);color:var(--sage);background:rgba(82,176,106,.1)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.products-grid.list-view{grid-template-columns:1fr}
+.p-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;cursor:pointer;transition:all .3s;display:flex;flex-direction:column;text-decoration:none;color:inherit;backdrop-filter:blur(12px)}
+.p-card:hover{border-color:rgba(82,176,106,.45);transform:translateY(-3px);box-shadow:0 20px 48px rgba(0,0,0,.45)}
+.p-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.p-sku{font-family:var(--f-mono);font-size:10px;color:var(--stone)}
+.p-name{font-family:var(--f-head);font-size:17px;font-weight:700;line-height:1.25;margin-bottom:10px}
+.p-short{font-size:12px;color:var(--stone);line-height:1.6;flex:1;margin-bottom:16px}
+.p-footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:14px;margin-top:auto}
+.p-price{font-family:var(--f-display);font-size:26px;letter-spacing:1px;color:var(--sage);line-height:1}
+.p-price small{font-size:11px;color:var(--stone);font-family:var(--f-body);display:block;line-height:1.3}
+.btn-cart{background:transparent;border:1px solid rgba(82,176,106,.3);color:var(--sage);padding:8px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-cart:hover{background:rgba(82,176,106,.15);border-color:var(--sage)}
+/* list view card */
+.products-grid.list-view .p-card{flex-direction:row;align-items:center;gap:28px;padding:22px 28px}
+.products-grid.list-view .p-name{font-size:15px;margin-bottom:4px}
+.products-grid.list-view .p-short{margin-bottom:0;font-size:12px}
+.products-grid.list-view .p-footer{border-top:none;padding-top:0;margin-top:0;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+/* modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:700;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal-box{background:#0E2518;border:1px solid var(--border);border-radius:var(--r-lg);padding:44px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:16px;right:20px;font-size:24px;color:var(--stone);cursor:pointer;transition:color .2s;background:none;border:none;line-height:1}
+.modal-close:hover{color:var(--frost)}
+.modal-sku{font-family:var(--f-mono);font-size:11px;color:var(--gold-lt);margin-bottom:6px}
+.modal-name{font-family:var(--f-head);font-size:28px;font-weight:800;margin-bottom:20px;line-height:1.2}
+.modal-desc{font-size:14px;color:var(--stone);line-height:1.75;margin-bottom:24px}
+.modal-section{margin-bottom:24px}
+.modal-section h4{font-family:var(--f-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec-item{background:rgba(0,0,0,.25);border-radius:8px;padding:12px 14px}
+.spec-key{font-size:10px;color:var(--stone);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.spec-val{font-size:13px;font-family:var(--f-mono);color:var(--frost)}
+.modal-price{font-family:var(--f-display);font-size:42px;letter-spacing:1px;color:var(--sage);margin:20px 0 8px}
+.modal-actions{display:flex;gap:12px;margin-top:24px}
+@media(max-width:1024px){.cat-layout{grid-template-columns:1fr;padding:24px}}
+</style>
+</head>
+<body>
+<div id="nav-ph"></div>
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Главная</a><span>/</span><span>Каталог</span></div>
+  <div class="section-label">Каталог</div>
+  <div class="section-title" style="font-size:clamp(36px,4vw,60px)">ВСЕ ПРОДУКТЫ<br>И <em>ОБОРУДОВАНИЕ</em></div>
+  <p class="section-sub">27+ позиций — от пробиотиков ризосферы до промышленных PLC-контроллеров.</p>
+</div>
+<div class="cat-layout">
+  <aside class="sidebar">
+    <input class="search-box" id="search" placeholder="🔍 Поиск по названию, SKU..." oninput="applyFilters()">
+    <div class="filter-block">
+      <div class="filter-title">Линейка</div>
+      <div class="chip-wrap" id="line-chips"></div>
+    </div>
+    <div class="filter-block">
+      <div class="filter-title">Категория</div>
+      <div class="chip-wrap" id="cat-chips"></div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="resetFilters()">Сбросить фильтры</button>
+  </aside>
+  <div class="products-wrap">
+    <div class="products-toolbar">
+      <div class="products-count" id="p-count">Загрузка...</div>
+      <div class="view-btns">
+        <button class="view-btn active" id="vb-grid" onclick="setView('grid')" title="Сетка">⊞</button>
+        <button class="view-btn" id="vb-list" onclick="setView('list')" title="Список">☰</button>
+      </div>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+<div id="footer-ph"></div>
+<script src="assets/app.js"></script><script src="assets/layout.js"></script>
+<script>
+document.getElementById('nav-ph').innerHTML=Layout.nav('catalog');
+document.getElementById('footer-ph').innerHTML=Layout.footer();
+
+let activeLine=null, activeCat=null, viewMode='grid';
+
+// Build chips
+const lines=[...new Set(GG.products.map(p=>p.line))];
+const cats=[...new Set(GG.products.map(p=>p.cat))];
+const lcEl=document.getElementById('line-chips');
+const ccEl=document.getElementById('cat-chips');
+
+lines.forEach(l=>{
+  const c=document.createElement('button');
+  c.className='chip'; c.textContent=l; c.dataset.v=l;
+  c.onclick=()=>{ activeLine=activeLine===l?null:l; renderChips(); applyFilters(); };
+  lcEl.appendChild(c);
+});
+cats.forEach(l=>{
+  const c=document.createElement('button');
+  c.className='chip'; c.textContent=l; c.dataset.v=l;
+  c.onclick=()=>{ activeCat=activeCat===l?null:l; renderChips(); applyFilters(); };
+  ccEl.appendChild(c);
+});
+
+// Check URL params
+const urlP=new URLSearchParams(location.search);
+if(urlP.get('line')){activeLine=urlP.get('line');}
+if(urlP.get('cat')){activeCat=urlP.get('cat');}
+
+function renderChips(){
+  document.querySelectorAll('#line-chips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===activeLine));
+  document.querySelectorAll('#cat-chips .chip').forEach(c=>c.classList.toggle('active',c.dataset.v===activeCat));
+}
+
+function setView(v){
+  viewMode=v;
+  document.getElementById('products-grid').classList.toggle('list-view',v==='list');
+  document.getElementById('vb-grid').classList.toggle('active',v==='grid');
+  document.getElementById('vb-list').classList.toggle('active',v==='list');
+}
+
+function resetFilters(){activeLine=null;activeCat=null;document.getElementById('search').value='';renderChips();applyFilters();}
+
+function applyFilters(){
+  const q=(document.getElementById('search').value||'').toLowerCase();
+  const filtered=GG.products.filter(p=>{
+    if(activeLine&&p.line!==activeLine) return false;
+    if(activeCat&&p.cat!==activeCat) return false;
+    if(q&&!p.name.toLowerCase().includes(q)&&!p.sku.toLowerCase().includes(q)&&!p.short.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('p-count').textContent=`Найдено: ${filtered.length} из ${GG.products.length} позиций`;
+  const grid=document.getElementById('products-grid');
+  grid.innerHTML=filtered.map(p=>`
+    <a class="p-card" href="product.html?sku=${p.sku}">
+      <div class="p-card-top">
+        <span class="tag ${p.lineCls}">${p.line}</span>
+        <span class="p-sku">${p.sku}</span>
+      </div>
+      <div class="p-name">${p.name}</div>
+      <div class="p-short">${p.short}</div>
+      <div class="p-footer">
+        <div class="p-price">€${p.price}<small>/ ${p.unit}</small></div>
+        <button class="btn-cart" onclick="event.preventDefault();event.stopPropagation();Cart.add('${p.sku}')">+ В корзину</button>
+      </div>
+    </a>`).join('');
+}
+
+renderChips(); applyFilters(); Cart.updateUI();
+</script>
+</body></html>

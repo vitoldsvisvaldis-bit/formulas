@@ -1,0 +1,409 @@
+============================================================
+SERVER 0001 — AUTHOR / DOMAIN ENGINEERING INDEX
+============================================================
+Generated: 2026-10-09T00:12:39+03:00
+Scope: GOLDEN-GREENS + SMART-GREENHOUSE
+
+
+############################################################
+ROOT: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS
+############################################################
+        64  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/__init__.py
+        64  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/execution/__init__.py
+        64  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/risk/__init__.py
+        64  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/__init__.py
+        64  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/__init__.py
+        84  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/requirements.txt
+       103  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/__init__.py
+       128  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/requirements.txt
+       192  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/app.module.ts
+       198  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/.nestrc.json
+       251  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/__init__.py
+       274  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/__init__.py
+       377  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.module.ts
+       499  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/__init__.py
+       608  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/tsconfig (1).json
+       608  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/tsconfig.json
+       760  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/tsconfig (1).json
+       760  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/tsconfig.json
+       760  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/config (1).yaml
+       760  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/config.yaml
+       997  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/database (2).py
+      1007  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/frontend/package.json
+      1207  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/LICENSE.md
+      1213  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/package.json
+      1276  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docker-compose.yml
+      1322  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docker-compose (2).yml
+      1529  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/main.ts
+      1746  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/docker-compose.yml
+      1903  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/database.py
+      2039  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/config.py
+      2144  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/mode_engine.py
+      2201  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/package.json
+      2242  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/VERIFICATION.md
+      2354  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/energy-config (1).json
+      2354  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/energy-config.json
+      2392  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/ARCHITECTURE.md
+      2406  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/package (2).json
+      2408  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/AGTECH_EXTRACTION_MONOLITH.json
+      2461  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/CONTRIBUTING.md
+      2586  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/cycle_engine.py
+      2719  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/growth_stages.json
+      2999  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/data/crops.json
+      3010  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/data/fertilizers.json
+      3059  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/cycle.py
+      3233  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ec_model.py
+      3251  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/signals.py
+      3748  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_ion_solver.py
+      3931  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.service.ts
+      4215  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_chemistry_engine.py
+      4377  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/schemas (2).py
+      4377  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Documentation/ProfessionalLayer/OPERATOR_GUIDE.md
+      4655  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/state-engine.ts
+      4822  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/catalog-metadata.json
+      5099  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/risk/risk_manager.py
+      5111  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/README.md
+      5527  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/utils/logger.py
+      5546  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/product-cards.json
+      5607  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Documentation/ScienceLayer/R_AND_D_DOCUMENTATION.md
+      5688  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Documentation/ScienceLayer/CANONICAL_ONTOLOGY.md
+      5776  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/modules/audit-logger.ts
+      6036  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/regime.py
+      6272  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/alert-system.ts
+      6351  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.gateway.ts
+      6362  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Documentation/OutcomeLayer/EXECUTIVE_SUMMARY.md
+      6503  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/strategy/allocation.py
+      6604  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_INTEGRATION.md
+      6686  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/test_api (2).py
+      6715  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/time-engine.ts
+      7018  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/models (2).py
+      7051  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/schemas.py
+      7098  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/PROJECT_COMPLETION_SUMMARY.md
+      7314  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/DeploymentTemplate/DEPLOYMENT_GUIDE.md
+      7354  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/device-manager.ts
+      7417  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/models.py
+      7458  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/test_api.py
+      7466  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/device/simulator.ts
+      7617  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/sensor-processor.ts
+      7686  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/README.md
+      7721  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/growth_stages_enriched.json
+      7723  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/API_REFERENCE (2).md
+      7723  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/API_REFERENCE.md
+      7768  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/data/market_data.py
+      7874  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/chemistry_engine.py
+      7878  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/QUICKSTART (2).md
+      7878  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/QUICKSTART.md
+      8199  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/main (2).py
+      8540  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/main.py
+      8573  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/ec_model.py
+      8717  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/modules/scenario-engine.ts
+      8923  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/QUICKSTART.md
+      8930  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/execution/trader.py
+      8949  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/multi-loop-controller.ts
+      8960  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/SUMMARY (2).md
+      9122  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_API.md
+      9229  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/SUMMARY.md
+      9321  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.controller.ts
+      9456  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Telemetry/data/products.json
+      9491  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/README (2).md
+     10007  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/INSTALLATION.md
+     10016  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/ion_solver.py
+     10436  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/IMPLEMENTATION_SUMMARY.md
+     10448  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts
+     10489  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/COMPLETE (2).md
+     10573  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/validation.py
+     10614  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/main.py
+     10739  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/COMPLETE.md
+     10914  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py
+     11107  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/API_REFERENCE.md
+     11378  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/DEPLOYMENT (2).md
+     11762  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/README.md
+     11788  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/PROJECT_COMPLETION.md
+     12257  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/types.ts
+     12313  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/README.md
+     12994  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino
+     13060  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/AI/portfolio_manager/main.py
+     13394  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/ARCHITECTURE (2).md
+     13399  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_examples.py
+     13445  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino
+     13499  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING_INTEGRATION_README.md
+     13613  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/DEPLOYMENT.md
+     14031  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_main.py
+     14908  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/README.md
+     15162  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/load_samples (2).py
+     15428  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/system_state.py
+     15497  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/backend/load_samples.py
+     15927  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_grow_system.py
+     16363  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_README.md
+     16890  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/agtech-catalog/docs/ARCHITECTURE.md
+     17013  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_config.py
+     17122  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/constraint_orchestration.py
+     17264  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_grow_mvp_validation.py
+     17983  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/sensor_pipeline.py
+     18228  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_stability.py
+     18449  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING.md
+     18547  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/plant_database.py
+     19258  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIOCONTROLLER_SPEC.md
+     19492  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/health_engine.py
+     19560  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_algorithm.py
+     19663  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_analytics.py
+     20509  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/limiting_factor_engine.py
+     23335  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_system.py
+     26367  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_system.py
+     26698  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING_SYSTEM.md
+     28702  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/IntelligenceLayer/Automation/agtech_unified_platform.py
+     29288  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/crop_steering.py
+     43746  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/02-CEA-AGTECH/agtech_hut_master_freecad_tilted.py
+    199653  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/PRODUCT-MODEL/GoldenGreens_CURRENT_SNAPSHOT.py
+    359208  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/PRODUCT-MODEL/GoldenGreens_Model_Geometry.py
+
+############################################################
+ROOT: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE
+############################################################
+        24  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/docker/edge-emulator/requirements.txt
+        66  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/requirements.txt
+        71  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/scan_errors_report.md
+        88  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-control-system/backend/requirements.txt
+       103  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/scan_errors.json
+       149  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/requirements.txt
+       184  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/web3/tsconfig.json
+       219  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/docker/relayer/package.json
+       247  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/Desktop/test.py
+       314  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_SCHEMATIC_V3/README.md
+       321  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/README.md
+       342  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_SCHEMATIC_V3/ERICA-VALIDATION.md
+       351  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA-VALIDATION.md
+       421  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/web3/scripts/deploy.ts
+       433  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/web3/hardhat.config.ts
+       454  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/web3/package.json
+       458  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/greenhouse.service
+       458  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/SERVER-LEGACY/greenhouse.service
+       544  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-control-system/docker-compose.yml
+      1051  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/README.md
+      1125  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/README.md
+      1218  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/__init__.py
+      1507  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/docker/edge-emulator/main.py
+      1547  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/tests/test_control_algorithm.py
+      1655  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-UI/README.md
+      1743  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/test.py
+      1803  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/api/__init__.py
+      1877  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/README.md
+      2143  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/mode_engine.py
+      2368  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/myproject/app.py
+      2466  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/ERICA-HARDWARE-MODEL.md
+      2466  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/ERICA-VALIDATION.md
+      2569  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/serial_device.py
+      2585  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/cycle_engine.py
+      2659  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/__init__.py
+      2680  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/docker/docker-compose.yml
+      2753  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/__init__.py
+      2813  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/tests/test_safety.py
+      2941  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/app.py
+      2959  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/docker/twin-engine/src/main.py
+      3058  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/cycle.py
+      3370  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/docker/relayer/src/index.js
+      3380  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/light.py
+      3860  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/automation.py
+      4180  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/config.py
+      4400  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/README.md
+      4796  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-system/README.md
+      4996  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/database.py
+      5280  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app_new.py
+      5901  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/astro_event_model.py
+      6030  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-control-system/backend/app.py
+      6271  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/README.md
+      6273  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/app.py
+      6487  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/models.py
+      6529  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/models.py
+      6604  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_INTEGRATION.md
+      7465  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/Desktop/sketch_oct26a/sketch_oct26a.ino
+      7574  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-UI/energy-system.js
+      8114  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/server-legacy/sketch_oct26a.ino
+      8876  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA-CANONICAL-HARDWARE.json
+      8946  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/DIAGRAMS_ARCHITECTURE.md
+      9122  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_API.md
+      9409  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-UI/catalog.js
+      9457  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_SCHEMATIC_V3/ERICA-CANONICAL-SCHEMATIC-MODEL.json
+      9475  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-UI/production-dashboard.js
+      9755  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-system/backend/app.py
+      9888  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-UI/DESIGN_SYSTEM.md
+      9906  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA-CANONICAL-SCHEMATIC-MODEL.json
+     10232  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_HARDWARE.json
+     10534  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-control-system/README.md
+     11029  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py
+     11029  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/extraction_engine.py
+     11447  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/application_layer.py
+     11450  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/demo.py
+     11450  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/demo.py
+     12215  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/README.md
+     12252  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/QUICKSTART.md
+     12290  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/application_layer.py
+     12994  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino
+     13049  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-control-system/backend/steering_engine.py
+     13299  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/system.py
+     13299  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/system.py
+     13445  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino
+     13466  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING_INTEGRATION_README.md
+     13591  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/utils.py
+     13591  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/utils.py
+     14347  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-control-system/frontend/app.js
+     14545  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/influx_client.py
+     14880  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/00_START_HERE.md
+     14950  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/schemas.py
+     15398  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/THREADING_ARCHITECTURE.md
+     15427  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/system_state.py
+     15433  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/event_system.py
+     15518  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/api/crop_steering_routes.py
+     15926  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py
+     16363  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_README.md
+     16382  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/models.py
+     16583  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-UI/shop.js
+     17121  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py
+     17263  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_mvp_validation.py
+     17821  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/IMPLEMENTATION_SUMMARY.md
+     17982  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/sensor_pipeline.py
+     18168  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-UI/app.js
+     18182  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/rule_engine.py
+     18227  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py
+     18238  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/api/routes.py
+     18449  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING.md
+     18546  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/plant_database.py
+     18546  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/plant_database.py
+     19258  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIOCONTROLLER_SPEC.md
+     19491  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/health_engine.py
+     20414  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/OPERATOR_WORKBOOK.md
+     20508  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/limiting_factor_engine.py
+     20745  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/digital_twin.py
+     21248  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py
+     23103  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/api.py
+     23334  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_system.py
+     23900  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/INTEGRATION_GUIDE.md
+     24137  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-UI/dashboard.js
+     24887  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/VISUAL_REFERENCE.md
+     25987  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_SCHEMATIC_V3/erica_hierarchical_schematic_generator_v3.py
+     26158  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/ERICA-HARDWARE-MODEL.json
+     26571  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/erica_hierarchical_schematic_generator.py
+     26698  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING_SYSTEM.md
+     27314  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/ERICA-SCADA-TAGS.json
+     29287  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/crop_steering.py
+     30786  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/OPERATOR_PROTOCOL.md
+     32095  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/symbol_registry.py
+     34652  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/erica_hw_generator.py
+     42031  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/ERICA-FIRMWARE-NODES.json
+     44659  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py
+     48981  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py
+     59012  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py
+     72355  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/GOLDEN_GREENS_CORP_FIRMWARE_RECONCILIATION/firmware_reconciliation_report.md
+    111908  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/DIGITAL-TWIN/web3/package-lock.json
+    122961  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/dependencies_report.md
+    277798  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/dependencies.json
+    361034  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/GOLDEN_GREENS_CORP_FIRMWARE_RECONCILIATION/firmware_reconciliation.json
+   1439446  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/hardware_evidence_report.md
+   1707682  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/source_inventory_report.md
+   4264878  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/hardware_evidence.json
+   6928638  /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/source_inventory.json
+
+============================================================
+PYTHON / FIRMWARE / TYPESCRIPT COUNTS
+============================================================
+
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS
+.py      63
+.ino     2
+.cpp     0
+.h       0
+.ts      17
+.js      0
+.md      40
+.json    19
+.yaml    2
+.yml     3
+
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE
+.py      67
+.ino     4
+.cpp     0
+.h       0
+.ts      2
+.js      8
+.md      37
+.json    16
+.yaml    0
+.yml     2
+
+============================================================
+LIKELY AUTHORING / DOMAIN MODULES
+============================================================
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIOCONTROLLER_SPEC.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_grow_system.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_API.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_INTEGRATION.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/bio_system.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/BIO_SYSTEM_README.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/constraint_orchestration.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_algorithm.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_stability.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING_INTEGRATION_README.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/crop_steering.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING_SYSTEM.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/cycle_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/health_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/limiting_factor_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/mode_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/sensor_pipeline.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/system_state.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/CCI Crop Steering Super System Final Base.pdf
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/core/chemistry_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/services/recipe_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/Biology/ActivilleBIO/nutrient_calculator/tests/test_chemistry_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/device-manager.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/multi-loop-controller.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/scada-system.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/sensor-processor.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/state-engine.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/core/time-engine.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/modules/scenario-engine.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.controller.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.gateway.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.module.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/GoldenGreensCrop/CultivationSystems/AsterX/scada-system/backend/src/scada.service.ts
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_04_SENSORS.sch
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_06_ACTUATORS.sch
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_GENERATED/ERICA-SCADA-TAGS.json
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_SCHEMATIC_V3/ERICA_04_SENSORS.sch
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/ERICA_SCHEMATIC_V3/ERICA_06_ACTUATORS.sch
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/CPBS/frecadmodels/SovereignEdgeController.FCStd
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/api/crop_steering_routes.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIOCONTROLLER_SPEC.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_API.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_INTEGRATION.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/BIO_SYSTEM_README.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING_INTEGRATION_README.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/CROP_STEERING_SYSTEM.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/cycle_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/drivers/mode_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/automation.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_system.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/crop_steering.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/limiting_factor_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/rule_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/sensor_pipeline.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/serial_device.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/symbol_registry.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/system_state.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/OPERATOR_PROTOCOL.md
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/health_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/tests/test_control_algorithm.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/LEGACY/CROP-STEERING/crop-steering-control-system/backend/steering_engine.py
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/PLANT-CHEMISTRY/extraction_engine.py

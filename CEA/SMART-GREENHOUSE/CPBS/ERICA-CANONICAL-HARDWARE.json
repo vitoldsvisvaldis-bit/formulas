@@ -1,0 +1,492 @@
+{
+  "project": {
+    "id": "ERICAOS-CTRL",
+    "name": "ERICA Industrial Controller",
+    "revision": "0.1"
+  },
+  "power": {
+    "input": "+24V_FIELD",
+    "rails": [
+      "+24V_FIELD",
+      "+12V",
+      "+5V",
+      "+3V3",
+      "GND"
+    ],
+    "note": "Upstream certified isolated AC/DC supplies 24V; mains is outside this PCB."
+  },
+  "buses": {
+    "I2C_LOCAL": {
+      "type": "I2C",
+      "width": 2
+    },
+    "RS485_FIELD": {
+      "type": "RS485",
+      "width": 2
+    },
+    "UART_PI": {
+      "type": "UART",
+      "width": 2
+    },
+    "ONEWIRE_ENV": {
+      "type": "1-Wire",
+      "width": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "MASTER",
+      "mcu": "ATmega4809",
+      "address": null,
+      "role": "deterministic master"
+    },
+    {
+      "id": "ENV01",
+      "mcu": "ATmega328P",
+      "address": "0x10",
+      "role": "environment node"
+    },
+    {
+      "id": "WATER01",
+      "mcu": "ATmega328P",
+      "address": "0x11",
+      "role": "water/chemistry node"
+    },
+    {
+      "id": "IO01",
+      "mcu": "ATmega328P",
+      "address": "0x12",
+      "role": "digital I/O node"
+    },
+    {
+      "id": "ACT01",
+      "mcu": "ATmega328P",
+      "address": "0x13",
+      "role": "actuator node"
+    },
+    {
+      "id": "LIGHT01",
+      "mcu": "ATmega328P",
+      "address": "0x14",
+      "role": "lighting node"
+    }
+  ],
+  "sheets": [
+    {
+      "name": "POWER",
+      "file": "ERICA_01_POWER.sch",
+      "title": "POWER — 24V / 12V / 5V / 3V3",
+      "pins": [
+        [
+          "VIN_24V",
+          "input"
+        ],
+        [
+          "+12V",
+          "output"
+        ],
+        [
+          "+5V",
+          "output"
+        ],
+        [
+          "+3V3",
+          "output"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ]
+      ]
+    },
+    {
+      "name": "MASTER",
+      "file": "ERICA_02_MASTER.sch",
+      "title": "MASTER — ATmega4809 / Gateway / Control",
+      "pins": [
+        [
+          "+5V",
+          "input"
+        ],
+        [
+          "+3V3",
+          "input"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ],
+        [
+          "I2C_SDA",
+          "bidirectional"
+        ],
+        [
+          "I2C_SCL",
+          "bidirectional"
+        ],
+        [
+          "PI_TX",
+          "output"
+        ],
+        [
+          "PI_RX",
+          "input"
+        ],
+        [
+          "RS485_A",
+          "bidirectional"
+        ],
+        [
+          "RS485_B",
+          "bidirectional"
+        ],
+        [
+          "MASTER_RESET",
+          "input"
+        ],
+        [
+          "DBG_TX",
+          "output"
+        ],
+        [
+          "DBG_RX",
+          "input"
+        ]
+      ]
+    },
+    {
+      "name": "NODES",
+      "file": "ERICA_03_NODES.sch",
+      "title": "DISTRIBUTED MCU NODES / I2C",
+      "pins": [
+        [
+          "+5V",
+          "input"
+        ],
+        [
+          "+3V3",
+          "input"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ],
+        [
+          "I2C_SDA",
+          "bidirectional"
+        ],
+        [
+          "I2C_SCL",
+          "bidirectional"
+        ],
+        [
+          "NODE_INT",
+          "bidirectional"
+        ]
+      ]
+    },
+    {
+      "name": "SENSORS",
+      "file": "ERICA_04_SENSORS.sch",
+      "title": "SENSORS / ANALOG / ENVIRONMENT",
+      "pins": [
+        [
+          "+5V",
+          "input"
+        ],
+        [
+          "+3V3",
+          "input"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ],
+        [
+          "I2C_SDA",
+          "bidirectional"
+        ],
+        [
+          "I2C_SCL",
+          "bidirectional"
+        ],
+        [
+          "ONEWIRE_DQ",
+          "bidirectional"
+        ],
+        [
+          "DI_LEVEL",
+          "input"
+        ],
+        [
+          "AI_PH",
+          "input"
+        ],
+        [
+          "AI_TDS",
+          "input"
+        ],
+        [
+          "AI_EC",
+          "input"
+        ],
+        [
+          "AI_GAS",
+          "input"
+        ]
+      ]
+    },
+    {
+      "name": "DIGITAL_IO",
+      "file": "ERICA_05_DIGITAL_IO.sch",
+      "title": "DIGITAL INPUTS / BUTTONS / CONTACTS",
+      "pins": [
+        [
+          "+5V",
+          "input"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ],
+        [
+          "I2C_SDA",
+          "bidirectional"
+        ],
+        [
+          "I2C_SCL",
+          "bidirectional"
+        ],
+        [
+          "NODE_INT",
+          "bidirectional"
+        ],
+        [
+          "DI_01",
+          "input"
+        ],
+        [
+          "DI_02",
+          "input"
+        ],
+        [
+          "DI_03",
+          "input"
+        ]
+      ]
+    },
+    {
+      "name": "ACTUATORS",
+      "file": "ERICA_06_ACTUATORS.sch",
+      "title": "ACTUATORS / PUMP / VALVES / RELAYS",
+      "pins": [
+        [
+          "+24V_FIELD",
+          "input"
+        ],
+        [
+          "+5V",
+          "input"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ],
+        [
+          "I2C_SDA",
+          "bidirectional"
+        ],
+        [
+          "I2C_SCL",
+          "bidirectional"
+        ],
+        [
+          "PUMP_PWM_01",
+          "input"
+        ],
+        [
+          "PUMP_PWM_02",
+          "input"
+        ],
+        [
+          "VALVE_01",
+          "input"
+        ],
+        [
+          "VALVE_02",
+          "input"
+        ],
+        [
+          "VALVE_03",
+          "input"
+        ],
+        [
+          "VALVE_04",
+          "input"
+        ],
+        [
+          "RELAY_01",
+          "input"
+        ],
+        [
+          "RELAY_02",
+          "input"
+        ],
+        [
+          "THYRISTOR_PWM",
+          "input"
+        ]
+      ]
+    },
+    {
+      "name": "LIGHTING",
+      "file": "ERICA_07_LIGHTING.sch",
+      "title": "LIGHTING / PWM",
+      "pins": [
+        [
+          "+24V_FIELD",
+          "input"
+        ],
+        [
+          "+5V",
+          "input"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ],
+        [
+          "I2C_SDA",
+          "bidirectional"
+        ],
+        [
+          "I2C_SCL",
+          "bidirectional"
+        ],
+        [
+          "LIGHT_PWM_01",
+          "input"
+        ],
+        [
+          "LIGHT_PWM_02",
+          "input"
+        ],
+        [
+          "LIGHT_PWM_03",
+          "input"
+        ],
+        [
+          "LIGHT_PWM_04",
+          "input"
+        ],
+        [
+          "LIGHT_PWM_05",
+          "input"
+        ],
+        [
+          "LIGHT_PWM_06",
+          "input"
+        ],
+        [
+          "LIGHT_PWM_07",
+          "input"
+        ]
+      ]
+    },
+    {
+      "name": "CONNECTORS",
+      "file": "ERICA_08_CONNECTORS.sch",
+      "title": "FIELD / SERVICE / EXPANSION CONNECTORS",
+      "pins": [
+        [
+          "+24V_FIELD",
+          "input"
+        ],
+        [
+          "+5V",
+          "input"
+        ],
+        [
+          "+3V3",
+          "input"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ],
+        [
+          "I2C_SDA",
+          "bidirectional"
+        ],
+        [
+          "I2C_SCL",
+          "bidirectional"
+        ],
+        [
+          "RS485_A",
+          "bidirectional"
+        ],
+        [
+          "RS485_B",
+          "bidirectional"
+        ],
+        [
+          "PI_TX",
+          "output"
+        ],
+        [
+          "PI_RX",
+          "input"
+        ]
+      ]
+    },
+    {
+      "name": "SERVICE",
+      "file": "ERICA_09_SERVICE.sch",
+      "title": "DEBUG / PROGRAMMING / TEST",
+      "pins": [
+        [
+          "+5V",
+          "input"
+        ],
+        [
+          "+3V3",
+          "input"
+        ],
+        [
+          "GND",
+          "bidirectional"
+        ],
+        [
+          "DBG_TX",
+          "input"
+        ],
+        [
+          "DBG_RX",
+          "output"
+        ],
+        [
+          "MASTER_RESET",
+          "output"
+        ],
+        [
+          "I2C_SDA",
+          "bidirectional"
+        ],
+        [
+          "I2C_SCL",
+          "bidirectional"
+        ]
+      ]
+    }
+  ],
+  "generator": {
+    "name": "erica_hierarchical_schematic_generator.py",
+    "version": "0.2",
+    "status": "architecture baseline / schematic-first",
+    "historical_firmware_is_evidence_only": true
+  },
+  "firmware_reconciliation_provenance": {
+    "present": false
+  }
+}

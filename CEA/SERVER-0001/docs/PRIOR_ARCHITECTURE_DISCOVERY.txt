@@ -1,0 +1,1034 @@
+============================================================
+SERVER 0001 — PRIOR ARCHITECTURE DISCOVERY
+============================================================
+Generated: 2026-10-09T00:22:16+03:00
+
+============================================================
+SERVER-PROJECT
+============================================================
+
+-- existing forensic / architecture documents --
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/README.md
+------------------------------------------------------------
+1:# Server Project Bootstrap
+7:## Architecture
+24:## Directory structure
+49:## Installation / bootstrap
+75:## Python environment
+85:## Development
+103:## Tests
+112:## Nginx
+137:## systemd
+165:## Environment
+181:## Logging
+185:## Verification
+199:## Rollback / removal
+215:## Troubleshooting
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/ARCHITECTURE_BASELINE_2026-10-03.md
+------------------------------------------------------------
+1:# ERICAOS / SERVER-PROJECT Architecture Baseline
+7:## 1. Purpose
+13:## 2. Target architecture
+61:## 3. Boundary rule
+91:## 4. Platform responsibilities
+93:### ERICA governance
+97:### Intelligence
+101:### Knowledge
+105:### Runtime
+109:### Digital Twin
+113:### Domain / adapters
+117:## 5. Two FSM domains remain separate
+126:## 6. Verification rule
+134:## 7. Persistence rule
+150:## 8. Consolidation rule
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/CONSOLIDATION_RULES.md
+------------------------------------------------------------
+1:# ERICAOS Consolidation Rules
+5:## Rule 1 — Source provenance
+11:## Rule 2 — Architecture before implementation
+15:## Rule 3 — Deterministic control boundary
+19:## Rule 4 — Explicit state ownership
+23:## Rule 5 — Unknown is explicit
+27:## Rule 6 — Durable before asynchronous
+31:## Rule 7 — Adapters stay adapters
+35:## Rule 8 — Security by capability
+39:## Rule 9 — Failure-first design
+43:## Rule 10 — No destructive archaeology
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_HISTORICAL_SERVER_ARCHITECTURE.txt
+------------------------------------------------------------
+2:HISTORICAL ERICAOS SERVER ARCHITECTURE
+22:# Normalized Context
+24:## Source
+25:## Purpose
+26:## Architecture
+27:## Mechanisms
+28:## Algorithms / Workflow
+29:## State
+30:## Interfaces
+31:## Inputs / Outputs
+32:## Dependencies
+33:## Timing / Concurrency
+34:## Persistence / Data
+35:## Network / API
+36:## Failure / Recovery
+37:## Security
+38:## Reusable Engineering Knowledge
+39:## Historical Residue
+40:## Canon Status
+41:## Evidence
+43:EVIDENCE PACKET
+153:# Normalized Context
+155:## Source
+159:## Canon Status
+163:## Processing Status
+167:## Deterministic Evidence Packet
+169:See the packet recorded under:
+191:# Normalized Context
+193:## Source
+196:## Purpose
+199:## Architecture
+210:## Mechanisms
+218:## Algorithms / Workflow
+228:## State
+238:## Interfaces
+248:## Inputs / Outputs
+258:## Dependencies
+268:## Persistence
+278:## Timing / Concurrency
+288:## Persistence / Data
+298:## Network / API
+308:## Failure / Recovery
+318:## Security
+328:## Reusable Engineering Knowledge
+338:## Historical Residue
+348:## Canon Status
+368:# Normalized Context
+370:## Source
+373:## Purpose
+376:## Architecture
+377:The architecture of this artifact can be broken down into several components:
+379:1. **Modeling Framework**: This component includes classes that represent different aspects of the model, such as plant physiology, biochemical reactions, and environmental interactions.
+380:2. **Data Representation**: The data representation is structured to capture the necessary information for each model component, including variables, constants, and relationships between them.
+382:3. **Algorithmic Design**: The algorithmic design involves defining the mathematical models that describe the behavior of the system components. This includes setting up equations and constraints to represent the interactions between different parts of the system.
+383:4. **State Management**: States are defined for each model component, representing their current states and how they will evolve over time.
+385:5. **Interface Design**: Interfaces are designed to allow communication between different models or subsystems within the plant functional chemical system. This includes defining protocols that define how data is exchanged between components.
+387:6. **Inputs/Outputs**: Inputs and outputs are defined for each model component, representing the inputs required by the component and the output produced by the component.
+389:7. **Dependencies**: Dependencies are defined to ensure that certain components cannot be used without others. This helps in maintaining consistency and avoiding circular dependencies.
+391:8. **Persistence**: Persistence is handled through data storage mechanisms such as databases or files, which store the model parameters, variables, and other necessary information for each model component.
+393:9. **Timing/Congestion**: Timing is defined to account for any delays or bottlenecks that may occur during the simulation process. Congestion management ensures that resources are not overwhelmed by excessive activity.
+395:10. **Network/API**: The network and API components handle communication with external systems, such as other models or data sources, through APIs or web services.
+397:## State
+400:## Interfaces
+403:## Inputs/Outputs
+406:## Dependencies
+409:## Persistence
+412:## Timing/Congestion
+415:## Network/API
+418:## Failure / Recovery
+421:## Security
+424:## Reusable Engineering Knowledge
+427:## Historical Residue
+430:## Canon Status
+433:Evidence
+435:# Evidence
+437:## AST
+440:## SOURCE LINES
+464:# Normalized Context
+466:## Source
+469:## Purpose
+472:## Architecture
+475:## Mechanisms
+477:### TIMER and SENSOR modes
+481:### Thread pattern
+484:## Algorithms / Workflow
+489:### State
+492:## State
+497:## Interfaces
+501:## Inputs / Outputs
+506:## Dependencies
+510:## Timing / Concurrency
+515:## Persistence / Data
+519:## Network / API
+524:## Failure / Recovery
+528:## Security
+533:## Reusable Engineering Knowledge
+537:## Historical Residue
+541:## Canon Status
+562:# Normalized Context
+564:## Source
+568:## Canon Status
+572:## Processing Status
+576:## Deterministic Evidence Packet
+578:See the packet recorded under:
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_SERVER_ARCHAEOLOGY.txt
+------------------------------------------------------------
+9:### FILE TREE
+24:### PYTHON SYMBOLS
+26:### MARKERS
+40:### FILE TREE
+72:### PYTHON SYMBOLS
+119:### MARKERS
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_RUNTIME_FORENSIC_INDEX_V2.txt
+------------------------------------------------------------
+2:RUNTIME FORENSIC INDEX V2
+7:INDUSTRIAL-RUNTIME
+12:## FILES BY SIZE
+50:## AST SYMBOLS
+60:class HealthCheck
+61:class RuntimeHealthMonitor
+93:class RuntimeMetrics
+117:class Tracer
+122:class DummySpan
+127:class SpanContext
+156:class AntiCorruptionRegistry
+167:class IndustrialRuntime
+201:class ServiceRegistry
+218:class EventStore
+226:class EventProjection
+234:class Transition
+236:class StateDefinition
+237:class TransitionEvent
+240:class FiniteStateMachine
+271:class TelemetryPoint
+272:class SimulatedDevice
+281:class EdgeDeviceCluster
+295:class MQTTTelemetryPublisher
+306:## IMPORT SURFACE
+417:ERICAOS-ACTIVE
+422:## FILES BY SIZE
+471:## AST SYMBOLS
+500:class EricaAgent
+508:class AgentChatAPI
+518:class ContextAssembler
+538:class ChatService
+547:class ControlConfig
+556:class SystemdUser
+569:class OllamaHTTP
+578:class ControlManager
+598:class ModelRecord
+606:class NodeRecord
+613:class GuardThresholds
+616:class GuardDecision
+629:class ServiceRecord
+638:class ResourceEnvelope
+643:class ResourcePolicy
+664:class SystemTelemetry
+686:class EvidenceRetriever
+692:class IntegrationCredential
+693:class IntegrationAuthStore
+707:class CapabilityBroker
+730:class EricaKernel
+739:class StateStore
+745:class MemoryStore
+750:class AuditLog
+761:class Check
+762:class EricaLauncher
+812:class EricaMCPServer
+838:class InferenceTelemetryStore
+854:class OllamaAdapter
+860:class SourceRetriever
+870:class TaskEngine
+883:class PlanStep
+885:class TaskPlan
+890:class TaskPlanner
+908:class TaskStore
+925:## IMPORT SURFACE
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_RUNTIME_SIGNATURE_ARCHAEOLOGY.txt
+------------------------------------------------------------
+2:RUNTIME SIGNATURE ARCHAEOLOGY
+7:INDUSTRIAL-RUNTIME
+10:### DOCUMENTS
+27:### SOURCE FILES
+47:### CLASS / FUNCTION SIGNATURES
+245:ERICAOS SRC/ERICA
+248:### SOURCE FILES
+301:### CLASS / FUNCTION SIGNATURES
+303:### HIGH-VALUE NAMES
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_DOMAIN_DEVICE_ARCHAEOLOGY.txt
+------------------------------------------------------------
+6:### FILES
+83:### PYTHON SYMBOLS
+238:### INTERFACES / PROTOCOLS / CONTROL
+544:### FILES
+548:### PYTHON SYMBOLS
+553:### INTERFACES / PROTOCOLS / CONTROL
+644:### FILES
+746:### PYTHON SYMBOLS
+864:### INTERFACES / PROTOCOLS / CONTROL
+1030:### FILES
+1043:### PYTHON SYMBOLS
+1045:### INTERFACES / PROTOCOLS / CONTROL
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_INDUSTRIAL_RUNTIME_EVOLUTION.txt
+------------------------------------------------------------
+2:INDUSTRIAL-RUNTIME EVOLUTION ANALYSIS
+10:### HASH
+14:### DIFF STATISTICS
+16:### DIFF HEAD
+127:### HASH
+131:### DIFF STATISTICS
+133:### DIFF HEAD
+190:### HASH
+194:### DIFF STATISTICS
+196:### DIFF HEAD
+292:### HASH
+296:### DIFF STATISTICS
+298:### DIFF HEAD
+366:### HASH
+370:### DIFF STATISTICS
+372:### DIFF HEAD
+386:### HASH
+390:### DIFF STATISTICS
+392:### DIFF HEAD
+533:### HASH
+537:### DIFF STATISTICS
+539:### DIFF HEAD
+618:### HASH
+622:### DIFF STATISTICS
+624:### DIFF HEAD
+672:### HASH
+676:### DIFF STATISTICS
+678:### DIFF HEAD
+692:### HASH
+696:### DIFF STATISTICS
+698:### DIFF HEAD
+712:### HASH
+716:### DIFF STATISTICS
+718:### DIFF HEAD
+767:### HASH
+771:### DIFF STATISTICS
+773:### DIFF HEAD
+817:### HASH
+821:### DIFF STATISTICS
+823:### DIFF HEAD
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_IR_CORE_SOURCE_REVIEW.txt
+------------------------------------------------------------
+2:INDUSTRIAL RUNTIME CORE SOURCE REVIEW
+8:# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+147:# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+375:# Global registry
+395:# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+655:# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+1009:# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+1311:# Global registry
+1325:# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_ERICA_KERNEL_CORE_REVIEW.txt
+------------------------------------------------------------
+7:from __future__ import annotations
+9:import hashlib
+10:import uuid
+11:from pathlib import Path
+12:from typing import Any
+18:class EricaKernel:
+104:from __future__ import annotations
+106:import hashlib
+107:import os
+108:import re
+109:import subprocess
+110:import sys
+111:import tempfile
+112:import time
+113:from pathlib import Path
+114:from typing import Any
+121:class CapabilityBroker:
+444:from __future__ import annotations
+446:import json
+447:import sqlite3
+448:import os
+449:import tempfile
+450:import threading
+451:from contextlib import closing
+453:from pathlib import Path
+454:from typing import Any
+464:class StateStore:
+531:class MemoryStore:
+579:class AuditLog:
+604:from __future__ import annotations
+606:import json
+607:import re
+609:from enum import StrEnum
+610:from functools import lru_cache
+611:from pathlib import Path
+613:from typing import Any
+659:class ServiceRecord:
+875:from __future__ import annotations
+877:import math
+878:from dataclasses import dataclass
+879:from enum import StrEnum
+891:class GuardThresholds:
+968:class GuardDecision:
+1170:from __future__ import annotations
+1172:import re
+1174:from enum import StrEnum
+1194:class ResourceEnvelope:
+1268:class ResourcePolicy:
+1411:from __future__ import annotations
+1413:from dataclasses import dataclass
+1414:from enum import Enum
+1415:from typing import Any
+1436:class PlanStep:
+1450:class TaskPlan:
+1465:from __future__ import annotations
+1467:import uuid
+1469:from pathlib import Path
+1470:from typing import Any
+1516:class TaskEngine:
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_CURATED_ENGINEERING_MAP.txt
+------------------------------------------------------------
+6:### TOP-LEVEL
+8:ENGINEERING
+9:ERICAOS-NEXT-CANON
+10:server-project
+12:### 03-GOLDEN_GREENS_CORP
+56:### ENGINEERING — PROJECT/ARCHITECTURE DIRECTORIES
+78:### ERICAOS-NEXT-CANON
+114:### IMPORTANT FILES — NO VENDOR / CACHE / BUILD
+771:### ENGINEERING SOURCE CANDIDATES
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/_TARGET_ARCHAEOLOGY.txt
+------------------------------------------------------------
+2:TARGET ENGINEERING ARCHAEOLOGY
+11:### DIRECTORIES
+33:### FILES
+142:### KEY DOCUMENTS
+154:### DIRECTORIES
+166:### FILES
+258:### KEY DOCUMENTS
+265:### DIRECTORIES
+269:### FILES
+279:### KEY DOCUMENTS
+288:### DIRECTORIES
+294:### FILES
+309:### KEY DOCUMENTS
+318:### DIRECTORIES
+320:### FILES
+324:### KEY DOCUMENTS
+331:### DIRECTORIES
+343:### FILES
+367:### KEY DOCUMENTS
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/SOURCE_DESTINATION_MANIFEST_2026-10-03.md
+------------------------------------------------------------
+1:# Source → Destination Consolidation Manifest
+37:## Priority order
+39:### P0 — Foundation
+49:### P1 — Intelligence
+57:### P2 — Runtime
+64:### P3 — Knowledge / Digital Twin
+71:### P4 — Domain integration
+80:## Non-goals
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/requirements.txt
+------------------------------------------------------------
+1:# BOOTSTRAP-GENERATED
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SERVER-PROJECT/Makefile
+------------------------------------------------------------
+
+-- SERVER-PROJECT source tree (excluding .venv/build/cache) --
+app/common/config.py
+app/common/__init__.py
+app/common/logging.py
+app/fastapi_app/__init__.py
+app/fastapi_app/main.py
+app/fastapi_app/routes/api.py
+app/fastapi_app/routes/health.py
+app/fastapi_app/routes/__init__.py
+app/fastapi_app/websocket/handlers.py
+app/fastapi_app/websocket/__init__.py
+app/flask_app/app.py
+app/flask_app/__init__.py
+app/flask_app/routes.py
+ARCHITECTURE_BASELINE_2026-10-03.md
+bootstrap_server_project.sh
+_CATALOG_ARCHAEOLOGY.txt
+config/.env
+config/.env.example
+config/server.conf.example
+CONSOLIDATION_RULES.md
+_CURATED_ENGINEERING_MAP.txt
+deploy/nginx/server-project.conf
+deploy/systemd/server-fastapi.service
+deploy/systemd/server-flask.service
+_DOMAIN_DEVICE_ARCHAEOLOGY.txt
+_ERICA_KERNEL_CORE_REVIEW.txt
+_FORENSIC_WORKSPACE_MAP_20261003-001347.txt
+.gitignore
+_HISTORICAL_SERVER_ARCHITECTURE.txt
+_INDUSTRIAL_RUNTIME_EVOLUTION.txt
+_IR_CORE_SOURCE_REVIEW.txt
+Makefile
+README.md
+requirements.txt
+_RUNTIME_FORENSIC_INDEX_V2.txt
+_RUNTIME_SIGNATURE_ARCHAEOLOGY.txt
+scripts/healthcheck.sh
+scripts/start-dev.sh
+scripts/verify.sh
+_SERVER_ARCHAEOLOGY.txt
+SOURCE_DESTINATION_MANIFEST_2026-10-03.md
+_TARGET_ARCHAEOLOGY.txt
+tests/test_fastapi.py
+tests/test_flask.py
+tests/test_websocket.py
+
+============================================================
+INDUSTRIAL-RUNTIME
+============================================================
+
+-- architecture documents --
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/INDUSTRIAL-RUNTIME/README.md
+------------------------------------------------------------
+1:# Industrial Event Runtime Prototype
+7:## Architecture
+25:## Implemented slices and open work
+33:## Quick Start
+35:### Prerequisites
+40:### Start development infrastructure
+55:### Install & Run
+64:## Project Structure
+80:## Documentation
+89:## Status
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/INDUSTRIAL-RUNTIME/INDEX.md
+------------------------------------------------------------
+1:# Industrial Event Runtime — Historical Project Index
+9:## 📋 Quick Navigation
+11:### Getting Started
+16:### Understanding the System
+21:### Core Components
+32:### Observability
+40:### Simulation & Testing
+49:## 📊 Project Structure
+113:## 🚀 Quick Commands
+115:### Setup
+117:# Clone & setup
+122:# Start infrastructure
+125:# Run tests
+128:# Start runtime
+132:### Access Dashboards
+140:### Testing
+149:## 📈 System Capabilities
+151:### Core Runtime
+158:### Service Architecture
+165:### Observability
+172:### Resilience
+179:### Testing
+188:## 🎯 Use Cases
+190:### IoT/SCADA Systems
+197:### Distributed Systems
+203:### Industrial Automation
+211:## 📚 Key Concepts
+213:### Events
+222:### Commands
+230:### State Machines
+236:### Services
+246:### Anti-Corruption
+254:## 🔧 Customization
+256:### Add New Device Type
+261:### Create Service Contract
+266:### Add Metrics
+271:### Implement Persistence
+278:## ✅ Production Checklist
+297:## 📖 Documentation Structure
+310:## 🔍 Code Statistics
+322:## 🎓 Learning Path
+334:## 🤝 Contributing
+345:## 📞 Support
+355:## 📝 License
+365:## Next Steps
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/INDUSTRIAL-RUNTIME/docs/ARCHITECTURE.md
+------------------------------------------------------------
+1:# Industrial Event Runtime — Architecture Guide
+3:## Overview
+7:## Core Architecture
+44:## System Components
+46:### 1. FSM Runtime (`src/runtime/fsm.py`)
+80:### 2. Event Sourcing (`src/runtime/event_sourcing.py`)
+91:### 3. Service Contracts (`src/runtime/contracts.py`)
+102:### 4. Anti-Corruption Layers (`src/runtime/acl.py`)
+112:### 5. Observability Stack
+114:#### Metrics (`src/observability/metrics.py`)
+121:#### Logging (`src/observability/logging.py`)
+127:#### Tracing (`src/observability/tracing.py`)
+133:#### Health (`src/observability/health.py`)
+139:### 6. Device Simulator (`src/simulator/devices.py`)
+149:### 7. MQTT Publisher (`src/simulator/mqtt_publisher.py`)
+159:## Runtime Lifecycle
+192:## Data Flow
+194:### Event Processing
+204:### Command Execution
+213:## Failure Modes & Resilience
+224:## Configuration
+236:## Deployment
+238:### Local Development
+240:# Start infrastructure
+243:# Install dependencies
+246:# Run migrations
+249:# Start runtime
+252:# Access dashboards
+253:# Grafana: http://localhost:3000
+254:# Prometheus: http://localhost:9090
+255:# Jaeger: http://localhost:16686
+258:### Docker Production
+264:## Testing
+267:# Run all tests
+270:# With coverage
+273:# Run specific tests
+278:## Monitoring & Observability
+280:### Key Metrics
+289:### Health Checks
+295:### Log Fields
+309:## Best Practices
+320:## Future Enhancements
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/INDUSTRIAL-RUNTIME/docs/DIAGRAMS.md
+------------------------------------------------------------
+1:# System Architecture Diagrams
+3:## 1. Component Architecture
+62:## 2. Event Processing Pipeline
+127:## 3. FSM State Lifecycle
+174:## 4. Data Flow: Commands
+225:## 5. Service Boundary Architecture
+278:## 6. Observability Stack Integration
+314:## 7. Deployment Topology
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/INDUSTRIAL-RUNTIME/docs/QUICKSTART.md
+------------------------------------------------------------
+1:# Quick Start Guide
+3:## 5-Minute Setup
+5:### 1. Clone and Setup
+13:### 2. Start Infrastructure
+18:### 3. Run Tests
+23:### 4. Start Runtime
+28:### 5. View Dashboards
+35:## Running Specific Tests
+37:### FSM Runtime Tests
+42:### Event Sourcing Tests
+47:### Service Contract Tests
+52:### Simulator Tests
+57:### All Tests with Coverage
+65:## Configuration
+67:### Using .env
+70:# Edit .env with your settings
+73:### Key Environment Variables
+85:## Simulating Devices
+92:# Create 10 devices
+95:# Get telemetry batch
+99:# Inject faults for testing
+102:# Recover devices
+105:# Get cluster status
+112:## Understanding Core Components
+114:### Finite State Machines
+119:# Define states
+126:# Define transitions
+132:# Create FSM
+140:# Send event to trigger transition
+145:### Event Sourcing
+152:# Append event
+156:# Query events
+159:# Replay state
+167:### Service Contracts
+186:### Anti-Corruption Layers
+196:# Filter events
+202:# Translate
+206:### Observability
+213:# Record metrics
+218:# Health checks
+222:# Structured logging
+229:## Production Checklist
+246:## Common Tasks
+248:### Add a New Device Type
+252:# Edit DeviceType enum in devices.py
+256:# Update _init_base_values() in SimulatedDevice
+259:### Create New Service Contract
+273:### Define Event ACL
+282:### Query Event History
+297:## Troubleshooting
+299:### MQTT Connection Failed
+305:### Database Connection Error
+311:### Test Failures
+313:# Run with verbose output
+316:# Run specific test
+319:# Clear cache
+323:### Metrics Not Appearing
+331:## Next Steps
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/INDUSTRIAL-RUNTIME/DELIVERY_SUMMARY.md
+------------------------------------------------------------
+1:# Industrial Event Runtime — Historical Delivery Draft
+10:## What Was Built
+72:## Core Systems Delivered
+74:### 1. ✅ FSM Runtime (`src/runtime/fsm.py`)
+90:### 2. ✅ Event Sourcing (`src/runtime/event_sourcing.py`)
+106:### 3. ✅ Service Contracts (`src/runtime/contracts.py`)
+121:### 4. ✅ Anti-Corruption Layers (`src/runtime/acl.py`)
+136:### 5. ✅ Observability Stack
+139:#### Metrics (`src/observability/metrics.py` — 250 lines)
+147:#### Logging (`src/observability/logging.py` — 180 lines)
+154:#### Tracing (`src/observability/tracing.py` — 150 lines)
+161:#### Health (`src/observability/health.py` — 250 lines)
+172:### 6. ✅ Device Simulator (`src/simulator/`)
+193:### 7. ✅ Core Runtime (`src/runtime/app.py`)
+208:## Infrastructure & Deployment
+210:### Docker Compose Stack
+222:### Configuration Management
+231:## Testing & Quality
+233:### 8 Test Modules
+249:## Documentation
+251:### Architecture Guide (`docs/ARCHITECTURE.md`)
+264:### Quick Start Guide (`docs/QUICKSTART.md`)
+277:## Production-Ready Features
+317:## Code Statistics
+333:## What This Enables
+335:### 1. Production-Grade Reliability
+341:### 2. Observable Systems
+347:### 3. Service Orientation
+353:### 4. Testing & Confidence
+359:### 5. Portfolio Impact
+369:## How to Use
+371:### Run Everything
+373:# 1. Clone
+376:# 2. Install
+380:# 3. Infrastructure
+383:# 4. Tests
+386:# 5. Runtime
+389:# 6. Dashboards
+390:# Grafana: http://localhost:3000
+391:# Prometheus: http://localhost:9090
+392:# Jaeger: http://localhost:16686
+395:### Explore Individual Components
+397:# FSM example
+401:# Event sourcing example
+405:# Observability example
+413:## Next Steps for Production
+426:## Strategic Positioning
+430:# **"Observable Event-Driven Runtime for Industrial and Edge Environments"**
+444:## Files Created
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/INDUSTRIAL-RUNTIME/pyproject.toml
+------------------------------------------------------------
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "industrial-runtime"
+version = "0.1.0"
+description = "Observable Event-Driven Runtime System for Industrial and Edge Environments"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Industrial Runtime Team"}
+]
+
+dependencies = [
+    # Core
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0.0",
+    
+    # Messaging
+    "paho-mqtt>=1.6.1",
+    "nats-py>=2.3.0",
+    
+    # Storage
+    "sqlalchemy>=2.0",
+    "psycopg2-binary>=2.9.0",
+    "alembic>=1.12.0",
+    
+    # Observability
+    "prometheus-client>=0.19.0",
+    "opentelemetry-api>=1.21.0",
+    "opentelemetry-sdk>=1.21.0",
+    "opentelemetry-exporter-prometheus>=0.42b0",
+    "opentelemetry-instrumentation>=0.42b0",
+    "python-json-logger>=3.0,<4",
+    
+    # API
+    "fastapi>=0.110.0",
+    "uvicorn>=0.28.0",
+    "httpx>=0.26.0",
+    
+    # Serialization
+    "msgpack>=1.0.7",
+    
+    # Time
+    "pytz>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/INDUSTRIAL-RUNTIME/src/industrial_runtime.egg-info/requires.txt
+------------------------------------------------------------
+pydantic>=2.0
+pydantic-settings>=2.0
+python-dotenv>=1.0.0
+paho-mqtt>=1.6.1
+nats-py>=2.3.0
+sqlalchemy>=2.0
+psycopg2-binary>=2.9.0
+alembic>=1.12.0
+prometheus-client>=0.19.0
+opentelemetry-api>=1.21.0
+opentelemetry-sdk>=1.21.0
+opentelemetry-exporter-prometheus>=0.42b0
+opentelemetry-instrumentation>=0.42b0
+python-json-logger<4,>=3.0
+fastapi>=0.110.0
+uvicorn>=0.28.0
+httpx>=0.26.0
+msgpack>=1.0.7
+pytz>=2024.1
+
+[dev]
+pytest>=7.4.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.1.0
+black>=24.1.0
+ruff>=0.3.0
+mypy>=1.8.0
+
+-- INDUSTRIAL-RUNTIME source tree --
+src/industrial_runtime.egg-info/dependency_links (2).txt
+src/industrial_runtime.egg-info/dependency_links.txt
+src/industrial_runtime.egg-info/PKG-INFO
+src/industrial_runtime.egg-info/PKG-INFO (2)
+src/industrial_runtime.egg-info/requires (2).txt
+src/industrial_runtime.egg-info/requires.txt
+src/industrial_runtime.egg-info/SOURCES (2).txt
+src/industrial_runtime.egg-info/SOURCES.txt
+src/industrial_runtime.egg-info/top_level (2).txt
+src/industrial_runtime.egg-info/top_level.txt
+src/__init__ (2).py
+src/__init__.py
+src/observability/health (2).py
+src/observability/health.py
+src/observability/__init__ (2).py
+src/observability/__init__.py
+src/observability/logging (2).py
+src/observability/logging.py
+src/observability/metrics (2).py
+src/observability/metrics.py
+src/observability/tracing (2).py
+src/observability/tracing.py
+src/runtime/acl (2).py
+src/runtime/acl.py
+src/runtime/app (2).py
+src/runtime/app.py
+src/runtime/config (2).py
+src/runtime/config.py
+src/runtime/contracts (2).py
+src/runtime/contracts.py
+src/runtime/event_sourcing (2).py
+src/runtime/event_sourcing.py
+src/runtime/fsm (2).py
+src/runtime/fsm.py
+src/runtime/__init__ (2).py
+src/runtime/__init__.py
+src/runtime/types (2).py
+src/runtime/types.py
+src/simulator/devices (2).py
+src/simulator/devices.py
+src/simulator/__init__ (2).py
+src/simulator/__init__.py
+src/simulator/mqtt_publisher (2).py
+src/simulator/mqtt_publisher.py
+src/storage/__init__ (2).py
+src/storage/__init__.py
+tests/conftest (2).py
+tests/conftest.py
+tests/test_acl (2).py
+tests/test_acl.py
+tests/test_config (2).py
+tests/test_config.py
+tests/test_contracts (2).py
+tests/test_contracts.py
+tests/test_event_sourcing (2).py
+tests/test_event_sourcing.py
+tests/test_event_store_baseline.py
+tests/test_fsm (2).py
+tests/test_fsm.py
+tests/test_observability (2).py
+tests/test_observability.py
+tests/test_simulator (2).py
+tests/test_simulator.py
+
+============================================================
+ERICAOS — 11-ARCHITECTURE
+============================================================
+
+-- focused system architecture documents --
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/README.md
+------------------------------------------------------------
+1:# Architecture
+5:## Core documents
+14:## Rule
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/SYSTEM.md
+------------------------------------------------------------
+1:# SYSTEM
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/DATAFLOW.md
+------------------------------------------------------------
+1:# DATAFLOW
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/NETWORK.md
+------------------------------------------------------------
+1:# NETWORK
+7:## Purpose
+12:## Components (candidate tools)
+19:## Ownership & boundaries
+25:## Config location (when implemented)
+30:## Failure & security notes
+36:## Next step
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/MODULES.md
+------------------------------------------------------------
+1:# MODULES
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/STATE.md
+------------------------------------------------------------
+1:# STATE
+20:## Bootstrap State Transition (2026-08-08)
+46:## Current Gap Taxonomy
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/DECISIONS.md
+------------------------------------------------------------
+1:# DECISIONS
+37:## Canon Rebuild Records (2026-08-08)
+39:### C-2026-08-08-001
+48:### C-2026-08-08-002
+58:### C-2026-08-08-003
+67:### C-2026-08-08-004
+76:### C-2026-08-08-005
+85:### C-2026-08-08-006
+94:### C-2026-08-08-007
+103:### C-2026-08-08-008
+116:### C-2026-08-08-009
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/ROADMAP.md
+------------------------------------------------------------
+1:# ROADMAP
+
+------------------------------------------------------------
+/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/ERICAOS/11-ARCHITECTURE/architecture/HYBRID_MACRO_AI_PROTOCOL.md
+------------------------------------------------------------
+1:# Hybrid Macro + AI System Integration Protocol
+7:## 1. Fundamental Principle
+25:## 2. Architecture: Three Layers
+64:## 3. Directory Structure
+118:## 4. Data Flow: Request → Orchestrator → LLM → Response
+120:### Macro Request Payload
+152:### Orchestrator Processing
+155:# Pseudocode
+210:### Macro Response Handling
+257:## 5. Prompt Management
+259:### Rule: Prompts Are Configuration, Not Code
+275:# config/prompts/code_reviewer.md
+276:# SYSTEM PROMPT
+284:# In code:
+296:### Prompt Template Format (Markdown)
+299:# Code Reviewer Prompt
+301:## Purpose
+304:## Instructions
+309:## Output Format
+315:## Examples
+321:## 6. Schema Validation
+323:### Input Schema (JSON Schema)
+357:### Output Schema
+384:## 7. Error Handling & Retry Strategy
+386:### Error Categories
+396:### Exponential Backoff
+421:## 8. Security & Secrets Management
+423:### Rule: No Secrets in Code
+426:# .env (NEVER commit this)
+431:# .gitignore
+440:### Loading Secrets Safely
+443:# config.py
+466:## 9. Audit & Logging
+468:### Mandatory Audit Trail
+492:### PostgreSQL Schema
+518:## 10. Testing & Validation
+520:### Golden Test Cases
+542:### Test Script
+546:# Run all golden tests
+552:## 11. Implementation Checklist

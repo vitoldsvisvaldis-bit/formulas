@@ -1,0 +1,152 @@
+============================================================
+CONTROL ALGORITHM — EVOLUTION DIFF
+============================================================
+Generated: 2026-10-09T00:14:43+03:00
+
+A: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_algorithm.py
+B: /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py
+
+--- FULL DIFF ---
+--- /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/control_algorithm.py	2026-05-15 00:33:03.078020700 +0300
++++ /run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py	2026-10-01 05:36:24.259843640 +0300
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
++# Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+ """
+ models/control_algorithm.py
+ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+@@ -43,10 +43,22 @@
+     deadband: float = 0.05  # Ignore errors smaller than this
+     max_integral: float = 100.0  # Anti-windup
+     max_output: float = 100.0  # Output saturation
+-    min_output: float = 0.0
++    min_output: float = -100.0
+     
+     ramp_rate: Optional[float] = None  # Max change per second (None=unlimited)
+ 
++    def __post_init__(self):
++        values = (self.kp, self.ki, self.kd, self.deadband, self.max_integral,
++                  self.max_output, self.min_output)
++        if not all(math.isfinite(value) for value in values):
++            raise ValueError("PID parameters must be finite")
++        if self.deadband < 0 or self.max_integral < 0:
++            raise ValueError("PID deadband and integral limit cannot be negative")
++        if self.min_output >= self.max_output:
++            raise ValueError("min_output must be less than max_output")
++        if self.ramp_rate is not None and (not math.isfinite(self.ramp_rate) or self.ramp_rate <= 0):
++            raise ValueError("ramp_rate must be positive and finite")
++
+ 
+ class SimplePID:
+     """Simple PID controller with anti-windup"""
+@@ -58,7 +70,7 @@
+         self.last_error = 0.0
+         self.integral = 0.0
+         self.last_output = 0.0
+-        self.last_update = time.time()
++        self.last_update = time.monotonic()
+     
+     def update(self, setpoint: float, measured_value: float, dt: Optional[float] = None) -> float:
+         """
+@@ -72,9 +84,14 @@
+         Returns:
+             Control output [min_output, max_output]
+         """
+-        now = time.time()
++        if not math.isfinite(setpoint) or not math.isfinite(measured_value):
++            raise ValueError("PID inputs must be finite")
++
++        now = time.monotonic()
+         if dt is None:
+             dt = max(0.001, now - self.last_update)
++        elif not math.isfinite(dt) or dt <= 0:
++            raise ValueError("dt must be positive and finite")
+         self.last_update = now
+         
+         # Error calculation
+@@ -114,7 +131,7 @@
+         self.last_error = 0.0
+         self.integral = 0.0
+         self.last_output = 0.0
+-        self.last_update = time.time()
++        self.last_update = time.monotonic()
+ 
+ 
+ # ══════════════════════════════════════════════════════════════
+@@ -144,7 +161,8 @@
+     def update(self,
+                ppfd_target: float,
+                ppfd_current: float,
+-               spectrum_target: Dict[str, float]) -> LightCommand:
++               spectrum_target: Dict[str, float],
++               photoperiod_target: float = 16.0) -> LightCommand:
+         """
+         Generate light command
+         
+@@ -156,16 +174,24 @@
+         Returns:
+             LightCommand
+         """
+-        # PPFD feedback control
++        if not math.isfinite(ppfd_target) or ppfd_target < 0:
++            raise ValueError("ppfd_target must be nonnegative and finite")
++        if not math.isfinite(ppfd_current) or ppfd_current < 0:
++            raise ValueError("ppfd_current must be nonnegative and finite")
++        if not math.isfinite(photoperiod_target) or not 0 <= photoperiod_target <= 24:
++            raise ValueError("photoperiod_target must be between 0 and 24 hours")
++
++        # PID returns a signed correction around the requested setpoint.
+         ppfd_output = self.ppfd_pid.update(ppfd_target, ppfd_current)
+         ppfd_cmd = max(0, min(1500, ppfd_target + ppfd_output))
+         
+         # Spectrum direct mapping (no feedback loop)
+-        spectrum = {
+-            "blue": spectrum_target.get("blue", self.last_spectrum["blue"]),
+-            "red": spectrum_target.get("red", self.last_spectrum["red"]),
+-            "far_red": spectrum_target.get("far_red", self.last_spectrum["far_red"]),
+-        }
++        spectrum = {}
++        for channel in ("blue", "red", "far_red"):
++            value = spectrum_target.get(channel, self.last_spectrum[channel])
++            if not math.isfinite(value):
++                raise ValueError(f"{channel} spectrum target must be finite")
++            spectrum[channel] = max(0.0, min(100.0, value))
+         
+         # Normalize to 100%
+         total = spectrum["blue"] + spectrum["red"] + spectrum["far_red"]
+@@ -179,7 +205,7 @@
+             spectrum_blue=spectrum["blue"],
+             spectrum_red=spectrum["red"],
+             spectrum_far_red=spectrum["far_red"],
+-            photoperiod=self.setpoints.get('photoperiod', 16)
++            photoperiod=photoperiod_target
+         )
+ 
+ 
+@@ -326,11 +352,11 @@
+         mg_target = (mg_ratio / 100) * 50 * ec_factor
+         
+         # PID feedback
+-        n_cmd = max(0, self.n_pid.update(n_target, n_current_ppm))
+-        p_cmd = max(0, self.p_pid.update(p_target, p_current_ppm))
+-        k_cmd = max(0, self.k_pid.update(k_target, k_current_ppm))
+-        ca_cmd = max(0, self.ca_pid.update(ca_target, ca_current_ppm))
+-        mg_cmd = max(0, self.mg_pid.update(mg_target, mg_current_ppm))
++        n_cmd = max(0, n_target + self.n_pid.update(n_target, n_current_ppm))
++        p_cmd = max(0, p_target + self.p_pid.update(p_target, p_current_ppm))
++        k_cmd = max(0, k_target + self.k_pid.update(k_target, k_current_ppm))
++        ca_cmd = max(0, ca_target + self.ca_pid.update(ca_target, ca_current_ppm))
++        mg_cmd = max(0, mg_target + self.mg_pid.update(mg_target, mg_current_ppm))
+         
+         # Dosing rate (scale with nutrient demand)
+         demand = sum([n_ratio, p_ratio, k_ratio, ca_ratio, mg_ratio]) / 500
+@@ -475,7 +501,8 @@
+                 "blue": energy_sp.get("spectrum_blue", 50),
+                 "red": energy_sp.get("spectrum_red", 50),
+                 "far_red": energy_sp.get("spectrum_far_red", 5),
+-            }
++            },
++            energy_sp.get("photoperiod", 16),
+         )
+         
+         water_cmd = self.water.update(

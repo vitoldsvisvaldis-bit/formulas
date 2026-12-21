@@ -1,0 +1,15 @@
+{{define "content"}}
+<main id="main" class="page-main"><div class="container">
+  <div class="breadcrumbs"><a href="/">Главная</a><span>/</span><a href="/catalog">Каталог</a><span>/</span><a href="/catalog/{{.Product.CategorySlug}}">{{.Product.CategoryName}}</a><span>/</span><span>{{.Product.Name}}</span></div>
+  <section class="product-layout">
+    <div class="product-gallery"><div class="product-image-frame">{{if .Product.ImageURL}}<img src="{{.Product.ImageURL}}" alt="{{.Product.Name}}">{{else}}<div class="product-image-placeholder"><svg class="icon"><use href="/static/icons.svg#package-search"></use></svg><span>PRODUCT IMAGE</span></div>{{end}}<span class="image-index">01 / MEDIA</span></div><div class="product-gallery-thumbs"><span class="thumb-active">01</span><span>02</span><span>03</span><small>Галерея изображений</small></div></div>
+    <div class="product-detail"><div class="eyebrow light-eyebrow"><span class="eyebrow-line"></span> PRODUCT / TECHNICAL DATA</div><span class="product-category-label">{{.Product.CategoryName}}</span><h1>{{.Product.Name}}</h1><p class="product-short-description">{{.Product.ShortDescription}}</p>
+      <div class="product-code-row"><span>АРТИКУЛ</span><strong>{{if .Product.SKU}}{{.Product.SKU}}{{else}}Не присвоен{{end}}</strong><span class="product-separator"></span><span>СТАТУС</span><strong>{{if .Product.Published}}Опубликован{{else}}Черновик{{end}}</strong></div>
+      <div class="product-purchase-panel">{{if .Product.Price}}<div><span class="small-overline">ЦЕНА</span><div class="product-price">{{.Product.Price}} <small>{{.Product.Currency}}</small></div></div>{{else}}<div><span class="small-overline">ЦЕНА</span><div class="price-pending">Будет опубликована после проверки</div></div>{{end}}{{if and .Product.Published .Product.Purchasable}}<button class="button button-primary" type="button" disabled>Добавить в корзину</button>{{else}}<button class="button button-disabled" type="button" disabled>Покупка пока недоступна</button>{{end}}</div>
+      <div class="product-technical"><h2>Характеристики</h2>{{if .Product.Specs}}{{range .Product.Specs}}<div class="spec-row"><span>{{.Label}}</span><strong>{{.Value}}</strong></div>{{end}}{{else}}<p>Технические характеристики будут опубликованы после проверки исходных данных.</p>{{end}}</div>
+      <div class="product-description"><h2>Описание</h2><p>{{if .Product.Description}}{{.Product.Description}}{{else}}Описание пока не добавлено.{{end}}</p></div>
+      <div class="product-provenance"><svg class="icon"><use href="/static/icons.svg#shield"></use></svg><p>Состав, характеристики, документы и коммерческие условия должны быть проверены перед доступностью товара для заказа.</p></div>
+    </div>
+  </section>
+</div></main>
+{{end}}

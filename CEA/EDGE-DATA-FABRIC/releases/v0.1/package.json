@@ -1,0 +1,33 @@
+{
+  "package_id": "GG-SEP-EDF-001",
+  "title": "GG / SEP Edge Data Fabric — Architecture and Service Pack",
+  "version": "0.1",
+  "date": "2026-11-03",
+  "status": "DRAFT_ARCHITECTURE_BASELINE",
+  "language": "ru with English service profile",
+  "files": [
+    "00_CONCEPT_AND_STATUS.md",
+    "01_REFERENCE_ARCHITECTURE.md",
+    "02_EVENT_CONTRACT.md",
+    "03_SYNC_MECHANICS.md",
+    "04_PROCESSING_STORAGE.md",
+    "05_COMMAND_AND_SAFETY.md",
+    "06_NETWORK_SECURITY.md",
+    "07_OBSERVABILITY_RECOVERY.md",
+    "08_IMPLEMENTATION_ROADMAP.md",
+    "09_VERIFICATION_PLAN.md",
+    "10_ARCHITECTURE_DECISIONS.md",
+    "README_RU.md",
+    "STATUS_AND_SOURCE_BOUNDARIES.md",
+    "examples/batch-sync.request.json",
+    "examples/batch-sync.response.json",
+    "examples/sensor.sample.json",
+    "schemas/event-envelope.schema.json",
+    "service/SERVICE_OFFER_EN.md",
+    "service/SERVICE_OFFER_RU.md",
+    "service/SOW_TEMPLATE_RU.md",
+    "sql/README.md",
+    "sql/sqlite_core_schema.sql",
+    "templates/ACCEPTANCE_RECORD.md"
+  ]
+}

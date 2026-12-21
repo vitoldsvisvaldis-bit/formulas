@@ -1,0 +1,19 @@
+Reference,Value,Role,Quantity,DNP,Status,Source
+U1,ATmega4809,MASTER MCU,1,no,preliminary,canonical_model
+U2,ATmega328P,ENV NODE MCU,1,no,preliminary,canonical_model
+U3,ATmega328P,WATER NODE MCU,1,no,preliminary,canonical_model
+U4,ATmega328P,DIGITAL IO NODE MCU,1,no,preliminary,canonical_model
+U5,ATmega328P,ACTUATOR NODE MCU,1,no,preliminary,canonical_model
+U6,ATmega328P,LIGHT NODE MCU,1,no,preliminary,canonical_model
+U7,MCP23017,GPIO EXPANDER,6,no,preliminary,canonical_model
+U8,ADS1115,PRECISION ADC,2,no,preliminary,canonical_model
+U9,RS485 Transceiver,FIELD BUS,1,no,preliminary,canonical_model
+D1,24V TVS,FIELD TRANSIENT PROTECTION,1,no,preliminary,canonical_model
+F1,Field Fuse/PTC,24V INPUT PROTECTION,4,no,preliminary,canonical_model
+J_PWR,24V/GND,POWER INPUT,1,no,preliminary,canonical_model
+J_DEBUG,DEBUG_HEADER,Programming/debug interface,1,no,placeholder_for_selection,architecture_rule
+TP1,TEST_POINT,+24V field test point,1,no,placeholder_for_selection,architecture_rule
+TP2,TEST_POINT,+5V test point,1,no,placeholder_for_selection,architecture_rule
+TP3,TEST_POINT,+3V3 test point,1,no,placeholder_for_selection,architecture_rule
+TP4,TEST_POINT,GND test point,1,no,placeholder_for_selection,architecture_rule
+R_I2C,I2C_PULLUPS,Local I2C pull-up network,1,no,placeholder_for_selection,architecture_rule

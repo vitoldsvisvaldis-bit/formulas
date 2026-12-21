@@ -1,0 +1,84 @@
+version: '3.8'
+
+services:
+  # Backend - NestJS API Server
+  scada-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: scada-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - LOG_LEVEL=debug
+    depends_on:
+      - postgres
+    volumes:
+      - ./backend/src:/app/src
+    networks:
+      - scada-network
+    command: npm run start:prod
+
+  # Frontend - React App
+  scada-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: scada-frontend
+    ports:
+      - "3001:80"
+    environment:
+      - REACT_APP_API_URL=http://scada-backend:3000
+    depends_on:
+      - scada-backend
+    networks:
+      - scada-network
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: scada-postgres
+    environment:
+      POSTGRES_DB: scada
+      POSTGRES_USER: scada_user
+      POSTGRES_PASSWORD: scada_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - scada-network
+
+  # Redis for caching (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: scada-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - scada-network
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: scada-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - scada-backend
+      - scada-frontend
+    networks:
+      - scada-network
+
+volumes:
+  postgres_data:
+
+networks:
+  scada-network:
+    driver: bridge
