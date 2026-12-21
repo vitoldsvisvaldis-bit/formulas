@@ -1,63 +1,41 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="description" content="Unified CEA widget: nutrient recipe, lighting spectrum, climate and VPD.">
+<html lang="ru" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light"><meta name="description" content="Unified CEA widget: nutrient recipe, lighting spectrum, climate and VPD.">
 <title>CEA Unified Workbench — Recipe · Lighting · Climate</title>
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:ital,wght@0,300..700;
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2" defer></script>
 <style>
-
 :root{color-scheme:dark;--ui-bg:#0a1017;--ui-panel:#111a24;--ui-panel2:#172330;--ui-line:#293846;--ui-text:#e7edf3;--ui-muted:#99a9b8;--ui-accent:#76b9ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--ui-bg)}
-body{margin:0;min-width:320px;background:var(--ui-bg);color:var(--ui-text);overflow-x:hidden}
-button,input{font:inherit}
-.unified-shell{width:100%;max-width:1680px;margin:0 auto;padding:clamp(10px,2vw,26px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--ui-bg)}body{margin:0;min-width:320px;background:var(--ui-bg);color:var(--ui-text);overflow-x:hidden}
+button,input{font:inherit}.unified-shell{width:100%;max-width:1680px;margin:0 auto;padding:clamp(10px,2vw,26px)}
 .unified-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
-.header-copy{min-width:230px;flex:1}
-.eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--ui-accent)}
+.header-copy{min-width:230px;flex:1}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--ui-accent)}
 .unified-header h1{font-size:clamp(22px,3vw,34px);line-height:1.08;letter-spacing:-.04em;margin:7px 0}
 .header-copy p{max-width:700px;color:var(--ui-muted);font-size:12px;line-height:1.5;margin:0}
 .global-tools{display:flex;align-items:stretch;gap:9px;flex-wrap:wrap}
 .shared-week,.scale-tools{border:1px solid var(--ui-line);border-radius:11px;background:var(--ui-panel);padding:10px 12px;min-width:240px}
 .shared-week label,.scale-tools>span{display:block;color:var(--ui-muted);font-size:10px;font-weight:750;margin-bottom:6px}
-.week-control{display:flex;align-items:center;gap:12px}
-.week-control input{width:min(230px,48vw);min-width:90px}
+.week-control{display:flex;align-items:center;gap:12px}.week-control input{width:min(230px,48vw);min-width:90px}
 .week-control output,.scale-tools output{font:700 12px ui-monospace,monospace;color:var(--ui-text);min-width:52px;text-align:center}
 .shared-week p{color:var(--ui-muted);font-size:10px;line-height:1.4;margin:6px 0 0}
-.scale-tools{display:flex;align-items:center;gap:6px;min-width:0}
-.scale-tools>span{margin:0 6px 0 0}
+.scale-tools{display:flex;align-items:center;gap:6px;min-width:0}.scale-tools>span{margin:0 6px 0 0}
 .scale-tools button{border:1px solid var(--ui-line);background:var(--ui-panel2);color:var(--ui-text);border-radius:7px;padding:6px 9px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap}
 .scale-tools button:hover{border-color:var(--ui-accent)}
 .module-nav{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:8px 0;background:rgba(10,16,23,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--ui-line)}
 .module-tab{display:flex;align-items:center;gap:9px;min-width:0;text-align:left;border:1px solid var(--ui-line);border-radius:10px;padding:10px 12px;background:var(--ui-panel);color:var(--ui-text);font-size:12px;font-weight:800;cursor:pointer}
-.module-tab span{font:700 10px ui-monospace,monospace;color:var(--ui-accent)}
-.module-tab small{margin-left:auto;color:var(--ui-muted);font-size:10px;font-weight:500;white-space:nowrap}
+.module-tab span{font:700 10px ui-monospace,monospace;color:var(--ui-accent)}.module-tab small{margin-left:auto;color:var(--ui-muted);font-size:10px;font-weight:500;white-space:nowrap}
 .module-tab.active{background:#1b2b3b;border-color:#5387b5;box-shadow:inset 0 0 0 1px rgba(118,185,255,.15)}
 .module-context{padding:10px 2px;color:var(--ui-muted);font-size:11px}
 .module-root{display:block;width:100%;min-width:0;max-width:100%;overflow:visible;zoom:1}
 .module-root[hidden]{display:none!important}
 .module-root .widget-container{width:100%!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
-.module-root .table-wrapper,.module-root .matrix-table{max-width:100%}
-.module-root canvas{max-width:100%}
+.module-root .table-wrapper,.module-root .matrix-table{max-width:100%}.module-root canvas{max-width:100%}
 .module-root .widget-viewport,.module-root .chart-section,.module-root .chart-container{min-width:0;max-width:100%}
-.module-root :focus-visible{outline-offset:3px}
 .unified-footer{margin:18px 0 4px;padding-top:12px;border-top:1px solid var(--ui-line);color:var(--ui-muted);font-size:10px;line-height:1.5}
 @media(max-width:900px){.unified-header{display:block}.global-tools{margin-top:12px}.module-tab{flex-wrap:wrap}.module-tab small{width:100%;margin-left:20px}}
-@media(max-width:600px){
- .unified-shell{padding:9px}
- .module-nav{gap:4px}
- .module-tab{display:block;padding:9px 7px;font-size:11px;text-align:center}
- .module-tab span{display:block;margin-bottom:3px}
- .module-tab small{display:none}
- .global-tools{display:grid;grid-template-columns:1fr}
- .shared-week{min-width:0}
- .scale-tools{justify-content:space-between}
-}
+@media(max-width:600px){.unified-shell{padding:9px}.module-nav{gap:4px}.module-tab{display:block;padding:9px 7px;font-size:11px;text-align:center}.module-tab span{display:block;margin-bottom:3px}.module-tab small{display:none}.global-tools{display:grid;grid-template-columns:1fr}.shared-week{min-width:0}.scale-tools{justify-content:space-between}}
 
 1,300..700&family=Google+Sans+Code:ital,wght,MONO@0,300..700,0..1;1,300..700,0..1&display=swap');
 
@@ -1182,7 +1160,7 @@ svg text { stroke: none; paint-order: fill; }
 }#module-nutrients .risk-boundary-name{ font-size: 12px; color: var(--on-surface-variant); }#module-nutrients .risk-boundary-range{
   font: 600 16px/1.3 var(--ff-mono, monospace); color: var(--on-surface);
 }#module-nutrients .risk-boundary-note{ font-size: 12px; line-height: 1.45; color: var(--on-surface-variant); }#module-nutrients .risk-status{ font-size: 11px; line-height: 1.4; font-weight: 600; }#module-nutrients .risk-status.is-low,#module-nutrients .risk-status.is-high{ color: var(--lumi-sys-color--error, #de2d29); }#module-nutrients .risk-status.is-within{ color: var(--lumi-sys-color--positive, #008052); }#module-nutrients .risk-status.is-unavailable{ color: var(--on-surface-variant); font-weight: 400; }@media (max-width: 480px){#module-nutrients .risk-boundaries{ padding: 10px; }#module-nutrients .risk-boundary-grid{ grid-template-columns: 1fr; }
-}#module-nutrients .widget-container,#module-nutrients .detail-card,#module-nutrients .chart-section,#module-nutrients .table-wrapper{ min-width: 0; max-width: 100%; }#module-nutrients .table-wrapper{ overflow-x: auto; overscroll-behavior-x: contain; }#module-nutrients #chart-zone .widget-viewport{
+}#module-nutrients .widget-container,#module-nutrients .detail-card,#module-nutrients .chart-section,#module-nutrients .table-wrapper{ min-width: 0; max-width: 100%; }#module-nutrients .table-wrapper{ overflow-x: auto; overscroll-behavior-x: contain; }#module-nutrients #nutrients-chart-zone .widget-viewport{
   height: clamp(250px, 42vw, 420px) !important;
   min-height: 230px; max-height: 420px;
 }#module-nutrients #trendChart{ display: block !important; width: 100% !important; height: 100% !important; }
@@ -2538,15 +2516,15 @@ svg text { stroke: none; paint-order: fill; }
       }#module-lighting .widget-viewport{
         height: 270px;
       }
-    }#module-lighting .widget-container,#module-lighting .main-card,#module-lighting #chart-zone,#module-lighting #chart-zone .viewport-inner{
+    }#module-lighting .widget-container,#module-lighting .main-card,#module-lighting #lighting-chart-zone,#module-lighting #lighting-chart-zone .viewport-inner{
   width: 100%; max-width: 100%; min-width: 0;
-}#module-lighting #chart-zone{
+}#module-lighting #lighting-chart-zone{
   height: clamp(240px, 42vw, 420px);
   min-height: 220px;
-}#module-lighting #chart-zone .viewport-inner{ height: 100%; overflow: hidden; }#module-lighting #spectrumChart{
+}#module-lighting #lighting-chart-zone .viewport-inner{ height: 100%; overflow: hidden; }#module-lighting #spectrumChart{
   display: block !important; width: 100% !important;
   height: 100% !important; max-width: 100%;
-}#module-lighting .metrics-deck,#module-lighting .header-row,#module-lighting .control-deck{ min-width: 0; }@media (max-width: 560px){#module-lighting #chart-zone{ height: clamp(230px, 72vw, 300px); }#module-lighting .header-row{ align-items: flex-start; flex-wrap: wrap; }#module-lighting .lumi-segmented-group{ max-width: 100%; overflow-x: auto; }
+}#module-lighting .metrics-deck,#module-lighting .header-row,#module-lighting .control-deck{ min-width: 0; }@media (max-width: 560px){#module-lighting #lighting-chart-zone{ height: clamp(230px, 72vw, 300px); }#module-lighting .header-row{ align-items: flex-start; flex-wrap: wrap; }#module-lighting .lumi-segmented-group{ max-width: 100%; overflow-x: auto; }
 }
 
 
@@ -3650,79 +3628,27 @@ svg text { stroke: none; paint-order: fill; }
 
 
 
-/* Unified document owns the only vertical scroll area. Original widgets targeted iframe bodies. */
-#module-nutrients,#module-lighting,#module-climate{
-  display:block;
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  height:auto!important;
-  min-height:0;
-  max-height:none!important;
-  overflow:visible!important;
-  contain:none;
-}
-#module-nutrients .widget-container,
-#module-lighting .widget-container,
-#module-climate .widget-container{
-  width:100%!important;
-  max-width:100%!important;
-  height:auto!important;
-  max-height:none!important;
-  overflow:visible!important;
-}
-#module-nutrients .table-wrapper{
-  max-width:100%;
-  overflow-x:auto!important;
-  overflow-y:visible!important;
-}
-#module-nutrients .chart-section,
-#module-lighting #chart-zone,
-#module-climate #viewport-zone{
-  min-width:0;
-  max-width:100%;
-}
-
-</style>
-</head>
-<body>
-<div class="unified-shell">
-
+/* One document-level vertical scroll. Source widgets were originally iframe bodies. */
+#module-nutrients,#module-lighting,#module-climate{display:block;width:100%;max-width:100%;min-width:0;height:auto!important;min-height:0;max-height:none!important;overflow:visible!important;contain:none}
+#module-nutrients[hidden],#module-lighting[hidden],#module-climate[hidden]{display:none!important}
+#module-nutrients .widget-container,#module-lighting .widget-container,#module-climate .widget-container{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#module-nutrients .table-wrapper{max-width:100%;overflow-x:auto!important;overflow-y:visible!important}
+#module-nutrients .chart-section,#module-lighting #lighting-chart-zone,#module-climate #viewport-zone{min-width:0;max-width:100%}
+</style></head>
+<body><div class="unified-shell">
 <header class="unified-header">
-  <div class="header-copy">
-    <div class="eyebrow">CEA · CPS · MODEL WORKBENCH</div>
-    <h1>CEA Unified Workbench</h1>
-    <p>Три исходных инструмента в одном документе. Общая навигация, единый масштаб, без вложенных страниц.</p>
-  </div>
-  
-<div class="global-tools" aria-label="Общие настройки">
-  <div class="shared-week">
-    <label for="shared-week">Общая неделя рецепта и освещения</label>
-    <div class="week-control">
-      <input id="shared-week" type="range" min="1" max="12" value="7" step="1">
-      <output id="shared-week-value">07 / 12</output>
-    </div>
-    <p id="phase-note" aria-live="polite">Неделя 7: в исходных моделях фазы могут отличаться.</p>
-  </div>
-  <div class="scale-tools" aria-label="Масштаб интерфейса">
-    <span>Масштаб</span>
-    <button type="button" id="zoom-out" aria-label="Уменьшить масштаб">−</button>
-    <output id="zoom-value">100%</output>
-    <button type="button" id="zoom-in" aria-label="Увеличить масштаб">+</button>
-    <button type="button" id="zoom-reset">По ширине</button>
-    <button type="button" id="scroll-top">Наверх</button>
-  </div>
-</div>
+ <div class="header-copy"><div class="eyebrow">CEA · CPS · MODEL WORKBENCH</div><h1>CEA Unified Workbench</h1><p>Питательный раствор, спектральное освещение и микроклимат в одном интерфейсе.</p></div>
+ <div class="global-tools">
+  <div class="shared-week"><label for="shared-week">Общая неделя рецепта и освещения</label><div class="week-control"><input id="shared-week" type="range" min="1" max="12" value="7" step="1"><output id="shared-week-value">07 / 12</output></div><p id="phase-note" aria-live="polite">Неделя 7 · проверьте фазовые различия исходных моделей.</p></div>
+  <div class="scale-tools"><span>Масштаб</span><button type="button" id="zoom-out" aria-label="Уменьшить">−</button><output id="zoom-value">100%</output><button type="button" id="zoom-in" aria-label="Увеличить">+</button><button type="button" id="zoom-reset">По ширине</button><button type="button" id="scroll-top">Наверх</button></div>
+ </div>
 </header>
 <nav class="module-nav" aria-label="Навигация по модулям">
-  <button type="button" class="module-tab active" data-open-module="nutrients" aria-selected="true"><span>01</span> Питание <small>Рецепт · EC · pH</small></button>
-  <button type="button" class="module-tab" data-open-module="lighting" aria-selected="false"><span>02</span> Освещение <small>Спектр · фотопериод</small></button>
-  <button type="button" class="module-tab" data-open-module="climate" aria-selected="false"><span>03</span> Климат <small>VPD · точка росы</small></button>
+ <button type="button" class="module-tab active" data-open-module="nutrients" aria-selected="true"><span>01</span> Питание <small>Рецепт · EC · pH</small></button>
+ <button type="button" class="module-tab" data-open-module="lighting" aria-selected="false"><span>02</span> Освещение <small>Спектр · фотопериод</small></button>
+ <button type="button" class="module-tab" data-open-module="climate" aria-selected="false"><span>03</span> Климат <small>VPD · точка росы</small></button>
 </nav>
-<div class="module-context" id="module-context" aria-live="polite">Рецепт питания на 12 недель</div>
-<main class="unified-content">
-
-<section class="module-root" id="module-nutrients" data-module="nutrients"  data-theme="dark">
+<div class="module-context" id="module-context" aria-live="polite">Рецепт питания на 12 недель</div><main class="unified-content"><section class="module-root" id="module-nutrients" data-module="nutrients"  data-theme="dark">
 <div class="widget-container">
     <div class="header-card">
       <h2 class="lumi-headline-m" style="margin: 0;">Рецепт Деда Мороза — Схема питания</h2>
@@ -3775,9 +3701,9 @@ svg text { stroke: none; paint-order: fill; }
         <!-- Rendered via JS -->
       </div>
 
-      <section class="risk-boundaries" aria-labelledby="risk-boundaries-title">
+      <section class="risk-boundaries" aria-labelledby="nutrients-risk-boundaries-title">
         <div class="risk-boundaries-head">
-          <strong id="risk-boundaries-title">Границы риска</strong>
+          <strong id="nutrients-risk-boundaries-title">Границы риска</strong>
           <span>Не рабочие диапазоны и не целевые уставки. Риск оценивается за пределами.</span>
         </div>
         <div class="risk-boundary-grid">
@@ -3791,7 +3717,7 @@ svg text { stroke: none; paint-order: fill; }
             <span class="risk-boundary-name">Температура воздуха</span>
             <strong class="risk-boundary-range">16–28 °C</strong>
             <span class="risk-boundary-note">Ниже: холодовой стресс и замедление обмена. Выше: тепловая нагрузка, рост VPD и транспирационного стресса.</span>
-            <span class="risk-status" id="air-risk-status">Ожидание данных</span>
+            <span class="risk-status" id="nutrients-air-risk-status">Ожидание данных</span>
           </article>
           <article class="risk-boundary">
             <span class="risk-boundary-name">CO₂</span>
@@ -3818,7 +3744,7 @@ svg text { stroke: none; paint-order: fill; }
     </div>
 
     <!-- Dynamic Trend Chart -->
-    <div class="chart-section" id="chart-zone">
+    <div class="chart-section" id="nutrients-chart-zone">
       <div class="lumi-body-m-emphasized" style="font-size: 14px;">Динамика ключевых показателей</div>
       <div class="widget-viewport" style="position: relative; width: 100%; height: 220px; overflow: hidden; border-radius: var(--r-s, 8px);">
         <div style="position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden;">
@@ -3828,8 +3754,6 @@ svg text { stroke: none; paint-order: fill; }
     </div>
   </div>
 </section>
-
-
 <section class="module-root" id="module-lighting" data-module="lighting" hidden data-theme="dark">
 <div class="widget-container">
     <div class="main-card">
@@ -3847,7 +3771,7 @@ svg text { stroke: none; paint-order: fill; }
         </div>
       </div>
 
-      <div class="metrics-deck" id="metrics-zone">
+      <div class="metrics-deck" id="lighting-metrics-zone">
         <div class="metric-item">
           <span class="lumi-body-s" style="color: var(--on-surface-variant);">Суммарная мощность</span>
           <span class="lumi-headline-s metric-val" id="metric-power">4.80 усл. ед.</span>
@@ -3862,7 +3786,7 @@ svg text { stroke: none; paint-order: fill; }
         </div>
       </div>
 
-      <div id="chart-zone" class="widget-viewport">
+      <div id="lighting-chart-zone" class="widget-viewport">
         <div class="viewport-inner">
           <canvas id="spectrumChart" tabindex="0" role="application" aria-roledescription="interactive chart" aria-label="Интерактивный график интенсивности 5 спектральных каналов освещения. Используйте стрелки влево и вправо для навигации по точкам."></canvas>
         </div>
@@ -3930,8 +3854,6 @@ svg text { stroke: none; paint-order: fill; }
     </div>
   </div>
 </section>
-
-
 <section class="module-root" id="module-climate" data-module="climate" hidden data-theme="dark">
 <div class="widget-container">
     <header class="widget-header">
@@ -3955,7 +3877,7 @@ svg text { stroke: none; paint-order: fill; }
       </div>
     </div>
 
-    <div id="metrics-zone" class="metrics-grid">
+    <div id="climate-metrics-zone" class="metrics-grid">
       <div class="metric-card">
         <span class="metric-label">VPD (Дефицит пара)</span>
         <span class="metric-value" id="val-vpd">-- кПа</span>
@@ -3978,9 +3900,9 @@ svg text { stroke: none; paint-order: fill; }
       </div>
     </div>
 
-    <section class="risk-boundaries" aria-labelledby="risk-boundaries-title">
+    <section class="risk-boundaries" aria-labelledby="climate-risk-boundaries-title">
       <div class="risk-boundaries-head">
-        <strong id="risk-boundaries-title">Границы риска</strong>
+        <strong id="climate-risk-boundaries-title">Границы риска</strong>
         <span>Это внешние пределы для оценки риска, не рабочие зоны.</span>
       </div>
       <div class="risk-boundary-grid">
@@ -3988,7 +3910,7 @@ svg text { stroke: none; paint-order: fill; }
           <span class="risk-boundary-name">Температура воздуха</span>
           <strong class="risk-boundary-range">16–28 °C</strong>
           <span class="risk-boundary-note">Ниже: холодовой стресс и замедление физиологических процессов. Выше: тепловая нагрузка, рост VPD и потерь воды.</span>
-          <span class="risk-status" id="air-risk-status">Ожидание данных</span>
+          <span class="risk-status" id="climate-air-risk-status">Ожидание данных</span>
         </article>
         <article class="risk-boundary">
           <span class="risk-boundary-name">Температура воды / раствора</span>
@@ -4038,13 +3960,8 @@ svg text { stroke: none; paint-order: fill; }
       </div>
     </div>
   </div>
-</section>
-
-</main>
-<footer class="unified-footer">
-Модельные данные исходных виджетов сохранены без нормализации расхождений фаз. Это локальная расчётная визуализация, не телеметрия, не уставки контроллера и не управление исполнительными механизмами.
-</footer>
-</div>
+</section></main>
+<footer class="unified-footer">Исходные данные и расчётная логика сохранены в трёх модулях. Значения являются модельными: это не live-телеметрия, не уставки контроллера и не управление исполнительными механизмами.</footer></div>
 <script data-shared-script="0">
 
 window.getCssVar = window.getCssVar || function(name, fallback) {
@@ -5120,45 +5037,32 @@ if(document.readyState==='loading'){
 window.addEventListener('load',function(){all();setTimeout(all,250);setTimeout(all,800);});
 })();
 </script>
-
 <script data-module-script="module-nutrients">
-(function(moduleRoot, realWindow, realDocument) {
-  "use strict";
-  const scopedDocument = new Proxy(realDocument, {
-    get(target, prop) {
-      if (prop === "documentElement" || prop === "body") return moduleRoot;
-      if (prop === "getElementById") return (id) => {
-        const safe = String(id).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-        return moduleRoot.querySelector('[id="' + safe + '"]');
-      };
-      if (prop === "querySelector") return (selector) => moduleRoot.querySelector(selector);
-      if (prop === "querySelectorAll") return (selector) => moduleRoot.querySelectorAll(selector);
-      if (prop === "addEventListener") return (type, listener, options) => {
-        if (type === "DOMContentLoaded" || type === "readystatechange") return target.addEventListener(type, listener, options);
-        return moduleRoot.addEventListener(type, listener, options);
-      };
-      if (prop === "removeEventListener") return (type, listener, options) => moduleRoot.removeEventListener(type, listener, options);
-      if (prop === "dispatchEvent") return (event) => moduleRoot.dispatchEvent(event);
-      if (prop === "createTreeWalker") return (...args) => target.createTreeWalker(moduleRoot, ...args.slice(1));
-      if (prop === "activeElement") return target.activeElement;
-      if (prop === "head") return target.head;
-      if (prop === "defaultView") return realWindow;
-      const value = Reflect.get(target, prop, target);
-      return typeof value === "function" ? value.bind(target) : value;
-    }
-  });
-  const scopedWindow = new Proxy(realWindow, {
-    get(target, prop) {
-      if (prop === "document") return scopedDocument;
-      if (prop === "parent") return { postMessage: () => {} };
-      const value = Reflect.get(target, prop, target);
-      return typeof value === "function" ? value.bind(target) : value;
-    },
-    set(target, prop, value) { return Reflect.set(target, prop, value, target); }
-  });
-  const document = scopedDocument;
-  const window = scopedWindow;
-  
+(function(moduleRoot,realWindow,realDocument,idMap){
+"use strict";
+const mapSelector=selector=>{let s=String(selector);for(const [a,b] of Object.entries(idMap))s=s.replace(new RegExp("#"+a+"(?![\\w-])","g"),"#"+b);return s;};
+const scopedDocument=new Proxy(realDocument,{get(target,prop){
+ if(prop==="documentElement"||prop==="body")return moduleRoot;
+ if(prop==="getElementById")return id=>{const safe=String(idMap[id]||id).replace(/\\/g,"\\\\").replace(/"/g,'\\"');return moduleRoot.querySelector('[id="'+safe+'"]');};
+ if(prop==="querySelector")return selector=>moduleRoot.querySelector(mapSelector(selector));
+ if(prop==="querySelectorAll")return selector=>moduleRoot.querySelectorAll(mapSelector(selector));
+ if(prop==="addEventListener")return(type,fn,opts)=>type==="DOMContentLoaded"||type==="readystatechange"?target.addEventListener(type,fn,opts):moduleRoot.addEventListener(type,fn,opts);
+ if(prop==="removeEventListener")return(type,fn,opts)=>moduleRoot.removeEventListener(type,fn,opts);
+ if(prop==="dispatchEvent")return event=>moduleRoot.dispatchEvent(event);
+ if(prop==="createTreeWalker")return(...args)=>target.createTreeWalker(moduleRoot,...args.slice(1));
+ if(prop==="activeElement")return target.activeElement;
+ if(prop==="head")return target.head;
+ if(prop==="defaultView")return realWindow;
+ const value=Reflect.get(target,prop,target);return typeof value==="function"?value.bind(target):value;
+}});
+const scopedWindow=new Proxy(realWindow,{get(target,prop){
+ if(prop==="document")return scopedDocument;
+ if(prop==="parent")return {postMessage:()=>{}};
+ const value=Reflect.get(target,prop,target);return typeof value==="function"?value.bind(target):value;
+},set(target,prop,value){return Reflect.set(target,prop,value,target);}});
+const document=scopedDocument;
+const window=scopedWindow;
+
     // Outer risk boundaries, deliberately separate from stage working targets.
     const RISK_LIMITS = Object.freeze({
       airTempC: Object.freeze({ min: 16, max: 28 }),
@@ -5574,58 +5478,40 @@ window.addEventListener('load',function(){all();setTimeout(all,250);setTimeout(a
       new ResizeObserver(() => notifyHeight()).observe(document.querySelector('.widget-container') || document.body);
     })();
   
-  window.__CEA_WIDGETS = window.__CEA_WIDGETS || {};
-  window.__CEA_WIDGETS.nutrients = {
-      selectWeek: (week) => { if (typeof selectWeek === "function") selectWeek(Number(week)); },
-      resize: () => { if (chartInstance && typeof chartInstance.resize === "function") chartInstance.resize(); if (typeof updateChartHighlight === "function") updateChartHighlight(); }
-    };
-  if (moduleId === "module-climate") {
-    moduleRoot.addEventListener("click", event => {
-      const button = event.target.closest("[data-climate-mode]");
-      if (button && typeof setMode === "function") setMode(button.dataset.climateMode);
-    });
-  }
-})(document.getElementById("module-nutrients"), window, document);
+window.__CEA_WIDGETS=window.__CEA_WIDGETS||{};
+window.__CEA_WIDGETS.nutrients = {
+  selectWeek: week => { if (typeof selectWeek === "function") selectWeek(Number(week)); },
+  resize: () => { if (chartInstance && typeof chartInstance.resize === "function") chartInstance.resize(); if (typeof updateChartHighlight === "function") updateChartHighlight(); }
+};
+if("nutrients"==="climate")moduleRoot.addEventListener("click",event=>{const button=event.target.closest("[data-climate-mode]");if(button&&typeof setMode==="function")setMode(button.dataset.climateMode);});
+})(document.getElementById("module-nutrients"),window,document,{"chart-zone":"nutrients-chart-zone","risk-boundaries-title":"nutrients-risk-boundaries-title","air-risk-status":"nutrients-air-risk-status"});
 </script>
-
 <script data-module-script="module-lighting">
-(function(moduleRoot, realWindow, realDocument) {
-  "use strict";
-  const scopedDocument = new Proxy(realDocument, {
-    get(target, prop) {
-      if (prop === "documentElement" || prop === "body") return moduleRoot;
-      if (prop === "getElementById") return (id) => {
-        const safe = String(id).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-        return moduleRoot.querySelector('[id="' + safe + '"]');
-      };
-      if (prop === "querySelector") return (selector) => moduleRoot.querySelector(selector);
-      if (prop === "querySelectorAll") return (selector) => moduleRoot.querySelectorAll(selector);
-      if (prop === "addEventListener") return (type, listener, options) => {
-        if (type === "DOMContentLoaded" || type === "readystatechange") return target.addEventListener(type, listener, options);
-        return moduleRoot.addEventListener(type, listener, options);
-      };
-      if (prop === "removeEventListener") return (type, listener, options) => moduleRoot.removeEventListener(type, listener, options);
-      if (prop === "dispatchEvent") return (event) => moduleRoot.dispatchEvent(event);
-      if (prop === "createTreeWalker") return (...args) => target.createTreeWalker(moduleRoot, ...args.slice(1));
-      if (prop === "activeElement") return target.activeElement;
-      if (prop === "head") return target.head;
-      if (prop === "defaultView") return realWindow;
-      const value = Reflect.get(target, prop, target);
-      return typeof value === "function" ? value.bind(target) : value;
-    }
-  });
-  const scopedWindow = new Proxy(realWindow, {
-    get(target, prop) {
-      if (prop === "document") return scopedDocument;
-      if (prop === "parent") return { postMessage: () => {} };
-      const value = Reflect.get(target, prop, target);
-      return typeof value === "function" ? value.bind(target) : value;
-    },
-    set(target, prop, value) { return Reflect.set(target, prop, value, target); }
-  });
-  const document = scopedDocument;
-  const window = scopedWindow;
-  
+(function(moduleRoot,realWindow,realDocument,idMap){
+"use strict";
+const mapSelector=selector=>{let s=String(selector);for(const [a,b] of Object.entries(idMap))s=s.replace(new RegExp("#"+a+"(?![\\w-])","g"),"#"+b);return s;};
+const scopedDocument=new Proxy(realDocument,{get(target,prop){
+ if(prop==="documentElement"||prop==="body")return moduleRoot;
+ if(prop==="getElementById")return id=>{const safe=String(idMap[id]||id).replace(/\\/g,"\\\\").replace(/"/g,'\\"');return moduleRoot.querySelector('[id="'+safe+'"]');};
+ if(prop==="querySelector")return selector=>moduleRoot.querySelector(mapSelector(selector));
+ if(prop==="querySelectorAll")return selector=>moduleRoot.querySelectorAll(mapSelector(selector));
+ if(prop==="addEventListener")return(type,fn,opts)=>type==="DOMContentLoaded"||type==="readystatechange"?target.addEventListener(type,fn,opts):moduleRoot.addEventListener(type,fn,opts);
+ if(prop==="removeEventListener")return(type,fn,opts)=>moduleRoot.removeEventListener(type,fn,opts);
+ if(prop==="dispatchEvent")return event=>moduleRoot.dispatchEvent(event);
+ if(prop==="createTreeWalker")return(...args)=>target.createTreeWalker(moduleRoot,...args.slice(1));
+ if(prop==="activeElement")return target.activeElement;
+ if(prop==="head")return target.head;
+ if(prop==="defaultView")return realWindow;
+ const value=Reflect.get(target,prop,target);return typeof value==="function"?value.bind(target):value;
+}});
+const scopedWindow=new Proxy(realWindow,{get(target,prop){
+ if(prop==="document")return scopedDocument;
+ if(prop==="parent")return {postMessage:()=>{}};
+ const value=Reflect.get(target,prop,target);return typeof value==="function"?value.bind(target):value;
+},set(target,prop,value){return Reflect.set(target,prop,value,target);}});
+const document=scopedDocument;
+const window=scopedWindow;
+
     function getCssVar(name) {
       if (!name) return '';
       const clean = name.replace(/^var\(/, '').replace(/\)$/, '').trim();
@@ -6182,64 +6068,40 @@ window.addEventListener('load',function(){all();setTimeout(all,250);setTimeout(a
       new ResizeObserver(notifyHeight).observe(document.documentElement);
     })();
   
-  window.__CEA_WIDGETS = window.__CEA_WIDGETS || {};
-  window.__CEA_WIDGETS.lighting = {
-      updateWeek: (week) => {
-        const slider = document.getElementById("week-slider");
-        if (slider && Number(slider.value) !== Number(week)) {
-          slider.value = String(week);
-          slider.dispatchEvent(new Event("input", { bubbles: true }));
-        }
-      },
-      resize: () => { if (spectrumChart && typeof spectrumChart.resize === "function") spectrumChart.resize(); if (typeof updateViz === "function") updateViz(); }
-    };
-  if (moduleId === "module-climate") {
-    moduleRoot.addEventListener("click", event => {
-      const button = event.target.closest("[data-climate-mode]");
-      if (button && typeof setMode === "function") setMode(button.dataset.climateMode);
-    });
-  }
-})(document.getElementById("module-lighting"), window, document);
+window.__CEA_WIDGETS=window.__CEA_WIDGETS||{};
+window.__CEA_WIDGETS.lighting = {
+  updateWeek: week => { const slider=document.getElementById("week-slider"); if(slider&&Number(slider.value)!==Number(week)){slider.value=String(week);slider.dispatchEvent(new Event("input",{bubbles:true}));} },
+  resize: () => { if(spectrumChart&&typeof spectrumChart.resize==="function")spectrumChart.resize(); if(typeof updateViz==="function")updateViz(); }
+};
+if("lighting"==="climate")moduleRoot.addEventListener("click",event=>{const button=event.target.closest("[data-climate-mode]");if(button&&typeof setMode==="function")setMode(button.dataset.climateMode);});
+})(document.getElementById("module-lighting"),window,document,{"chart-zone":"lighting-chart-zone","metrics-zone":"lighting-metrics-zone"});
 </script>
-
 <script data-module-script="module-climate">
-(function(moduleRoot, realWindow, realDocument) {
-  "use strict";
-  const scopedDocument = new Proxy(realDocument, {
-    get(target, prop) {
-      if (prop === "documentElement" || prop === "body") return moduleRoot;
-      if (prop === "getElementById") return (id) => {
-        const safe = String(id).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-        return moduleRoot.querySelector('[id="' + safe + '"]');
-      };
-      if (prop === "querySelector") return (selector) => moduleRoot.querySelector(selector);
-      if (prop === "querySelectorAll") return (selector) => moduleRoot.querySelectorAll(selector);
-      if (prop === "addEventListener") return (type, listener, options) => {
-        if (type === "DOMContentLoaded" || type === "readystatechange") return target.addEventListener(type, listener, options);
-        return moduleRoot.addEventListener(type, listener, options);
-      };
-      if (prop === "removeEventListener") return (type, listener, options) => moduleRoot.removeEventListener(type, listener, options);
-      if (prop === "dispatchEvent") return (event) => moduleRoot.dispatchEvent(event);
-      if (prop === "createTreeWalker") return (...args) => target.createTreeWalker(moduleRoot, ...args.slice(1));
-      if (prop === "activeElement") return target.activeElement;
-      if (prop === "head") return target.head;
-      if (prop === "defaultView") return realWindow;
-      const value = Reflect.get(target, prop, target);
-      return typeof value === "function" ? value.bind(target) : value;
-    }
-  });
-  const scopedWindow = new Proxy(realWindow, {
-    get(target, prop) {
-      if (prop === "document") return scopedDocument;
-      if (prop === "parent") return { postMessage: () => {} };
-      const value = Reflect.get(target, prop, target);
-      return typeof value === "function" ? value.bind(target) : value;
-    },
-    set(target, prop, value) { return Reflect.set(target, prop, value, target); }
-  });
-  const document = scopedDocument;
-  const window = scopedWindow;
-  
+(function(moduleRoot,realWindow,realDocument,idMap){
+"use strict";
+const mapSelector=selector=>{let s=String(selector);for(const [a,b] of Object.entries(idMap))s=s.replace(new RegExp("#"+a+"(?![\\w-])","g"),"#"+b);return s;};
+const scopedDocument=new Proxy(realDocument,{get(target,prop){
+ if(prop==="documentElement"||prop==="body")return moduleRoot;
+ if(prop==="getElementById")return id=>{const safe=String(idMap[id]||id).replace(/\\/g,"\\\\").replace(/"/g,'\\"');return moduleRoot.querySelector('[id="'+safe+'"]');};
+ if(prop==="querySelector")return selector=>moduleRoot.querySelector(mapSelector(selector));
+ if(prop==="querySelectorAll")return selector=>moduleRoot.querySelectorAll(mapSelector(selector));
+ if(prop==="addEventListener")return(type,fn,opts)=>type==="DOMContentLoaded"||type==="readystatechange"?target.addEventListener(type,fn,opts):moduleRoot.addEventListener(type,fn,opts);
+ if(prop==="removeEventListener")return(type,fn,opts)=>moduleRoot.removeEventListener(type,fn,opts);
+ if(prop==="dispatchEvent")return event=>moduleRoot.dispatchEvent(event);
+ if(prop==="createTreeWalker")return(...args)=>target.createTreeWalker(moduleRoot,...args.slice(1));
+ if(prop==="activeElement")return target.activeElement;
+ if(prop==="head")return target.head;
+ if(prop==="defaultView")return realWindow;
+ const value=Reflect.get(target,prop,target);return typeof value==="function"?value.bind(target):value;
+}});
+const scopedWindow=new Proxy(realWindow,{get(target,prop){
+ if(prop==="document")return scopedDocument;
+ if(prop==="parent")return {postMessage:()=>{}};
+ const value=Reflect.get(target,prop,target);return typeof value==="function"?value.bind(target):value;
+},set(target,prop,value){return Reflect.set(target,prop,value,target);}});
+const document=scopedDocument;
+const window=scopedWindow;
+
     function getCssVar(name) {
       if (!name) return '';
       const clean = name.replace(/^var\(/, '').replace(/\)$/, '').trim();
@@ -6757,132 +6619,43 @@ window.addEventListener('load',function(){all();setTimeout(all,250);setTimeout(a
       new ResizeObserver(() => notifyHeight()).observe(document.querySelector('.widget-container') || document.body);
     })();
   
-  window.__CEA_WIDGETS = window.__CEA_WIDGETS || {};
-  window.__CEA_WIDGETS.climate = {
-      resize: () => { if (typeof renderCanvas === "function") renderCanvas(); else if (typeof updateViz === "function") updateViz(); },
-      setMode: (mode) => { if (typeof setMode === "function") setMode(mode); }
-    };
-  if (moduleId === "module-climate") {
-    moduleRoot.addEventListener("click", event => {
-      const button = event.target.closest("[data-climate-mode]");
-      if (button && typeof setMode === "function") setMode(button.dataset.climateMode);
-    });
-  }
-})(document.getElementById("module-climate"), window, document);
+window.__CEA_WIDGETS=window.__CEA_WIDGETS||{};
+window.__CEA_WIDGETS.climate = {
+  resize: () => { if(typeof renderCanvas==="function")renderCanvas(); else if(typeof updateViz==="function")updateViz(); },
+  setMode: mode => { if(typeof setMode==="function")setMode(mode); }
+};
+if("climate"==="climate")moduleRoot.addEventListener("click",event=>{const button=event.target.closest("[data-climate-mode]");if(button&&typeof setMode==="function")setMode(button.dataset.climateMode);});
+})(document.getElementById("module-climate"),window,document,{"metrics-zone":"climate-metrics-zone","risk-boundaries-title":"climate-risk-boundaries-title","air-risk-status":"climate-air-risk-status"});
 </script>
-
 <script id="unified-app-controller">
 (() => {
-  "use strict";
-  const roots = {
-    nutrients: document.getElementById("module-nutrients"),
-    lighting: document.getElementById("module-lighting"),
-    climate: document.getElementById("module-climate")
-  };
-  const nav = [...document.querySelectorAll("[data-open-module]")];
-  const context = document.getElementById("module-context");
-  const week = document.getElementById("shared-week");
-  const weekOut = document.getElementById("shared-week-value");
-  const phaseNote = document.getElementById("phase-note");
-  const zoomOut = document.getElementById("zoom-out");
-  const zoomIn = document.getElementById("zoom-in");
-  const zoomReset = document.getElementById("zoom-reset");
-  const zoomValue = document.getElementById("zoom-value");
-  const app = document.querySelector(".unified-shell");
-  const labels = {
-    nutrients: "Рецепт питания на 12 недель",
-    lighting: "Спектральный профиль · 5 каналов · 24 часа",
-    climate: "Микроклимат · карта VPD · квадранты · точка росы"
-  };
-  let active = "nutrients";
-  let scale = 1;
-  let syncingWeek = false;
-  const api = () => window.__CEA_WIDGETS || {};
-
-  function refreshVisibleModule(id) {
-    requestAnimationFrame(() => {
-      window.dispatchEvent(new Event("resize"));
-      const item = api()[id];
-      if (item && typeof item.resize === "function") {
-        try { item.resize(); } catch (error) { console.error("Module resize failed:", id, error); }
-      }
-    });
-  }
-  function activate(id) {
-    if (!roots[id]) return;
-    active = id;
-    Object.entries(roots).forEach(([key,root]) => { root.hidden = key !== id; });
-    nav.forEach(button => {
-      const selected = button.dataset.openModule === id;
-      button.classList.toggle("active", selected);
-      button.setAttribute("aria-selected", String(selected));
-    });
-    if (context) context.textContent = labels[id];
-    refreshVisibleModule(id);
-  }
-  nav.forEach(button => button.addEventListener("click", () => activate(button.dataset.openModule)));
-
-  function setWeek(value, origin) {
-    const n = Math.min(12, Math.max(1, Math.round(Number(value) || 1)));
-    if (syncingWeek) return;
-    syncingWeek = true;
-    try {
-      week.value = String(n);
-      weekOut.value = String(n).padStart(2,"0") + " / 12";
-      const nutrientApi = api().nutrients;
-      if (origin !== "nutrients" && nutrientApi && typeof nutrientApi.selectWeek === "function") {
-        try { nutrientApi.selectWeek(n); } catch (error) { console.error("Nutrient week sync failed:", error); }
-      }
-      const lightApi = api().lighting;
-      if (origin !== "lighting" && lightApi && typeof lightApi.updateWeek === "function") {
-        try { lightApi.updateWeek(n); } catch (error) { console.error("Lighting week sync failed:", error); }
-      }
-      let mismatch = "";
-      if(n>=5&&n<=6)mismatch="Источник питания: «Цветение» · источник освещения: «Предцвет».";
-      else if(n>=9&&n<=10)mismatch="Источник питания: «PK-окно» · источник освещения: «Цветение».";
-      else if(n>=11)mismatch="Источник питания: «Промывка» · источник освещения: «Финал».";
-      else mismatch="Фазы исходных моделей согласованы для этой недели.";
-      phaseNote.textContent = "Неделя " + n + " · " + mismatch;
-    } finally { syncingWeek = false; }
-  }
-  week.addEventListener("input", () => setWeek(week.value, "shared"));
-  const nutrientRoot = roots.nutrients;
-  nutrientRoot.addEventListener("click", event => {
-    const cell = event.target.closest("#matrixTable th.week-col, #matrixTable td.cell-val");
-    if (cell && Number.isInteger(cell.cellIndex) && cell.cellIndex >= 1 && cell.cellIndex <= 12) {
-      setWeek(cell.cellIndex, "nutrients");
-    }
-  });
-  const lightSlider = roots.lighting.querySelector("#week-slider");
-  if (lightSlider) lightSlider.addEventListener("input", () => setWeek(lightSlider.value, "lighting"));
-
-  function applyScale(value) {
-    scale = Math.min(1.3, Math.max(.7, Math.round(value*100)/100));
-    Object.values(roots).forEach(root => { root.style.zoom = String(scale); });
-    zoomValue.value = Math.round(scale*100) + "%";
-    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
-  }
-  zoomOut.addEventListener("click", () => applyScale(scale-.05));
-  zoomIn.addEventListener("click", () => applyScale(scale+.05));
-  zoomReset.addEventListener("click", () => applyScale(1));
-  document.getElementById("scroll-top").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
-
-  document.addEventListener("keydown", event => {
-    if ((event.ctrlKey || event.metaKey) && event.key === "ArrowLeft") {
-      event.preventDefault();
-      const i=nav.findIndex(x=>x.dataset.openModule===active);
-      activate(nav[Math.max(0,i-1)].dataset.openModule);
-    } else if ((event.ctrlKey || event.metaKey) && event.key === "ArrowRight") {
-      event.preventDefault();
-      const i=nav.findIndex(x=>x.dataset.openModule===active);
-      activate(nav[Math.min(nav.length-1,i+1)].dataset.openModule);
-    }
-  });
-
-  setWeek(7, "init");
-  activate("nutrients");
-  applyScale(1);
+ "use strict";
+ const roots={nutrients:document.getElementById("module-nutrients"),lighting:document.getElementById("module-lighting"),climate:document.getElementById("module-climate")};
+ const tabs=[...document.querySelectorAll("[data-open-module]")],ctx=document.getElementById("module-context"),week=document.getElementById("shared-week"),weekOut=document.getElementById("shared-week-value"),phaseNote=document.getElementById("phase-note");
+ const zoomOut=document.getElementById("zoom-out"),zoomIn=document.getElementById("zoom-in"),zoomReset=document.getElementById("zoom-reset"),zoomValue=document.getElementById("zoom-value");
+ const labels={nutrients:"Рецепт питания на 12 недель",lighting:"Спектральный профиль · 5 каналов · 24 часа",climate:"Микроклимат · карта VPD · квадранты · точка росы"};
+ let active="nutrients",scale=1,syncingWeek=false;
+ const api=()=>window.__CEA_WIDGETS||{};
+ function refresh(id){requestAnimationFrame(()=>{window.dispatchEvent(new Event("resize"));const a=api()[id];if(a&&typeof a.resize==="function"){try{a.resize();}catch(e){console.error("Module resize failed",id,e);}}});}
+ function activate(id){if(!roots[id])return;active=id;Object.entries(roots).forEach(([k,r])=>r.hidden=k!==id);tabs.forEach(b=>{const yes=b.dataset.openModule===id;b.classList.toggle("active",yes);b.setAttribute("aria-selected",String(yes));});ctx.textContent=labels[id];refresh(id);}
+ tabs.forEach(b=>b.addEventListener("click",()=>activate(b.dataset.openModule)));
+ function setWeek(value,origin){
+  const n=Math.min(12,Math.max(1,Math.round(Number(value)||1)));if(syncingWeek)return;syncingWeek=true;
+  try{
+   week.value=String(n);weekOut.value=String(n).padStart(2,"0")+" / 12";
+   const nApi=api().nutrients;if(origin!=="nutrients"&&nApi&&typeof nApi.selectWeek==="function")nApi.selectWeek(n);
+   const lApi=api().lighting;if(origin!=="lighting"&&lApi&&typeof lApi.updateWeek==="function")lApi.updateWeek(n);
+   let note="";if(n>=5&&n<=6)note="Питание: «Цветение» · освещение: «Предцвет».";else if(n>=9&&n<=10)note="Питание: «PK-окно» · освещение: «Цветение».";else if(n>=11)note="Питание: «Промывка» · освещение: «Финал».";else note="Фазы исходных моделей согласованы для этой недели.";
+   phaseNote.textContent="Неделя "+n+" · "+note;
+  }finally{syncingWeek=false;}
+ }
+ week.addEventListener("input",()=>setWeek(week.value,"shared"));
+ roots.nutrients.addEventListener("click",e=>{const cell=e.target.closest("#matrixTable th.week-col, #matrixTable td.cell-val");if(cell&&cell.cellIndex>=1&&cell.cellIndex<=12)setWeek(cell.cellIndex,"nutrients");});
+ const lightSlider=roots.lighting.querySelector("#week-slider");if(lightSlider)lightSlider.addEventListener("input",()=>setWeek(lightSlider.value,"lighting"));
+ function setScale(v){scale=Math.min(1.3,Math.max(.7,Math.round(v*100)/100));Object.values(roots).forEach(r=>r.style.zoom=String(scale));zoomValue.value=Math.round(scale*100)+"%";requestAnimationFrame(()=>window.dispatchEvent(new Event("resize")));}
+ zoomOut.addEventListener("click",()=>setScale(scale-.05));zoomIn.addEventListener("click",()=>setScale(scale+.05));zoomReset.addEventListener("click",()=>setScale(1));
+ document.getElementById("scroll-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+ document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="ArrowLeft"){e.preventDefault();const i=tabs.findIndex(x=>x.dataset.openModule===active);activate(tabs[Math.max(0,i-1)].dataset.openModule);}else if((e.ctrlKey||e.metaKey)&&e.key==="ArrowRight"){e.preventDefault();const i=tabs.findIndex(x=>x.dataset.openModule===active);activate(tabs[Math.min(tabs.length-1,i+1)].dataset.openModule);}});
+ setWeek(7,"init");activate("nutrients");setScale(1);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
