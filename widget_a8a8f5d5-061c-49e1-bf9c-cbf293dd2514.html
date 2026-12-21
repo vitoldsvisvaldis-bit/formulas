@@ -5313,6 +5313,28 @@ if("climate"==="climate")moduleRoot.addEventListener("click",event=>{const butto
  zoomOut.addEventListener("click",()=>setScale(scale-.05));zoomIn.addEventListener("click",()=>setScale(scale+.05));zoomReset.addEventListener("click",()=>setScale(1));
  document.getElementById("scroll-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
  document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="ArrowLeft"){e.preventDefault();const i=tabs.findIndex(x=>x.dataset.openModule===active);activate(tabs[Math.max(0,i-1)].dataset.openModule);}else if((e.ctrlKey||e.metaKey)&&e.key==="ArrowRight"){e.preventDefault();const i=tabs.findIndex(x=>x.dataset.openModule===active);activate(tabs[Math.min(tabs.length-1,i+1)].dataset.openModule);}});
+
+ function notifyOuterHostHeight(){
+  try{
+   if(window.parent===window)return;
+   const shell=document.querySelector(".unified-shell");
+   if(!shell)return;
+   const box=shell.getBoundingClientRect();
+   const height=Math.ceil(Math.max(box.height,shell.scrollHeight,document.documentElement.scrollHeight));
+   if(Number.isFinite(height)&&height>0)window.parent.postMessage({type:"widget-resize",height},"*");
+  }catch(error){console.warn("[CEA] Parent resize notification failed:",error);}
+ }
+ const shell=document.querySelector(".unified-shell");
+ if(typeof ResizeObserver==="function"&&shell){
+  const outerResizeObserver=new ResizeObserver(()=>requestAnimationFrame(notifyOuterHostHeight));
+  outerResizeObserver.observe(shell);
+  const content=document.querySelector(".unified-content");
+  if(content)outerResizeObserver.observe(content);
+ }
+ window.addEventListener("load",()=>setTimeout(notifyOuterHostHeight,120));
+ window.addEventListener("resize",()=>requestAnimationFrame(notifyOuterHostHeight));
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>requestAnimationFrame(notifyOuterHostHeight));
+
  setWeek(7,"init");activate("nutrients");setScale(1);
 })();
 </script></body></html>
