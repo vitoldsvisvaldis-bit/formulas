@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="1180" viewBox="0 0 1800 1180" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">Математическая карта моделей ERICA OS / Sovereign Engineering</title>
+  <desc id="svgDesc">Пять предоставленных формульных блоков: энтропия, остаточная неопределённость, целевая функция шлюза, выбор агента и непрерывная модель динамики CPS. Предполагаемые связи визуально отделены от математически заданных.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080b10"/><stop offset="1" stop-color="#111720"/></linearGradient>
+    <linearGradient id="limeGlow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#deff9a" stop-opacity=".22"/><stop offset="1" stop-color="#deff9a" stop-opacity=".02"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".28"/></filter>
+    <marker id="arrowSolid" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#deff9a"/></marker>
+    <marker id="arrowDash" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f3bf72"/></marker>
+    <style>
+      .sans { font-family: Inter, 'DejaVu Sans', sans-serif; }
+      .mono { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; }
+      .eyebrow { font: 600 13px Inter, 'DejaVu Sans', sans-serif; letter-spacing: 2.2px; fill: #a8b5c4; }
+      .title { font: 700 36px Inter, 'DejaVu Sans', sans-serif; fill: #f3f4f2; }
+      .subtitle { font: 400 16px Inter, 'DejaVu Sans', sans-serif; fill: #aab3c0; }
+      .card { fill: #151c26; stroke: #2b3542; stroke-width: 1.4; }
+      .cardTitle { font: 650 19px Inter, 'DejaVu Sans', sans-serif; fill: #f3f4f2; }
+      .cardSub { font: 500 12px Inter, 'DejaVu Sans', sans-serif; fill: #9aa8b7; letter-spacing: 1.1px; }
+      .formula { font: 500 25px 'DejaVu Sans', 'Noto Sans', sans-serif; fill: #deff9a; }
+      .formulaSmall { font: 500 22px 'DejaVu Sans', 'Noto Sans', sans-serif; fill: #deff9a; }
+      .body { font: 400 15px Inter, 'DejaVu Sans', sans-serif; fill: #d0d7df; }
+      .muted { font: 400 13px Inter, 'DejaVu Sans', sans-serif; fill: #9aa7b6; }
+      .tiny { font: 500 11px Inter, 'DejaVu Sans', sans-serif; fill: #9aa7b6; letter-spacing: .6px; }
+      .lime { fill: #deff9a; }
+      .amber { fill: #f3bf72; }
+      .line { stroke: #deff9a; stroke-width: 2.5; fill: none; marker-end: url(#arrowSolid); }
+      .hypothesis { stroke: #f3bf72; stroke-width: 2.3; stroke-dasharray: 7 7; fill: none; marker-end: url(#arrowDash); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1180" fill="url(#bg)"/>
+  <circle cx="1660" cy="40" r="230" fill="#deff9a" opacity=".025"/>
+  <circle cx="80" cy="1100" r="250" fill="#8ebaff" opacity=".025"/>
+  <path d="M60 128 H1740" stroke="#303a46" stroke-width="1"/>
+
+  <text x="60" y="47" class="eyebrow">ERICA OS · SOVEREIGN ENGINEERING PLATFORM</text>
+  <text x="60" y="88" class="title">Математическая карта моделей</text>
+  <text x="60" y="114" class="subtitle">Формулы из предоставленных фрагментов · роль каждой модели отделена от доказанности связей между ними</text>
+  <rect x="1454" y="53" width="286" height="35" rx="17.5" fill="#202a31" stroke="#46533d"/>
+  <circle cx="1475" cy="70.5" r="4" fill="#deff9a"/>
+  <text x="1489" y="75" class="tiny" fill="#deff9a">SOURCE-BOUNDED SCHEMATIC</text>
+
+  <!-- Card 1: Entropy -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="166" width="470" height="340" rx="18" class="card"/>
+    <rect x="60" y="166" width="470" height="5" rx="2.5" fill="#deff9a"/>
+  </g>
+  <text x="88" y="205" class="cardSub">01 / INFORMATION THEORY</text>
+  <text x="88" y="237" class="cardTitle">Информационная энтропия</text>
+  <rect x="86" y="260" width="418" height="94" rx="12" fill="url(#limeGlow)" stroke="#384638"/>
+  <text x="106" y="315" class="formula">H(U) = − Σᵢ p(rᵢ) log p(rᵢ)</text>
+  <text x="88" y="389" class="body">Оценивает неопределённость распределения</text>
+  <text x="88" y="410" class="body">исходов / символов информационного потока U.</text>
+  <path d="M88 432 H502" stroke="#2c3742"/>
+  <text x="88" y="456" class="muted">Нотация исходника сохранена: p(rᵢ); основание log</text>
+  <text x="88" y="477" class="muted">нужно зафиксировать, чтобы однозначно задать единицы.</text>
+
+  <!-- Card 2: Information filtering -->
+  <g filter="url(#shadow)">
+    <rect x="570" y="166" width="500" height="340" rx="18" class="card"/>
+    <rect x="570" y="166" width="500" height="5" rx="2.5" fill="#deff9a"/>
+  </g>
+  <text x="598" y="205" class="cardSub">02 / CONDITIONAL UNCERTAINTY</text>
+  <text x="598" y="237" class="cardTitle">Фильтрация информации</text>
+  <rect x="596" y="260" width="448" height="94" rx="12" fill="url(#limeGlow)" stroke="#384638"/>
+  <text x="614" y="315" class="formula">H_filtered = H(U) − I(U; K)</text>
+  <text x="598" y="389" class="body">Условная интерпретация: неопределённость U,</text>
+  <text x="598" y="410" class="body">остающаяся после учёта контекста / знаний K.</text>
+  <path d="M598 432 H1042" stroke="#2c3742"/>
+  <text x="598" y="456" class="muted">Равенство опирается на стандартное определение</text>
+  <text x="598" y="477" class="muted">взаимной информации; работу реального фильтра не доказывает.</text>
+
+  <!-- Card 3: Gateway objective -->
+  <g filter="url(#shadow)">
+    <rect x="1110" y="166" width="630" height="340" rx="18" class="card"/>
+    <rect x="1110" y="166" width="630" height="5" rx="2.5" fill="#8ebaff"/>
+  </g>
+  <text x="1138" y="205" class="cardSub">03 / GATEWAY OBJECTIVE</text>
+  <text x="1138" y="237" class="cardTitle">Экономическая функция шлюза</text>
+  <rect x="1136" y="260" width="578" height="94" rx="12" fill="#182331" stroke="#36485a"/>
+  <text x="1156" y="299" class="formulaSmall">J = α C_tokens + β L_latency</text>
+  <text x="1156" y="330" class="formulaSmall">    + γ E_error + δ H_noise</text>
+  <text x="1138" y="389" class="body">Сводит стоимость токенов, задержку, ошибки</text>
+  <text x="1138" y="410" class="body">и шум в одну целевую оценку J.</text>
+  <path d="M1138 432 H1712" stroke="#2c3742"/>
+  <text x="1138" y="456" class="muted">Нужны определения метрик и весов: нормировка либо</text>
+  <text x="1138" y="477" class="muted">явная размерностная согласованность слагаемых.</text>
+
+  <!-- Connections between the information cards -->
+  <path d="M530 333 H562" class="line"/>
+  <path d="M1070 333 H1102" class="hypothesis"/>
+
+  <!-- Relationship strip -->
+  <rect x="60" y="526" width="1680" height="75" rx="14" fill="#10161e" stroke="#2b3541"/>
+  <text x="82" y="553" class="cardSub">КАК ЧИТАТЬ СВЯЗИ</text>
+  <line x1="258" y1="548" x2="305" y2="548" stroke="#deff9a" stroke-width="2.5"/>
+  <text x="317" y="553" class="body">сплошная: связь по математическому смыслу формул</text>
+  <line x1="794" y1="548" x2="841" y2="548" stroke="#f3bf72" stroke-width="2.3" stroke-dasharray="7 7"/>
+  <text x="853" y="553" class="body">пунктир: возможная связь, не заданная исходными формулами</text>
+  <text x="82" y="580" class="muted">H_filtered ⇢ H_noise / J — только гипотеза: остаточная неопределённость не тождественна метрике шума без определения.</text>
+
+  <!-- Lower section label -->
+  <text x="60" y="638" class="eyebrow">DECISION &amp; CYBER-PHYSICAL DYNAMICS</text>
+  <text x="1740" y="638" text-anchor="end" class="tiny">ДВА ОТДЕЛЬНЫХ УРОВНЯ МОДЕЛИРОВАНИЯ</text>
+
+  <!-- Card 4: Agent choice -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="660" width="790" height="365" rx="18" class="card"/>
+    <rect x="60" y="660" width="790" height="5" rx="2.5" fill="#f3bf72"/>
+  </g>
+  <text x="88" y="700" class="cardSub">04 / ROUTING OR AGENT POLICY</text>
+  <text x="88" y="733" class="cardTitle">Правило выбора агента</text>
+  <rect x="86" y="754" width="738" height="94" rx="12" fill="#241f19" stroke="#584631"/>
+  <text x="106" y="811" class="formula">aₜ = arg min₍ₐ ∈ A₎ (w₁ Cₐ + w₂ Tₐ + w₃ Rₐ)</text>
+  <text x="88" y="880" class="body">Выбирает агента с минимальным взвешенным значением</text>
+  <text x="88" y="901" class="body">трёх критериев — при условии, что все критерии определены.</text>
+  <path d="M88 922 H824" stroke="#3b3328"/>
+  <rect x="88" y="941" width="142" height="27" rx="13.5" fill="#4a3320" stroke="#8a6335"/>
+  <text x="159" y="959" text-anchor="middle" class="tiny" fill="#f3bf72">ОПРЕДЕЛИТЬ Rₐ</text>
+  <text x="247" y="951" class="muted">Risk → минимизация логична.</text>
+  <text x="247" y="972" class="muted">Reward / Reliability → нужна другая трактовка или знак.</text>
+  <text x="88" y="1003" class="tiny">Индекс t у критериев — полезен, если значения меняются между задачами / моментами времени.</text>
+
+  <!-- Card 5: CPS dynamics -->
+  <g filter="url(#shadow)">
+    <rect x="890" y="660" width="850" height="365" rx="18" class="card"/>
+    <rect x="890" y="660" width="850" height="5" rx="2.5" fill="#8ebaff"/>
+  </g>
+  <text x="918" y="700" class="cardSub">05 / CONTINUOUS-TIME STATE-SPACE MODEL</text>
+  <text x="918" y="733" class="cardTitle">Динамика киберфизической системы (CPS)</text>
+  <rect x="916" y="754" width="798" height="126" rx="12" fill="#182331" stroke="#36485a"/>
+  <text x="940" y="799" class="formula">ẋ(t) = f(x(t), u(t), d(t), θ)</text>
+  <text x="940" y="842" class="formula">y(t) = h(x(t)) + ε(t)</text>
+  <text x="918" y="913" class="body">Первое уравнение описывает эволюцию внутреннего состояния.</text>
+  <text x="918" y="936" class="body">Второе — измеряемый выход и погрешность / шум наблюдения.</text>
+  <path d="M918 955 H1714" stroke="#2c3742"/>
+  <text x="918" y="980" class="muted">Базовая модель корректна при выбранных предположениях; прямое влияние u и d на y</text>
+  <text x="918" y="1001" class="muted">через h здесь не задано. Связь с выбором агента требует отдельного интерфейса.</text>
+
+  <!-- Footer -->
+  <path d="M60 1054 H1740" stroke="#303a46"/>
+  <text x="60" y="1084" class="tiny">ПРОИСХОЖДЕНИЕ: формулы перенесены из предоставленного текста / фрагментов; архивный первоисточник не проверен.</text>
+  <text x="60" y="1106" class="tiny">СТАТУС: математическая карта и рабочая интерпретация — не доказательство реализации, измерений или экспериментальной валидации.</text>
+  <text x="1740" y="1106" text-anchor="end" class="tiny">SVG · ВЕКТОРНЫЕ ЭЛЕМЕНТЫ И ТЕКСТ РЕДАКТИРУЕМЫ</text>
+</svg>
