@@ -5027,6 +5027,8 @@ const window=scopedWindow;
           const rhAvg = (rh1 + rh2) / 2;
 
           const phys = calcPhysics(tAvg, rhAvg);
+          // Both render modes assign the cell's fill style.
+          let fillStyle = '';
 
           if (state.mode === 'vpd') {
             // Palette mapping for VPD
@@ -5035,7 +5037,6 @@ const window=scopedWindow;
             // 0.8 .. 1.2: Green (Optimal)
             // 1.2 .. 1.6: Orange
             // > 1.6: Reddish
-            let fillStyle = '';
             if (phys.vpd < 0.4) {
               fillStyle = 'rgba(37, 117, 252, 0.25)';
             } else if (phys.vpd < 0.8) {
