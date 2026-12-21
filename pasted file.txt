@@ -1,0 +1,18 @@
+float compensatePH_Nernst(float pHraw, float tempC) {
+  // Коэффициент отношения стандартной температуры (298.15 K) к текущей
+  float tempFactor = 298.15 / (tempC + 273.15);
+  return 7.0 + (pHraw - 7.0) * tempFactor;
+}
+float voltageToEC(float v, float tempC) {
+  // 1. Сначала приводим измеренное напряжение к температуре 25 °C
+  float compensationCoefficient = 1.0 + 0.02 * (tempC - 25.0);
+  float vCompensated = v / compensationCoefficient;
+  
+  // 2. Считаем EC по полиному (стандартный полином DFRobot для 3.3V/5V)
+  float ec = (133.42 * vCompensated * vCompensated * vCompensated) 
+           - (255.86 * vCompensated * vCompensated) 
+           + (857.39 * vCompensated);
+           
+  if (ec < 0) ec = 0; // Защита от отрицательных значений при шумах на нуле
+  return ec; // uS/cm
+}
