@@ -1045,3 +1045,96 @@ The existing `CEA/REFACTORING_MAP_2026-12-24.md` is the detailed technical refac
 The execution package's core decision remains valid: perform G0 evidence and asset inventory before procurement, firmware rewrite, dashboard work, or physical changes. It defines requirements for invalid/stale sensors, single-writer authority, command/feedback distinction, local autonomy, data provenance, storage failure, unauthorized commands and rollback. It is a useful acceptance framework, not evidence that these requirements have been implemented.
 
 The new `REFACTORING_NAVIGATION_RU.md` is a short Russian navigation and prioritization layer; it complements rather than replaces the detailed `REFACTORING_MAP_2026-12-24.md` and execution package.
+
+
+## 33. Industrial Runtime — current code is an in-memory simulator slice, not a persistent event runtime
+
+Path: `CEA/INDUSTRIAL-RUNTIME/`.
+
+The current README is unusually explicit: this is not production SCADA; the simulator callback queues events into an in-memory EventStore; MQTT-to-runtime operation, persistent event storage, command actuation, safety behavior and target deployment remain unverified.
+
+### Current active execution path
+
+- `src/runtime/app.py` constructs `EventStore()` with no persistent backend, a bounded in-process `asyncio.Queue(maxsize=1000)`, a simulated `EdgeDeviceCluster` and an `MQTTTelemetryPublisher`.
+- The simulator generates device telemetry. A local callback queues it for EventStore append; the same simulated reading is then published to MQTT. This is not an MQTT subscriber/ingestion adapter for external physical devices.
+- `src/runtime/event_sourcing.py` implements useful in-memory idempotency, sequence numbers, snapshots, query and replay. Persistence is optional, but no backend is supplied by the active app.
+- The active app does not instantiate the FSM, service registry or ACL as a control plane. The FSM code exists as a separate library/test target; the runtime does not translate events into physical commands or receive actuator feedback.
+- `src/storage/__init__.py` is empty. The initial Alembic migration's `upgrade()` and `downgrade()` are both `pass`; the alternate `(2)` migration is also a no-op. No PostgreSQL event-store implementation is present in the storage package.
+- PostgreSQL, Redis and NATS appear in Compose/configuration, but the reviewed runtime does not connect the EventStore to PostgreSQL, does not use Redis/NATS, and has no physical-device MQTT subscriber. The Docker stack is therefore infrastructure scaffolding around a simulator-only event ingestion slice.
+- The MQTT publisher is publish-only and sends simulated telemetry. It does not subscribe to a device command or telemetry topic. A broker connection does not establish a physical edge integration.
+- The FSM uses wall-clock `datetime.now(timezone.utc)` for state duration and timeout evaluation, not monotonic elapsed time. Wall-clock correction can distort timeout behavior.
+- Compose publishes development services on all host interfaces and contains development credentials (`runtime_dev`, Grafana admin password `admin`); image tags for Prometheus/Grafana/Jaeger use `latest`. Treat it as isolated local development infrastructure only.
+
+### Test evidence and duplicate source generations
+
+The current tree contains 97 files and 47 base/“(2)” filename pairs:
+- 13 pairs are exact blob duplicates;
+- 34 pairs are different source generations;
+- three `pyproject (1..3).toml` files are identical to each other but differ from the active `pyproject.toml`.
+
+The active `tests/conftest.py` explicitly ignores `* (2).py`; these alternate code files are not part of the default test collection. The active README and source paths are the selected baseline, but the divergent alternatives require lineage review before any removal.
+
+Test artifacts show:
+- `pytest_fsm_output.txt`: eight FSM tests passed, with 37 deprecation warnings (historical run);
+- `pytest_all_output.txt`: the attempted full test run failed immediately because `pytest` was not installed in that environment.
+Therefore the delivery summary's broad “60+ tests / 95%+ coverage / production-ready” claims are not supported by the current recorded test output. The current README's more cautious “prototype scaffold” status is the appropriate one. The old `README (2).md` and `DELIVERY_SUMMARY (2).md` contain production-grade language, while the same delivery summary lists PostgreSQL persistence as a future task.
+
+**Disposition:** retain the in-memory EventStore, FSM, event contracts, ACL and observability modules as research components with separate test boundaries. First decide whether a durable event store is actually required; if yes, implement and test the backend/migrations before advertising persistence. Then wire real device ingress, quality/freshness, event routing and command feedback. Do not treat Docker Compose service presence as application integration.
+
+## 34. Digital Twin & Web3 — documented topology is not buildable from the current tree
+
+Path: `CEA/SMART-GREENHOUSE/DIGITAL-TWIN/`.
+
+The README correctly labels this a prototype and says E2E is unverified. A deeper source-tree comparison finds a more concrete blocker: the Compose file references build inputs that are absent from the current repository tree:
+- `docker/relayer/`;
+- `docker/twin-engine/`;
+- `docker/edge-emulator/`;
+- `docker/mosquitto/mosquitto.conf`;
+- `web3/contracts/`;
+- `web3/scripts/deploy.ts`.
+
+The Web3 Dockerfile explicitly copies `contracts` and `scripts`; the deployment profile runs `scripts/deploy.ts`. The current `web3/` tree has the Dockerfile, package manifest, Hardhat config and TypeScript config, but no contract or deployment source. The MQTT configuration and the three service build contexts are also missing. The bootstrap `--check` validates that Compose parses and required environment values are present; it does not verify that all Docker build contexts, Dockerfiles, bind mounts, contract files and deployment scripts exist. Therefore Compose syntax validation is not proof that `--up` or `--deploy` can build.
+
+The `.env.example` includes the well-known local Hardhat development private key. It is a test-only key and must never be reused on a public or production chain.
+
+**Disposition:** preserve as a topology/design scaffold. Restore or explicitly remove each missing build context, add contract and deploy sources, then run clean build, local chain deployment, contract tests and a traceable MQTT→twin-engine→relayer→receipt test. Do not claim a working digital twin or on-chain integrity pipeline yet.
+
+## 35. AgTech Hut FreeCAD concept and CEA Unified Workbench
+
+### 35.1 AgTech Hut master model
+
+`CEA/CEA-CPS/02-CEA-AGTECH/agtech_hut_master_freecad_tilted.py` (blob SHA `257e6d7d5d377f32c3f8c13073744a179bda9df8`) is a substantive 1,443-line FreeCAD macro for a rural autonomous AgTech/CPS site concept:
+- 40-ft ISO container (12,192 × 2,438 × 2,896 mm);
+- two 6 × 3 × 3 m greenhouses;
+- four rack levels, four racks per greenhouse, 10 mist nozzles per level;
+- three approximately 1 m³ process tanks (A, B, filtered water);
+- water treatment, nutrient mixing/dosing skid, compressed-air station;
+- transformer, battery cabinets, LV switchboard/MCC and distribution;
+- edge/server room, PLC/safety/network visualization;
+- roof/perimeter PV canopies and two reserved expansion pads.
+
+This is the most substantial single-file facility-scale visual concept found in the CEA source corpus. The macro itself explicitly says it is not a stamped construction/electrical/sanitary design. It creates conceptual FreeCAD solids and an engineering manifest, then calls `DOC.recompute()`; the reviewed source has no automatic `saveAs`, STEP export, geometry validity/boolean checks, structural analysis, electrical load calculation, hydraulic sizing, PV yield model, thermal model or HIL/commissioning evidence.
+
+**Disposition:** preserve as a facility requirements/visualization reference. Extract the master parameter dictionary and equipment inventory into a versioned design-basis document before further CAD refactoring. Do not call it a validated engineering layout or use its pipe diameters, tank sizes, PV arrangement or electrical blocks as construction sizing.
+
+### 35.2 CEA Unified Workbench
+
+`CEA/CEA-CPS/06-TOOLS/README.md` redirects to the standalone `widget_a8a8f5d5-061c-49e1-bf9c-cbf293dd2514.html` (blob SHA `e85cfd674271c548be3a308088fabf06e8058a52`, 5,357 lines). It consolidates three UI modules: nutrient recipe, lighting spectrum and climate/VPD. It is a genuine interactive browser artifact, but not an API or control runtime.
+
+**Nutrient module**
+- Twelve-week static profile matrix, six preparation components, 10 L batch display, mixing steps, EC/pH readouts and charts.
+- Formula values are literals (g/L and mL/L) multiplied by 10 for the batch. The UI does not calculate elemental N/P/K, ionic balance, molarity, charge balance, precipitation, fertilizer purity/grade, source-water contribution or measured EC. EC and pH are target literals, not predicted outputs from a chemistry model.
+- No crop/cultivar selector or provenance for the stage recipe was found in the module data. It is a recipe presentation/calculator prototype, not a validated nutrient recommendation or dosing authority.
+
+**Lighting module**
+- Five spectral channels (385 nm UV, cool/warm white, 660 nm red, 720 nm far-red), four daily phases and twelve weekly profiles.
+- Channel values are dimensionless profile numbers. The “power” readout sums visible channel values and labels the result “условные единицы” (arbitrary units); it is not electrical watts, PPF, PPFD, DLI, PPE or measured fixture output.
+- The photoperiod schedule is represented by fixed weekly literals (18/6, 14/10, 12/12, 11/13), not a crop-specific validated lighting prescription.
+
+**Climate module**
+- Calculates saturation/actual vapour pressure, VPD and dew point from user-selected air temperature and RH using a Magnus-style approximation.
+- This is a useful deterministic calculator/reference, but its values come from UI sliders, not sensor telemetry. Risk thresholds and natural-language actions are fixed heuristics; they do not issue commands to ventilation, heating, humidification or dehumidification equipment.
+
+The unified HTML has no application API, no controller setpoint write and no actuator route (as its CEA Tools README states). It also imports Google Fonts and charting assets externally, so it is not fully offline/self-contained despite bundling the three modules into one HTML file.
+
+**Disposition:** retain the unified workbench as a useful research/UX artifact. Split its static data from presentation; version and source each recipe/profile; replace the nutrient arithmetic with tested reference calculations from the chemistry subsystem; label lighting channels as normalized profile units until calibrated fixture/PPF data exist; keep climate calculations non-actuating and test their numerical reference vectors.
