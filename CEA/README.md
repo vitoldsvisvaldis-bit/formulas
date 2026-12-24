@@ -12,6 +12,7 @@
 ## Source-level audit and machine-readable registry
 
 - [RECONSTRUCTION_AUDIT_2026-12-24.md](./RECONSTRUCTION_AUDIT_2026-12-24.md) — source-level findings, generation boundaries, defects, verification limits and prioritized repair backlog.
+- [REFACTORING_NAVIGATION_RU.md](./REFACTORING_NAVIGATION_RU.md) — карта границ, source authority, целевая декомпозиция, P0–P7 и definition of done.
 - [CROSS_REPOSITORY_DISCOVERY_2026-12-24.md](./CROSS_REPOSITORY_DISCOVERY_2026-12-24.md) — second-pass findings for Crop Steering, NPK chemistry, Greenhouse Controller, AsterX, Smart Library corpus, CPBS generations, Energy/Food Truck, AgTech Catalog, spatial configurator and business/platform relationships.
 - [ARTIFACT_REGISTRY.json](./ARTIFACT_REGISTRY.json) — prioritized artifacts with domain, path, exact blob SHA, generation, review status, maturity and reuse disposition. Includes selected cross-repository references; not an exhaustive file manifest.
 - [REFACTORING_MAP_2026-12-24.md](./REFACTORING_MAP_2026-12-24.md) — proposed bounded contexts, target CPS data/control contracts, source disposition, migration phases and acceptance gates. DESIGN PROPOSAL; not implemented.
