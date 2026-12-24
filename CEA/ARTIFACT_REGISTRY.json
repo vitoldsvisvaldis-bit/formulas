@@ -348,7 +348,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "SIMULATION",
       "disposition": "SPLIT_DOMAINS",
-      "notes": "Minute loop applies one-hour battery increments; SOC/MCU are simulated; no live Nord Pool/PV/BMS integration."
+      "notes": "Simulation only. PriceEngine uses fixed 50/150 EUR/MWh thresholds and injected hourly prices; demo prices/PV are synthetic; OPEX defaults to 0.15 EUR/kWh without source/date; MCU connect/read/command are mocks/queue only."
     },
     {
       "id": "firmware-integrated",
@@ -582,7 +582,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REWORK_SOC_AND_POWER_MODEL",
-      "notes": "Nominal capacity buffer time ignores current SOC; phase limit is arithmetic estimate, not electrical protection."
+      "notes": "Browser model fetches /data/energy-config.json, which is absent from current GREENHOUSE-UI tree; buffer time ignores SOC/usable capacity/efficiency and nominal battery support checks do not jointly validate kW+kWh."
     },
     {
       "id": "plant-registry-database",
@@ -1038,7 +1038,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REFERENCE_ONLY",
-      "notes": "Browser-side product selection and load-budget display; no live meter, inverter, BMS or tariff integration."
+      "notes": "Fetches /data/energy-config.json, /data/product-cards.json and /data/catalog-metadata.json, all absent from current GREENHOUSE-UI tree; initialization fails after config fetch error; default scenario capacity assumes 30kWh without a selected battery."
     },
     {
       "id": "agtech-hut-freecad-concept",
@@ -2017,6 +2017,21 @@
       "blob_sha": "4219b99511c2f988d72336888cffd9cf4eab7d8e",
       "status": "IMPLEMENTED_BROWSER_MVP",
       "note": "11-family browser parametric catalogue/configurator and preliminary metrics; not engineering/CAD approval."
+    }
+  ],
+  "historical_artifacts": [
+    {
+      "id": "food-truck-energy-config-2026-12-21",
+      "repository": "vitoldsvisvaldis-bit/formulas",
+      "branch": "main",
+      "historical_ref": "183b0fa0d2682a255d57d5df6eed115ed4e18834",
+      "historical_commit_date": "2026-12-21T19:13:54Z",
+      "path": "CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json",
+      "blob_sha": "f3d0dbf791180f8c2a7738d3c33b39c19c0a9f17",
+      "current_tree_present": false,
+      "type": "json",
+      "historical_url": "https://github.com/vitoldsvisvaldis-bit/formulas/blob/183b0fa0d2682a255d57d5df6eed115ed4e18834/CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json",
+      "notes": "Historical Food Truck energy configuration: 11kW 3-phase grid, 3.5kW base load, 8kW max peak, 20/30/40kWh batteries, 10/15kW inverters and three load scenarios. Costs lack currency/source/date; not present on current main."
     }
   ]
 }
