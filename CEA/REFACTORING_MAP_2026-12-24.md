@@ -343,3 +343,10 @@ The second-pass repository review (2026-12-24) adds these source boundaries to t
 ### Additional decision
 
 Use Eco-Hub as a requirements/geometry/asset-register prototype for future CPBS design-basis work. Use the Unified Workbench only as a presentation/calculation UX seed. Do not bind either artifact directly to the deterministic controller. The actual engineering target remains a separately versioned and verified measurement/control subsystem with explicit units, safety limits, test vectors and hardware evidence.
+
+
+## 12. Source integrity gate — CEA-CPS Python header and nutrient math
+
+- The 14 Python files under `CEA/CEA-CPS/01-CPS-CONTROL/` have a JavaScript-style `// Copyright` first line and are not importable Python. Preserve their current blob hashes, then stage a mechanical header correction and run syntax compilation before functional tests.
+- Three matching Greenhouse Controller copies (`crop_steering.py`, `sensor_pipeline.py`, `limiting_factor_engine.py`) differ only in that first-line comment and have the valid Python `#` header. The Controller `control_algorithm.py` is a materially revised generation; do not overwrite it with the older source.
+- The nutrient calculator is **not ready for dosing**. Its EC conversion is 1000× low, forward/reverse dose units mix total batch mass with g/L, the solver reports convergence without residual checking, target EC is unused, and recipe validation can return valid despite nutrient/EC warnings. Treat these as P0 blockers; require independent numerical reference vectors and batch-volume regression tests.
