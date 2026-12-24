@@ -690,3 +690,17 @@ The documentation set (`CROP_STEERING.md`, `CROP_STEERING_SYSTEM.md`, `CROP_STEE
 10. **No dedicated test file is present in the current repository tree.** Documentation contains a sample test snippet, but the referenced `test_crop_steering.py` files are absent at the documented paths.
 
 **Disposition:** retain the seven-phase domain model, four-stream setpoint structure, metric vocabulary and operator decision concepts as a research/prototype specification. Rebuild the phase engine around an explicit phase-start timestamp, crop-specific configuration, validated sensor measurements with quality/freshness, real morphological/phenological evidence, minimum/maximum dwell constraints, hysteresis, missing-data states and an auditable override model. Do not call it adaptive or production-ready until tests cover time progression, missing data, sensor faults, phase holds, early transitions, override expiry and crop-specific evidence.
+
+
+## 24. Historical energy-price / Food Truck source-recovery leads
+
+A term scan across all 221,838 rows of the old1 `mechanism_candidates.tsv` found 140 candidate rows for electricity/energy/solar/battery/Food Truck terms across 103 paths. Most were unrelated ERICAOS external-source noise. Filtering to the Golden Greens project groups produced a small set of relevant leads:
+
+- `GOLDEN-GREENS/CEA-CPS/01-CPS-CONTROL/CROP_STEERING.md` — crop-control specification; not an electricity-price request.
+- `SERVER-PROJECT/_DOMAIN_DEVICE_ARCHAEOLOGY.txt` — points to historical `core/greenhouse-controller/app.py`, `models/food_truck_system.py` and firmware notes.
+- `SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py` — the current Nord Pool threshold / battery / Food Truck simulation already reviewed in section 2.
+- `SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/hardware_evidence_report.md` — evidence snippets explicitly mention energy arbitrage + battery management + fail-safe hardware.
+- Extracted document IDs `DOC-4c4baba4b28ac33bc9a71e5e` and `DOC-f93bbcd8c404bedf2a47baf7` appear in the old ERICAOS corpus. Their evidence snippets point to multiple historical copies of `IntelligenceLayer/Telemetry/data/energy-config.json` in a 2026-07-06 ChatExport/Pixel export and to a production-dashboard energy-budget analysis. The actual extracted DOC markdown is not present in the current formulas tree.
+- The old corpus also indexes `ERICAOS/KNOWLEDGE/DATA/RAW/TAKEOUT/.../message-9458838e6ed7d55d.txt` and `ERICAOS/KNOWLEDGE/DATA/INBOX/AI-RUNTIME-HISTORICAL-20261005/food_truck_system.py` as historical chat/model sources. These paths are not part of the 16 current GitHub default-branch trees reviewed here.
+
+**Current conclusion:** the repositories preserve the implementation concept (Nord Pool thresholds, battery SOC simulation, Food Truck load economics, energy config and dashboard budget), but the original electricity-price research prompts/quotes are not currently recoverable from the reviewed GitHub default branches. The 2026-07-06 ChatExport / Pixel export and old1 ERICAOS historical inbox are concrete recovery leads. Their contents must be recovered and provenance-checked before claiming a specific tariff, supplier, price or calculation was previously established.
