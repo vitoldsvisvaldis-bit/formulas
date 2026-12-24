@@ -203,6 +203,35 @@ Disposition: keep SERVER-0001 as a local knowledge/API service after endpoint, p
 
 Edge Data Fabric v0.1 remains a DRAFT architecture/reference package. This pass did not execute its adapters, event store, outbox, replay or sync components. Recommended first executable slice: serial adapter → strict parser → typed measurement envelope → local SQLite append-only event log → outbox → retryable batch sync.
 
+### 8.1 Smart Library implementation lineage and integration gap
+
+Reviewed files:
+- [library/core.py](./SERVER-0001/app/library/core.py), blob 21b1f2d5828f60c54d6d30444484c4ca73440c4b.
+- [library/engine.py](./SERVER-0001/app/library/engine.py), blob 5d7ca785dd7b6d4828607ce8279d2d6886eda3a7.
+- [library/reader.py](./SERVER-0001/app/library/reader.py), blob faaee894ac4efabf8a07c6a2d35aa8b5ac19f760.
+- [config/library.json](./SERVER-0001/config/library.json), blob a1f49799059fe673423a77fd1e0fa355addb4cb7.
+- [verification/library/test_engine.py](./SERVER-0001/verification/library/test_engine.py), blob 6485e3bef0514e1f4b815518f056f6f276035018.
+
+FACT: three Library generations coexist. core.py is exported by app/library/__init__.py and imported by server.py. reader.py is an older single-vault implementation with vault_root/include_roots configuration. engine.py is a later SQLite-backed rebuildable index with metadata parsing, content storage, optional FTS5, wikilink resolution, backlinks and stats.
+
+**SL-001 — The active HTTP API does not use the SQLite/FTS engine (HIGH functional gap).** server.py imports Library from the package, which exports core.Library. /api/v1/library and /api/v1/library/search call LIBRARY.scan() for every request. core.Library.search() searches source, role, path, title, type, status, tags, headings and wiki links; it does not search Markdown body text. The more advanced engine.py supports content FTS and link graph operations, but the HTTP API does not instantiate LibraryIndex or query its database. reindex-library.py builds that database separately; it is not wired into request handling.
+
+**SL-002 — Repeated full scans make list/search O(corpus) per request (HIGH performance gap).** Each list/search request walks every configured Markdown source, reads documents, parses metadata and recomputes SHA-256. There is no cache/ETag/incremental index in the active server path. For a large Obsidian/engineering corpus this scales poorly and produces avoidable I/O/latency.
+
+**SL-003 — Exclusion semantics conflict with the engine test fixture (MEDIUM).** core.Library._excluded() checks only relative_path.parts[0]. The engine test fixture places an excluded TEMP directory under nested/TEMP and expects it excluded. With the current root-only predicate, nested/TEMP is not excluded, so the test_engine.py assertion for document_count=2 is expected to fail if run as written.
+
+**SL-004 — Test files belong to different API generations (HIGH verification gap).** test_reader.py imports the old reader implementation and expects config keys vault_root/exclude_roots, but current config/library.json uses sources/excluded_relative_roots. The core and engine tests define main() functions rather than pytest test functions, so normal pytest discovery will not execute their assertions. test_engine.py must be run explicitly as a script or refactored into pytest tests. No execution result for these Library tests was observed in this audit.
+
+**SL-005 — Health is liveness-only, not Library readiness.** /health returns status=healthy without checking configured source roots, scan success, index freshness or SQLite availability. A running HTTP process can therefore report healthy while Library routes fail because a source mount is unavailable.
+
+**SL-006 — Library sources depend on absolute external mount paths.** config/library.json points to /run/media/goldengc/old1/... roots. This is intentional for the recorded workstation, but it is not portable deployment configuration. Move roots into explicit environment/deployment config with startup validation and per-source readiness status; do not silently substitute another corpus.
+
+Positive controls: core.Library.read() and reader.Library.read() resolve paths and reject traversal outside configured roots; the HTTP server binds TCP to 127.0.0.1 and exposes a Unix socket. serverctl uses umask 077. Preserve these controls when integrating the SQLite index.
+
+**Recommended Smart Library target:** one canonical source registry → deterministic scanner with stable source IDs → metadata/body parser → incremental SQLite index + FTS5 → explicit wikilink graph/backlinks → read API with pagination/query filters → readiness/metrics. Source documents remain authoritative; SQLite is a rebuildable index. Preserve source SHA, source root, relative path, parser version, indexed timestamp and content hash in every record.
+
+---
+
 ## 9. Energy and Food Truck model
 
 Source: [food_truck_system.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py), blob 2420619257dc13082051c72f67d083ec70b4f471. The 1,133-line file combines BBCH stage templates, price thresholds, battery SOC accounting, software safety checks, MCU interface, greenhouse orchestration, energy simulation, CAPEX/OPEX and menu optimization.
