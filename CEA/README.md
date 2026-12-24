@@ -219,12 +219,14 @@ Found model elements:
 
 Important limitations:
 - PriceEngine receives values through add_price_data(); the reviewed code does not establish a live Nord Pool adapter, authenticated API client, tariff ingestion schedule or current tariff dataset.
-- Thresholds are hard-coded model defaults, not verified market/economic settings.
+- Thresholds are hard-coded model defaults (50/150 €/MWh), not verified market/economic settings; the demo uses synthetic prices and has no live Nord Pool adapter.
+- Monthly OPEX uses a default electricity price of 0.15 €/kWh without a source, date, tariff class, VAT or network-charge breakdown.
 - MCU connect() is a simulated connection; sensor reads are explicitly mock data; commands are queued in memory.
 - HardwareSafetyLayer is a software validator, not independent transistor-level or hardwired protection.
 - pv_generation_kw is an input to a model; this does not demonstrate MPPT, inverter, BMS, meter or PV telemetry integration.
-- The energy-config values (11 kW grid limit, 8 kW peak, 3.5 kW base load, 20/30/40 kWh battery options, 10/15 kW inverter options and indicative costs) are configuration assumptions, not vendor quotations, verified site measurements or a validated electrical design.
-- The exact historic electricity-price research prompts/requests were not located as a separate dedicated source file in the scanned repository trees. The PriceEngine and energy configuration are the concrete artifacts found.
+- The energy-config values (11 kW grid limit, 8 kW peak, 3.5 kW base load, 20/30/40 kWh battery options, 10/15 kW inverter options and indicative costs) are configuration assumptions, not vendor quotations, verified site measurements or a validated electrical design. `energy-config.json` and `energy-config (1).json` are exact duplicate blobs.
+- The UI requests `/data/energy-config.json`, `/data/product-cards.json` and `/data/catalog-metadata.json`; these files are not under the GREENHOUSE-UI static root. The energy config exists elsewhere in the repository but is not mapped to the requested URL.
+- The exact historic tariff-research prompt/quote archive was not located in the current GitHub source tree. The PriceEngine, 0.15 €/kWh OPEX assumption and energy configuration are the concrete artifacts found. A separate archived solar-inverter loss-of-use discussion is not a Food Truck/greenhouse tariff study.
 
 The business-side Food Truck entry is in [busines-/IND-011](https://github.com/vitoldsvisvaldis-bit/busines-/blob/main/industries/11-food-service-mobile-catering/README.md) and explicitly marks the concept as a new business hypothesis, not a selected or validated project. Keep the food-service business case separate from greenhouse crop-control logic.
 
