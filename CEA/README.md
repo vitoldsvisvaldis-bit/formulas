@@ -68,7 +68,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | SCADA and operator-facing system | [AsterX SCADA](AGRONOMY/GOLDEN-GREENS-CROP/CultivationSystems/AsterX/scada-system/) и [CPS Control Center](CONTROL-CENTER/CPS-CONTROL-CENTER/) |
 | Greenhouse dashboard / energy budget UI | [GREENHOUSE-UI](SMART-GREENHOUSE/GREENHOUSE-UI/) |
 | PV/battery/tariff model | [food_truck_system.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py) и [energy-config.json](AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json) |
-| Parametric CEA layouts / 3D product configurator | [golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system); [AgTech Hut FreeCAD concept](CEA/CEA-CPS/02-CEA-AGTECH/agtech_hut_master_freecad_tilted.py) |
+| Parametric CEA layouts / 3D product configurator | [golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system); [AgTech Hut FreeCAD concept](CEA-CPS/02-CEA-AGTECH/agtech_hut_master_freecad_tilted.py) |
 | Knowledge ingestion / provenance / Smart Library lineage | [SERVER-0001 Library](SERVER-0001/app/library/) и [ERICA Library profile](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/erica-library/README.md) |
 | Business, economics, food truck, fertilizers | [busines-](https://github.com/vitoldsvisvaldis-bit/busines-) |
 
@@ -76,7 +76,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 
 ## 3. Основной корпус: vitoldsvisvaldis-bit/formulas
 
-Полное рекурсивное дерево formulas проверено без усечения. На исходном inventory snapshot было **1,627 entries**; после добавления трёх CEA-навигационных/аудиторских файлов текущая ветка содержит **1,630 entries**. Это структурная инвентаризация всех путей репозитория; содержательный аудит выполняется отдельно по приоритетным source families.
+Полное рекурсивное дерево formulas проверено без усечения. На исходном inventory snapshot было **1,627 entries**; после добавления трёх CEA-навигационных/аудиторских файлов текущая ветка содержит **1,631 entries**. Это структурная инвентаризация всех путей репозитория; содержательный аудит выполняется отдельно по приоритетным source families.
 
 ### 3.1 Top-level CEA domains
 
@@ -407,7 +407,7 @@ Not performed as part of this index:
 - physical bench testing, sensor calibration or agronomic trials;
 - verification of live Nord Pool, PV, inverter, meter or BMS integrations.
 
-The initial formulas inventory baseline was 1,627 entries at cfd4ab8457163e99f29438b71ea6aa5734e945a4; the current tree has 1,630 entries after three documentation/registry files were added. SW_Station HEAD at capture: 926d459062c3dfa1a2e7e2ede8d767003e71b62b. VitoOG/sovereign-engineering-platform HEAD at capture: 437382ec1e52f347e68743a8a2fb5155a4d22e74.
+The initial formulas inventory baseline was 1,627 entries at cfd4ab8457163e99f29438b71ea6aa5734e945a4; the current tree has 1,630 entries after the three documentation/registry files and the cross-repository supplement were added. SW_Station HEAD at capture: 926d459062c3dfa1a2e7e2ede8d767003e71b62b. VitoOG/sovereign-engineering-platform HEAD at capture: 437382ec1e52f347e68743a8a2fb5155a4d22e74.
 
 ### Explicit not-found / not-proven items
 
