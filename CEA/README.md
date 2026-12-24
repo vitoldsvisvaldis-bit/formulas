@@ -64,6 +64,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) |
 | CPBS Eco-Hub / Plant Life-Support Station | [ECOHUB FreeCAD model](SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py) and [runner](SMART-GREENHOUSE/ECOHUB/run_ecohub.sh) |
 | Legacy serial server and telemetry parsing | [SERVER-0001](SERVER-0001/) и [LEGACY](SMART-GREENHOUSE/LEGACY/) |
+| Greenhouse Controller Flask / Socket.IO server | [app.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py) — 24-field CSV, serial bridge, mode engine and REST control API; prototype only |
 | Edge event transport, store-and-forward, sync | [Edge Data Fabric v0.1](EDGE-DATA-FABRIC/releases/v0.1/) |
 | Event runtime, FSM, event store, observability | [INDUSTRIAL-RUNTIME](INDUSTRIAL-RUNTIME/) |
 | SCADA and operator-facing system | [AsterX SCADA](AGRONOMY/GOLDEN-GREENS-CROP/CultivationSystems/AsterX/scada-system/) и [CPS Control Center](CONTROL-CENTER/CPS-CONTROL-CENTER/) |
@@ -163,6 +164,7 @@ Additional concept model:
 - app/telemetry.py
 - app/library/{core.py,engine.py,reader.py}
 - [run/library/catalog.json](SERVER-0001/run/library/catalog.json) — metadata catalog for 153 local Obsidian documents; original document contents are not included in this repository. The legacy SERVER-0001-HISTORICAL path is an exact duplicate.
+- [Greenhouse Controller Flask service](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py) is a separate legacy controller generation; it is not the SERVER-0001 runtime.
 - config/library.json
 - verification/test_telemetry.py
 - docs include author corpus/domain indexes, generation diffs, version archaeology, fork analysis and critical reviews.
