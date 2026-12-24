@@ -4,7 +4,7 @@
   "generated_at": "2026-12-24",
   "repository": "vitoldsvisvaldis-bit/formulas",
   "branch": "main",
-  "source_snapshot_commit": "fb656e932d2374c3d815046fd4b20a105f4d3b50",
+  "source_snapshot_commit": "30d56d92a8446258d2c1a07917a60b1e208c7987",
   "navigation_index": "CEA/README.md",
   "source_audit": "CEA/RECONSTRUCTION_AUDIT_2026-12-24.md",
   "scope": "Priority source families reviewed across the CEA/CPBS corpus. This is not a complete inventory of every file or historical revision.",
@@ -1011,5 +1011,7 @@
       "notes": "Service statement-of-work template; not executable data-plane code."
     }
   ],
-  "artifacts_count": 83
+  "artifacts_count": 83,
+  "audit_report_blob_sha": "5d883380d847580f6229acbf03f71bf23fe4fba3",
+  "navigation_index_blob_sha": "c69e696d1aae1d4c19a74880dc7c792ea716715d"
 }
