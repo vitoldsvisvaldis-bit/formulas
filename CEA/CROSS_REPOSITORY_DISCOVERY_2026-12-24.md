@@ -460,3 +460,50 @@ The verification record dated 2026-10-01 documents seven isolated API tests pass
 8. The directory contains historical merge drafts, backup copies and filename variants such as `(2)`. Their contents and hashes must be reconciled before cleanup; filenames alone do not prove duplicates.
 
 **Disposition:** retain as a promising commercial catalog and equipment-data service. It can become the customer-facing catalogue / inquiry layer for CEA equipment, consumables, genetics and cultures. Keep it separate from nutrient calculations and deterministic control. Connect to engineering data only through versioned product/component schemas and provenance fields; do not treat demo records as procurement or agronomic truth.
+
+
+## 18. ERICA CPBS hardware source-of-truth reconciliation
+
+The CPBS directory contains multiple similarly named hardware and schematic generations. They must not be treated as one canonical model without reconciliation.
+
+### 18.1 Hardware manifest generations
+
+**Legacy manifest:** `ERICA_HARDWARE.json`, blob SHA `26b9f4b28793393e1edec0e3be10171edba22ffc`.  
+Schema shape: `project / power / controllers / buses / signals / connectors / components / rules`.
+
+**Newer canonical-named manifest:** `ERICA-CANONICAL-HARDWARE.json`, blob SHA `022229e6f23f41a48c603842f728ba504f72ca19`.  
+Schema shape: `project / power / buses / nodes / sheets / generator / firmware_reconciliation_provenance`; six nodes and nine sheets.
+
+The generated `ERICA_GENERATED/ERICA-HARDWARE-MODEL.json` has the same core content/shape as the legacy `ERICA_HARDWARE.json` and records provenance:
+`canonical_source = C:\\EXPORT\\PROJECT\\ERICA_HARDWARE.json`.
+It is not generated from the newer `ERICA-CANONICAL-HARDWARE.json` in the current repository snapshot.
+
+The generator `ERICA_GENERATED/erica_hw_generator.py` defaults to `ERICA_HARDWARE.json` and expects the legacy `controllers/signals/connectors/components/rules` model. Its CLI accepts `--manifest`, but the newer `nodes/sheets` model is not schema-compatible with that generator as written.
+
+**Conclusion:** the word “canonical” is used for more than one generation. The generated hardware model's actual recorded source is the legacy manifest. The newer canonical-named hardware JSON is a separate architecture candidate and is not currently wired into that generator. Freeze one authoritative schema and build a versioned migration/adapter before calling the generated model canonical.
+
+### 18.2 Schematic model and generator generations
+
+- Root generator: `erica_hierarchical_schematic_generator.py`, blob SHA `3a6ea4f57512e83cdbc2896cd3d32e7bff77137b`.
+- V3 generator: `ERICA_SCHEMATIC_V3/erica_hierarchical_schematic_generator_v3.py`, blob SHA `d2e0c23084b3a07c904518229d3f3b6c2f711d72`.
+- Root output model: `ERICA-CANONICAL-SCHEMATIC-MODEL.json`, blob SHA `e58f84fb213dca08c8e40941303053fa66e8c41f`.
+- V3 output model: `ERICA_SCHEMATIC_V3/ERICA-CANONICAL-SCHEMATIC-MODEL.json`, blob SHA `95afd3c0c269bfd1f5c24fa77b14341e91ee2f4a`.
+
+The two generator source files are functionally identical in the reviewed text; the only line-level difference is the final trailing line. Both use UUID4 identifiers. The generated root and V3 sheet files have different blob hashes, consistent with separate generation runs and random identifiers, not necessarily different electrical intent. The output JSONs both declare schema `ERICA-HIER-SCHEMATIC/0.3`, six nodes and nine sheets.
+
+The schematic generator builds its sheet definitions from static Python `SHEETS` data and writes a schematic-model JSON as an output. It does not read the root canonical-named hardware manifest as its input. Therefore, the hardware manifest, schematic model and generated .sch sheets are parallel artifacts, not a proven single-source generation pipeline.
+
+### 18.3 Validation boundary
+
+Both schematic validation records state:
+- root plus nine child sheets generated;
+- historical firmware pins were not adopted;
+- exact MPN/package/pinout must still be frozen;
+- KiCad ERC must be run after opening/saving;
+- PCB routing/DRC is not part of the generator.
+
+The generated motherboard PCB is explicitly an unrouted architectural scaffold. The resource-capacity report showing zero issues only validates the generator's internal resource accounting; it is not KiCad ERC/DRC, electrical simulation, thermal/EMC validation or hardware safety approval.
+
+The preliminary BOM and generated BOM contain placeholder/selected-later items. They are not procurement-ready component lists.
+
+**Disposition:** retain all generations and their hashes. Treat `ERICA_HARDWARE.json` + generated model as the historical generator input/output pair; treat `ERICA-CANONICAL-HARDWARE.json` and the schematic 0.3 models as separate design candidates until a migration contract unifies them. Do not delete the V3 folder as a duplicate merely because the source generator text is nearly identical; generated outputs have different hashes and need semantic comparison before retirement.
