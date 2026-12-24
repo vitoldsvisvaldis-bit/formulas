@@ -374,3 +374,49 @@ This project describes an Edge → MQTT/Mosquitto → Twin Engine → Relayer �
 This must remain distinct from `GREENHOUSE-CONTROLLER/models/digital_twin.py`, which is a separate agronomic expected-vs-actual trajectory prototype. Similar naming does not mean shared state models, common runtime or integration.
 
 **Disposition:** retain the Web3 twin as a separate optional provenance/registration experiment. Do not place it in the real-time control path and do not treat blockchain transaction state as authoritative sensor or actuator state.
+
+
+## 15. Existing SERVER-0001 Project Corpus Archaeology — reuse before rebuilding
+
+Directory: `CEA/SERVER-0001/docs/reverse-engineering/project-corpus/`.  
+Scanner: `scripts/forensics/reverse-engineer-corpus.py`, version 1.0.0.  
+Scan time: 2026-10-09 02:50 UTC. Source root recorded by the scanner: `/run/media/goldengc/old1/GGCWORKINGPLACE/PROJECTS`. Mode: read-only source analysis.
+
+The existing corpus already scanned:
+- 112,698 files / 15,367,387,309 bytes seen;
+- 102,929 text files analyzed, including 44,242 source files and 18,248 document files;
+- 337,504 Markdown sections, 458,927 symbols, 660,052 relationships;
+- 221,838 mechanism file/category candidates;
+- 200,000 interface/contract candidates;
+- 35,883 test files and 2,694 duplicate-hash groups;
+- 5 Git repositories, 42 excluded directories, 6 oversized files and 0 scan errors.
+
+The generated project groups include:
+- `GOLDEN-GREENS`: 198 files;
+- `SMART-GREENHOUSE`: 242 files;
+- `SERVER-PROJECT`: 45 files;
+- plus ERICAOS, CAR-TWIN-CAPTURE, INDUSTRIAL-RUNTIME, WEB3 and PERSISTENT-WORLD-MVP groups in the broader report.
+
+A targeted read of the ranked `mechanism_candidates.tsv` found **1,121 candidate rows across 294 unique files** under GOLDEN-GREENS, SMART-GREENHOUSE and SERVER-PROJECT, across 12 mechanism categories. This includes the Crop Steering specifications, BioController, control stability/PID, sensor pipeline, Arduino firmware notes, greenhouse API, CPBS hardware audit, EcoHub and energy/Food Truck model. The candidate ranking is useful navigation, not a correctness score or implementation status.
+
+**Important corpus limitations discovered:**
+1. `interface_contracts.tsv` hit its hard cap of 200,000 rows. The committed output contains only CAR-TWIN-CAPTURE and ERICAOS paths; it contains no GOLDEN-GREENS, SMART-GREENHOUSE or SERVER-PROJECT paths. The cap therefore starved the CEA domain of interface-contract extraction.
+2. `relationships.tsv` is a Git LFS pointer to a 106,527,278-byte object; the object was not available through the normal file read in this pass.
+3. `mechanism_candidates.tsv` is about 85 MB. It is readable in line ranges, but not as a single file through the normal content response. `symbols.tsv` is similarly too large for a full read.
+4. The scan is a historical snapshot of the old1 drive, not a scan of current GitHub default branches. File paths and project labels must be reconciled to current repository paths and blob hashes before reuse.
+5. The scanner deliberately classifies hits as candidates and says they do not prove correctness, activity or compatibility.
+
+**Architecture decision:** do not create a second raw corpus scanner. Reuse this corpus as the historical discovery layer, fix the category/row-cap bias, then build a small normalized CEA/CPBS index from verified current source files. Keep the 2026-10 snapshot immutable and label it HISTORICAL_SOURCE_SNAPSHOT.
+
+## 16. CPBS Hardware Evidence Audit — useful but occurrence-based
+
+File: `CEA/SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/hardware_evidence_report.md`  
+Blob SHA: `ad1ad1bbb359e8973f68ef12b16b7e0060bf919c`.
+
+This is a separate read-only evidence extraction from `C:\EXPORT\PROJECT\GOLDEN_GREENS_CORP`, not the old1 scan. It inventoried 11,041 files, classified 237 project source files, and produced 7,861 evidence items (3,528 explicit and 4,333 inferred), 1,096 dependency/import records and zero scanner errors. It did not import or execute project code.
+
+The report counts 3,447 sensor-related evidence occurrences, 900 GPIO occurrences, 194 MCU, 84 pump, 69 actuator, 40 power, 17 Modbus, 17 UART and 119 PID occurrences. These are keyword/evidence records across source and documentation, not counts of unique installed devices or validated BOM line items. The report itself distinguishes `explicit` from `inferred` evidence and instructs that hardware conclusions must be derived from evidence.
+
+The companion `source_inventory_report.md` (blob SHA `ea533cb091c5e8fe0cea1b7c19773ba36cd38970`) records file-level classification and exclusions. It should be used to navigate the export and identify candidate source files, not as a final electrical inventory.
+
+**Disposition:** retain as a hardware archaeology dataset. Reconcile each explicit pin/interface/device record against source code, generated hardware model, schematic, BOM and physical inspection. Do not treat aggregate keyword counts as hardware quantities.
