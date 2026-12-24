@@ -201,7 +201,55 @@ The relationship is architectural, not proof of an integrated deployed stack. Fo
 | Spatial configurator | Implemented browser MVP | Reuse for visual/product configuration only; not engineering approval |
 | Food Truck industry page | Business hypothesis | Keep separate; validate market, operations and economics before investment |
 
-## 7. Remaining work — explicit gaps
+## 7. CPBS Eco-Hub / Plant Life-Support Station
+
+File: `CEA/SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py`  
+Blob SHA: `3b587cb34a2d618de164d20270e98246bb96ce4b`  
+Size: 1,127 lines. Runner: `CEA/SMART-GREENHOUSE/ECOHUB/run_ecohub.sh` (blob SHA `1becf716d1f91f95f4a6f6c84eb23a82352e31f3`).
+
+This is a distinct 2,000 × 3,000 × 2,500 mm parametric FreeCAD model with a 6 m² footprint and three cultivation levels. It models separate biological and technical zones and includes:
+- Main and buffer reservoirs (conceptual 250 L / 140 L), dual circulation pumps, particulate filter, UV treatment provision and process piping;
+- Five concentrate channels (A, B, pH-down, pH-up and additive), a mixing manifold and per-level irrigation supply/return branches;
+- AHU, three circulation fans, intake/exhaust, humidifier and dehumidifier;
+- CO₂ storage/regulator/solenoid concept;
+- Air/water temperature, RH, CO₂, air pressure, pH, EC, ORP, level, flow, process pressure, leak and one PAR sensor;
+- Main disconnect, distribution, UPS, 24 V PSU, PLC/I/O/relay cabinet, HMI, local Edge, Ethernet switch, DMZ, E-STOP, interlock and secondary containment;
+- Component register, BOM spreadsheet, calculation sheet and CSV/text verification outputs.
+
+The component register is unusually useful: each component can carry criticality, failure mode, detection, isolation, recovery, redundancy and maintenance metadata. Separate FLUID, POWER, DATA, CONTROL and SAFETY graphs are generated. The intended AI path is explicitly advisory → policy validation → deterministic controller, with a direct AI-to-actuator edge rejected by the graph check.
+
+**Static-review findings and limits:**
+1. The source labels itself `CONCEPTUAL / UNVERIFIED`; frame profiles, pump/HVAC/light ratings, pressure hardware and sensors are placeholders.
+2. The declared power loads sum to 3,550 W (1,500 W marked critical); with the model's 1.25 reserve factor the arithmetic outputs are 4,437.5 W and 1,875 W. These are source-derived conceptual sums, not measured loads or equipment sizing.
+3. The power graph routes the listed loads from the distribution node, but the explicit UPS chain ends at the 24 V control PSU. The declared critical process loads (pumps, fans and AHU) are not explicitly shown as UPS-backed in that graph. This is a design gap to resolve, not proof of actual power continuity.
+4. The water topology includes `RO-01` as a graph source, but the reviewed model does not create a corresponding RO equipment component/BOM entry. The topology graph is therefore a conceptual route, not a fully enumerated treatment train.
+5. The sensor layout has one PAR sensor (`PAR-01`) for three cultivation levels; it does not establish per-tier PPFD mapping or DLI measurement.
+6. `verify_topology()` checks the presence of declared graph edges, not hydraulic sizing, flow direction under pressure, pump duty, NPSH or actual flow.
+7. `verify_power()` checks only the main disconnect → distribution → UPS → 24 V PSU chain; it does not verify each critical load's feeder or backup supply.
+8. `verify_envelope()` checks aggregate bounding-box limits; `verify_clearances()` tests a service volume against its named target component only. Neither constitutes full clash, access, ergonomic or fabrication validation.
+9. The verification functions are source code only. FreeCAD execution, generated FCStd, BOM, calculations and verification report were not produced or inspected in this pass.
+
+**Relationship to AgTech Hut:** EcoHub is a compact life-support/grow-station concept; `agtech_hut_master_freecad_tilted.py` is a larger 40-ft container/autonomous-facility concept with solar PV canopies and a separate power/data/water/air infrastructure. Treat them as two design generations/scale concepts, not one merged CAD model.
+
+**Disposition:** high-value architecture and spatial-design reference; retain as a separate CPBS design candidate. Before reuse, execute in a pinned FreeCAD version, capture generated outputs, validate geometry, reconcile component IDs/BOM, and independently review hydraulic, electrical, HVAC, CO₂, safety and sensor coverage.
+
+## 8. Additional UI and archival evidence
+
+### Greenhouse UI product/stage catalog
+
+`CEA/SMART-GREENHOUSE/GREENHOUSE-UI/app.js` (blob SHA `e9cb2d542c14ecd7a03c0421e44ffd79ea9c8feb`) contains a static product catalogue with EUR price literals for nutrient/biological products, lighting, dosing, sensors, controllers and water/air equipment. It also contains growth-stage records with NPK, EC, pH, temperature and RH ranges.
+
+This is useful evidence of earlier product taxonomy, UI structure and intended commercial bundles. However, the inspected file does not establish supplier identity, current availability, sourced prices, product composition, validated fertilizer recipes or crop-specific agronomic limits. Treat these values as historical UI seed data, not quotations or approved formulations. Reconcile with the authoritative fertilizer catalog and validated crop profiles before reuse.
+
+### Arduino extraction manifest
+
+`CEA/CEA-CPS/05-DOCUMENTATION/AGTECH_EXTRACTION_MONOLITH.json` (blob SHA `6535a5ccd83dd45379666acd263cb0541ad57b44`) records an extraction dated 2026-07-03 and lists eight filename variants each for `CropSteeringController.ino` and `IntegratedController.ino`, with a recommendation to retain one copy after hash verification. The manifest itself says equal file sizes are only a preliminary duplicate signal. The current formulas tree contains the known canonical paths, but does not contain all 16 historical variants listed in that manifest. Do not execute its historical delete recommendation from the manifest alone; source bytes and hashes for all variants are not present in the current tree.
+
+### AgTech Catalog historical summaries
+
+`CEA/COMMERCE/AGTECH-CATALOG/docs/SUMMARY.md` labels itself a historical summary draft and warns that performance/completion claims are unverified. `SUMMARY (2).md` is a different blob and presents a stronger “complete project” narrative without the same warning. They are divergent generated summaries, not authoritative implementation evidence. Prefer current `README.md`, `VERIFICATION.md` and the inspected source tree when assessing the catalogue.
+
+## 9. Remaining work — explicit gaps
 
 1. Search historical commits and non-default branches for original electricity-price research prompts/requests; current tree/content searches did not locate a dedicated query archive.
 2. Inspect all 1,133 lines of the energy model in test context and build isolated deterministic tests for time-step, SOC bounds, negative inputs, price intervals and energy balance.
@@ -210,6 +258,6 @@ The relationship is architectural, not proof of an integrated deployed stack. Fo
 5. Inspect all `docs` repository Arduino sketches and compare the diagnostic firmware with other CEA acquisition firmware generations.
 6. Inspect the full spatial configurator source/data/schema/tests and compare its product parameters with the facility architecture in `SW_Station`.
 7. Continue the CEA/CPBS source review in formulas: historical Arduino parsers and routes, every server-generation module, AsterX scenario/alert/audit/gateway modules, all CPBS sheets and generated BOM, plant chemistry sources, and complete Smart Library lineage.
-8. Preserve a not-reviewed list. A repository tree scan is not a substitute for source review or historical archaeology.
+9. Preserve a not-reviewed list. A repository tree scan is not a substitute for source review or historical archaeology.
 
 **Rule:** no live power dispatch, battery operation, fertilizer dosing or greenhouse actuation may be inferred from these prototypes. Reuse begins only after provenance, dimensional review, deterministic tests and hardware-specific verification.
