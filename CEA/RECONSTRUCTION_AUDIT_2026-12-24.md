@@ -65,15 +65,17 @@ Implemented rules cover light, water potential, temperature, humidity/VPD, nutri
 
 Source: [control_algorithm.py](./CEA-CPS/01-CPS-CONTROL/control_algorithm.py), blob ac0268fb788f1a52a45a3510d4968ccc9f311759.
 
-### CS-005 — EnergyController references uninitialized self.setpoints (BLOCKER)
+### CS-005 — Legacy CEA-CPS copy references uninitialized self.setpoints (BLOCKER IN THAT REVISION)
 
-At line 182 EnergyController.update returns photoperiod=self.setpoints.get(...). Its constructor initializes ppfd_pid and last_spectrum but does not initialize self.setpoints. A normal call through ControlSystem.compute_commands reaches this attribute access.
+At line 182 of the CEA-CPS file, EnergyController.update returns photoperiod=self.setpoints.get(...). Its constructor initializes ppfd_pid and last_spectrum but does not initialize self.setpoints. This defect is confirmed in blob ac0268fb788f1a52a45a3510d4968ccc9f311759. **Generation boundary:** the later controller implementation at [GREENHOUSE-CONTROLLER/models/control_algorithm.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_algorithm.py), blob 025a9b9eed1f28fda718eac082cb4a482cd5674a, instead accepts photoperiod_target and does not use self.setpoints.
 
-### CS-006 — PID output is one-sided by default (BLOCKER)
+### CS-006 — Legacy CEA-CPS PID is one-sided; later controller copy partially repairs it
 
-PIDParams.min_output defaults to 0.0 at line 46. Signed PID output is clamped to [0, max_output], discarding negative correction. The controllers then add output to target values, so the control path cannot reduce the target when the measured value is above setpoint.
+In the CEA-CPS revision, PIDParams.min_output defaults to 0.0 at line 46, discarding negative correction. The later GREENHOUSE-CONTROLLER/models/control_algorithm.py revision sets min_output=-100, validates finite parameters/inputs and positive dt, uses time.monotonic(), and has a signed-correction test. Its EnergyController also accepts a photoperiod target and can reduce PPFD output above target.
 
-Required: define signed output semantics, controller-specific bounds and actuator demand separately from setpoint. Test both error directions, saturation, anti-windup, deadband, timing jitter and reset.
+The corresponding [test_control_algorithm.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/tests/test_control_algorithm.py) contains four tests for signed PID, invalid timing/parameters, PPFD reduction and nutrient output. The tests were inspected but NOT RUN in this audit. This confirms that a later source revision addressed these two specific legacy defects; it does not prove that the controller is safe or commissioned.
+
+Retain the later revision as the stronger candidate, then test both error directions, saturation, anti-windup, deadband, timing jitter, reset, sensor freshness and actuator mapping. The later controller still produces model-level commands only; it is not a complete safe actuator loop.
 
 ### CS-007 — Nutrient controller is not a dosing calculation (BLOCKER)
 
@@ -253,7 +255,76 @@ CPS Control Center README declares physical_execution=false and lists physical p
 
 VitoOG deterministic-controller profile reports private firmware and an FSM test log with 8 passing tests, but explicitly states no HIL, no firmware fault-injection test, no integrated firmware+FSM test and no production deployment evidence. This is a separate implementation lineage, not proof of commissioned greenhouse operation.
 
-## 11. Reuse boundaries
+## 11. Additional Greenhouse Controller subsystems
+
+The modular GREENHOUSE-CONTROLLER tree contains more than monolithic app.py: app_new.py, API routes, separate serial/mode/cycle drivers, BioSystem, Bio-Grow, extraction, plant database, event bus and Plant Registry. These are distinct generations/domains and must not be collapsed into one runtime.
+
+### 11.1 Modular controller generation
+
+- app_new.py (blob ba881a008259baf2831660ab7715206d22c7178c) composes config, api, models and drivers. This is a later modularization candidate beside app.py, not proof that the old app has been retired.
+- api/routes.py (blob 6e00c6f786b6844de4e09887d19ccfa14c4eab19) contains state, automation, lighting and growth-cycle routes.
+- api/crop_steering_routes.py (blob de2b75c4bd1b891e11fd8294caca34ca27509354) exposes Crop Steering lifecycle/override endpoints and WebSocket state events.
+- drivers/mode_engine.py (blob 9ee29ac17f90a682e7ff37c5314a65cf2ef7e26) evaluates TIMER/SENSOR modes and sends pin commands; drivers/cycle_engine.py (blob 4f3a4d04d0837051ca363b87d1a657c8041de93d) runs the growth-cycle evaluator and calls BioSystem analysis.
+
+The modular route source reviewed here also contains no per-route authentication dependency. The app binds to 0.0.0.0 by default in the monolithic source. Treat network access as a security gate until application wrapper, reverse proxy, authentication and authorization are verified.
+
+### 11.2 BioSystem six-layer model
+
+Source: [models/bio_system.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_system.py), blob 1a39df98ccc97d076530d250f435ad63bd49c918.
+
+FACT: Climate, Root Zone, Energy, Resource, Signal and Time/State layers are implemented as Python model classes; BioSystem.analyze() aggregates limiting factors, dominant flow and recommendations. The system health score is a simple count penalty (100 minus 15 per limiting factor), not a measured biological health model. Layer rules use hard-coded heuristics and consume the latest sensor dictionary without a typed freshness/calibration envelope. Recommendation outputs are advisory data; no direct hardware permission contract is present in this module.
+
+Disposition: retain as a domain-model prototype and compare its factor taxonomy with Limiting Factor Engine V2. Do not treat its health score as a calibrated KPI.
+
+### 11.3 Plant Registry: identity, lifecycle and telemetry history
+
+The Registry directory is a separate FastAPI/PostgreSQL/InfluxDB subsystem with ORM entities for Plant, SensorReading, HealthLog, StageTransition, PlantEvent, SensorPlantMapping and PlantValuation; Pydantic schemas; API routes; Influx client; and a stage-based health scoring engine. It is one of the most reusable ideas in the corpus because it introduces plant identity, location, lifecycle, sensor association, event history and time-series lineage.
+
+Source anchors: [registry/README.md](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/README.md), [api.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/api.py), [models.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/models.py), [health_engine.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/health_engine.py), [influx_client.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/influx_client.py).
+
+**PR-001 — Registry maturity claims exceed evidence in the inspected tree.** README and implementation summary use MVP Ready / production-ready wording and cite 500+ plants tested. The inspected registry subtree contains implementation and docs but no registry-specific test suite or persisted load-test result. Treat performance and deployment claims as DOCUMENTED CLAIM / UNVERIFIED until reproducible test artifacts are located.
+
+**PR-002 — API routes do not declare authentication dependencies.** The inspected APIRouter and endpoint signatures use database dependencies but no auth/RBAC dependency. A parent application could add middleware outside this router, but that was not established in the inspected files. Do not expose the router until the integration boundary is checked.
+
+**PR-003 — Database fallback credentials are development defaults.** registry/database.py defaults to postgresql://postgres:postgres@localhost:5432/plant_registry. Deployment must require explicit secret-backed configuration and fail closed when production credentials are absent.
+
+**PR-004 — Manual stage transition response records the wrong origin.** In transition_stage(), the code assigns plant.current_stage = new_stage and then returns both from and to using plant.current_stage.value. The reported from value is therefore the new stage, not the previous stage. Capture old_stage before mutation and test the transition record/response.
+
+**PR-005 — Telemetry ingestion does not visibly persist the SensorReading ORM record.** The route writes measurements to InfluxDB, then queries Plant again into a variable named reading and returns. In the inspected function body no SensorReading object is created or added to the SQLAlchemy session despite the docstring saying metadata is updated. Verify whether this is incomplete or remove the unsupported claim.
+
+**PR-006 — Health score is a heuristic and has unit/data-quality gaps.** Stage targets are hard-coded; light_intensity has no explicit unit in the target map; missing component scores can be omitted from weighted aggregation and no-score state defaults to 75. This score is not a validated plant-health measurement. Preserve unknown/missing status rather than synthesizing a neutral score for decisions.
+
+Disposition: REUSE the plant identity/event/time-series data model as a candidate; ADAPT its auth, schema, provenance, migration and quality contracts; do not reuse health scores for control until validated.
+
+### 11.4 Bio-Grow product and production model
+
+Source: [models/bio_grow_system.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py), blob 7adc32f893cae64638db3bd7734ae790b2ca96cf.
+
+FACT: This is a separate product/manufacturing model for modular plant plugs: component categories (substrate, biota, chemical, functional, siderates), BASE/BIO/LIVING SKU types, component quantities/costs/stability, QC metrics, batch records, shelf-life and pricing scenarios.
+
+STATIC-FINDING: create_sku() silently filters unknown component names instead of rejecting an incomplete formulation. QC thresholds are hard-coded and no laboratory/production validation evidence is attached to the model. The pipeline is an early formulation/costing prototype, not a validated manufacturing/QC system.
+
+Keep this in the product/bioprocess domain, not the greenhouse control loop. It can later connect to batch traceability and Plant Registry through product lot/component provenance.
+
+### 11.5 Plant database and extraction protocol generator
+
+Sources: [plant_database.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/plant_database.py), blob 23ade9b917fe6fec99a59b867d265f2fea19a397; [extraction_engine.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py), blob 7848be6252cd64849033c0018f4aa1e8f0cba52d.
+
+FACT: PlantDatabase stores botanical names, functional classifications, chemical profiles, preferred plant parts, toxicity profiles and extraction efficiency assumptions. ExtractionEngine generates water/alcohol/thermal protocol templates using fixed solvent-affinity coefficients and fixed parameter ranges, then estimates yield through the Plant model.
+
+Disposition: this is a botanical materials / extraction R&D branch, adjacent to CEA but not part of greenhouse automation. Chemical affinity values, toxicity windows, extraction efficiency, yield and protocol recommendations require source citations and experimental validation. Treat generated protocols as research hypotheses, not manufacturing SOPs.
+
+### 11.6 In-memory event system
+
+Source: [models/event_system.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/event_system.py), blob ec7b89df940c976a8117df6303ffa90eda8beaf4.
+
+FACT: Event taxonomy covers sensor, plant health, cycle, control command, automation and state events; EventStore supports bounded in-memory history, filters, correlation lookup and replay; EventBus supports typed and wildcard subscribers.
+
+STATIC-FINDING: the store drops the oldest 10% when full, is not durable, and subscriber dispatch is synchronous. Exceptions are printed and swallowed. There is no durable offset, transactional outbox, backpressure, consumer acknowledgement or replay checkpoint. This is useful event-model vocabulary, not a durable event fabric.
+
+---
+
+## 12. Reuse boundaries
 
 | Capability | Candidate authority | Current disposition |
 |---|---|---|
@@ -306,12 +377,12 @@ VitoOG deterministic-controller profile reports private firmware and an FSM test
 5. Validate crop-steering thresholds with crop-specific controlled trials.
 6. Verify power budget, PV, inverter and BMS against actual equipment and measured loads.
 
-## 13. Remaining unreviewed scope
+## 14. Remaining unreviewed scope
 
 This is a deep pass over priority source families, not a line-by-line audit of every file in all repositories. Dedicated passes remain for all historical Arduino sketches/parsers; every Flask route, Telegram command, Socket.IO event and scheduler branch; all AsterX scenario/audit/alert/gateway/API/frontend modules; all Edge Data Fabric schemas and executable sync code; all KiCad sheets/generated BOM/electrical constraints; all FreeCAD/STEP/OBJ models; all test suites and dependency manifests; historical branches/tags; and the full Smart Library/ERICA Library ingestion implementation.
 
 Each next pass must record coverage and an explicit NOT-REVIEWED remainder. No complete-audit claim is permitted until those records exist.
 
-## 14. Rule
+## 15. Rule
 
 **A source file proves code was written. It does not prove that the code runs, its math is correct, the device responds, or the crop benefits.** Preserve the original corpus; establish provenance; repair the model; verify software; bench-test hardware; then consider field use.
