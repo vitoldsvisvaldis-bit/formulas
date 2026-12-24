@@ -103,9 +103,9 @@ The source describes a seven-phase plant lifecycle and energy/water/nutrient/sig
 The document status string Production Ready is not field-validation evidence. Use the existing source audit before any reuse. Separate copies under SMART-GREENHOUSE/GREENHOUSE-CONTROLLER contain both identical documents and non-identical code revisions; do not merge by filename.
 
 Recovered data:
-- [Growth stages CSV](CEA/CEA-CPS/04-DATA/GROWTH_STAGES_RECOVERED.csv)
-- [Product data CSV](CEA/CEA-CPS/04-DATA/PRODUCTS_RECOVERED.csv)
-- [Golden Greens crop tables](CEA/CEA-CPS/04-DATA/Golden_Greens_Crop_Tables.xlsx)
+- [Growth stages CSV](CEA-CPS/04-DATA/GROWTH_STAGES_RECOVERED.csv)
+- [Product data CSV](CEA-CPS/04-DATA/PRODUCTS_RECOVERED.csv)
+- [Golden Greens crop tables](CEA-CPS/04-DATA/Golden_Greens_Crop_Tables.xlsx)
 
 ### 3.3 Nutrient chemistry and NPK
 
@@ -126,7 +126,7 @@ Separate plant-chemistry project:
 ### 3.4 Embedded, CPBS and hardware models
 
 Firmware:
-- [CEA-CPS IntegratedController.ino](CEA/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino)
+- [CEA-CPS IntegratedController.ino](CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino)
 - [Greenhouse IntegratedController.ino](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino)
 - [Greenhouse CropSteeringController.ino](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino)
 
