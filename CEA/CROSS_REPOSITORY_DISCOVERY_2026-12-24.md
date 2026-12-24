@@ -420,3 +420,43 @@ The report counts 3,447 sensor-related evidence occurrences, 900 GPIO occurrence
 The companion `source_inventory_report.md` (blob SHA `ea533cb091c5e8fe0cea1b7c19773ba36cd38970`) records file-level classification and exclusions. It should be used to navigate the export and identify candidate source files, not as a final electrical inventory.
 
 **Disposition:** retain as a hardware archaeology dataset. Reconcile each explicit pin/interface/device record against source code, generated hardware model, schematic, BOM and physical inspection. Do not treat aggregate keyword counts as hardware quantities.
+
+
+## 17. AgTech Catalog — commercial product and equipment data layer
+
+Directory: `CEA/COMMERCE/AGTECH-CATALOG/`.
+
+Current active baseline:
+- `README.md` — blob SHA `9a19a7450b355750c05a1fed3c147f8aaa198360`;
+- `docs/ARCHITECTURE.md` — blob SHA `de3eaad8cfe9b4c2b34e43d40e82aba49dbe7108`;
+- `docs/VERIFICATION.md` — blob SHA `28dfa4ed0785fb9d07eac74a3544b0de4b5c311b`;
+- `backend/main.py` — blob SHA `a3498072c2b11a1dac1b0f69a0eef0e77db8f9c9`;
+- `backend/models.py` — blob SHA `08fcc53f3a2b7d05bf16dfdf89b6a94d6fe5dcd5`;
+- `backend/schemas.py` — blob SHA `70b594db60975d915dcd3159e4dd5dd7cb510215`;
+- `backend/test_api.py` — blob SHA `595d85f1b40135d3db82f167e002af03b27fc657`.
+
+This is a distinct product/catalogue application, not the CEA control plane. It provides:
+- Typed catalog entities: culture, genetics, product, equipment and consumable;
+- categories and filter configuration;
+- growth-phase records and nutrient-schedule records;
+- public read-only catalogue API with bounded pagination;
+- admin write API guarded by a shared bearer token;
+- PostgreSQL deployment / SQLite test path;
+- static storefront and admin UI; inquiry selection stays in browser storage and can be converted to an email draft.
+
+### Verification evidence
+
+The verification record dated 2026-10-01 documents seven isolated API tests passing, Python compilation, inline-script syntax checks, Compose configuration validation and a browser smoke test on a local SQLite-backed preview. It explicitly does **not** claim live Docker startup, PostgreSQL deployment, TLS, backup/restore, approved inventory, payment/order processing or production security verification.
+
+### Static review and deployment gaps
+
+1. The application uses `ADMIN_API_TOKEN`; the current `backend/.env.example` instead declares `ADMIN_SECRET_KEY`. The Compose file requires `POSTGRES_PASSWORD` and `ADMIN_API_TOKEN`. This is a concrete configuration-documentation mismatch.
+2. Admin writes use one shared bearer token and constant-time comparison. There are no users, roles, token rotation, per-user audit identity or JWT/session management. The token is stored in browser `sessionStorage` by the admin UI; protect the UI against XSS and keep it behind TLS.
+3. `backend/database.py` uses `create_all` and a one-off `entity.currency` column addition; this is not a general schema migration framework.
+4. The sample loader explicitly marks its records as fictional and requires `ALLOW_DEMO_DATA=true`. Sample prices, stock quantities and supplier labels are not real inventory or vendor quotes.
+5. The model's `stock_quantity` is a catalog field; the current application has no reservation, stock movement, purchase order, fulfilment or inventory reconciliation workflow.
+6. No payment, tax, shipping, checkout or customer database is implemented. Public inquiry selection is local browser state, not a persisted sales lead.
+7. The top part of README and current architecture/verification docs describe the constrained prototype, but the same README later contains an older appended guide with broader/contradictory claims including “MVP Complete & Production Ready” and old localhost ports. The architecture document also contains an older appended section after the current API v2 baseline. Treat those appended sections as legacy documentation.
+8. The directory contains historical merge drafts, backup copies and filename variants such as `(2)`. Their contents and hashes must be reconciled before cleanup; filenames alone do not prove duplicates.
+
+**Disposition:** retain as a promising commercial catalog and equipment-data service. It can become the customer-facing catalogue / inquiry layer for CEA equipment, consumables, genetics and cultures. Keep it separate from nutrient calculations and deterministic control. Connect to engineering data only through versioned product/component schemas and provenance fields; do not treat demo records as procurement or agronomic truth.
