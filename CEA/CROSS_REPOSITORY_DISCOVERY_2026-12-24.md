@@ -1286,3 +1286,28 @@ The README describes a static frontend intended to run beside a Flask controller
 The root `README.md` therefore overstates the current integration boundary when it says the frontend can be deployed alongside the controller with API proxying; the shipped Nginx configuration explicitly disables that path.
 
 **Disposition:** retain the HTML/CSS/JS as UX prototypes and product taxonomy evidence. Do not deploy the dashboard as a control surface. Select one UI generation only after choosing the canonical catalogue and controller API contract. Make monitoring read-only first; commands must use authenticated, bounded, acknowledged controller requests. Keep Food Truck energy/product selection in a separate application. Remove mock-data fallback from any operational build and display explicit OFFLINE / SIMULATED state instead of fabricated measurements.
+
+
+## 41. Exact blob duplicate inventory across the complete CEA subtree
+
+A full SHA-1 grouping of the current `CEA/` subtree (1,303 blob files) yields:
+- 694 unique blob IDs;
+- 194 blob groups appearing at more than one path;
+- 803 path members in those duplicate groups;
+- 609 excess path copies beyond one instance per blob group.
+
+These are **byte-identical content groups**, not an automatic deletion list. Repeated empty `__init__.py` files in different Python packages, repeated standard templates, and historical source mirrors may be intentional. The largest structural duplication candidates are:
+
+1. **Spatial deployment workspaces:** seven copies × 77 files = 539 staged file instances. All seven directory copies are identical by relative path/blob SHA. This accounts for 462 redundant file instances from the repeated directory snapshots alone (plus additional same-content groups within each snapshot).
+2. **SERVER-0001 historical mirror:** `CEA/SMART-GREENHOUSE/LEGACY/SERVER-0001-HISTORICAL/` contains 60 files. All 60 have matching relative paths and identical blob SHA in `CEA/SERVER-0001/`. The current `SERVER-0001` has 119 files; the historical mirror adds no unique content in those 60 matched paths. Treat it as an exact mirror, not a distinct implementation generation.
+3. **CEA-CPS / Greenhouse Controller documentation:** seven same-name paths overlap; six are exact duplicates (BIOCONTROLLER spec/API/integration/README and two crop-steering guides). The remaining `CROP_STEERING_INTEGRATION_README.md` differs only in three relative documentation links (`./smart-home/models/...` vs `./models/...`), not in the described architecture.
+4. **Arduino:** the IntegratedController and CropSteeringController sketches each exist at two paths with exact identical blobs. They are two unique sketches, not four firmware implementations.
+5. **Industrial Runtime:** 47 base/“(2)” pairs include 13 exact pairs and 34 divergent generations. Exact duplicates include deployment configs/docs/logs; source variants must remain separate until tests/lineage identify the active baseline.
+6. **AgTech Catalog:** the active folder has 20 base/“(2)” pairs, only three exact; 17 pairs are divergent. A historical backup also contains exact copies of selected active documentation.
+
+### Disposition policy
+
+- **Safe to classify as exact duplicates:** yes, when blob SHA and path lineage are recorded.
+- **Safe to delete immediately:** no. First check relative links, build inputs, deployment scripts, external references, history and whether the copy is an intentional archive.
+- **Preferred refactor:** preserve one canonical source path, replace redundant copies with a short provenance/redirect note where appropriate, and retain archival snapshots only where they preserve a genuinely distinct historical state.
+- **Do not collapse different blob SHAs because filenames match or contain “(2)”.** The divergent Industrial Runtime and AgTech Catalog variants are separate generations until proven otherwise.
