@@ -31,6 +31,11 @@
 | AsterX SCADA | `formulas/.../AsterX/scada-system/` | Simulator-backed prototype; не физическая SCADA |
 | SERVER-0001 / Edge Data Fabric | `formulas` + SEP reference profile | Отдельные backend/data-fabric поколения; контракты и физические адаптеры не подтверждены |
 | Spatial configurator | `VitoOG/golden-greens-spatial-system` | Презентация/ранняя конфигурация; не CAD/CAE и не расчётный инженерный пакет |
+| Commerce catalogue | `formulas/CEA/COMMERCE/AGTECH-CATALOG/` | Inquiry catalogue prototype; no checkout, stock reservation or payment |
+| Go storefront | `formulas/CEA/COMMERCE/GOLDEN-GREENS-STOREFRONT/` | Static server-rendered site skeleton; no database or transaction layer |
+| Static GG-SITE | `formulas/CEA/WEB/GG-SITE/` | Hard-coded product/stage data, literal dose table and simulated dashboard |
+| Product/brand geometry | `formulas/CEA/PRODUCT-MODEL/` | Golden Greens logo BREP reconstruction; not greenhouse facility CAD |
+| Spatial deployment staging | `formulas/CEA/SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES/` | Seven identical 77-file snapshots; preserve until drift/consumer review |
 | Food Truck / energy | `food_truck_system.py`, UI energy model, `busines-/IND-011` | Отдельная бизнес-гипотеза и симуляционные энергетические модели |
 | Knowledge/navigation | EKH / ERICA Library | Слой знаний и происхождения; не контроллер и не источник физического состояния |
 
@@ -154,6 +159,11 @@ ACTUATORS + PHYSICAL FEEDBACK
 | Nutrient solver | Mass-vs-g/L contract, EC scaling, incomplete convergence and ion-volume semantics | P0 |
 | Spatial configurator | Duplicate catalogue authorities; preliminary metrics; no validated CAD/CAE | P2 |
 | Business Food Truck | New hypothesis; market map starter, not demand validation | P2 |
+| GG-SITE Crop Calculator | Hard-coded dosing literals; not connected to chemistry solver | P0
+| GG-SITE Dashboard | Synthetic telemetry and alert-only action buttons | P0
+| AgTech Catalog | Shared-token inquiry API; no transaction/inventory layer; docs contain stale claims | P1
+| Commerce file generations | Only 3 of 20 `(2)` filename pairs are exact duplicates; 17 are divergent | P1
+| Spatial staging copies | Seven identical 77-file snapshots; reconcile seven drifted paths before disposition | P2
 
 ## 6. Definition of done для каждого перенесённого/переписанного модуля
 
