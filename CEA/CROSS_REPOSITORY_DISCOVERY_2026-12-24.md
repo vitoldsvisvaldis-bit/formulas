@@ -10,7 +10,7 @@ The connected repository search returned 12 repositories under `vitoldsvisvaldis
 
 | Account | Repository | Tree entries | CEA/CPBS relevance |
 |---|---|---:|---|
-| vitoldsvisvaldis-bit | formulas | 1,630 | Primary CEA/CPBS source corpus |
+| vitoldsvisvaldis-bit | formulas | 1,631 | Primary CEA/CPBS source corpus |
 | vitoldsvisvaldis-bit | SW_Station | 26 | Current greenhouse architecture, firmware safety, calibration and reference math |
 | vitoldsvisvaldis-bit | busines- | 127 | CEA industry, fertilizers and mobile food-service business maps |
 | vitoldsvisvaldis-bit | docs | 14 | Standalone CEA sensor-diagnostic firmware |
@@ -21,13 +21,13 @@ The connected repository search returned 12 repositories under `vitoldsvisvaldis
 | vitoldsvisvaldis-bit | WT | 42 | No CEA/energy implementation identified |
 | vitoldsvisvaldis-bit | work | 4 | No CEA/CPBS-specific paths identified |
 | vitoldsvisvaldis-bit | MIGRATION-PC-TO-PI | 12 | Migration records; no CEA-specific paths in current tree |
-| vitoldsvisvaldis-bit | BB | 1,672* | Security research; SOC means Security Operations Center in that corpus, not battery State of Charge |
+| vitoldsvisvaldis-bit | BB | 906 | Security research; SOC means Security Operations Center in that corpus, not battery State of Charge |
 | VitoOG | sovereign-engineering-platform | 157 | Public architecture and evidence-boundary profiles |
 | VitoOG | golden-greens-spatial-system | 98 | Parametric CEA product/facility configurator |
 | VitoOG | Landingpage | 90 | Brand/positioning, not runtime source |
 | VitoOG | - | 1 | No relevant artifact identified |
 
-`*` BB entry count is from the prior portfolio inventory, not re-counted in this targeted pass. The current recursive tree call for BB is retained in the repository inventory; this supplement does not classify its full content.
+All 16 recursive `main` tree requests returned `truncated=false`; total tree entries at this snapshot: **4,739**. Counts include files and directories and are not file counts.
 
 The repository tree count is structural evidence only. A path scan can miss a topic stored in generically named files. The content search and review below are targeted; no claim is made that every historical prompt or every commit was searched.
 
