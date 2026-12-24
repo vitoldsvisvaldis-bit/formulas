@@ -4,10 +4,10 @@
   "generated_at": "2026-12-24",
   "repository": "vitoldsvisvaldis-bit/formulas",
   "branch": "main",
-  "source_snapshot_commit": "208086d5f9b99a23488b9ab4d901f7ff5b5d943b",
+  "source_snapshot_commit": "9aadcf2a994da7f0cf71edf5b29c4801d734420a",
   "navigation_index": "CEA/README.md",
   "source_audit": "CEA/RECONSTRUCTION_AUDIT_2026-12-24.md",
-  "scope": "Prioritized source families across both connected GitHub accounts, including energy, EcoHub, sensor diagnostic, spatial, business, Smart Library catalog and legacy firmware-manifest references. Not an exhaustive inventory of all files or historical revisions.",
+  "scope": "Prioritized source families across both connected GitHub accounts, including energy, EcoHub, sensor diagnostic, spatial, business, Smart Library, greenhouse server and legacy firmware-manifest references. Not an exhaustive inventory of all files or historical revisions.",
   "status_vocabulary": {
     "review": "FILE_REVIEWED | DOC_REVIEWED | STATIC_REVIEWED | TEST_SOURCE_REVIEWED_NOT_RUN",
     "maturity": "DESIGN | PRE_ROUTE | GENERATOR | RESEARCH | HYPOTHESIS_MODEL | PROTOTYPE | LEGACY_PROTOTYPE | LEGACY_FIRMWARE | LOCAL_PROTOTYPE | SIMULATION | SIMULATOR | HEURISTIC | DEMO",
@@ -1105,9 +1105,33 @@
       "maturity": "METADATA_INDEX",
       "disposition": "SOURCE_RECOVERY_INDEX",
       "notes": "Metadata index for 153 local Obsidian documents; original document contents are not in the current Git tree. Exact duplicate also exists under LEGACY/SERVER-0001-HISTORICAL."
+    },
+    {
+      "id": "greenhouse-controller-flask-server",
+      "domain": "server.greenhouse_controller",
+      "kind": "python",
+      "path": "CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py",
+      "blob_sha": "275c4749e72a90c3195c71a25b34bdc2377c15dc",
+      "generation": "Greenhouse Controller Flask / Socket.IO monolith",
+      "review": "STATIC_REVIEWED",
+      "maturity": "PROTOTYPE",
+      "disposition": "REWORK",
+      "notes": "1,360-line Flask/eventlet/PySerial/Telegram service; 24-field positional CSV, TIMER/SENSOR modes and actuator APIs. No auth, freshness contract, command ACK or physical feedback; stale sensor state may persist."
+    },
+    {
+      "id": "greenhouse-controller-dependencies",
+      "domain": "server.greenhouse_controller",
+      "kind": "requirements",
+      "path": "CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/requirements.txt",
+      "blob_sha": "4d29c683d5a22c9c598d68bc106087394c868225",
+      "generation": "Greenhouse Controller Flask / Socket.IO monolith",
+      "review": "FILE_REVIEWED",
+      "maturity": "PROTOTYPE",
+      "disposition": "PIN_AND_RECONCILE_DEPENDENCIES",
+      "notes": "Seven-line dependency list with unpinned Flask, Flask-SocketIO, eventlet, PySerial and python-telegram-bot==20.3."
     }
   ],
-  "artifacts_count": 91,
+  "artifacts_count": 93,
   "audit_report_blob_sha": "820d241b24a06d577655c8a07bc34e26c644e295",
   "navigation_index_blob_sha": "c1d1c5bbc30c97d2bd4c227816117a7cb80e67a7",
   "registry_snapshot_commit": "ee3a4dbaf7db21916118a3cb9280c27fc73d05d1",
