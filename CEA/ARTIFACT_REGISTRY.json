@@ -4,7 +4,7 @@
   "generated_at": "2026-12-24",
   "repository": "vitoldsvisvaldis-bit/formulas",
   "branch": "main",
-  "source_snapshot_commit": "08a89f77c0e4093f6d984bb3be40f07f31093382",
+  "source_snapshot_commit": "6b09bb3276842aea36c02f5c6f8afa1fba7f0beb",
   "navigation_index": "CEA/README.md",
   "source_audit": "CEA/RECONSTRUCTION_AUDIT_2026-12-24.md",
   "scope": "Prioritized source families across both connected GitHub accounts and historical local corpus artifacts, including CEA/CPBS control, energy, EcoHub, sensor diagnostic, spatial, commercial catalog, business, Smart Library, greenhouse controller, botanical R&D, Web3 twin, reverse-engineering corpus and CPBS hardware evidence. Not an exhaustive inventory of all files or historical revisions.",
@@ -420,7 +420,7 @@
       "review": "FILE_REVIEWED",
       "maturity": "DESIGN",
       "disposition": "RECONCILE_SOURCE_AUTHORITY",
-      "notes": "Six nodes/nine sheets; historical firmware pins are provenance only."
+      "notes": "Newer canonical-named schema with nodes/sheets; not compatible with current legacy hardware generator, which expects controllers/signals/components."
     },
     {
       "id": "cpbs-schematic-model",
@@ -432,7 +432,7 @@
       "review": "FILE_REVIEWED",
       "maturity": "DESIGN",
       "disposition": "RECONCILE_SOURCE_AUTHORITY",
-      "notes": "Separate canonical-named schema; identify one authoritative manifest."
+      "notes": "Generated output model (schema 0.3), not the generator input. V3 directory contains a second output with different hashes; reconcile before choosing authority."
     },
     {
       "id": "cpbs-generated-hardware",
@@ -444,7 +444,7 @@
       "review": "FILE_REVIEWED",
       "maturity": "PRE_ROUTE",
       "disposition": "DESIGN_ONLY",
-      "notes": "Resource allocation model; zero manifest issues is not ERC/DRC/electrical validation."
+      "notes": "Generated model core matches legacy ERICA_HARDWARE.json; provenance records C:\\\\EXPORT\\\\PROJECT\\\\ERICA_HARDWARE.json, not newer ERICA-CANONICAL-HARDWARE.json. Zero resource issues is not ERC/DRC."
     },
     {
       "id": "cpbs-hardware-generator",
@@ -456,7 +456,7 @@
       "review": "FILE_REVIEWED",
       "maturity": "GENERATOR",
       "disposition": "VERIFY_REPRODUCIBILITY",
-      "notes": "Generates hardware model, firmware nodes, SCADA tags, preliminary BOM and unrouted PCB scaffold."
+      "notes": "Generator defaults to ERICA_HARDWARE.json and expects legacy controllers/signals/components/rules schema. It does not consume newer ERICA-CANONICAL-HARDWARE.json as written."
     },
     {
       "id": "cpbs-schematic-generator",
@@ -468,7 +468,7 @@
       "review": "FILE_REVIEWED",
       "maturity": "GENERATOR",
       "disposition": "VERIFY_REPRODUCIBILITY",
-      "notes": "Uses UUID4 object identifiers; repeated generation is not byte-identical."
+      "notes": "Static SHEETS-based generator; emits schematic model as output. V3 generator text differs only by trailing line; UUID4 makes generated outputs non-byte-identical."
     },
     {
       "id": "asterx-device-manager",
@@ -1441,9 +1441,45 @@
       "maturity": "DRAFT",
       "disposition": "RECONCILE_STATUS",
       "notes": "Declares ADMIN_SECRET_KEY while active API/Compose require ADMIN_API_TOKEN; environment contract mismatch."
+    },
+    {
+      "id": "cpbs-legacy-hardware-manifest",
+      "domain": "hardware.cpbs",
+      "kind": "json",
+      "path": "CEA/SMART-GREENHOUSE/CPBS/ERICA_HARDWARE.json",
+      "blob_sha": "26b9f4b28793393e1edec0e3be10171edba22ffc",
+      "generation": "ERICA hardware manifest legacy schema",
+      "review": "FILE_REVIEWED",
+      "maturity": "HISTORICAL_DESIGN",
+      "disposition": "PRESERVE_AS_CHRONOLOGY",
+      "notes": "Legacy controllers/signals/connectors/components/rules model; exact core source of generated ERICA-HARDWARE-MODEL.json per embedded provenance."
+    },
+    {
+      "id": "cpbs-schematic-generator-v3",
+      "domain": "hardware.cpbs.generator",
+      "kind": "python",
+      "path": "CEA/SMART-GREENHOUSE/CPBS/ERICA_SCHEMATIC_V3/erica_hierarchical_schematic_generator_v3.py",
+      "blob_sha": "d2e0c23084b3a07c904518229d3f3b6c2f711d72",
+      "generation": "ERICA hierarchical schematic generator v3",
+      "review": "STATIC_REVIEWED",
+      "maturity": "GENERATOR",
+      "disposition": "VERIFY_REPRODUCIBILITY",
+      "notes": "Functionally identical to root schematic generator except final trailing line; UUID4 identifiers mean repeated generated sheets are not byte-identical."
+    },
+    {
+      "id": "cpbs-schematic-model-v3",
+      "domain": "hardware.cpbs",
+      "kind": "json",
+      "path": "CEA/SMART-GREENHOUSE/CPBS/ERICA_SCHEMATIC_V3/ERICA-CANONICAL-SCHEMATIC-MODEL.json",
+      "blob_sha": "95afd3c0c269bfd1f5c24fa77b14341e91ee2f4a",
+      "generation": "ERICA schematic model v3 output",
+      "review": "FILE_REVIEWED",
+      "maturity": "DESIGN",
+      "disposition": "RECONCILE_SOURCE_AUTHORITY",
+      "notes": "Separate schema 0.3 output model with six nodes/nine sheets; generated from static generator definitions, not a proven input to the schematic generator."
     }
   ],
-  "artifacts_count": 119,
+  "artifacts_count": 122,
   "audit_report_blob_sha": "820d241b24a06d577655c8a07bc34e26c644e295",
   "navigation_index_blob_sha": "c1d1c5bbc30c97d2bd4c227816117a7cb80e67a7",
   "registry_snapshot_commit": "ee3a4dbaf7db21916118a3cb9280c27fc73d05d1",
