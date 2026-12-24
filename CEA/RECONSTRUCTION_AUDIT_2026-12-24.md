@@ -165,6 +165,18 @@ FW-001 — Light PWM is a placeholder. The sketch declares five planks/seven cha
 
 FW-002 — Protocol contract needs explicit versioning. The Flask service documents a 24-field positional CSV and command strings. SERVER-0001 parses that legacy frame; typed SensorPipeline uses another five-field format. Add protocol ID/version, sequence, timestamp, units and strict field-count validation.
 
+**FW-003 — IntegratedController has a D9 sensor/output collision (BLOCKER).** DHT2_PIN is defined as 9, and PIN_MODES includes 9. setup() configures all PIN_MODES as OUTPUT, and applyModes() writes to them. On this pin map, D9 cannot simultaneously serve DHT11 data and a mode output. The safeDigitalWrite guard does not prevent applyModes() from writing the colliding pin.
+
+**FW-004 — CropSteeringController has a PH/thyristor pin collision and a non-PWM pump pin (BLOCKER, board-dependent).** PH_RAW_PIN is A0 and THYRISTOR_PIN is 14; on the classic Nano/Uno mapping digital pin 14 aliases A0. The sketch also calls analogWrite(PUMP_PIN, ...) with PUMP_PIN=4; D4 is not a hardware PWM output on classic ATmega328P Nano/Uno boards, so proportional pump speed is not available on that pin. The exact board is not frozen in the sketch, so this must be resolved against the actual MCU/package/pinout before compile/bench acceptance.
+
+**FW-005 — CropSteeringController telemetry uses invalid or misleading derived values (HIGH).** w_avg is assigned from the two DHT air temperatures, then emitted in fields named w1/w2/w_avg. The sketch does not read independent water/root-zone temperatures. calculate_vpd() returns 0 when temperature or RH is NaN, converting invalid sensor data into a plausible zero VPD. The EC calculation divides a voltage value in volts by VCC expressed as 5000 mV and then labels the result µS/cm; TDS is then derived using a generic slope. This is dimensionally inconsistent and not a calibrated EC/TDS measurement.
+
+**FW-006 — Non-blocking claims are not met. STATIC-FINDING (HIGH).** IntegratedController.readSerialCmd() calls Serial.readStringUntil('\n'), which waits for a terminator or Stream timeout; it can block the main loop on partial input. BUTTON command uses delay(100). CropSteeringController uses delay(1000) in setup and delay(500) in loop. IntegratedController also calls DallasTemperature requestTemperatures() without visibly disabling wait-for-conversion; verify library configuration because default synchronous conversion can block the loop.
+
+**FW-007 — Declared lighting channels exceed implemented outputs. STATIC-FINDING (HIGH).** CropSteeringController declares five light outputs, but the command handler implements only BLUE, RED and FR. Bottom-blue and bottom-spectrum pins are configured but no command path writes them. IntegratedController stores a 5-plank × 7-channel matrix but explicitly leaves mapping to PWM pins/external drivers for later. Neither sketch demonstrates the requested five spectral channels per independently controlled grow tier.
+
+**FW-008 — Growth-stage indicator count does not cover the seven-phase model.** CropSteeringController declares six mode pins while the Crop Steering model has seven phases. Define the mapping explicitly or represent phase state over a bus/protocol instead of assuming one physical pin per phase.
+
 Flask service: [app.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py), blob 275c4749e72a90c3195c71a25b34bdc2377c15dc.
 
 ### GW-001 — Network exposure and authorization require immediate review (HIGH)
