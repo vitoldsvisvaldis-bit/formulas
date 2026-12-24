@@ -228,6 +228,11 @@ FACT: three Library generations coexist. core.py is exported by app/library/__in
 
 Positive controls: core.Library.read() and reader.Library.read() resolve paths and reject traversal outside configured roots; the HTTP server binds TCP to 127.0.0.1 and exposes a Unix socket. serverctl uses umask 077. Preserve these controls when integrating the SQLite index.
 
+**SL-007 — Historical GEN-A and GEN-B server protocols are different.** The 2026-10-09 archaeology log records GEN-A as Flask/Socket.IO/Eventlet with a 15-field sensor-only CSV and GEN-B as a 24-field telemetry/control protocol. The tracked [LEGACY/ARDUINO-SERVER/app.py](./SMART-GREENHOUSE/LEGACY/ARDUINO-SERVER/app.py) is the 15-field GEN-A reader; the backup variants share a blob SHA. The later GREENHOUSE-CONTROLLER/app.py implements a different 24-field control API. The archaeology log says GEN-B was paired with sketch_oct26a.ino, but that sketch was not found in the current formulas default-branch tree. IntegratedController.ino is separately classified in that archaeology as a different generation and must not be assumed to be the GEN-B paired firmware solely because it emits 24 fields.
+
+**SL-008 — SERVER-0001 documentation contains chronological status drift.** README/STATE describe the later minimal runtime and provisional Library API as activated and locally health-verified. ARCHITECTURE.md retains a header saying Runtime: NOT IMPLEMENTED / PRE-BUILD, while its closing status says the base runtime and provisional Library API were implemented. progress001.txt contains older freeze snapshots stating no runtime had yet been activated. Treat progress001.txt as historical chronology, not current state authority; reconcile README/STATE/ARCHITECTURE status fields in a future docs-only pass.
+
+
 **Recommended Smart Library target:** one canonical source registry → deterministic scanner with stable source IDs → metadata/body parser → incremental SQLite index + FTS5 → explicit wikilink graph/backlinks → read API with pagination/query filters → readiness/metrics. Source documents remain authoritative; SQLite is a rebuildable index. Preserve source SHA, source root, relative path, parser version, indexed timestamp and content hash in every record.
 
 ---
