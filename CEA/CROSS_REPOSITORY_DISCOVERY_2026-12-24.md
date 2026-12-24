@@ -613,3 +613,54 @@ These are valuable research/product seed datasets for comparison against the NPK
 ### Unrelated AI portfolio manager
 
 `IntelligenceLayer/AI/portfolio_manager/` is a Coinbase Advanced Trade cryptocurrency bot (ETH/SOL/MATIC/stablecoins), not a greenhouse energy-price manager. Keep it outside CEA energy control and do not conflate it with the Nord Pool threshold prototype in `food_truck_system.py`.
+
+
+## 22. Nutrient Calculator — dimensional audit of forward/reverse dose contracts
+
+The nutrient calculator has a useful separation of chemistry, EC model, ion solver and recipe engine, plus JSON catalogs and tests. The current implementation is **not safe to use for fertilizer dosing** until its dimensional contract and equations are corrected.
+
+### 22.1 Dose unit inconsistency
+
+The public input contract in `RecipeEngine.forward_calculate()` is `dose_g_per_l`. The same value is then used in two incompatible ways:
+
+- `ChemistryEngine.element_to_ppm(mass_elem, volume_l)` treats the passed dose as total grams in the whole batch and divides by `volume_l`.
+- `IonSolver.dissociate_fertilizer(name, dose, molar_mass)` treats that same dose as grams per litre and converts it directly to mol/L.
+
+For a 1 g/L KNO₃ dose in a 10 L tank, the elemental calculation treats 1 g as the total batch mass and returns one tenth of the correct N/K ppm; the ion solver treats it as 1 g/L. The two output streams therefore describe different physical recipes.
+
+### 22.2 Reverse solver returns batch grams but labels them g/L
+
+`ChemistryEngine.reverse_transform(target_ppm, element_percent, volume_l)` uses:
+`mass_needed = target_ppm × volume_l / (10 × element_percent)`.
+That formula returns **grams of fertilizer for the whole batch**, but the docstring says g/L and `RecipeEngine.reverse_solve()` stores the result under `dose_g_per_l`.
+
+For 150 ppm N from 13.7% N fertilizer in 10 L, the result is 10.95 g total, which is 1.095 g/L. Passing 10.95 as g/L to the ion solver overstates the molarity by a factor of 10 for this batch.
+
+### 22.3 EC conductivity conversion scale error
+
+Both `ChemistryEngine.molarity_to_ec()` and `ECModel.calculate_ec_from_ions()` divide the sum of `lambda_i × C_i` by 1000 while claiming the result is mS/cm. With `lambda` in S·cm²/mol and concentration in mol/L, the numeric mS/cm value is `Σ(lambda_i × C_i)`; the current extra division by 1000 scales the result down by 1000. The docstrings/comments also conflict with the code: they describe multiplication by 1000, while the implementation divides.
+
+This requires a reference-vector test against known conductivity standards and temperature compensation. The existing tests only assert broad positivity/type/range conditions and do not catch the scale error.
+
+### 22.4 Reverse-solver convergence is not measured
+
+- `reverse_solve()` sets `converged=True` and `iterations=1` unconditionally after a single fixed-ratio calculation.
+- `max_iterations` and `tolerance` are not used in the shown solver path.
+- `optimize_recipe(target_ppm, target_ec, volume_l)` ignores `target_ec` and simply returns `reverse_solve()`.
+- The N split is hard-coded 60% KNO₃ / 40% CaNO₃; the solver does not jointly solve N, K, Ca, P, Mg, S and target EC constraints.
+- Precipitation checks are heuristic pair checks, not a thermodynamic solubility/activity model.
+
+### 22.5 Test and data provenance
+
+The fertilizer JSON has matching symbolic keys (KNO3, CaNO3, MKP, MgSO4, etc.), but that only establishes internal naming consistency. Product hydrate state, assay/purity, actual elemental analysis, solubility conditions, temperature dependence and supplier lot are not represented as traceable source records.
+
+The current tests do not provide independent known-answer vectors for molarity, charge balance, conductivity, precipitation or batch-dose conversion. They must be expanded to test dimensional invariants and exact expected values before the engine is considered a calculator.
+
+**Required rework order:**
+1. Define one unambiguous recipe input: either `dose_g_per_l` or `batch_mass_g`; never reuse one field for both.
+2. Normalize every fertilizer mass to batch mass, then compute elemental mg/L and ion mol/L from the same mass balance.
+3. Correct EC unit conversion and test against calibrated conductivity standards at specified temperatures.
+4. Add fertilizer assay/hydrate/elemental analysis provenance and explicit ion stoichiometry.
+5. Add electroneutrality and charge-balance checks, temperature/activity corrections where required, and validated precipitation constraints.
+6. Implement a bounded solver that reports residuals per element, EC residual, constraints, iterations and a truthful convergence status.
+7. Only then derive A/B tank separation and dose commands; the solver remains advisory until calibrated dosing hardware and independent process feedback are verified.
