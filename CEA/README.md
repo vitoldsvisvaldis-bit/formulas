@@ -49,6 +49,13 @@ The navigation map is now complemented by a source-level review of priority impl
 | Crop steering, growth phases, limiting factors | [CEA-CPS / 01-CPS-CONTROL](CEA-CPS/01-CPS-CONTROL/) |
 | NPK, nutrient recipes, ion balance, EC model | [nutrient_calculator](AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/) |
 | Plant chemistry / extraction / plant database | [PLANT-CHEMISTRY](SMART-GREENHOUSE/PLANT-CHEMISTRY/) |
+| Plant identity, lifecycle, plant telemetry registry | [Plant Registry](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/) |
+| Bio-Grow SKU, formulation, batch and QC model | [bio_grow_system.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py) |
+| Root-growth experiment model | [bio_grow_mvp_validation.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_mvp_validation.py) |
+| Digital Twin expected-vs-actual trajectories | [digital_twin.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/digital_twin.py) |
+| Rule engine and constraint orchestration | [rule_engine.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/rule_engine.py) / [constraint_orchestration.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py) |
+| Control stability, hysteresis and actuator timing | [control_stability.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py) |
+| Plant extraction and application protocol research | [extraction_engine.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py) / [application_layer.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/application_layer.py) |
 | Arduino firmware and sensor acquisition | [CEA-CPS / embedded](CEA-CPS/03-HARDWARE-EMBEDDED/) и [Greenhouse firmware](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/) |
 | ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) |
 | Legacy serial server and telemetry parsing | [SERVER-0001](SERVER-0001/) и [LEGACY](SMART-GREENHOUSE/LEGACY/) |
