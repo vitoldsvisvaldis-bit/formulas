@@ -576,7 +576,7 @@ Primary files:
 - `Automation/agtech_system.py` — blob SHA `b1b8641dbd659631468980465141820bee199138`;
 - `Automation/agtech_analytics.py` — blob SHA `8d6442833e0712d9197d5f0749c08017704623e6`;
 - `Automation/agtech_config.py` — blob SHA `8d64683375c41c013a3fe7036a68a31183853681`;
-- `Automation/agtech_main.py` — blob SHA `[recorded in registry]`.
+- `Automation/agtech_main.py` — blob SHA `7fb70b986050df91ded632113f483607efc4c735`.
 
 The unified platform composes SensorPipeline, event bus, SystemStateManager, limiting-factor analysis, constraint orchestration, rule engine, control-stability model and digital-twin model. It has a useful supervisory workflow: sensor input → typed telemetry → state snapshot → limiting-factor analysis → conflict assessment → rules → recommendations → digital-twin update.
 
