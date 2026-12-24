@@ -41,6 +41,7 @@
 | Go storefront | `formulas/CEA/COMMERCE/GOLDEN-GREENS-STOREFRONT/` | Static server-rendered site skeleton; no database or transaction layer |
 | Static GG-SITE | `formulas/CEA/WEB/GG-SITE/` | Hard-coded product/stage data, literal dose table and simulated dashboard |
 | Greenhouse UI | `formulas/CEA/SMART-GREENHOUSE/GREENHOUSE-UI/` | Multiple static generations; broken API/Socket.IO integration, mock telemetry, Food Truck page embedded |
+| Greenhouse UI | `formulas/CEA/SMART-GREENHOUSE/GREENHOUSE-UI/` | Multiple static generations; broken API/Socket.IO integration, mock telemetry, Food Truck page embedded |
 | Product/brand geometry | `formulas/CEA/PRODUCT-MODEL/` | Golden Greens logo BREP reconstruction; not greenhouse facility CAD |
 | Spatial deployment staging | `formulas/CEA/SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES/` | Seven identical 77-file snapshots; preserve until drift/consumer review |
 | Food Truck / energy | `food_truck_system.py`, UI energy model, `busines-/IND-011` | Отдельная бизнес-гипотеза и симуляционные энергетические модели |
@@ -166,14 +167,15 @@ ACTUATORS + PHYSICAL FEEDBACK
 | Nutrient solver | Mass-vs-g/L contract, EC scaling, incomplete convergence and ion-volume semantics | P0 |
 | Spatial configurator | Duplicate catalogue authorities; preliminary metrics; no validated CAD/CAE | P2 |
 | Business Food Truck | New hypothesis; market map starter, not demand validation | P2 |
-| GG-SITE Crop Calculator | Hard-coded dosing literals; not connected to chemistry solver | P0
-| GG-SITE Dashboard | Synthetic telemetry and alert-only action buttons | P0
-| AgTech Catalog | Shared-token inquiry API; no transaction/inventory layer; docs contain stale claims | P1
-| Commerce file generations | Only 3 of 20 `(2)` filename pairs are exact duplicates; 17 are divergent | P1
-| Spatial staging copies | Seven identical 77-file snapshots; reconcile seven drifted paths before disposition | P2
-| CPBS Eco-Hub | Parametric component/BOM/graph model; internal checks are not hydraulic/electrical/structural verification | P1
-| CEA Unified Workbench | Static 10 L recipe and spectral profiles; no measured chemistry/PPFD or controller contract | P1
-| Digital Twin / Web3 | Compose build contexts and contract/deploy source missing from current tree | P1
+| GG-SITE Crop Calculator | Hard-coded dosing literals; not connected to chemistry solver | P0 |
+| GG-SITE Dashboard | Synthetic telemetry and alert-only action buttons | P0 |
+| AgTech Catalog | Shared-token inquiry API; no transaction/inventory layer; docs contain stale claims | P1 |
+| Greenhouse UI Dashboard | Missing Socket.IO client, random mock fallback, sensor key/unit mismatch, no ACK safety contract | P0 |
+| Commerce file generations | Only 3 of 20 `(2)` filename pairs are exact duplicates; 17 are divergent | P1 |
+| Spatial staging copies | Seven identical 77-file snapshots; reconcile seven drifted paths before disposition | P2 |
+| CPBS Eco-Hub | Parametric component/BOM/graph model; internal checks are not hydraulic/electrical/structural verification | P1 |
+| CEA Unified Workbench | Static 10 L recipe and spectral profiles; no measured chemistry/PPFD or controller contract | P1 |
+| Digital Twin / Web3 | Compose build contexts and contract/deploy source missing from current tree | P1 |
 
 ## 6. Definition of done для каждого перенесённого/переписанного модуля
 
