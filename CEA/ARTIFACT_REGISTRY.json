@@ -1045,21 +1045,9 @@
       "maturity": "DESIGN",
       "disposition": "REFERENCE_ONLY",
       "notes": "1,443-line FreeCAD concept: 40-ft container, PV canopy, power/battery, water/air treatment, tanks and edge compute; CAD execution/geometry validation not performed."
-    },
-    {
-      "id": "energy-system-browser-model",
-      "domain": "energy.load_budget_ui",
-      "kind": "javascript",
-      "path": "CEA/SMART-GREENHOUSE/GREENHOUSE-UI/energy-system.js",
-      "blob_sha": "c4af2af6ef2c10f11e25b1787736a8137ce4a752",
-      "generation": "Greenhouse UI energy budget model",
-      "review": "STATIC_REVIEWED",
-      "maturity": "PROTOTYPE",
-      "disposition": "REFERENCE_ONLY",
-      "notes": "Calculates grid headroom, battery buffer and inverter/load compatibility from assumed config; no live telemetry or dispatch."
     }
   ],
-  "artifacts_count": 87,
+  "artifacts_count": 86,
   "audit_report_blob_sha": "820d241b24a06d577655c8a07bc34e26c644e295",
   "navigation_index_blob_sha": "c1d1c5bbc30c97d2bd4c227816117a7cb80e67a7",
   "registry_snapshot_commit": "ee3a4dbaf7db21916118a3cb9280c27fc73d05d1",
