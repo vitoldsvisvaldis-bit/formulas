@@ -4,7 +4,7 @@
   "generated_at": "2026-12-24",
   "repository": "vitoldsvisvaldis-bit/formulas",
   "branch": "main",
-  "source_snapshot_commit": "611e37f06040b3ccb9a84dcf987e5fccbc334413",
+  "source_snapshot_commit": "eab5120466e08d37ee309a04e6df754f302e63e9",
   "navigation_index": "CEA/README.md",
   "source_audit": "CEA/RECONSTRUCTION_AUDIT_2026-12-24.md",
   "scope": "Priority source families reviewed across the CEA/CPBS corpus. This is not a complete inventory of every file or historical revision.",
@@ -1009,10 +1009,22 @@
       "maturity": "COMMERCIAL_TEMPLATE",
       "disposition": "SEPARATE_FROM_RUNTIME",
       "notes": "Service statement-of-work template; not executable data-plane code."
+    },
+    {
+      "id": "nutrient-validation-layer",
+      "domain": "nutrient.validation",
+      "kind": "python",
+      "path": "CEA/AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/services/validation.py",
+      "blob_sha": "d8cc4497b550359a02a8ca3a57f9a02ae06eafee",
+      "generation": "Nutrient Calculator",
+      "review": "STATIC_REVIEWED",
+      "maturity": "PROTOTYPE",
+      "disposition": "REIMPLEMENT_VALIDATION",
+      "notes": "valid=true ignores all_warnings; solubility comparison mixes g/L and volume; hard-coded generic limits."
     }
   ],
-  "artifacts_count": 83,
-  "audit_report_blob_sha": "a4ec7d3ed5f6265def5fc12c78b354837a49de8a",
+  "artifacts_count": 84,
+  "audit_report_blob_sha": "820d241b24a06d577655c8a07bc34e26c644e295",
   "navigation_index_blob_sha": "c5204ab8412d075f691a4afd93747cdf2e81c825",
   "registry_snapshot_commit": "cbef716b7b8b2b126e8d28e8b519248dd94233ba",
   "external_references": [
@@ -1132,6 +1144,42 @@
       "blob_sha": "67790c55bc800a0f866191229d60c086de0fe020",
       "status": "BUSINESS_HYPOTHESIS",
       "note": "Food truck is a market-map starter/new business hypothesis, not a validated project."
+    },
+    {
+      "repository": "vitoldsvisvaldis-bit/SW_Station",
+      "branch": "main",
+      "snapshot_commit": "926d459062c3dfa1a2e7e2ede8d767003e71b62b",
+      "path": "docs/engineering/CEA_SOURCE_CODE_AUDIT_2026-12-21.md",
+      "blob_sha": "a1e1873dada2bdcbe28ec28cddf3acb2735ae2ea",
+      "status": "SOURCE_AUDIT",
+      "note": "Targeted CEA source review; exact unit defects, firmware pin/timing conflicts and reuse disposition."
+    },
+    {
+      "repository": "vitoldsvisvaldis-bit/SW_Station",
+      "branch": "main",
+      "snapshot_commit": "926d459062c3dfa1a2e7e2ede8d767003e71b62b",
+      "path": "docs/engineering/IMPORTED_CEA_EVIDENCE_RECONCILIATION.md",
+      "blob_sha": "60e0bb584b1465c4bbc6eb670c42563fa2e4b20d",
+      "status": "HISTORICAL_EVIDENCE",
+      "note": "12-week illustrative nutrient schedule, Kamoer reference data, private firmware/backend evidence and recovery tasks."
+    },
+    {
+      "repository": "vitoldsvisvaldis-bit/SW_Station",
+      "branch": "main",
+      "snapshot_commit": "926d459062c3dfa1a2e7e2ede8d767003e71b62b",
+      "path": "tools/cea_reference_math.py",
+      "blob_sha": "48297f2ae977fe96a3d98c78e49b011b5f8eed65",
+      "status": "REFERENCE_IMPLEMENTATION",
+      "note": "Explicit dose/mass/EC/charge functions; non-actuating reference math; charge imbalance percentage definition needs clarification."
+    },
+    {
+      "repository": "vitoldsvisvaldis-bit/SW_Station",
+      "branch": "main",
+      "snapshot_commit": "926d459062c3dfa1a2e7e2ede8d767003e71b62b",
+      "path": "tests/test_cea_reference_math.py",
+      "blob_sha": "f07333a0c687c66878332ff3c9bfcc2d3de489d8",
+      "status": "TEST_SOURCE_REVIEWED_NOT_RUN",
+      "note": "Seven standard-library unit tests with independent dilute KNO3 EC vector; no unbalanced charge-error test."
     }
   ]
 }
