@@ -1265,3 +1265,24 @@ The three test files contain 7 chemistry checks, 5 ion-solver checks and 4 EC ch
 The fertilizer and crop JSON records are literal data; the reviewed files do not attach per-record supplier certificate, composition assay, hydration state, purity, source-water assumption, crop trial, source citation or revision evidence. The EC temperature basis and compensation are also not represented as a first-class input.
 
 **Disposition:** retain the module boundaries and chemistry/ion concepts, but classify the current implementation as **RESEARCH / NUMERICALLY UNVERIFIED**. Do not use its output for dosing or pump commands. First establish a unit contract (total mass vs g/L vs mol/L), repair the EC scale with reference standards, implement a real constrained solver and residual-based convergence, make validation fail closed on errors/critical warnings, integrate solubility/compatibility checks, and add independent reference-vector and batch-volume regression tests. Then compare outputs with laboratory conductivity and gravimetric preparation measurements before any operational use.
+
+
+## 40. GREENHOUSE-UI — multiple static front-end generations; integration contract is broken
+
+Path: `CEA/SMART-GREENHOUSE/GREENHOUSE-UI/` (18 files in the current tree).
+
+The README describes a static frontend intended to run beside a Flask controller backend with REST and Socket.IO. The actual tracked deployment configuration does not implement that integration:
+- `nginx.conf` explicitly returns HTTP 404 for `/api/`; it does not proxy to the Flask controller and has no `/socket.io/` upstream.
+- The Dockerfile only copies this folder into Nginx. It does not include the controller backend or any API service.
+- `index.html` loads `app_v3.js`, which is absent from the current tree. A separate `app.js` exists but is not referenced by this page.
+- `dashboard.html` loads `dashboard.js`, but does not load a Socket.IO client script. `dashboard.js` checks for global `io`; if absent it falls back to mock telemetry generated with `Math.random()`.
+- The dashboard mock data uses keys `t1/h1/t2/h2/ph_comp/tds_ppm/w_avg`, while the sensor cards expect `temp_zone1/temp_zone2/humidity_zone1/humidity_zone2/ph_water/ec_water/co2_level/float_tank`. The sensor-card renderer therefore falls back to new random values for most sensors even when mock data is being generated.
+- The dashboard's main EC metric displays `tds_ppm` and labels it ppm; the device definition expects EC in `uS/cm`. This is a direct unit/semantic mismatch.
+- Relay/pump/mode/photoperiod actions emit Socket.IO events without an authenticated command contract, command TTL, ACK, timeout or measured actuator feedback. `emergencyStop()` displays “activated” immediately after emit without waiting for any backend confirmation.
+- `catalog.js` fetches `/data/catalog-metadata.json` and `/data/product-cards.json`; neither file exists in the current GREENHOUSE-UI tree.
+- `production-dashboard.js` fetches those same absent files plus `/data/energy-config.json`, which is also absent from this folder. Its HTML title is **Food Truck Production System**; this is a Food Truck energy/product scenario embedded in the greenhouse UI directory, not a greenhouse process dashboard.
+- `shop.js` is a static localStorage cart with hard-coded products and prices in RUB; checkout only displays an alert and explicitly leaves payment integration as TODO. The separate `app.js` generation uses EUR and reports an order sent before clearing local cart state, with no network/API request.
+
+The root `README.md` therefore overstates the current integration boundary when it says the frontend can be deployed alongside the controller with API proxying; the shipped Nginx configuration explicitly disables that path.
+
+**Disposition:** retain the HTML/CSS/JS as UX prototypes and product taxonomy evidence. Do not deploy the dashboard as a control surface. Select one UI generation only after choosing the canonical catalogue and controller API contract. Make monitoring read-only first; commands must use authenticated, bounded, acknowledged controller requests. Keep Food Truck energy/product selection in a separate application. Remove mock-data fallback from any operational build and display explicit OFFLINE / SIMULATED state instead of fabricated measurements.
