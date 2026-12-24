@@ -4,7 +4,7 @@
   "generated_at": "2026-12-24",
   "repository": "vitoldsvisvaldis-bit/formulas",
   "branch": "main",
-  "source_snapshot_commit": "ef8864856849499202a53fa293f90775a534d059",
+  "source_snapshot_commit": "611e37f06040b3ccb9a84dcf987e5fccbc334413",
   "navigation_index": "CEA/README.md",
   "source_audit": "CEA/RECONSTRUCTION_AUDIT_2026-12-24.md",
   "scope": "Priority source families reviewed across the CEA/CPBS corpus. This is not a complete inventory of every file or historical revision.",
@@ -647,8 +647,8 @@
       "generation": "SQLite Library tests",
       "review": "TEST_SOURCE_REVIEWED_NOT_RUN",
       "maturity": "TEST_SCRIPT",
-      "disposition": "CONVERT_TO_PYTEST_AND_FIX",
-      "notes": "main() script is not pytest-collected; nested TEMP exclusion fixture conflicts with root-only exclusion predicate."
+      "disposition": "CONVERT_TO_PYTEST_AND_EXECUTE",
+      "notes": "main() script is not pytest-collected; engine-level nested exclusion is implemented, but no execution result was observed."
     },
     {
       "id": "smart-library-core-test",
@@ -1012,7 +1012,7 @@
     }
   ],
   "artifacts_count": 83,
-  "audit_report_blob_sha": "b5b62d2fb47c84d70170d5d79b9ab2f2065cd295",
+  "audit_report_blob_sha": "a4ec7d3ed5f6265def5fc12c78b354837a49de8a",
   "navigation_index_blob_sha": "c5204ab8412d075f691a4afd93747cdf2e81c825",
   "registry_snapshot_commit": "cbef716b7b8b2b126e8d28e8b519248dd94233ba",
   "external_references": [
