@@ -75,6 +75,9 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | SCADA and operator-facing system | [AsterX SCADA](AGRONOMY/GOLDEN-GREENS-CROP/CultivationSystems/AsterX/scada-system/) и [CPS Control Center](CONTROL-CENTER/CPS-CONTROL-CENTER/) |
 | Greenhouse dashboard / energy budget UI | [GREENHOUSE-UI](SMART-GREENHOUSE/GREENHOUSE-UI/) |
 | Commercial AgTech product/equipment catalog | [AGTECH-CATALOG](COMMERCE/AGTECH-CATALOG/) — FastAPI/SQLAlchemy catalogue and inquiry prototype; no checkout or live inventory |
+| Go public storefront skeleton | [GOLDEN-GREENS-STOREFRONT](COMMERCE/GOLDEN-GREENS-STOREFRONT/) — Go stdlib server, static categories and route tests; no persistent catalogue, orders or payments |
+| Static Golden Greens web generation | [GG-SITE](WEB/GG-SITE/) — 26 hard-coded SKU records, nine-stage literal dosing calculator and simulated dashboard; not a live control or commerce runtime |
+| Legacy TVOI-SAD catalogue | [LEGACY-TVOI-SAD](COMMERCE/LEGACY-TVOI-SAD/) — 26 SKU JSON data and deployment remnants; referenced `server.js` is absent |
 | PV/battery/tariff model | [food_truck_system.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py) и [energy-config.json](AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json) |
 | Parametric CEA layouts / 3D product configurator | [golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system); [AgTech Hut FreeCAD concept](CEA-CPS/02-CEA-AGTECH/agtech_hut_master_freecad_tilted.py) |
 | Knowledge ingestion / provenance / Smart Library lineage | [SERVER-0001 Library](SERVER-0001/app/library/), [153-document catalog](SERVER-0001/run/library/catalog.json) (metadata only) и [ERICA Library profile](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/erica-library/README.md) |
@@ -248,7 +251,7 @@ The business-side Food Truck entry is in [busines-/IND-011](https://github.com/v
 
 - [Greenhouse UI](SMART-GREENHOUSE/GREENHOUSE-UI/) — static dashboard, production dashboard, catalog/shop pages, product-price seed data, growth-stage NPK/EC/pH profiles and an energy budget model. Treat literal prices and stage ranges as unverified UI seed data, not vendor quotes or validated recipes.
 - [Digital Twin](SMART-GREENHOUSE/DIGITAL-TWIN/) — separate Docker/Web3-oriented project; inspect its current maturity and trust boundary before reuse.
-- [Spatial staging directory](SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES/) contains staged/unpacked project copies. Do not select one of these temporary paths as the canonical source.
+- [Spatial staging directory](SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES/) contains seven byte-identical copies of one 77-file historical deployment snapshot (539 file instances). They are not seven independent development branches; compare the seven drifted files against current upstream before disposition.
 - Canonical separate product configurator: [VitoOG/golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system). Its README marks MVP 0.1 as an early-stage browser-based parametric 3D catalog/configurator, not a CAD/CAE system or fabrication-ready engineering design. It contains WebGL product families, parametric product inputs, preliminary calculations, JSON/CSV/OBJ exports, FreeCAD and OpenSCAD starters.
 - [PRODUCT-MODEL](PRODUCT-MODEL/) contains FreeCAD/STEP/geometry snapshots. The inspected report identifies a Golden Greens logo model; do not assume all assets here represent facility engineering geometry.
 
@@ -325,7 +328,7 @@ Exact blob SHA comparisons in the current formulas main tree found:
 6. energy-config.json and energy-config (1).json have identical blob SHA. Do not maintain them as two independent configurations.
 7. AsterX backend/frontend tsconfig files with “(1)” suffix have the same blob SHA as their unsuffixed counterparts.
 8. INDUSTRIAL-RUNTIME has several “(2)” files that are duplicates by SHA and others that are different revisions. Compare by SHA/content, not filename suffix.
-9. SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES contains repeated staged/unpacked copies of the separate spatial-system project. These are deployment artifacts, not canonical development roots.
+9. SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES contains seven byte-identical 77-file staged copies of one historical snapshot (539 tracked file instances); 69/77 files match current upstream by blob SHA, seven differ, and one staged-only .gitignore exists. These are deployment artifacts, not canonical development roots.
 
 Before refactoring any of these families, create a source manifest with repository, path, branch/ref, commit SHA, blob SHA, language/runtime, dependencies, status, tests, and known consumers.
 
