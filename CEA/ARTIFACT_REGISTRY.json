@@ -4,7 +4,7 @@
   "generated_at": "2026-12-24",
   "repository": "vitoldsvisvaldis-bit/formulas",
   "branch": "main",
-  "source_snapshot_commit": "30d56d92a8446258d2c1a07917a60b1e208c7987",
+  "source_snapshot_commit": "ef8864856849499202a53fa293f90775a534d059",
   "navigation_index": "CEA/README.md",
   "source_audit": "CEA/RECONSTRUCTION_AUDIT_2026-12-24.md",
   "scope": "Priority source families reviewed across the CEA/CPBS corpus. This is not a complete inventory of every file or historical revision.",
@@ -1012,7 +1012,126 @@
     }
   ],
   "artifacts_count": 83,
-  "audit_report_blob_sha": "5d883380d847580f6229acbf03f71bf23fe4fba3",
+  "audit_report_blob_sha": "b5b62d2fb47c84d70170d5d79b9ab2f2065cd295",
   "navigation_index_blob_sha": "c5204ab8412d075f691a4afd93747cdf2e81c825",
-  "registry_snapshot_commit": "cbef716b7b8b2b126e8d28e8b519248dd94233ba"
+  "registry_snapshot_commit": "cbef716b7b8b2b126e8d28e8b519248dd94233ba",
+  "external_references": [
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "architecture/cps/CPS_CONTROL_LOOP.md",
+      "blob_sha": "593d73479287a0bce6a76f19f736df04b8db14b2",
+      "status": "DESIGN",
+      "note": "CPS loop and telemetry taxonomy; architecture only."
+    },
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "schemas/telemetry.schema.json",
+      "blob_sha": "fe9eeeb68626d11fc93ed4e874998e75276bad92",
+      "status": "DESIGN",
+      "note": "Generic multi-stage telemetry envelope; no concrete producer implementation."
+    },
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "schemas/command.schema.json",
+      "blob_sha": "254516f15d5aca0b0962b780570fbb5c6504a141",
+      "status": "DESIGN",
+      "note": "Policy-gated command schema; executor not implemented; TTL/idempotency need reconciliation."
+    },
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "architecture/security/AI_AUTHORITY_CONTRACT.md",
+      "blob_sha": "5d2fa7c36e995f1f9ba72fc14c9c9cb349573876",
+      "status": "DESIGN",
+      "note": "Explicit LLM-to-actuator prohibition; enforcement not implemented in public repo."
+    },
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "case-studies/CASE-003/README.md",
+      "blob_sha": "dccae8b174fbd848a6de9feffc33d0134a10540c",
+      "status": "MIXED_PRIVATE_EVIDENCE",
+      "note": "Private firmware/FSM evidence; 8 FSM tests reported, no HIL or integrated test."
+    },
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "case-studies/CASE-005/README.md",
+      "blob_sha": "0deddd2d033ca9a3f64c90fb52c34f0713d73075",
+      "status": "MIXED_PRIVATE_EVIDENCE",
+      "note": "Private controller source reported; no controller tests, measurements or field outcomes."
+    },
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "projects/erica-library/README.md",
+      "blob_sha": "cdf557e9cd89cce289e56db1c44b50aada88fe65",
+      "status": "MIXED_PRIVATE",
+      "note": "Go Library slice historically locally tested; no runtime source published; Smart Library is earlier candidate."
+    },
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "projects/edge-data-fabric/README.md",
+      "blob_sha": "ed6dc988081e252f893227beeb3df71873465b56",
+      "status": "DESIGN_REFERENCE",
+      "note": "No validated data-plane runtime or measured throughput claimed."
+    },
+    {
+      "repository": "VitoOG/sovereign-engineering-platform",
+      "branch": "main",
+      "snapshot_commit": "437382ec1e52f347e68743a8a2fb5155a4d22e74",
+      "path": "projects/knowledge-graph-navigator/README.md",
+      "blob_sha": "abb886b54dc9d3f8a03bfc418b05b01cb0130100",
+      "status": "INVENTORY_ONLY",
+      "note": "Historical candidate; source, persistence and provenance behavior unresolved."
+    },
+    {
+      "repository": "VitoOG/golden-greens-spatial-system",
+      "branch": "main",
+      "snapshot_commit": "ad81004a91e2499b81a9c109e45f51a859a52f67",
+      "path": "src/scene.js",
+      "blob_sha": "86fe9d94491652d1743cfce144ef9d754d085eac",
+      "status": "IMPLEMENTED_MVP",
+      "note": "Browser-side conceptual geometry and preliminary metrics; not CAD/CAE or fabrication-ready."
+    },
+    {
+      "repository": "VitoOG/golden-greens-spatial-system",
+      "branch": "main",
+      "snapshot_commit": "ad81004a91e2499b81a9c109e45f51a859a52f67",
+      "path": "scripts/test_calculation_kernel.mjs",
+      "blob_sha": "b96b00dbc5f26147587867db3746b346314e9382",
+      "status": "TEST_SOURCE_REVIEWED",
+      "note": "Deterministic scene/calculation tests across product families; no full browser E2E."
+    },
+    {
+      "repository": "VitoOG/golden-greens-spatial-system",
+      "branch": "main",
+      "snapshot_commit": "ad81004a91e2499b81a9c109e45f51a859a52f67",
+      "path": "docs/TECHNICAL_AUDIT_EN.md",
+      "blob_sha": "d476232c848ec8b72ef463d6bcdf3fbb566bdc53",
+      "status": "AUDIT_REPORT",
+      "note": "MVP technical audit with CI evidence and explicit CAD/engineering limitations."
+    },
+    {
+      "repository": "vitoldsvisvaldis-bit/busines-",
+      "branch": "main",
+      "snapshot_commit": "0e7c56e9af62996f62e01179218b513a75529815",
+      "path": "industries/11-food-service-mobile-catering/README.md",
+      "blob_sha": "67790c55bc800a0f866191229d60c086de0fe020",
+      "status": "BUSINESS_HYPOTHESIS",
+      "note": "Food truck is a market-map starter/new business hypothesis, not a validated project."
+    }
+  ]
 }
