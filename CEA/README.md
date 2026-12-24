@@ -64,6 +64,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | Arduino firmware and sensor acquisition | [CEA-CPS / embedded](CEA-CPS/03-HARDWARE-EMBEDDED/), [Greenhouse firmware](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/) и [standalone diagnostic sketch](https://github.com/vitoldsvisvaldis-bit/docs/blob/main/Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic_v0_3.ino) |
 | ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) |
 | CPBS Eco-Hub / Plant Life-Support Station | [ECOHUB FreeCAD model](SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py) and [runner](SMART-GREENHOUSE/ECOHUB/run_ecohub.sh) |
+| CPBS Hardware Evidence Audit | [Evidence report](SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/hardware_evidence_report.md) and [source inventory](SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/source_inventory_report.md) — explicit/inferred evidence, not a BOM |
 | Legacy serial server and telemetry parsing | [SERVER-0001](SERVER-0001/) и [LEGACY](SMART-GREENHOUSE/LEGACY/) |
 | Greenhouse Controller Flask / Socket.IO server | [app.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py) and [modular app_new.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app_new.py) — parallel monolithic/modular generations; prototype only |
 | Crop Steering REST endpoints | [crop_steering_routes.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/api/crop_steering_routes.py) — computes/returns commands; not registered by app_new.py and not a hardware executor |
@@ -166,6 +167,7 @@ Additional concept model:
 - app/telemetry.py
 - app/library/{core.py,engine.py,reader.py}
 - [run/library/catalog.json](SERVER-0001/run/library/catalog.json) — metadata catalog for 153 local Obsidian documents; original document contents are not included in this repository. The legacy SERVER-0001-HISTORICAL path is an exact duplicate.
+- [Project Corpus Archaeology](SERVER-0001/docs/reverse-engineering/project-corpus/README.md) — historical scan of 112,698 files, including ranked mechanism candidates and interface-contract extraction. The interface table hit its 200,000-row cap before CEA paths were included.
 - [Greenhouse Controller Flask service](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py) is a separate legacy controller generation; it is not the SERVER-0001 runtime.
 - config/library.json
 - verification/test_telemetry.py
