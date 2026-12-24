@@ -157,6 +157,42 @@ tests/test_ec_model.py line 41 calls ECModel.estimate_ec_from_ec(), which is not
 
 test_chemistry_engine.py only checks that EC output is numeric and its comment encodes the extra /1000 scale. It does not assert an independent reference value. Required tests: unit conversions, certified fertilizer formula/hydrate state, charge and mass balance, temperature/pH/speciation, solver residuals/convergence, and independent reference vectors.
 
+### NC-011 — Validator can return valid=true while chemistry warnings exist (BLOCKER)
+
+Source: [services/validation.py](./AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/services/validation.py), blob d8cc4497b550359a02a8ca3a57f9a02ae06eafee.
+
+validate_recipe() collects toxicity, deficiency, EC and ion-balance warnings into all_warnings, but computes valid solely as len(critical) == 0. Only precipitation strings matching Russian text fragments are placed in critical. A recipe with element toxicity, deficiency, EC out-of-range or ion-balance warnings can therefore return valid=true and status=OK. This is a direct safety/status logic defect. Validation must use typed findings with severity and fail-closed acceptance rules; do not infer severity from localized message text.
+
+### NC-012 — Solubility check mixes g/L and total-mass units (BLOCKER)
+
+validate_solubility() receives dose_g_per_l but calculates max_dose = solubility_g_per_100ml * volume_l / 100 and compares those quantities. solubility_g_per_100ml must first be converted to g/L (×10) to compare with dose_g_per_l; alternatively calculate total product mass and compare to solubility × total volume using consistent units. Current expression varies with tank volume and is dimensionally inconsistent, producing incorrect warnings.
+
+### NC-013 — Fertilizer elemental assays and molar masses do not consistently describe the same chemical form (BLOCKER FOR ION MODEL)
+
+The fertilizer catalog mixes commercial label assays with simplified pure-salt formula masses without recording product grade/hydrate state:
+- MgSO4 is named Epsom salt and has 9.8% Mg / 13.0% S, values consistent with MgSO4·7H2O, but molar_mass is 120.4 g/mol (anhydrous MgSO4). Ion molarity is therefore calculated at roughly twice the heptahydrate value for the same product mass.
+- CaNO3 has 15.5% N / 19.0% Ca, a commercial calcium-nitrate label profile, but molar_mass 164.1 g/mol is pure anhydrous Ca(NO3)2, whose elemental percentages are different.
+- Mg(NO3)2, Zn_SO4 and Cu_SO4 also have elemental percentages that do not consistently match the declared molar masses and simple ion maps.
+- Fe_DTPA is represented as free Fe3+ in the ion map model, despite being a chelated complex; the ligand/speciation is omitted.
+
+A fertilizer catalog must separate product identity/grade, label assay, exact formula, hydrate state, molar mass, ion stoichiometry and chelate/complex representation. If a commercial blend has no single molecular formula, do not assign it a single-salt molar mass for ionic calculations.
+
+### NC-014 — Charge-balance percentage is twice the conventional CBE definition (MEDIUM / METRIC AMBIGUITY)
+
+IonSolver.calculate_ion_balance() calculates total=(cations_meq+anions_meq)/2 and then difference/total×100. This is twice the conventional charge-balance error percentage defined as |Σcations−Σanions|/(Σcations+Σanions)×100. The 10% threshold therefore corresponds to a 5% conventional CBE threshold. The metric may be retained as normalized difference only if renamed and documented; otherwise use the conventional denominator. Current tests check only a perfectly balanced case and do not detect the distinction.
+
+### NC-015 — SW_Station reference math is the strongest isolated calculation candidate, but has one metric-definition gap
+
+[SW_Station/tools/cea_reference_math.py](https://github.com/vitoldsvisvaldis-bit/SW_Station/blob/main/tools/cea_reference_math.py) separates dose g/L from total product mass g, uses the correct dilute EC unit expression, performs formal meq/L accounting and rejects invalid/non-finite inputs. Its companion [test_cea_reference_math.py](https://github.com/vitoldsvisvaldis-bit/SW_Station/blob/main/tests/test_cea_reference_math.py) contains seven standard-library tests with a numerical KNO3 conductivity reference vector. These tests are present in source; this audit did not execute them.
+
+The reference function ionic_charge_balance_meq_l() uses the same difference/mean denominator as the old IonSolver, so its imbalance_percent is twice conventional CBE. Add a deliberately unbalanced reference test and either rename the metric or change the denominator. This reference utility is a strong starting point for the chemistry kernel, not a recipe optimizer or dosing authorization.
+
+### NC-016 — Historical 12-week nutrient widget is research-only
+
+[IMPORTED_CEA_EVIDENCE_RECONCILIATION.md](https://github.com/vitoldsvisvaldis-bit/SW_Station/blob/main/docs/engineering/IMPORTED_CEA_EVIDENCE_RECONCILIATION.md) preserves a 12-week illustrative nutrient/EC/pH/VPD table. The record lacks crop/cultivar, system, source-water analysis, fertilizer grades/hydrates, concentration basis, micronutrient composition, reservoir volume and measured plant response. It also contains a preparation sequence that cannot be accepted as concentrated stock mixing without compatibility review. Do not promote those values to Crop Steering recipes or pump setpoints.
+
+The same reconciliation records Kamoer NKP S04/S08 catalogue flow and tubing references, including a tube-dimension discrepancy and condition-specific silicone lifetime. These are not calibration constants and must not be conflated with a different pump model such as NKP-SO4Y. Confirm the exact installed pump/tube model before using any of those figures.
+
 ## 7. Arduino and Flask greenhouse service
 
 Firmware: [IntegratedController.ino](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino), blob 3619ebc007599aaa6241a4ff668f40e118ce3452.
