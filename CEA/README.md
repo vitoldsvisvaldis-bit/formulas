@@ -53,7 +53,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 
 | Что требуется найти | Начальная точка |
 |---|---|
-| Crop steering, growth phases, limiting factors | [CEA-CPS / 01-CPS-CONTROL](CEA-CPS/01-CPS-CONTROL/) |
+| Crop steering, growth phases, limiting factors | [CEA-CPS / 01-CPS-CONTROL](CEA-CPS/01-CPS-CONTROL/) — source archive; all 14 Python files have invalid `// Copyright` headers and are not importable. Use corrected Greenhouse Controller copies only after dependency/behavior review |
 | NPK, nutrient recipes, ion balance, EC model | [nutrient_calculator](AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/) |
 | Plant chemistry / extraction / plant database | [PLANT-CHEMISTRY](SMART-GREENHOUSE/PLANT-CHEMISTRY/) — separate botanical R&D; heuristic outputs and safety-gated prototype |
 | Web3 Digital Twin experiment | [DIGITAL-TWIN](SMART-GREENHOUSE/DIGITAL-TWIN/) — MQTT / Twin Engine / EVM prototype, distinct from agronomic digital_twin.py |
@@ -109,7 +109,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 
 ### 3.2 Biology and Crop Steering
 
-Primary source family: [CEA-CPS/01-CPS-CONTROL](CEA-CPS/01-CPS-CONTROL/).
+Primary documentation family: [CEA-CPS/01-CPS-CONTROL](CEA-CPS/01-CPS-CONTROL/). Its 14 Python files begin with a JavaScript-style `// Copyright` line and fail Python parsing. The corresponding corrected implementation candidates are under [GREENHOUSE-CONTROLLER/models](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/); they remain prototypes and are not field-verified.
 
 Key files:
 - [CROP_STEERING.md](CEA-CPS/01-CPS-CONTROL/CROP_STEERING.md)
@@ -127,7 +127,7 @@ Key files:
 
 The source describes a seven-phase plant lifecycle and energy/water/nutrient/signal streams. The hormone-related names (auxin, cytokinin, gibberellin, ABA) are conceptual model signals here; do not treat them as directly measured hormone telemetry or validated actuator targets.
 
-The document status string Production Ready is not field-validation evidence. Use the existing source audit before any reuse. Separate copies under SMART-GREENHOUSE/GREENHOUSE-CONTROLLER contain both identical documents and non-identical code revisions; do not merge by filename.
+The document status string Production Ready is not field-validation evidence. Use the existing source audit before any reuse. Crop-steering, sensor-pipeline and limiting-factor code copies differ only in the first-line comment (`//` invalid Python vs `#` valid Python); `control_algorithm.py` is a materially revised generation. Do not merge by filename.
 
 Recovered data:
 - [Growth stages CSV](CEA-CPS/04-DATA/GROWTH_STAGES_RECOVERED.csv)
@@ -326,7 +326,7 @@ Exact blob SHA comparisons in the current formulas main tree found:
 1. Multiple Crop Steering / BIO specification documents are identical between CEA-CPS/01-CPS-CONTROL and SMART-GREENHOUSE/GREENHOUSE-CONTROLLER. This is a copied document lineage, not two independent specifications.
 2. CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino and SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino have the same blob SHA.
 3. CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino and SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino have the same blob SHA.
-4. The Python crop_steering.py and models/crop_steering.py are not identical; keep both revisions until behavior and lineage are compared.
+4. The CEA-CPS `crop_steering.py` and Greenhouse Controller `models/crop_steering.py` have identical code bodies apart from the first-line comment (`//` vs `#`); the CEA-CPS file is not importable, while the controller copy has a valid Python header. `control_algorithm.py` is a separate substantive revision.
 5. SERVER-0001 and LEGACY/SERVER-0001-HISTORICAL share 60 exact path-and-blob matches. Treat the second directory as a historical mirror, not a distinct implementation.
 6. energy-config.json and energy-config (1).json have identical blob SHA. Do not maintain them as two independent configurations.
 7. AsterX backend/frontend tsconfig files with “(1)” suffix have the same blob SHA as their unsuffixed counterparts.
