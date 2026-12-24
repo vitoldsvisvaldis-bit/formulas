@@ -52,7 +52,8 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 |---|---|
 | Crop steering, growth phases, limiting factors | [CEA-CPS / 01-CPS-CONTROL](CEA-CPS/01-CPS-CONTROL/) |
 | NPK, nutrient recipes, ion balance, EC model | [nutrient_calculator](AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/) |
-| Plant chemistry / extraction / plant database | [PLANT-CHEMISTRY](SMART-GREENHOUSE/PLANT-CHEMISTRY/) |
+| Plant chemistry / extraction / plant database | [PLANT-CHEMISTRY](SMART-GREENHOUSE/PLANT-CHEMISTRY/) — separate botanical R&D; heuristic outputs and safety-gated prototype |
+| Web3 Digital Twin experiment | [DIGITAL-TWIN](SMART-GREENHOUSE/DIGITAL-TWIN/) — MQTT / Twin Engine / EVM prototype, distinct from agronomic digital_twin.py |
 | Plant identity, lifecycle, plant telemetry registry | [Plant Registry](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/) |
 | Bio-Grow SKU, formulation, batch and QC model | [bio_grow_system.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_system.py) |
 | Root-growth experiment model | [bio_grow_mvp_validation.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_mvp_validation.py) |
@@ -64,7 +65,8 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) |
 | CPBS Eco-Hub / Plant Life-Support Station | [ECOHUB FreeCAD model](SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py) and [runner](SMART-GREENHOUSE/ECOHUB/run_ecohub.sh) |
 | Legacy serial server and telemetry parsing | [SERVER-0001](SERVER-0001/) и [LEGACY](SMART-GREENHOUSE/LEGACY/) |
-| Greenhouse Controller Flask / Socket.IO server | [app.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py) — 24-field CSV, serial bridge, mode engine and REST control API; prototype only |
+| Greenhouse Controller Flask / Socket.IO server | [app.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py) and [modular app_new.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app_new.py) — parallel monolithic/modular generations; prototype only |
+| Crop Steering REST endpoints | [crop_steering_routes.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/api/crop_steering_routes.py) — computes/returns commands; not registered by app_new.py and not a hardware executor |
 | Edge event transport, store-and-forward, sync | [Edge Data Fabric v0.1](EDGE-DATA-FABRIC/releases/v0.1/) |
 | Event runtime, FSM, event store, observability | [INDUSTRIAL-RUNTIME](INDUSTRIAL-RUNTIME/) |
 | SCADA and operator-facing system | [AsterX SCADA](AGRONOMY/GOLDEN-GREENS-CROP/CultivationSystems/AsterX/scada-system/) и [CPS Control Center](CONTROL-CENTER/CPS-CONTROL-CENTER/) |
