@@ -859,3 +859,75 @@ The firmware architecture is explicitly marked **NOT IMPLEMENTED / NOT VERIFIED*
 The independent reference math module is explicitly non-actuating and has seven standard-library tests. The repository audit says these tests cover mass balance, conductivity reference vector and charge balance, but they do not prove physical dosing or HIL. This is a distinct, bounded target architecture; it must not be conflated with historical `formulas` firmware or the Food Truck energy model.
 
 **Cross-repository decision:** use SW_Station as the current focused pH/EC/dosing engineering target; use `formulas` as the historical source corpus and research archive; use `busines-` for commercial hypotheses and validation workflow. Keep separate source authorities and cross-link evidence instead of physically merging projects.
+
+
+## 25. Golden Greens Spatial Product System — 3D catalogue and preliminary calculation kernel
+
+Repository: `VitoOG/golden-greens-spatial-system` (public, 98 tracked tree entries).
+
+The project is materially more than a static viewer, but its own README and technical audit correctly bound its maturity:
+- 11 product families (nursery, vegetarium, growbox/growroom, multi-chamber, container, greenhouse and campus);
+- browser-side WebGL scene generation, orbit/pan/zoom, object selection and layer visibility;
+- parameterized dimensions, racks/beds/levels and preliminary calculation inputs;
+- conceptual geometry for tanks, pump skids, mixing stations, irrigation, LED fixtures, climate equipment, PLC cabinets and edge/server racks;
+- JSON configuration passport, CSV BOM and OBJ/MTL scene exports;
+- OpenSCAD component sources, FreeCAD starter macro and OBJ/MTL visual assets.
+
+### Calculation boundary
+
+The current calculation kernel provides first-pass indicators:
+- floor area and gross volume from dimensions;
+- grow area from configured rack/bed surfaces;
+- estimated LED power from grow area × PPFD / PPE;
+- daily LED energy from estimated power × photoperiod;
+- airflow from gross volume × configured ACH.
+
+It does **not** establish PPFD uniformity, fixture optics/driver losses, heat balance, full HVAC/psychrometrics, dehumidification, crop water balance, hydraulic losses, pump duty/NPSH, electrical sizing/protection, structural capacity, foundations or building/fire compliance. Equipment values are placeholders until source-backed vendor records are attached. OpenSCAD assemblies can contain intersecting conceptual solids and non-manifold STL output; OBJ assets are for visualization, not manufacturing release.
+
+### Data authority and verification
+
+The architecture currently lists both `src/catalog.js` and `data/product-catalog.json` as product catalog sources, and both `src/catalog.js` and `data/components.json` for component definitions. The technical audit flags the absence of an automated parity test between these representations. This is a source-of-truth duplication risk.
+
+The repository status records previous passing catalog and calculation-kernel checks for all 11 product families, 14 OBJ mesh parses and selected OpenSCAD renders. It also explicitly records that full browser/WebGL E2E and FreeCAD GUI macro execution were not verified. The current Pages workflow's custom catalog validator does not itself execute the declared JSON Schema files; historical “JSON Schema PASS” wording is not reproduced by that workflow.
+
+**Disposition:** retain as a product-visualization and early configuration prototype. It is a useful presentation/requirements bridge between CEA system architecture and equipment/product catalog work. Do not treat it as validated engineering sizing, procurement BOM, fabrication CAD, or facility approval. The next refactoring step is one canonical versioned product/component data source, provenance fields on every numeric equipment value, separately testable calculation modules, and explicit geometry/calculation verification states.
+
+Key current source references:
+- `README.md`: blob SHA `4219b99511c2f988d72336888cffd9cf4eab7d8e`;
+- `docs/ARCHITECTURE.md`: `8a4d42a00189337451fc567067b1ba8373b74389`;
+- `docs/PROJECT_STATUS.md`: `876b30ddd0a9fbca05a04b2d3302496e776bf384`;
+- `docs/TECHNICAL_AUDIT_EN.md`: `d476232c848ec8b72ef463d6bcdf3fbb566bdc53`;
+- `src/scene.js`: `86fe9d94491652d1743cfce144ef9d754d085eac`;
+- `scripts/test_calculation_kernel.mjs`: `b96b00dbc5f26147587867db3746b346314e9382`.
+
+## 26. Sovereign Engineering Platform — public CEA and deterministic-controller boundary
+
+Repository: `VitoOG/sovereign-engineering-platform`.
+
+The public `projects/smart-greenhouse/README.md` is an architecture/evidence summary, not the private controller source. It records a historical inventory of 98 Smart Greenhouse files and claims selected private Flask/Socket.IO, REST and serial components as FILE-VERIFIED in a historical audit, while explicitly stating that controller-specific automated tests and integrated field outcome are not verified. It says the deterministic controller, not the host/API, owns physical actuation.
+
+The related `projects/deterministic-controller/README.md` records:
+- private ATmega4809 firmware with non-blocking `millis()` scheduling, sensor acquisition, pH calibration/Nernst compensation and PWM/thyristor interfaces;
+- a typed FSM runtime with a persisted historical test result of 8 passed;
+- no verified hardware-in-the-loop result;
+- safety thresholds, watchdog timeouts and actuator saturation limits unresolved pending hardware/code verification.
+
+The public `projects/edge-data-fabric/README.md` is explicitly DESIGN / INVENTORY-REPORTED and says no data-plane runtime, production connector, schema or measured throughput is claimed. The public telemetry schema is likewise DESIGN-level and says no concrete producer implementation exists.
+
+**Reconciliation rule:** these are useful historical private-evidence summaries and target architecture, not proof that the current public CEA .ino sketches, current SW_Station target, AsterX simulator or Food Truck model are integrated. Preserve the controller authority boundary and verify exact firmware revision/hash before associating private historical results with a current source file.
+
+## 27. Account-wide repository path-scan coverage (2026-12-24)
+
+The current linked GitHub account search returned 12 repositories for `vitoldsvisvaldis-bit` and 4 for `VitoOG` (16 total). All 16 default branches are `main`; no repository in the returned list is marked archived.
+
+The CEA/energy-oriented path scan covered:
+- `vitoldsvisvaldis-bit/formulas` — primary historical CEA corpus;
+- `vitoldsvisvaldis-bit/SW_Station` — current bounded measurement/dosing target;
+- `vitoldsvisvaldis-bit/busines-` — CEA and mobile-catering commercial hypotheses;
+- `vitoldsvisvaldis-bit/docs` — duplicate sensor diagnostic sketches;
+- `VitoOG/sovereign-engineering-platform` — sanitized CEA/deterministic-controller/edge architecture summaries;
+- `VitoOG/golden-greens-spatial-system` — spatial catalogue/configurator and calculation prototype;
+- `vitoldsvisvaldis-bit/engineering-knowledge-hub` — knowledge navigation/workbook, no CEA/energy path family in its current tree;
+- `vitoldsvisvaldis-bit/study`, `work`, `WT`, `MIGRATION-PC-TO-PI`, `recon`, `recon-refactoring`, `BB`, `VitoOG/Landingpage` and `VitoOG/-` — path scans did not identify a separate CEA implementation family. `recon` and `recon-refactoring` contain general embedded/OT/CPS security knowledge and historical archive copies, not additional Golden Greens CEA runtime sources. Landingpage has brand/presentation artifacts, not CEA control implementation.
+
+**Coverage limit:** this is a recursive default-branch path scan plus targeted content review, not a byte-for-byte review of every file in every repository. A path scan cannot prove absence of embedded references in unrelated-named documents. Private repositories were scanned through their connected GitHub account; their public-facing sanitized summaries must not be mistaken for their full private implementation.
