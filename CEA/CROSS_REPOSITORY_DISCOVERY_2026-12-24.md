@@ -261,3 +261,23 @@ This is useful evidence of earlier product taxonomy, UI structure and intended c
 9. Preserve a not-reviewed list. A repository tree scan is not a substitute for source review or historical archaeology.
 
 **Rule:** no live power dispatch, battery operation, fertilizer dosing or greenhouse actuation may be inferred from these prototypes. Reuse begins only after provenance, dimensional review, deterministic tests and hardware-specific verification.
+
+
+## 10. Smart Library / Obsidian source-catalog evidence
+
+File: `CEA/SERVER-0001/run/library/catalog.json`  
+Blob SHA: `6857a451a54a0dfb38bf80154bc4a413592d65a2`  
+The JSON catalog reports schema version 1 and **153 indexed documents**. The same blob is present under `SMART-GREENHOUSE/LEGACY/SERVER-0001-HISTORICAL/run/library/catalog.json`, so the two paths are exact copies, not independent catalogs.
+
+Important indexed source records include:
+- `03_DataSchemas/schema_SensorTelemetry.md` — status `approved`, SHA-256 `e198a3f01a22df99cf276683427b2cd07fa0d42584bbc2db84daf76b5ef956ed`; headings cover sensor telemetry schema, canonical sensor types, CSV export, MQTT topics, quality flags and validation.
+- `06_Portfolio/GOLDEN_GREENS_ARCHITECTURE.md` — SHA-256 `c3b5dffd84ff947e1ce6b73f762c1de943f1dc5750b5cf0dc6a62a27725c636a`.
+- `06_Portfolio/GOLDEN_GREENS_METRICS.md` — SHA-256 `7f8008f0bd83cef90b4896a3cea6dc26aed9e4d20077acd46afb9c7f0047f7d9`; metadata headings mention latency, availability, incidents, database performance and scale, but the original content is not present here and the claims are not independently verified.
+- `06_Portfolio/portfolio-public/GGC_whitepaper_summary.md` — SHA-256 `eceac533f48f411b3fca9b5d429c5bd4026c75732416c392be798a4b3949e040`.
+- `KNOWLEDGE/Engineering/CPS_CONTROL_THEORY_FOUNDATIONS.md` — SHA-256 `ded1f6ba008c8345c89b3bb2e43537f01765c2bc5cab4fc24c8622eea08dabd8`.
+- `04_Protocols/Productization_And_Marketing_Strategy.md` — SHA-256 `0f733989b76c1961d92088d9bd9b75ca357d398b67072af54a0d8a3afb291ee5`.
+- `04_Protocols/Knowledge_Pipeline_Framework.md` — SHA-256 `05d835f4daa32453cce88d65bcb1fa094f01d825bcbf99194ac457844875beb4`.
+
+The catalog stores metadata (relative path, title, headings, tags, size and source SHA-256); the original Obsidian files are **not present** in the current Git tree. Therefore this is a recovery index, not recoverable document content. It can guide a later source-recovery pass if the original Obsidian vault/export is available. The catalog does not expose a dedicated electricity-price research prompt among the indexed 153 titles.
+
+**Disposition:** retain as provenance evidence; do not treat indexed titles/headings or self-reported portfolio metrics as verified implementation. The full source objects must be recovered and hash-checked before semantic reuse.
