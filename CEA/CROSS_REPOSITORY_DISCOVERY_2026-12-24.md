@@ -931,3 +931,117 @@ The CEA/energy-oriented path scan covered:
 - `vitoldsvisvaldis-bit/study`, `work`, `WT`, `MIGRATION-PC-TO-PI`, `recon`, `recon-refactoring`, `BB`, `VitoOG/Landingpage` and `VitoOG/-` — path scans did not identify a separate CEA implementation family. `recon` and `recon-refactoring` contain general embedded/OT/CPS security knowledge and historical archive copies, not additional Golden Greens CEA runtime sources. Landingpage has brand/presentation artifacts, not CEA control implementation.
 
 **Coverage limit:** this is a recursive default-branch path scan plus targeted content review, not a byte-for-byte review of every file in every repository. A path scan cannot prove absence of embedded references in unrelated-named documents. Private repositories were scanned through their connected GitHub account; their public-facing sanitized summaries must not be mistaken for their full private implementation.
+
+
+## 28. Spatial deployment workspace — seven identical staged copies
+
+Current `formulas/main` contains 1,596 entries under `CEA/`; `CEA/SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES/` contains seven copies of the same 77-file Spatial Product System snapshot:
+
+1. `gg-spatial-deploy.LJuRqB/repo`
+2. `gg-spatial-deploy.LJuRqB/unpacked/golden-greens-spatial-system`
+3. `gg-spatial-deploy.LJuRqB/golden-greens-spatial-system`
+4. `gg-spatial-deploy.LJuRqB/gg-spatial-deploy.xZ4e4D/repo`
+5. `gg-spatial-deploy.LJuRqB/gg-spatial-deploy.xZ4e4D/unpacked/golden-greens-spatial-system`
+6. `gg-spatial-deploy.LJuRqB/gg-spatial-deploy.t44yCy/repo`
+7. `gg-spatial-deploy.LJuRqB/gg-spatial-deploy.t44yCy/unpacked/golden-greens-spatial-system`
+
+All seven copies are **byte-identical by blob SHA for all 77 relative paths** (539 tracked file instances). Comparing one copy with current `VitoOG/golden-greens-spatial-system/main`:
+- 69 files have identical blob SHA;
+- 7 paths have different blob SHA: `.github/workflows/pages.yml`, `.nojekyll`, `README.md`, `index.html`, `src/main.js`, `src/scene.js`, `styles.css`;
+- `.gitignore` exists only in the staged snapshot;
+- the current upstream has seven additional files absent from the staged snapshot.
+
+**Conclusion:** the seven staged directories are seven copies of one historical deployment snapshot, not seven independent development branches. That snapshot is close to, but not identical with, current upstream. Preserve until the deployment history and the seven changed files are reconciled; do not promote any staged copy as canonical.
+
+## 29. AgTech Catalog — current inquiry catalogue prototype plus historical documentation residue
+
+Path: `CEA/COMMERCE/AGTECH-CATALOG/`.
+
+### Current implementation evidence
+
+The current active source is a FastAPI 2.0 + SQLAlchemy application:
+- `backend/main.py` blob SHA `a3498072c2b11a1dac1b0f69a0eef0e77db8f9c9`;
+- `backend/models.py` `08fcc53f3a2b7d05bf16dfdf89b6a94d6fe5dcd5`;
+- `backend/test_api.py` `595d85f1b40135d3db82f167e002af03b27fc657`;
+- `docs/VERIFICATION.md` `28dfa4ed0785fb9d07eac74a3544b0de4b5c311b`;
+- root README `9a19a7450b355750c05a1fed3c147f8aaa198360`.
+
+The current API has 14 routes for public entity/category/filter reads, admin writes, growth-phase and nutrient-schedule metadata, and database health. Public entity listing filters active entries and uses bounded pagination. Writes require one shared bearer token; if `ADMIN_API_TOKEN` is absent, write access fails closed with HTTP 503. The token comparison uses `hmac.compare_digest`. CORS is disabled unless explicit origins are configured; credentials are not enabled.
+
+The Compose file defines PostgreSQL, API and Nginx; the web port binds to loopback by default and secrets are required via environment variables. The Nginx configuration sets `nosniff`, Referrer-Policy and X-Frame-Options and hides the server version. It does not configure a Content-Security-Policy or rate limiting. The admin interface stores the shared token in browser `sessionStorage`; this is not per-user identity, role-based access, or a token-rotation/audit system.
+
+The verification record dated 2026-10-01 records seven API tests passing, Python compilation, static JS parsing, Compose configuration validation and a browser smoke against local SQLite. This audit reviewed the evidence record but did not rerun those tests. The record explicitly leaves live PostgreSQL startup, TLS deployment, backup/restore and approved inventory acceptance unchecked.
+
+### Domain and maturity boundary
+
+The current README correctly says this is an inquiry catalogue, not checkout. There is no order lifecycle, payment processing, stock reservation, customer account, shipping/tax calculation or proof of product availability. `stock_quantity` is a catalogue field, not evidence of transactional inventory control.
+
+GrowthPhase and NutrientSchedule are stored metadata records. They are not connected to the separate ActivilleBIO nutrient chemistry solver and do not compute ion balance, fertilizer mass, batch recipes or safe dosing.
+
+Schema bootstrap uses SQLAlchemy `create_all` plus an additive legacy currency-column check. It is not a versioned database migration system. Backups and tested restores are required before changing a persistent catalogue.
+
+### Documentation/version residue
+
+The root `README.md` is 451 lines: its first section contains a newer, properly bounded catalogue description, but old generated AgTech/BioTech documentation remains appended later in the same file. `COMPLETE.md` explicitly warns that its “production-ready” report is historical and not current evidence. `COMPLETE (2).md`, `README (2).md` and `docs/SUMMARY (2).md` still contain unqualified “production-ready” / “complete” claims or obsolete no-auth statements.
+
+The October 17 merge folder is explicitly draft-only. Its merge report records that the legacy README marker was not found and the README merge did not occur. The release-review report says candidate files were staged for human review and not published. Do not assume those candidate documents became active.
+
+There are 20 base/“(2)” filename pairs in the current tree. Only three are exact byte-identical aliases (`backend/.env.example`, `backend/setup.sh`, `docs/QUICKSTART.md`). The remaining 17 pairs have different blob hashes and represent divergent content, not safe-to-delete duplicate files. Their lineage requires a version comparison.
+
+**Disposition:** retain the current API as a useful catalog/inquiry prototype. Reconcile documentation and divergent duplicate filenames separately. Keep product/equipment metadata and cultivation metadata out of the deterministic controller configuration; add supplier/source/revision/verified-at fields before treating prices, product claims, specifications or nutrient metadata as operational truth.
+
+## 30. Golden Greens Storefront, legacy TVOI-SAD and static GG-SITE
+
+These are three separate commerce/web generations. They must not be collapsed into one assumed working storefront.
+
+### 30.1 Go Storefront skeleton
+
+Path: `CEA/COMMERCE/GOLDEN-GREENS-STOREFRONT/`.
+
+This is a small Go 1.23 server using the standard library (`net/http`, `html/template`, `embed`) with server-rendered pages, static categories, bounded search, embedded CSS/SVG, security headers, HTTP timeouts and graceful shutdown. Tests cover public routes, status codes, security headers, unsupported methods, search escaping and embedded static assets.
+
+It deliberately has no product database, real published inventory, customer accounts, persistent cart, order lifecycle or payment integration. Product routes return 404 until a real source of published product data exists; checkout is explicitly inactive. The README records local build/test/vet and HTTP checks, while visual browser matching to the original Figma reference remains unverified.
+
+**Disposition:** clean, bounded storefront skeleton. It may be a simpler public presentation layer than the FastAPI catalogue, but it is not yet a commerce backend. Do not connect checkout or publish product prices until a canonical catalogue and transaction boundary are selected.
+
+### 30.2 Legacy TVOI-SAD
+
+Path: `CEA/COMMERCE/LEGACY-TVOI-SAD/`.
+
+The current tree contains only four files: a Node package manifest, a JSON product data file, Docker Compose and Nginx configuration. `package.json` declares `node server.js`, but `server.js` is absent from the current tree. The 26-record JSON catalogue is historical data; the executable backend is incomplete in this repository snapshot.
+
+**Disposition:** preserve as legacy data/configuration evidence, not as a runnable application. Reconcile its 26 SKU records against current catalog data before migration.
+
+### 30.3 Static GG-SITE and Crop Calculator
+
+Path: `CEA/WEB/GG-SITE/`.
+
+This is a static HTML/CSS/JavaScript brand/catalog/protocol/dashboard generation. It contains 26 product SKUs and crop-stage profiles in hard-coded JS. Two parallel data modules exist:
+- `assets/app.js`, blob SHA `b30e1aa7cb167b25cfc0f8617a751ade532816d1`;
+- `js/app.js`, blob SHA `93ba25f7996ab8b88d2893a4c1e6bcb76615b5f7`.
+
+Both contain the same 26 SKU identifiers, but are different blob revisions and use different data shapes/field names. The legacy `LEGACY-TVOI-SAD/data/golden_greens_data.json` also contains 26 SKU identifiers. This is shared identifier evidence, not proof that all descriptions, doses, prices and specifications are consistent.
+
+The Crop Calculator (`calculator.html`, SHA `efec09583d3354ab914b29c363cc08c615e0c8ef`) uses a hard-coded `DOSING` table for nine stages and simple volume/area multipliers. It does not call the NPK chemistry engine, solve ions, validate fertilizer composition, calculate a batch mass balance, check precipitation/compatibility, or validate crop-specific evidence. Its displayed NPK/EC/pH values are profile literals, not outputs from a nutrient solver.
+
+The dashboard's sensor values are synthetic: it uses `Math.random()` jitter, a fixed EC chart and static sample recommendations. Buttons for irrigation, CO₂ and lighting only show JavaScript alerts; they do not call a controller or physical I/O. The cart/checkout UI reports that an inquiry was sent and clears local cart state without an API/network submission. Product descriptions, prices, doses and technical/certification-like claims are hard-coded and do not include supplier or evidence provenance in the app data.
+
+**Disposition:** preserve as a historical brand/UX prototype and source of product taxonomy/SKU identifiers. Do not use its Crop Calculator as a dosing authority, its dashboard as telemetry evidence, or its checkout toast as proof that an inquiry/order was submitted. Reconcile its product records against the current AgTech Catalog and the business/source evidence before publication.
+
+## 31. PRODUCT-MODEL — brand-logo geometry extraction, not greenhouse CAD
+
+Path: `CEA/PRODUCT-MODEL/`.
+
+The current report `GoldenGreens_Model_Report.txt` (SHA `d7659703ad51421689b150ec1ad662914635cda9`) identifies the source document as `Golden_Greens_Logo_3D` in the marketing directory and reports nine shape-bearing objects. `GoldenGreens_ACTIVE_GEOMETRY.txt` reports three visible shape objects. The Python files embed BREP geometry and reconstruct the saved shapes; their own headers explicitly state that they are geometry reconstructions, not original authoring scripts.
+
+The current `.FCStd` and `.STEP` files therefore belong to a 3D brand/logo extraction lineage. They are not evidence of a greenhouse, growroom, container farm or equipment assembly CAD model. Shape validity, units, manufacturing intent and downstream fabrication suitability have not been independently established by this review.
+
+**Disposition:** retain under brand/visual asset lineage. Do not present as facility engineering CAD or use as the source of spatial product configurations.
+
+## 32. Existing execution package and refactoring-map relationship
+
+The existing `CEA/REFACTORING_MAP_2026-12-24.md` is the detailed technical refactoring proposal. The existing `CEA/EXECUTION-PACKAGES/GOLDEN-GREENS/releases/v0.2/` is a separate pilot execution package. Its 2026-10-23 status says PARTIALLY VERIFIED and explicitly says no workstation, hardware, site or crop was directly inspected when it was prepared. Its G0 runbook is read-only and requires source/board/protocol reconciliation before any firmware baseline is selected.
+
+The execution package's core decision remains valid: perform G0 evidence and asset inventory before procurement, firmware rewrite, dashboard work, or physical changes. It defines requirements for invalid/stale sensors, single-writer authority, command/feedback distinction, local autonomy, data provenance, storage failure, unauthorized commands and rollback. It is a useful acceptance framework, not evidence that these requirements have been implemented.
+
+The new `REFACTORING_NAVIGATION_RU.md` is a short Russian navigation and prioritization layer; it complements rather than replaces the detailed `REFACTORING_MAP_2026-12-24.md` and execution package.
