@@ -24,7 +24,7 @@
 
 | Область | Источник / роль | Что считать авторитетом сейчас |
 |---|---|---|
-| Исторические CEA/CPBS исследования | `formulas/CEA/` | Архив источников и поколений; не единый runtime |
+| Исторические CEA/CPBS исследования | `formulas/CEA/` | Архив источников и поколений; 14 Python files in CEA-CPS/01-CPS-CONTROL have invalid `//` header and cannot be imported |
 | BioSystem supervisory model | `GREENHOUSE-CONTROLLER/models/bio_system.py` | Six-layer conceptual analyzer; defaults/proxies/calendar FSM; recommendation-only |
 | Python DigitalTwinFoundation | `GREENHOUSE-CONTROLLER/models/digital_twin.py` | Heuristic expected-vs-actual simulator; not a calibrated digital twin |
 | Bio-Grow / plant extraction | `GREENHOUSE-CONTROLLER/models/bio_grow_system.py`, `extraction_engine.py`, `plant_database.py` | Separate product R&D assumptions; no lab assay or efficacy evidence |
@@ -165,6 +165,7 @@ ACTUATORS + PHYSICAL FEEDBACK
 | Food Truck energy | Synthetic prices; minute/hour mismatch; MCU stub; safety is not hardware protection | P1 |
 | Energy UI | Nameplate kWh used as usable energy; no meter/BMS/inverter integration | P1 |
 | Nutrient solver | Mass-vs-g/L contract, EC scaling, incomplete convergence and ion-volume semantics | P0 |
+| CEA-CPS Python source family | 14 files start with `// Copyright` and fail Python parsing; corrected copies are separate candidates | P0 |
 | Spatial configurator | Duplicate catalogue authorities; preliminary metrics; no validated CAD/CAE | P2 |
 | Business Food Truck | New hypothesis; market map starter, not demand validation | P2 |
 | GG-SITE Crop Calculator | Hard-coded dosing literals; not connected to chemistry solver | P0 |
