@@ -1311,3 +1311,18 @@ These are **byte-identical content groups**, not an automatic deletion list. Rep
 - **Safe to delete immediately:** no. First check relative links, build inputs, deployment scripts, external references, history and whether the copy is an intentional archive.
 - **Preferred refactor:** preserve one canonical source path, replace redundant copies with a short provenance/redirect note where appropriate, and retain archival snapshots only where they preserve a genuinely distinct historical state.
 - **Do not collapse different blob SHAs because filenames match or contain “(2)”.** The divergent Industrial Runtime and AgTech Catalog variants are separate generations until proven otherwise.
+
+
+## 42. CEA-CPS Python source family — invalid comment header in all 14 files
+
+The current `CEA/CEA-CPS/01-CPS-CONTROL/` tree contains 14 Python files. Every one begins with the literal line:
+
+```text
+// Copyright (c) 2026 Golden Greens Crop. All rights reserved.
+```
+
+That is not a Python comment. Python parses it as floor-division syntax and raises `SyntaxError` before the module docstring or imports are reached. The affected files include `crop_steering.py`, `control_algorithm.py`, `sensor_pipeline.py`, `limiting_factor_engine.py`, `bio_system.py`, `constraint_orchestration.py`, `control_stability.py`, `system_state.py`, `cycle.py`, `cycle_engine.py`, `mode_engine.py`, `health_engine.py`, `bio_grow_system.py` and `bio_grow_mvp_validation.py`.
+
+This explains why the corresponding files under `SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/` must be treated as a separate corrected source line, even when their code is otherwise almost identical. For example, the CEA-CPS and Greenhouse Controller copies of `crop_steering.py`, `sensor_pipeline.py` and `limiting_factor_engine.py` differ only in the first-line comment (`//` versus `#`); the controller copies have the valid Python header. `control_algorithm.py` is a materially revised generation with additional PID input validation, monotonic timing, signed output bounds and explicit photoperiod target.
+
+**Disposition:** mark the entire CEA-CPS Python folder as SOURCE-ARCHIVE / NOT IMPORTABLE until the header is corrected. Do not repair all files blindly: first preserve hashes, then create a staged syntax-fix patch and run `compileall` plus unit/reference tests. Prefer the corrected Greenhouse Controller copies only after their dependencies and integration contracts are verified. The duplicate documentation in both folders does not prove that the CEA-CPS Python modules are runnable.
