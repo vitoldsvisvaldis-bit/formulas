@@ -1164,7 +1164,7 @@ The checks are materially stronger than a purely visual macro, but their scope i
 - shape integrity uses FreeCAD `Shape.isValid()`, not manufacturing tolerances, solid closure/mesh export, structural analysis or fabrication review;
 - power metrics sum conceptual `Power_W` records and apply a fixed 1.25 reserve factor. They are an assumption-based connected-load estimate, not an electrical load study, energy model or PV/battery sizing calculation.
 
-The source itself marks the model **CONCEPTUAL / UNVERIFIED** and explicitly calls the frame profile, pump/HVAC/lighting/electrical/sensor ratings placeholders. The output report also labels the design conceptual/unverified. This status must remain attached to generated BOM and metrics.
+The source itself marks the model **CONCEPTUAL / UNVERIFIED** and explicitly calls the frame profile, pump/HVAC/lighting/electrical/sensor ratings placeholders. The output report also labels the design conceptual/unverified. This status must remain attached to generated BOM and metrics. The runner does not convert accumulated `ERRORS` into a non-zero process exit: `main()` still saves the FCStd, writes reports and prints `BUILD COMPLETE` after verification. Automation must parse the verification report or the macro must later enforce a fail-closed exit policy; a successful process exit is not equivalent to a PASS.
 
 ### Relationship to AgTech Hut and SW_Station
 
