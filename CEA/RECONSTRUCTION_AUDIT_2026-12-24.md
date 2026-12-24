@@ -231,6 +231,18 @@ connect sets is_connected=True without opening serial. read_sensor returns fixed
 
 pv_generation_kw is passed into software checks and fixed 5 kW charge/discharge requests are used. There is no measured load, import/export meter, inverter permission, BMS permission or verified critical-load reserve.
 
+### EN-008 — UI battery buffer ignores actual SOC (HIGH)
+
+Source: [GREENHOUSE-UI/energy-system.js](./SMART-GREENHOUSE/GREENHOUSE-UI/energy-system.js), blob c4af2af6ef2c10f11e25b1787736a8137ce4a752. Battery.currentCharge initializes to zero, but getBufferTime() returns nominal capacity / load and canSupport() checks only peak power. It does not use currentCharge, reserve SOC, depth-of-discharge, charge/discharge efficiency, temperature derating or aging. The displayed buffer time is therefore nominal capacity arithmetic, not remaining runtime from measured battery state.
+
+### EN-009 — Grid phase budget is a simple arithmetic estimate (MEDIUM)
+
+EnergyBudget.getPhaseLimit() divides total gridLimit by gridPhases. It does not measure phase currents, load imbalance, voltage, power factor, breaker trip curves or per-phase constraints. It must not be used as an electrical protection calculation.
+
+### EN-010 — No tracked electricity-price request/source artifact identified
+
+The formulas tree contains only energy-config.json (and an identical duplicate), food_truck_system.py and energy-system.js as energy/price-related paths. The inspected files contain threshold-based PriceEngine input, fixed system assumptions and a pv_generation_kw model input, but no live Nord Pool adapter, historical tariff dataset or dedicated electricity-price request document. The busines- and study trees do not expose separate energy-price files by path. This is a search result boundary, not proof that no such discussion exists in chat history or unindexed exports.
+
 ### EN-007 — Food-service economics and greenhouse control must be split
 
 Recommended future domains: agronomy/phenology; energy/price; energy/storage; energy/site-budget; food-service/economics. Preserve the historical file and map import consumers before any move.
