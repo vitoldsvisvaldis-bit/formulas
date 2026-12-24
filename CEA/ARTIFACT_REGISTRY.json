@@ -24,7 +24,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REWORK",
-      "notes": "Invalid Python syntax: first line uses // instead of #. Logic advances at min/max days; hormonal readiness always true at min_days; missing metrics default to 0; elapsed_seconds ignored; overrides do not change setpoints."
+      "notes": "Invalid Python syntax: first line uses // instead of #. Logic advances at min/max days; hormonal readiness always true at min_days; missing metrics default to 0; elapsed_seconds ignored; overrides do not change setpoints. CEA-CPS/01-CPS-CONTROL source file begins with invalid Python `// Copyright` header; direct import raises SyntaxError. The corresponding Greenhouse Controller copy uses a valid `#` header; preserve and compare as a separate corrected source line."
     },
     {
       "id": "limiting-factor-legacy",
@@ -36,7 +36,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "RESEARCH",
       "disposition": "REFERENCE_ONLY",
-      "notes": "Hard-coded thresholds, proxy nutrient state, placeholder VPD trend."
+      "notes": "Hard-coded thresholds, proxy nutrient state, placeholder VPD trend. CEA-CPS/01-CPS-CONTROL source file begins with invalid Python `// Copyright` header; direct import raises SyntaxError. The corresponding Greenhouse Controller copy uses a valid `#` header; preserve and compare as a separate corrected source line."
     },
     {
       "id": "control-algorithm-legacy",
@@ -48,7 +48,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "LEGACY_PROTOTYPE",
       "disposition": "DO_NOT_REUSE_AS_IS",
-      "notes": "Uninitialized EnergyController.setpoints and one-sided PID saturation."
+      "notes": "Uninitialized EnergyController.setpoints and one-sided PID saturation. CEA-CPS/01-CPS-CONTROL source file begins with invalid Python `// Copyright` header; direct import raises SyntaxError. The corresponding Greenhouse Controller copy uses a valid `#` header; preserve and compare as a separate corrected source line."
     },
     {
       "id": "sensor-pipeline-legacy",
@@ -60,7 +60,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REPAIR",
-      "notes": "asdict missing import; candidate sample contaminates anomaly baseline; freshness/range validation gaps."
+      "notes": "asdict missing import; candidate sample contaminates anomaly baseline; freshness/range validation gaps. CEA-CPS/01-CPS-CONTROL source file begins with invalid Python `// Copyright` header; direct import raises SyntaxError. The corresponding Greenhouse Controller copy uses a valid `#` header; preserve and compare as a separate corrected source line."
     },
     {
       "id": "crop-steering-controller-copy",
