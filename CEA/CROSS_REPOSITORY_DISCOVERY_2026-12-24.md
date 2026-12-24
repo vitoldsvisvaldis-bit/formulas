@@ -654,7 +654,7 @@ This requires a reference-vector test against known conductivity standards and t
 
 The fertilizer JSON has matching symbolic keys (KNO3, CaNO3, MKP, MgSO4, etc.), but that only establishes internal naming consistency. Product hydrate state, assay/purity, actual elemental analysis, solubility conditions, temperature dependence and supplier lot are not represented as traceable source records.
 
-The current tests do not provide independent known-answer vectors for molarity, charge balance, conductivity, precipitation or batch-dose conversion. They must be expanded to test dimensional invariants and exact expected values before the engine is considered a calculator.
+The tests do contain exact vectors for simple elemental ppm, ppm-to-molarity, milliequivalents and one charge-balance case. However, the EC-from-ions tests assert only that a number is returned; the TDS-to-EC test is commented out in the test runner; precipitation tests only assert that a warning exists; and there is no end-to-end recipe-engine test. The reverse-transform test asserts 10.95 for a 10 L batch but labels it g/L, which encodes the unit-contract defect rather than validating a g/L dose. Add independent conductivity-standard vectors, batch-mass/g-per-litre invariants and end-to-end recipe residual checks.
 
 **Required rework order:**
 1. Define one unambiguous recipe input: either `dose_g_per_l` or `batch_mass_g`; never reuse one field for both.
