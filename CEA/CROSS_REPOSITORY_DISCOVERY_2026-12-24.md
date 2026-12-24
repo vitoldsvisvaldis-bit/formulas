@@ -982,7 +982,7 @@ Schema bootstrap uses SQLAlchemy `create_all` plus an additive legacy currency-c
 
 ### Documentation/version residue
 
-The root `README.md` is 451 lines: its first section contains a newer, properly bounded catalogue description, but old generated AgTech/BioTech documentation remains appended later in the same file. `COMPLETE.md` explicitly warns that its “production-ready” report is historical and not current evidence. `COMPLETE (2).md`, `README (2).md` and `docs/SUMMARY (2).md` still contain unqualified “production-ready” / “complete” claims or obsolete no-auth statements.
+The root `README.md` combines a newer, properly bounded catalogue description with old generated AgTech/BioTech documentation appended later in the same file. `COMPLETE.md` explicitly warns that its “production-ready” report is historical and not current evidence. `COMPLETE (2).md`, `README (2).md` and `docs/SUMMARY (2).md` still contain unqualified “production-ready” / “complete” claims or obsolete no-auth statements.
 
 The October 17 merge folder is explicitly draft-only. Its merge report records that the legacy README marker was not found and the README merge did not occur. The release-review report says candidate files were staged for human review and not published. Do not assume those candidate documents became active.
 
