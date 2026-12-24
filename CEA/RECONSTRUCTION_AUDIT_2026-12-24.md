@@ -382,7 +382,62 @@ Disposition: this is a botanical product/application research branch, not greenh
 
 ---
 
-## 13. Reuse boundaries
+## 13. CPBS / ERICA hardware architecture and evidence corpus
+
+### 13.1 ERICA hierarchical schematic generation
+
+Primary directory: [SMART-GREENHOUSE/CPBS](./SMART-GREENHOUSE/CPBS/).
+
+FACT: the design contains a root sheet and nine child sheets: POWER, MASTER, NODES, SENSORS, DIGITAL_IO, ACTUATORS, LIGHTING, CONNECTORS and SERVICE. The canonical hierarchy describes a 24V field rail with 12V/5V/3V3 rails, ATmega4809 master, five ATmega328P local nodes, I2C local bus, UART-to-Pi and RS-485 field expansion. Separate files define hardware model, schematic model, preliminary BOM and generated artifacts.
+
+Two generator lineages exist:
+- [erica_hierarchical_schematic_generator.py](./SMART-GREENHOUSE/CPBS/erica_hierarchical_schematic_generator.py), blob 3a6ea4f57512e83cdbc2896cd3d32e7bff77137b, emits legacy KiCad hierarchical .sch files and cache library. Its ident() uses uuid4, so repeated generation changes object identifiers and is not byte-for-byte deterministic.
+- [ERICA_GENERATED/erica_hw_generator.py](./SMART-GREENHOUSE/CPBS/ERICA_GENERATED/erica_hw_generator.py), a separate resource-manifest generator, emits normalized model, firmware-node registry, SCADA tags, preliminary BOM, schematic manifest and unrouted PCB scaffold.
+
+Do not treat these two generators or the two schematic directories as one identical generation. Root CPBS and ERICA_SCHEMATIC_V3 contain separate schematic files; the preliminary BOM blob is shared.
+
+### 13.2 Canonical models and generated resource contract
+
+Reviewed artifacts:
+- ERICA-CANONICAL-HARDWARE.json — blob 022229e6f23f41a48c603842f728ba504f72ca19; 6 nodes, 9 sheets.
+- ERICA-CANONICAL-SCHEMATIC-MODEL.json — blob e58f84fb213dca08c8e40941303053fa66e8c41f; schema ERICA-HIER-SCHEMATIC/0.3, 6 nodes, 9 sheets.
+- ERICA_GENERATED/ERICA-HARDWARE-MODEL.json — blob 5fdc83e06f024cc03c3921559ac3983b3b8caafa; schema ERICA-HARDWARE-MODEL/0.3; 6 controllers, 19 signal definitions, 9 connectors, 12 components.
+- ERICA_GENERATED/ERICA-FIRMWARE-NODES.json — blob af0f6c150fca4ac3ea4639e2c788fdb2ca8a903f; 6 node contracts.
+- ERICA_GENERATED/ERICA-SCADA-TAGS.json — blob d3d2d783bd811039ea3d96e5ddcb0522c36018d8; 122 tags.
+
+The generated resource report states 8 ADC, 4 direct GPIO, 90 GPIO-expander channels, 18 PWM and 2 UART resources, with zero manifest allocation issues. This is a manifest-level resource allocation result only. It does not prove that the exact MCU packages, expanders, ADCs, electrical levels, bus loading, interrupt behavior, current ratings or physical pin mux are feasible on a real PCB.
+
+Firmware reconciliation provenance records 8 firmware candidates, 168 historical pin assignments and 32 conflicts. The current model explicitly marks those assignments as provenance-only and says historical pins were not copied. This is the correct separation; preserve it.
+
+**HW-001 — Canonical-source authority is ambiguous across model generations.** There are multiple files named canonical hardware/schematic model plus a generated hardware model. The generated model provenance points to C:\\EXPORT\\PROJECT\\ERICA_HARDWARE.json, which is not the same path as the tracked CPBS JSON files. Establish one tracked authoritative manifest, its schema/version and generator input digest. Record every generated artifact's source SHA and generator version.
+
+**HW-002 — Generated validation is not electrical validation.** ERICA_GENERATED reports zero manifest issues/resource capacity issues, but README labels the PCB an unrouted architectural scaffold. It explicitly does not claim final values, footprints, exact pin numbers, completed nets, trace widths, clearances, thermal performance, EMC compliance or safety approval.
+
+**HW-003 — KiCad ERC/DRC are pending.** ERICA-VALIDATION.md states KiCad ERC must run after opening/saving; PCB routing/DRC is not part of the generator. ERICA_SCHEMATIC_V3 repeats these gates. No ERC/DRC result is present in the reviewed validation file.
+
+**HW-004 — BOM remains preliminary.** The short CPBS BOM lists a small subset of MCU, GPIO expander, ADC, RS-485, fuse/TVS and field headers. The generated BOM adds some placeholders but remains explicitly preliminary. It is not a procurement-ready BOM with exact MPN, package, lifecycle, electrical rating, alternatives and supplier evidence.
+
+### 13.3 Historical hardware evidence scan
+
+The directory [GOLDEN_GREENS_CORP_HARDWARE_AUDIT](./SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/) contains a separate extraction corpus:
+- source_inventory.json (about 6.9 MB) and source_inventory_report.md;
+- hardware_evidence.json (about 4.2 MB) and hardware_evidence_report.md;
+- dependencies.json / dependencies_report.md;
+- scan_errors.json / scan_errors_report.md.
+
+The report identifies source root C:\\EXPORT\\PROJECT\\GOLDEN_GREENS_CORP and records 11,041 inventoried files, 237 project source files, 7,861 evidence items (3,528 explicit and 4,333 inferred), 1,096 dependency/import records and zero scanner errors. Categories include MCU, GPIO, ADC, PWM, UART, I2C, RS-485, Modbus, CAN, sensors, actuators, pumps, valves, lighting, control loops, PID, state machines and safety.
+
+This is valuable historical evidence for Smart Library ingestion and firmware/hardware lineage. It is an extraction report, not a hardware test. Explicit and inferred evidence must remain separate; 4,333 inferred items must not be promoted to confirmed pinouts or component requirements. The scan root is an external Windows export path, so source-object identity and relation to current GitHub blobs must be reconciled before using it as current authority.
+
+### 13.4 Mechanical CAD artifacts
+
+The CPBS directory includes AgTechHutMaster.FCStd, GoldenGreens_6mm_SOFT.step, Golden_Greens_Logo_3D.FCStd, Golden_Greens_Logo_3D2v2.FCStd and SovereignEdgeController.FCStd. File presence and names establish CAD artifacts, but this pass did not open/inspect their geometry, constraints, body tree, units, materials or revision lineage. Do not assume the logo models are controller enclosures or that STEP geometry is fabrication-ready. A separate CAD provenance/geometry inspection is required.
+
+Disposition: CPBS is a substantive hardware architecture and evidence corpus. Preserve canonical manifests, generated artifacts and historical pin evidence separately. Next hardware stage is source-manifest reconciliation → exact component/pin freeze → electrical schematic completion → ERC → PCB routing/DRC → bench validation; not fabrication based on the current scaffold.
+
+---
+
+## 14. Reuse boundaries
 
 | Capability | Candidate authority | Current disposition |
 |---|---|---|
@@ -399,7 +454,7 @@ Disposition: this is a botanical product/application research branch, not greenh
 | Spatial | Spatial system + CPBS/ECOHUB | Reconcile model identity and dimensions |
 | Knowledge provenance | ERICA Library / Smart Library / EKH | Preserve as separate knowledge infrastructure |
 
-## 14. Prioritized backlog
+## 15. Prioritized backlog
 
 ### P0 — Contain unsafe reuse
 1. Keep network-exposed greenhouse API off untrusted networks until auth is verified.
@@ -435,12 +490,12 @@ Disposition: this is a botanical product/application research branch, not greenh
 5. Validate crop-steering thresholds with crop-specific controlled trials.
 6. Verify power budget, PV, inverter and BMS against actual equipment and measured loads.
 
-## 15. Remaining unreviewed scope
+## 16. Remaining unreviewed scope
 
 This is a deep pass over priority source families, not a line-by-line audit of every file in all repositories. Dedicated passes remain for all historical Arduino sketches/parsers; every Flask route, Telegram command, Socket.IO event and scheduler branch; all AsterX scenario/audit/alert/gateway/API/frontend modules; all Edge Data Fabric schemas and executable sync code; all KiCad sheets/generated BOM/electrical constraints; all FreeCAD/STEP/OBJ models; all test suites and dependency manifests; historical branches/tags; and the full Smart Library/ERICA Library ingestion implementation.
 
 Each next pass must record coverage and an explicit NOT-REVIEWED remainder. No complete-audit claim is permitted until those records exist.
 
-## 16. Rule
+## 17. Rule
 
 **A source file proves code was written. It does not prove that the code runs, its math is correct, the device responds, or the crop benefits.** Preserve the original corpus; establish provenance; repair the model; verify software; bench-test hardware; then consider field use.
