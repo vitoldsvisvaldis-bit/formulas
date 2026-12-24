@@ -311,3 +311,23 @@ The refactoring is complete only when:
 5. server/network failure does not defeat local safety;
 6. historical artifacts remain traceable without being mistaken for current implementations;
 7. commissioning evidence exists for the actual hardware and biological process.
+
+
+## 10. Supplemental second-pass findings — commerce, web and spatial lineage
+
+The second-pass repository review (2026-12-24) adds these source boundaries to the initial proposal:
+
+- **AgTech Catalog** is an inquiry catalogue prototype with a FastAPI/SQLAlchemy backend and recorded isolated API tests. It has no order/payment/stock-reservation system. Its growth-phase/nutrient-schedule records are metadata, not the NPK solver. Keep a single shared admin token out of any future multi-user identity design; use versioned database migrations and provenance-backed product/equipment records.
+- **Go Storefront** is a separate standard-library Go public-site skeleton. It has bounded routes/search and HTTP tests but no persistent catalogue or transaction layer. Keep it as a presentation option until the catalogue source and publication contract are selected.
+- **Static GG-SITE** contains two parallel hard-coded 26-SKU data generations, a literal nine-stage dosing table and a simulated dashboard. It is not connected to the nutrient solver, controller, physical telemetry or a real inquiry/order endpoint. Treat all product claims, prices, doses and technical declarations as unverified seed data.
+- **Legacy TVOI-SAD** contains 26 SKU data records and deployment remnants, but its package entrypoint `server.js` is absent from the current tree. Retain as historical data/config evidence only.
+- **Spatial deployment staging** contains seven byte-identical copies of a 77-file historical snapshot (539 file instances). Sixty-nine of 77 files match current upstream by blob SHA; seven drifted files and one staged-only `.gitignore` require reconciliation. These are not seven development branches.
+- **PRODUCT-MODEL** is a BREP extraction of the Golden Greens marketing logo (nine shape-bearing objects), not a greenhouse/facility CAD model.
+
+### Additional source-of-truth decisions
+
+1. Keep one product/equipment data authority; do not reconcile SKU lists by display name alone. Compare SKU, composition, unit, price currency, source, revision and verification status.
+2. Keep crop protocol recommendations, product marketing dosage literals and nutrient-chemistry calculations in separate domains. No marketing calculator may write controller setpoints.
+3. Keep storefront presentation separate from catalogue persistence and from commercial transactions. Inquiry UI must not claim submission unless a backend confirms receipt.
+4. Keep spatial visualization separate from facility engineering CAD/CAE. A valid STEP/BREP export is not proof of structural, hydraulic, electrical or manufacturing suitability.
+5. Keep staged extraction workspaces as historical evidence until exact consumers and deployment lineage are mapped. Promote the external spatial repository only after its current branch and deployment workflow are verified.
