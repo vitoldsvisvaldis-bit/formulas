@@ -244,7 +244,7 @@ Additional source review:
 Prior-conversation provenance check:
 - Available conversation history contains a 21 Dec 2026 idea for a Greenhouse Cost Calculator / Electricity Cost Estimator using equipment power, hours and tariff as inputs, with daily/monthly cost or €/kg as outputs. This was a product hypothesis, not a preserved tariff research result.
 - A 8 Dec 2026 discussion concerned electricity as an infrastructure dependency (power quality/continuity, UPS/PDU, server and cooling availability), not electricity prices or tariffs.
-- No exact earlier query, tariff quote, Nord Pool dataset, Latvia price-zone calculation, or solar-powered Food Truck design source was recovered in the available conversation records. Do not invent a missing research archive; record the source and date if the user later locates it.
+- The 11 Sep 2026 conversation inventory contains the phrase `цена электроэнергии` in an assistant explanation of a solar-inverter loss-of-use calculation. It uses `€X/kWh` as a placeholder, not a sourced tariff or a user request to look up electricity prices. No specific Latvia tariff, Nord Pool dataset, price-zone calculation or Food Truck solar design was recovered from that thread. Do not treat it as the source for the model's 0.15 €/kWh assumption.
 
 The business-side Food Truck entry is in [busines-/IND-011](https://github.com/vitoldsvisvaldis-bit/busines-/blob/main/industries/11-food-service-mobile-catering/README.md) and explicitly marks the concept as a new business hypothesis, not a selected or validated project. Keep the food-service business case separate from greenhouse crop-control logic.
 
