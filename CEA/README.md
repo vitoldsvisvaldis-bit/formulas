@@ -77,7 +77,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 
 ## 3. Основной корпус: vitoldsvisvaldis-bit/formulas
 
-Полное рекурсивное дерево formulas проверено без усечения. На исходном inventory snapshot было **1,627 entries**; после добавления трёх CEA-навигационных/аудиторских файлов текущая ветка содержит **1,631 entries**. Это структурная инвентаризация всех путей репозитория; содержательный аудит выполняется отдельно по приоритетным source families.
+Полное рекурсивное дерево formulas проверено без усечения. На исходном inventory snapshot было **1,627 entries**; после добавления навигационного индекса, source audit, artifact registry и cross-repository supplement текущая ветка содержит **1,631 entries**. Это структурная инвентаризация всех путей репозитория; содержательный аудит выполняется отдельно по приоритетным source families.
 
 ### 3.1 Top-level CEA domains
 
