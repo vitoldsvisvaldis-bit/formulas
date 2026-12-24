@@ -9,9 +9,12 @@
 
 ---
 
-## Source-level audit
+## Source-level audit and machine-readable registry
 
-The navigation map is now complemented by a source-level review of priority implementations, with concrete defects, source blob SHAs, verification boundaries and a prioritized repair backlog: [RECONSTRUCTION_AUDIT_2026-12-24.md](./RECONSTRUCTION_AUDIT_2026-12-24.md). This is a deep review of selected source families, not yet a line-by-line audit of every file in every repository.
+- [RECONSTRUCTION_AUDIT_2026-12-24.md](./RECONSTRUCTION_AUDIT_2026-12-24.md) — source-level findings, generation boundaries, defects, verification limits and prioritized repair backlog.
+- [ARTIFACT_REGISTRY.json](./ARTIFACT_REGISTRY.json) — 42 prioritized artifacts with domain, path, exact blob SHA, generation, review status, maturity and reuse disposition. All 42 paths and blob SHAs were checked against the live Git tree at registry creation.
+
+This is a deep review of selected source families, not yet a line-by-line audit of every file in every repository. The registry is a reviewed subset, not an exhaustive manifest.
 
 ## 1. Назначение и правила использования
 
