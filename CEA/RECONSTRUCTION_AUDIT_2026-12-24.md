@@ -203,7 +203,7 @@ Disposition: keep SERVER-0001 as a local knowledge/API service after endpoint, p
 
 Edge Data Fabric v0.1 remains a DRAFT architecture/reference package. This pass did not execute its adapters, event store, outbox, replay or sync components. Recommended first executable slice: serial adapter → strict parser → typed measurement envelope → local SQLite append-only event log → outbox → retryable batch sync.
 
-### 8.1 Smart Library implementation lineage and integration gap
+### Smart Library implementation lineage and integration gap
 
 Reviewed files:
 - [library/core.py](./SERVER-0001/app/library/core.py), blob 21b1f2d5828f60c54d6d30444484c4ca73440c4b.
