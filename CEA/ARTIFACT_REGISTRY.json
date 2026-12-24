@@ -360,7 +360,10 @@
       "review": "STATIC_REVIEWED",
       "maturity": "LEGACY_FIRMWARE",
       "disposition": "RECONCILE_PINMAP_PROTOCOL",
-      "notes": "D9 collision between DHT2 and mode output; serial reader may block; light matrix is placeholder."
+      "notes": "Exact same blob as CEA/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino. One unique sketch across two tracked paths; D9 collision and serial/protocol limitations require pin-map reconciliation.",
+      "equivalent_paths": [
+        "CEA/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino"
+      ]
     },
     {
       "id": "firmware-crop-steering",
@@ -372,7 +375,10 @@
       "review": "STATIC_REVIEWED",
       "maturity": "LEGACY_FIRMWARE",
       "disposition": "RECONCILE_PINMAP_PROTOCOL",
-      "notes": "A0/14 PH-thyristor collision on Nano/Uno mapping; D4 not PWM on classic ATmega328P; invalid EC/VPD semantics."
+      "notes": "Exact same blob as CEA/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino. One unique sketch across two tracked paths; A0/14 collision, D4 PWM and EC/VPD semantics require correction.",
+      "equivalent_paths": [
+        "CEA/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino"
+      ]
     },
     {
       "id": "plant-registry-api",
@@ -1644,7 +1650,10 @@
       "path": "Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic_v0_3.ino",
       "blob_sha": "62d05ae981add4cc7a01dd4a91a56a83d8050f46",
       "status": "SOURCE_REVIEWED_NOT_COMPILED",
-      "note": "Arduino Nano Every diagnostic firmware for DHT, dual DS18x20 and CCS811; sibling filename has identical blob SHA."
+      "note": "Arduino Nano Every diagnostic firmware for DHT, dual DS18x20 and CCS811; sibling filename has identical blob SHA.",
+      "equivalent_paths": [
+        "Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic.ino"
+      ]
     },
     {
       "repository": "vitoldsvisvaldis-bit/busines-",
