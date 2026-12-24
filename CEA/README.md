@@ -162,6 +162,7 @@ Additional concept model:
 - app/server.py
 - app/telemetry.py
 - app/library/{core.py,engine.py,reader.py}
+- [run/library/catalog.json](SERVER-0001/run/library/catalog.json) — metadata catalog for 153 local Obsidian documents; original document contents are not included in this repository. The legacy SERVER-0001-HISTORICAL path is an exact duplicate.
 - config/library.json
 - verification/test_telemetry.py
 - docs include author corpus/domain indexes, generation diffs, version archaeology, fork analysis and critical reviews.
@@ -265,7 +266,7 @@ These pages are market maps / learning structures, not customer validation or ap
 Relevant profiles and specifications:
 - [Golden Greens Crop](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/golden-greens/README.md) — applied R&D domain, mixed maturity.
 - [Smart Greenhouse Controller](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/smart-greenhouse/README.md) — mixed maturity; no verified integrated field outcome.
-- [ERICA Library](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/erica-library/README.md) — knowledge/source/provenance subsystem; Smart Library is an earlier candidate, not an already promoted canonical runtime.
+- [ERICA Library](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/erica-library/README.md) — knowledge/source/provenance subsystem; Smart Library is an earlier candidate, not an already promoted canonical runtime. The SERVER-0001 catalog indexes 153 local Obsidian source records, but does not contain their original bytes.
 - [Edge Data Fabric profile](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/edge-data-fabric/README.md) — architecture/reference profile, not validated data-plane runtime.
 - [CPS Control Loop](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/architecture/cps/CPS_CONTROL_LOOP.md) — DESIGN specification for sensors → acquisition → validation → state estimation → deterministic control → actuation and telemetry feedback.
 - [Telemetry JSON Schema](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/schemas/telemetry.schema.json) — explicitly DESIGN-level generic envelope; no concrete producer implementation claimed.
