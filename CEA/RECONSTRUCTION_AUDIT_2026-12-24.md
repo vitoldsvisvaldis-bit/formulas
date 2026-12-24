@@ -512,6 +512,41 @@ Disposition: CPBS is a substantive hardware architecture and evidence corpus. Pr
 | Spatial | Spatial system + CPBS/ECOHUB | Reconcile model identity and dimensions |
 | Knowledge provenance | ERICA Library / Smart Library / EKH | Preserve as separate knowledge infrastructure |
 
+### Cross-account public architecture and project boundaries
+
+#### VitoOG / sovereign-engineering-platform
+
+The public SEP repository contains architecture and evidence-boundary documents, not the private controller or Library runtime source.
+
+- [CPS_CONTROL_LOOP.md](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/architecture/cps/CPS_CONTROL_LOOP.md) defines Physical → Sensors → Acquisition → Validation → State Estimation → Deterministic Control → Actuation, with separate sensor/acquisition/validation/state/control/command/feedback/system/security/AI telemetry. It is DESIGN.
+- [telemetry.schema.json](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/schemas/telemetry.schema.json) is explicitly DESIGN-level and generic; payload has additionalProperties=true and no physical unit/quality contract.
+- [command.schema.json](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/schemas/command.schema.json) defines actor/capability/request/policy decision, but has no explicit expiry/TTL or idempotency field in this schema. The Edge Data Fabric command table has command_id and expires_at. Reconcile these before any command implementation.
+- [AI_AUTHORITY_CONTRACT.md](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/architecture/security/AI_AUTHORITY_CONTRACT.md) explicitly states no policy engine or deterministic executor enforcement exists in that public repository. Treat the LLM-to-actuator prohibition as a design rule, not implemented enforcement in SEP.
+- [CASE-003](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/case-studies/CASE-003/README.md) records 8 passing FSM tests in a private environment, but no HIL, firmware fault-injection or integrated firmware+FSM test.
+- [CASE-005](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/case-studies/CASE-005/README.md) explicitly records no controller-specific tests, no measurements, no failure log and no verified biological outcome.
+- The private firmware described in CASE-003/CASE-005 is not published in SEP. Its non-blocking millis() claim cannot be verified against the public formulas copy of IntegratedController.ino, which uses readStringUntil() and delay(100). Same filename is not a blob-identity proof. Keep private firmware evidence and public historical sketch as separate revisions until a SHA-level reconciliation is supplied.
+- [ERICA Library profile](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/erica-library/README.md) identifies Smart Library as an earlier Python candidate and a Go Library slice as private/local, with source-object preservation, content-addressed storage, SQLite/FTS5 and review states. No public runtime source is supplied. This is the intended future knowledge subsystem lineage, not evidence that the current SERVER-0001 Python candidate is already integrated.
+- [SEP Edge Data Fabric profile](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/edge-data-fabric/README.md) is DESIGN / REFERENCE only. It explicitly claims no validated data-plane runtime or measured throughput. The formulas v0.1 package contributes draft contracts and SQL/schema artifacts, not an implemented service.
+- [Knowledge Graph Navigator profile](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/knowledge-graph-navigator/README.md) is inventory-only; source contents, graph persistence, provenance behavior and tests are unresolved. Do not treat it as the current ERICA Knowledge Graph runtime.
+
+The SEP telemetry schema and Edge Data Fabric event envelope have different field names, identity semantics and versioning. The former is a generic multi-stage telemetry record; the latter is a durable event envelope for store-and-forward. They should be mapped explicitly, not merged by renaming fields.
+
+#### VitoOG / golden-greens-spatial-system
+
+The separate [Golden Greens Spatial Product System](https://github.com/VitoOG/golden-greens-spatial-system) is a real browser-side implementation, not merely a concept document. Its current main is ad81004a91e2499b81a9c109e45f51a859a52f67; the technical audit reviewed source revision 863aea61414834a82e891331ef11ef4bc3bc5c9a.
+
+FACT: 11 product families; JavaScript/WebGL scene generation; configurable dimensions/racks/chambers; preliminary floor area, volume, grow area, LED power/energy and ACH airflow; JSON passport, CSV BOM and OBJ/MTL export; OpenSCAD and FreeCAD starter assets. The documented CI run on 2026-11-24 passed catalog validation, calculation-kernel tests, Spanish localization and Pages deployment for the reviewed revision.
+
+Boundaries: static browser app, no required backend; product and component data have duplicated representations; current CI does not execute JSON Schema validation; calculation values are preliminary assumptions; geometry is conceptual; HVAC psychrometrics, dehumidification, crop water balance, hydraulic losses/NPSH, electrical design, structure, fire/building design and fabrication validation are not established. FreeCAD macro runtime and full browser/WebGL E2E were not verified in the reviewed audit. The product data model's provenance fields (source_type, source_ref, revision, verified_at, verification_status) are worth reusing in a future CPBS spatial/equipment registry.
+
+Disposition: keep this as a spatial/product configuration UI and early coordination layer. Do not make it the source of truth for sensor state, deterministic control, or fabrication dimensions until engineering modules and evidence gates exist.
+
+#### vitoldsvisvaldis-bit / busines-
+
+[Food Service & Mobile Catering](https://github.com/vitoldsvisvaldis-bit/busines-/blob/main/industries/11-food-service-mobile-catering/README.md) labels the proposed food truck as a NEW BUSINESS HYPOTHESIS / MARKET MAP STARTER, not a selected or validated project. It identifies power, water, cold storage, waste and vehicle downtime as research cost drivers. The solar/battery control code remains a separate conceptual energy model in formulas; no solar food-truck installation or economic viability is demonstrated by either artifact.
+
+---
+
 ## 15. Prioritized backlog
 
 ### P0 — Contain unsafe reuse
