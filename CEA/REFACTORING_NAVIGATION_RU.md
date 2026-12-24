@@ -25,6 +25,9 @@
 | Область | Источник / роль | Что считать авторитетом сейчас |
 |---|---|---|
 | Исторические CEA/CPBS исследования | `formulas/CEA/` | Архив источников и поколений; не единый runtime |
+| BioSystem supervisory model | `GREENHOUSE-CONTROLLER/models/bio_system.py` | Six-layer conceptual analyzer; defaults/proxies/calendar FSM; recommendation-only |
+| Python DigitalTwinFoundation | `GREENHOUSE-CONTROLLER/models/digital_twin.py` | Heuristic expected-vs-actual simulator; not a calibrated digital twin |
+| Bio-Grow / plant extraction | `GREENHOUSE-CONTROLLER/models/bio_grow_system.py`, `extraction_engine.py`, `plant_database.py` | Separate product R&D assumptions; no lab assay or efficacy evidence |
 | pH/EC и жидкостное дозирование | `SW_Station` | Текущая bounded engineering target; прошивка ещё не реализована/не проверена |
 | Исторический Smart Greenhouse | private artifacts, отражённые в SEP summary и `formulas` | Исторические свидетельства; точную ревизию и HIL нужно подтвердить |
 | CPBS electronics | `formulas/CEA/SMART-GREENHOUSE/CPBS/` | Несколько несовместимых поколений manifest/generator/model; source authority не выбрана |
