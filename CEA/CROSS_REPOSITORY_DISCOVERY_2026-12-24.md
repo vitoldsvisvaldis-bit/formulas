@@ -664,3 +664,29 @@ The tests do contain exact vectors for simple elemental ppm, ppm-to-molarity, mi
 5. Add electroneutrality and charge-balance checks, temperature/activity corrections where required, and validated precipitation constraints.
 6. Implement a bounded solver that reports residuals per element, EC residual, constraints, iterations and a truthful convergence status.
 7. Only then derive A/B tank separation and dose commands; the solver remains advisory until calibrated dosing hardware and independent process feedback are verified.
+
+
+## 23. Crop Steering FSM — implementation differs materially from its “adaptive” documentation
+
+The two current source paths:
+- `CEA/CEA-CPS/01-CPS-CONTROL/crop_steering.py` — blob SHA `1c296e40af9ab08fef44709a13f4ec1ce0021033`;
+- `CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/crop_steering.py` — blob SHA `c106151663379911b2981f1eb2038e859c0f64e9`.
+
+They are identical across all 650 lines except the first line: the CEA-CPS copy starts with `// Copyright...`, which is invalid Python syntax; the Greenhouse Controller copy uses a valid Python `# Copyright...` comment. Treat the latter as the syntactically repaired copy, not a separate algorithm generation.
+
+The documentation set (`CROP_STEERING.md`, `CROP_STEERING_SYSTEM.md`, `CROP_STEERING_INTEGRATION_README.md`) repeatedly labels the system “Production Ready” and describes adaptive physiological phase changes based on real-time sensor and biological signals. The reviewed implementation does not support that maturity claim.
+
+### Code-level findings
+
+1. **Calendar progression dominates.** `_check_hormonal_readiness()` is a placeholder that returns `day_in_phase >= min_days`. Once minimum days are reached, the phase advances even without a measured biological signal. At `max_days`, it force-advances.
+2. **The claimed sensor-adaptive logic is incomplete.** `_check_biological_signals()` looks for `morphological_triggers`, but `PhaseConfig` has no such dataclass field and default phases do not populate it. The hormonal path is explicitly TODO/placeholder.
+3. **`elapsed_seconds` is ignored.** `update(sensor_data, elapsed_seconds=...)` accepts the argument but calculates elapsed days from `time.time() - started_at`. The documentation's example test that passes `elapsed_seconds=86400` will not advance the cycle as implied.
+4. **Phase-day calculation is inconsistent after early transitions.** `day_in_phase` is recomputed from total elapsed days minus the sum of prior phases' configured `min_days`, while `_advance_phase()` sets it to zero. If a phase advances early or is held, the next update can report an incorrect phase day.
+5. **Missing metrics become zero.** `update()` replaces the metrics dict with the incoming sensor dictionary. `_evaluate_alerts()` uses `metrics.get(metric_name, 0)`; absent metrics therefore appear as zero and can generate false CRITICAL LOW alerts instead of MISSING/STALE/UNKNOWN.
+6. **Metric windows are not implemented.** `MetricLimit.window_seconds`, `current_value`, `last_update` and `alert_level` are declared but not used to calculate rolling windows, persistence or debounce.
+7. **Overrides are inert metadata.** `apply_override()` only stores a key/value in `crop_state.overrides`; it does not apply the override to setpoints, validate phase permissions, set TTL, require operator identity or record an auditable action.
+8. **Setpoints are returned as data only.** The FSM updates four setpoint objects and serializes state. It has no hardware adapter, command acknowledgement, actuator state or physical process feedback.
+9. **Hormone values are abstract biases.** Auxin/cytokinin/gibberellin/ABA fields are normalized conceptual control biases, not measured plant hormone concentrations. The code itself calls hormone readiness a placeholder.
+10. **No dedicated test file is present in the current repository tree.** Documentation contains a sample test snippet, but the referenced `test_crop_steering.py` files are absent at the documented paths.
+
+**Disposition:** retain the seven-phase domain model, four-stream setpoint structure, metric vocabulary and operator decision concepts as a research/prototype specification. Rebuild the phase engine around an explicit phase-start timestamp, crop-specific configuration, validated sensor measurements with quality/freshness, real morphological/phenological evidence, minimum/maximum dwell constraints, hysteresis, missing-data states and an auditable override model. Do not call it adaptive or production-ready until tests cover time progression, missing data, sensor faults, phase holds, early transitions, override expiry and crop-specific evidence.
