@@ -4,7 +4,7 @@
   "generated_at": "2026-12-24",
   "repository": "vitoldsvisvaldis-bit/formulas",
   "branch": "main",
-  "source_snapshot_commit": "a851bec910e3e206148bdbe7b35c000784919505",
+  "source_snapshot_commit": "4f5bf81fa840c3ff62ba436469255690e8bbf336",
   "navigation_index": "CEA/README.md",
   "source_audit": "CEA/RECONSTRUCTION_AUDIT_2026-12-24.md",
   "scope": "Priority source families reviewed across the CEA/CPBS corpus. This is not a complete inventory of every file or historical revision.",
@@ -517,6 +517,79 @@
       "maturity": "DEMO",
       "disposition": "OPERATOR_DEMO_ONLY",
       "notes": "physical_execution=false; physical adapters and independent safety gateway not implemented."
+    },
+    {
+      "id": "nutrient-ec-tests",
+      "domain": "nutrient.verification",
+      "kind": "python_test",
+      "path": "CEA/AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/tests/test_ec_model.py",
+      "blob_sha": "906883f4a840719412be4770772023ccb5522b97",
+      "generation": "Nutrient Calculator tests",
+      "review": "TEST_SOURCE_REVIEWED_NOT_RUN",
+      "maturity": "TESTS",
+      "disposition": "REPAIR_TEST_SUITE",
+      "notes": "Contains a call to undefined ECModel.estimate_ec_from_ec(); manual runner comments out this test."
+    },
+    {
+      "id": "nutrient-chemistry-tests",
+      "domain": "nutrient.verification",
+      "kind": "python_test",
+      "path": "CEA/AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/tests/test_chemistry_engine.py",
+      "blob_sha": "3528f7fbe64397ffba8179f8fb3294c382527d04",
+      "generation": "Nutrient Calculator tests",
+      "review": "TEST_SOURCE_REVIEWED_NOT_RUN",
+      "maturity": "TESTS",
+      "disposition": "ADD_REFERENCE_VECTORS",
+      "notes": "Checks numeric output but does not assert independent EC scale/reference vectors."
+    },
+    {
+      "id": "energy-config",
+      "domain": "energy.configuration",
+      "kind": "json",
+      "path": "CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json",
+      "blob_sha": "f3d0dbf791180f8c2a7738d3c33b39c19c0a9f17",
+      "generation": "Food Truck energy budget",
+      "review": "FILE_REVIEWED",
+      "maturity": "ASSUMPTION_SET",
+      "disposition": "REVALIDATE_SITE_DATA",
+      "notes": "11 kW grid, 3.5 kW base load, 20/30/40 kWh battery and 10/15 kW inverter options are assumptions without vendor/site evidence."
+    },
+    {
+      "id": "energy-config-duplicate",
+      "domain": "energy.configuration",
+      "kind": "json_duplicate",
+      "path": "CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config (1).json",
+      "blob_sha": "f3d0dbf791180f8c2a7738d3c33b39c19c0a9f17",
+      "generation": "Exact duplicate",
+      "review": "SHA_VERIFIED_DUPLICATE",
+      "maturity": "DUPLICATE",
+      "disposition": "PRESERVE_UNTIL_DEPENDENCY_REVIEW",
+      "notes": "Exact blob SHA match with energy-config.json; not an independent configuration."
+    },
+    {
+      "id": "energy-budget-ui",
+      "domain": "energy.ui_model",
+      "kind": "javascript",
+      "path": "CEA/SMART-GREENHOUSE/GREENHOUSE-UI/energy-system.js",
+      "blob_sha": "c4af2af6ef2c10f11e25b1787736a8137ce4a752",
+      "generation": "Greenhouse UI energy budget",
+      "review": "STATIC_REVIEWED",
+      "maturity": "PROTOTYPE",
+      "disposition": "REWORK_SOC_AND_POWER_MODEL",
+      "notes": "Nominal capacity buffer time ignores current SOC; phase limit is arithmetic estimate, not electrical protection."
+    },
+    {
+      "id": "plant-registry-database",
+      "domain": "plant_registry.persistence",
+      "kind": "python",
+      "path": "CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/registry/database.py",
+      "blob_sha": "6290e599eb9e4082413efacc614d3af6cfa9e9ec",
+      "generation": "Plant Registry",
+      "review": "STATIC_REVIEWED",
+      "maturity": "PROTOTYPE",
+      "disposition": "SECURE_CONFIGURATION",
+      "notes": "Development fallback uses postgres:postgres; production config must require secret-backed credentials."
     }
-  ]
+  ],
+  "artifacts_count": 48
 }
