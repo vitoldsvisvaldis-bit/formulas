@@ -65,7 +65,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | Plant extraction and application protocol research | [extraction_engine.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py) / [application_layer.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/application_layer.py) |
 | Arduino firmware and sensor acquisition | [CEA-CPS / embedded](CEA-CPS/03-HARDWARE-EMBEDDED/), [Greenhouse firmware](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/) и [standalone diagnostic sketch](https://github.com/vitoldsvisvaldis-bit/docs/blob/main/Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic_v0_3.ino) — 4 tracked CEA .ino paths reduce to 2 unique control sketches by exact blob SHA; diagnostic paths are also exact duplicates |
 | ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) — legacy hardware manifest, newer canonical-named model and two schematic generator/output generations; see [source-of-truth reconciliation](CROSS_REPOSITORY_DISCOVERY_2026-12-24.md#18-erica-cpbs-hardware-source-of-truth-reconciliation) |
-| CPBS Eco-Hub / Plant Life-Support Station | [ECOHUB FreeCAD model](SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py) and [runner](SMART-GREENHOUSE/ECOHUB/run_ecohub.sh) |
+| CPBS Eco-Hub / Plant Life-Support Station | [ECOHUB FreeCAD model](SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py) and [runner](SMART-GREENHOUSE/ECOHUB/run_ecohub.sh) — parametric concept with BOM, topology and geometry checks; execution and physical validation unverified |
 | CPBS Hardware Evidence Audit | [Evidence report](SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/hardware_evidence_report.md) and [source inventory](SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/source_inventory_report.md) — explicit/inferred evidence, not a BOM |
 | Legacy serial server and telemetry parsing | [SERVER-0001](SERVER-0001/) и [LEGACY](SMART-GREENHOUSE/LEGACY/) |
 | Greenhouse Controller Flask / Socket.IO server | [app.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py) and [modular app_new.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app_new.py) — parallel monolithic/modular generations; prototype only |
@@ -250,10 +250,12 @@ The business-side Food Truck entry is in [busines-/IND-011](https://github.com/v
 ### 3.8 Spatial, product and operator-facing artifacts
 
 - [Greenhouse UI](SMART-GREENHOUSE/GREENHOUSE-UI/) — static dashboard, production dashboard, catalog/shop pages, product-price seed data, growth-stage NPK/EC/pH profiles and an energy budget model. Treat literal prices and stage ranges as unverified UI seed data, not vendor quotes or validated recipes.
-- [Digital Twin](SMART-GREENHOUSE/DIGITAL-TWIN/) — separate Docker/Web3-oriented project; inspect its current maturity and trust boundary before reuse.
+- [Digital Twin](SMART-GREENHOUSE/DIGITAL-TWIN/) — separate Docker/Web3 design scaffold. Current Compose references missing relayer/twin-engine/edge-emulator contexts, Mosquitto config and Web3 contract/deploy sources; E2E cannot be claimed.
 - [Spatial staging directory](SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES/) contains seven byte-identical copies of one 77-file historical deployment snapshot (539 file instances). They are not seven independent development branches; compare the seven drifted files against current upstream before disposition.
 - Canonical separate product configurator: [VitoOG/golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system). Its README marks MVP 0.1 as an early-stage browser-based parametric 3D catalog/configurator, not a CAD/CAE system or fabrication-ready engineering design. It contains WebGL product families, parametric product inputs, preliminary calculations, JSON/CSV/OBJ exports, FreeCAD and OpenSCAD starters.
 - [PRODUCT-MODEL](PRODUCT-MODEL/) contains FreeCAD/STEP/geometry snapshots. The inspected report identifies a Golden Greens logo model; do not assume all assets here represent facility engineering geometry.
+- [AgTech Hut master FreeCAD concept](CEA-CPS/02-CEA-AGTECH/agtech_hut_master_freecad_tilted.py) models a larger rural site, two greenhouses, utilities, PV, edge and control; it is conceptual geometry, not a validated construction/electrical design.
+- [CEA Unified Workbench](../widget_a8a8f5d5-061c-49e1-bf9c-cbf293dd2514.html) combines nutrient recipe, lighting and climate/VPD UI. Its recipe/profile values are static; lighting readout is arbitrary units; no API, sensor or actuator integration exists.
 
 ---
 
