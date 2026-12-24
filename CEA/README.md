@@ -12,7 +12,8 @@
 ## Source-level audit and machine-readable registry
 
 - [RECONSTRUCTION_AUDIT_2026-12-24.md](./RECONSTRUCTION_AUDIT_2026-12-24.md) — source-level findings, generation boundaries, defects, verification limits and prioritized repair backlog.
-- [ARTIFACT_REGISTRY.json](./ARTIFACT_REGISTRY.json) — 84 prioritized artifacts with domain, path, exact blob SHA, generation, review status, maturity and reuse disposition. All 84 paths and blob SHAs were checked against the live Git tree at registry creation.
+- [CROSS_REPOSITORY_DISCOVERY_2026-12-24.md](./CROSS_REPOSITORY_DISCOVERY_2026-12-24.md) — second-pass findings for Energy/Food Truck, electricity-price model, solar AgTech Hut, sensor diagnostic firmware, spatial configurator and business/platform relationships.
+- [ARTIFACT_REGISTRY.json](./ARTIFACT_REGISTRY.json) — prioritized artifacts with domain, path, exact blob SHA, generation, review status, maturity and reuse disposition. Includes selected cross-repository references; not an exhaustive file manifest.
 
 This is a deep review of selected source families, not yet a line-by-line audit of every file in every repository. The registry is a reviewed subset, not an exhaustive manifest.
 
@@ -59,7 +60,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | Rule engine and constraint orchestration | [rule_engine.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/rule_engine.py) / [constraint_orchestration.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py) |
 | Control stability, hysteresis and actuator timing | [control_stability.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py) |
 | Plant extraction and application protocol research | [extraction_engine.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py) / [application_layer.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/application_layer.py) |
-| Arduino firmware and sensor acquisition | [CEA-CPS / embedded](CEA-CPS/03-HARDWARE-EMBEDDED/) и [Greenhouse firmware](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/) |
+| Arduino firmware and sensor acquisition | [CEA-CPS / embedded](CEA-CPS/03-HARDWARE-EMBEDDED/), [Greenhouse firmware](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/) и [standalone diagnostic sketch](https://github.com/vitoldsvisvaldis-bit/docs/blob/main/Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic_v0_3.ino) |
 | ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) |
 | Legacy serial server and telemetry parsing | [SERVER-0001](SERVER-0001/) и [LEGACY](SMART-GREENHOUSE/LEGACY/) |
 | Edge event transport, store-and-forward, sync | [Edge Data Fabric v0.1](EDGE-DATA-FABRIC/releases/v0.1/) |
@@ -67,7 +68,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | SCADA and operator-facing system | [AsterX SCADA](AGRONOMY/GOLDEN-GREENS-CROP/CultivationSystems/AsterX/scada-system/) и [CPS Control Center](CONTROL-CENTER/CPS-CONTROL-CENTER/) |
 | Greenhouse dashboard / energy budget UI | [GREENHOUSE-UI](SMART-GREENHOUSE/GREENHOUSE-UI/) |
 | PV/battery/tariff model | [food_truck_system.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py) и [energy-config.json](AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json) |
-| Parametric CEA layouts / 3D product configurator | [golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system) |
+| Parametric CEA layouts / 3D product configurator | [golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system); [AgTech Hut FreeCAD concept](CEA/CEA-CPS/02-CEA-AGTECH/agtech_hut_master_freecad_tilted.py) |
 | Knowledge ingestion / provenance / Smart Library lineage | [SERVER-0001 Library](SERVER-0001/app/library/) и [ERICA Library profile](https://github.com/VitoOG/sovereign-engineering-platform/blob/main/projects/erica-library/README.md) |
 | Business, economics, food truck, fertilizers | [busines-](https://github.com/vitoldsvisvaldis-bit/busines-) |
 
