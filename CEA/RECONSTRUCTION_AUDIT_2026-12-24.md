@@ -1,0 +1,317 @@
+# CEA / CPBS — Source Reconstruction Audit
+
+**Date:** 2026-12-24
+**Repository:** vitoldsvisvaldis-bit/formulas
+**Source baseline:** main HEAD before this report: 4b84e07f3bd7d1ffc59dd1c8196e673607a264fc
+**Navigation:** [CEA/README.md](./README.md)
+**Status:** FILE-REVIEWED / STATIC ANALYSIS. No source was modified, no tests were executed in the target environment, no hardware or field validation is claimed.
+
+## 1. Scope and evidence levels
+
+This pass reads implementation bodies, function signatures, data catalogs, tests, protocol handling and selected cross-account maturity statements. FILE-REVIEWED means source content was inspected. STATIC-FINDING means behavior follows from code inspection, not runtime reproduction. TEST-SOURCE-REVIEWED does not mean tests passed. NOT-RUN and NOT-HIL remain explicit.
+
+## 2. Executive disposition
+
+| Domain | Result | Disposition |
+|---|---|---|
+| Crop Steering | Seven-phase FSM exists; transition readiness is effectively time-based | Rework before agronomic use |
+| Limiting Factor Engine | Rule-based diagnosis exists; hard-coded thresholds and placeholder trend prediction | Research / characterization |
+| PID control | Multi-stream controller has an uninitialized attribute and one-sided saturation | Not executable as written / no actuation |
+| Sensor pipeline | Typed frames and quality heuristics exist; serializer missing import | Repair + test |
+| Nutrient chemistry | Element conversions exist; EC scale and recipe solver are defective | Do not use for dosing |
+| Arduino | Serial telemetry/commands exist; light PWM remains placeholder | Reconcile board and protocol |
+| Flask controller | API, serial, scheduler and UI exist; network/auth boundary requires immediate review | Contain / security review |
+| SERVER-0001 | Minimal GET-only local HTTP/Unix service and Library routes | Knowledge service, not control plane |
+| Energy/Food Truck | BBCH, tariff, SOC, safety and menu economics in one simulation-oriented file | Split domains |
+| AsterX | Multi-loop, device, sensor and state code; device execution simulated | SCADA prototype |
+| Industrial Runtime | In-memory event prototype; persistence and command path unverified | Prototype |
+| CPS Control Center | README states physical_execution=false | Operator demo |
+
+## 3. Crop Steering
+
+Source: [crop_steering.py](./CEA-CPS/01-CPS-CONTROL/crop_steering.py), blob 1c296e40af9ab08fef44709a13f4ec1ce0021033.
+
+Implemented: PlantPhase (seven phases), FlowSetpoint, PhaseConfig, MetricLimit, CropState, CropSteeringEngine, phase history, alerts and override storage.
+
+### CS-001 — Transition readiness is not biologically validated (HIGH)
+
+At lines 508–518, max_days forces a transition. At minimum duration, the engine calls biological checks. However, _check_hormonal_readiness at lines 576–580 explicitly returns true once minimum days are reached. The default transition path is therefore calendar-driven, not evidence-driven.
+
+Required: separate calendar eligibility from biological authorization. Missing/invalid evidence must yield HOLD or REVIEW, never READY. Define crop- and stage-specific transition predicates and evidence sources.
+
+### CS-002 — Missing metrics become zero (HIGH)
+
+At line 563 morphological triggers use metrics.get(metric_name, 0); alert evaluation also defaults absent metrics to zero. Missing telemetry can be mistaken for a real low reading.
+
+Required: represent missing, stale and invalid values explicitly; carry quality, timestamp, unit and calibration status into decisions.
+
+### CS-003 — Phase age is reconstructed from configured minimum durations (MEDIUM)
+
+At lines 489–493 day_in_phase is calculated by subtracting minimum durations of preceding enum phases from total elapsed days. It does not use actual phase-entry timestamps and can be wrong after holds, manual changes, altered durations or restart.
+
+Required: persist phase-entry time and derive phase age from actual transition events.
+
+### CS-004 — Override is ungoverned storage (MEDIUM)
+
+apply_override stores arbitrary key/value pairs without type, bounds, actor, reason, TTL, authorization or safe release semantics.
+
+### Limiting Factor Engine
+
+Source: [limiting_factor_engine.py](./CEA-CPS/01-CPS-CONTROL/limiting_factor_engine.py), blob 51bd0e5ea6f3e86f4430a95b93e0bdaecc070b02.
+
+Implemented rules cover light, water potential, temperature, humidity/VPD, nutrients, pathogen and CO2. But thresholds and confidence constants are hard-coded; no crop/stage calibration or measured probability model is demonstrated. Nutrient excess is inferred from an EC-proxied N scalar, which is not equivalent to total EC or ion analysis. Pathogen pressure is inferred from a generic disease_resistance scalar. _estimate_vpd_trend returns a constant 0.05 and is explicitly a placeholder. These are decision-support hypotheses, not validated crop diagnosis or actuator inputs.
+
+## 4. Control algorithms
+
+Source: [control_algorithm.py](./CEA-CPS/01-CPS-CONTROL/control_algorithm.py), blob ac0268fb788f1a52a45a3510d4968ccc9f311759.
+
+### CS-005 — EnergyController references uninitialized self.setpoints (BLOCKER)
+
+At line 182 EnergyController.update returns photoperiod=self.setpoints.get(...). Its constructor initializes ppfd_pid and last_spectrum but does not initialize self.setpoints. A normal call through ControlSystem.compute_commands reaches this attribute access.
+
+### CS-006 — PID output is one-sided by default (BLOCKER)
+
+PIDParams.min_output defaults to 0.0 at line 46. Signed PID output is clamped to [0, max_output], discarding negative correction. The controllers then add output to target values, so the control path cannot reduce the target when the measured value is above setpoint.
+
+Required: define signed output semantics, controller-specific bounds and actuator demand separately from setpoint. Test both error directions, saturation, anti-windup, deadband, timing jitter and reset.
+
+### CS-007 — Nutrient controller is not a dosing calculation (BLOCKER)
+
+Targets are estimated from normalized ratios and current EC using a heuristic. Dosing rate is generated from ratio sum as a fixed 5–20 ml/min expression. There is no batch volume, stock concentration, pump calibration, pulse volume, max dose, settling interval, reagent interlock or post-dose measurement verification.
+
+### CS-008 — Hormone/signal values are synthetic (HIGH)
+
+ControlSystem.compute_commands supplies fixed values as current hormone readings. SignalController emits ABA boost and Aux:CK ratio outputs. These are conceptual abstractions, not measured plant hormones or validated control signals.
+
+## 5. Sensor pipeline
+
+Source: [sensor_pipeline.py](./CEA-CPS/01-CPS-CONTROL/sensor_pipeline.py), blob e615c9b0e1ca0b1667850563e9181eac335591a5.
+
+### SS-001 — asdict is not imported (BLOCKER)
+
+Line 7 imports dataclass and field only. SensorCalibration.to_dict and SensorFrame.to_dict call asdict at lines 79 and 122. Calling these serializers raises NameError.
+
+### SS-002 — Candidate sample contaminates its own anomaly baseline (MEDIUM)
+
+At lines 328–345 the current value is appended to the rolling window before mean and standard deviation are computed. Score against the previous accepted window, then append only after classification.
+
+### SS-003 — No strict stale/range/sequence validation (HIGH)
+
+The reviewed pipeline does not enforce per-sensor hard ranges, maximum age, monotonic sequence, source clock validity or cross-sensor plausibility before assigning OK. Confidence is heuristic, not a calibrated probability.
+
+### SS-004 — Calibration model is generic (MEDIUM)
+
+Naive UTC datetimes and one linear slope/offset model are used across sensor classes. Validity horizon and age penalty are generic rather than sensor-specific.
+
+### SS-005 — Legacy wire schemas differ (MEDIUM)
+
+SensorPipeline legacy parser expects timestamp,sensor_id,value,unit,status. SERVER-0001 parser handles a positional 24-field Arduino CSV. These must remain separate versioned adapters.
+
+## 6. Nutrient Calculator
+
+Package: [nutrient_calculator](./AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/). Reviewed chemistry_engine.py (92433b07840c6dced1f4e01e36b219b73a0dde58), ec_model.py (b35b32015348a5a861b527986b073d458918604d), ion_solver.py (1835b6e4c10584478583dcbbe9108e01204c3b75), recipe_engine.py (60f54bd1c715c33fc2a1245506ee922907399d2b), fertilizers.json (b017a37b72b455d6866c0de6aa7d8b300e300030) and crops.json (b6a36042853bbe4e8f55ef287de8e08acffeba01).
+
+### NC-001 — EC conversion scaled down by 1000 (BLOCKER)
+
+ec_model.py lines 38 and 70 divide the sum of ionic molar conductivity × molarity by 1000. With lambda in S·cm²/mol and concentration in mol/L, the numerical result in mS/cm is the sum Σ(lambda_i × c_i); the extra division makes it 1000 times too small. chemistry_engine.py line 123 repeats the same extra division.
+
+For K+ = NO3- = 0.00988 mol/L, the tabulated conductivities yield approximately 1.43 mS/cm before activity/temperature corrections, not 0.00143 mS/cm. This is a unit-consistency check, not an exact concentrated-solution prediction.
+
+### NC-002 — Dose units inconsistent across paths (BLOCKER)
+
+The API calls the input dose_g_per_l. Forward elemental calculation treats it as total grams and divides by volume_l. reverse_transform calculates total grams for a batch. That result is passed back as dose_g_per_l. IonSolver.dissociate_fertilizer calculates moles from grams but has no solution-volume parameter, so it cannot produce mol/L for arbitrary batch volume.
+
+Required: use total grams per batch internally, pass volume explicitly, derive g/L only for display, and calculate ion concentration as moles / actual solution volume.
+
+### NC-003 — Reverse solver claims convergence without solving (BLOCKER)
+
+recipe_engine.py lines 122–210 creates a fixed four-fertilizer heuristic, runs one forward calculation, then unconditionally sets converged=True and iterations=1. max_iterations and tolerance do not control an iterative solver. N split is hard-coded 60/40 between KNO3 and calcium nitrate; target K and Ca are not independently solved.
+
+### NC-004 — optimize_recipe ignores target_ec (HIGH)
+
+At lines 212–228 optimize_recipe simply calls reverse_solve. target_ec is unused; there is no objective function or constrained optimization.
+
+### NC-005 — Crop suggestion calculates but does not enforce EC target (HIGH)
+
+suggest_recipe_for_crop calculates the midpoint of the crop ec_target range but returns reverse_solve without passing or validating that target EC.
+
+### NC-006 — Fertilizer catalog and ion map diverge (HIGH)
+
+fertilizers.json includes Fe_DTPA, Zn_SO4 and Cu_SO4, but IonSolver.FERTILIZER_ION_MAP does not. Selecting these catalog entries in the forward path can raise an unknown-fertilizer exception. Elemental analysis, ionic species, chelate complexes and counter-ions need explicit schema distinctions.
+
+### NC-007 — Precipitation checks are screening heuristics (HIGH)
+
+CaSO4 uses a fixed concentration product; phosphate logic compares H2PO4- using a simplified threshold. Temperature, activity coefficients, ionic strength, pH-dependent speciation, complexation and hydration state are absent. This cannot certify compatibility or absence of precipitation.
+
+### NC-008 — A/B tank logic duplicates catalog authority (MEDIUM)
+
+The fertilizer catalog already has a tank field, while get_tank_separation independently classifies names using a small hard-coded set. These sources can drift.
+
+### NC-009 — EC test calls a missing method (BLOCKER)
+
+tests/test_ec_model.py line 41 calls ECModel.estimate_ec_from_ec(), which is not defined; implementation provides estimate_ec_from_total_salt(). The manual run_tests function comments out this test, so its all-tests-passed message can hide the broken test. Pytest collection is expected to fail this test with AttributeError.
+
+### NC-010 — Chemistry tests do not validate EC scale (HIGH)
+
+test_chemistry_engine.py only checks that EC output is numeric and its comment encodes the extra /1000 scale. It does not assert an independent reference value. Required tests: unit conversions, certified fertilizer formula/hydrate state, charge and mass balance, temperature/pH/speciation, solver residuals/convergence, and independent reference vectors.
+
+## 7. Arduino and Flask greenhouse service
+
+Firmware: [IntegratedController.ino](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino), blob 3619ebc007599aaa6241a4ff668f40e118ce3452.
+
+FW-001 — Light PWM is a placeholder. The sketch declares five planks/seven channels and stores received values in light_pwm, but comments say mapping to PWM pins/external dimmer drivers is future work. This does not prove independent spectral channel actuation.
+
+FW-002 — Protocol contract needs explicit versioning. The Flask service documents a 24-field positional CSV and command strings. SERVER-0001 parses that legacy frame; typed SensorPipeline uses another five-field format. Add protocol ID/version, sequence, timestamp, units and strict field-count validation.
+
+Flask service: [app.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py), blob 275c4749e72a90c3195c71a25b34bdc2377c15dc.
+
+### GW-001 — Network exposure and authorization require immediate review (HIGH)
+
+The service defaults HOST to 0.0.0.0 at line 83. Inspected POST routes change automation modes and send serial commands. Source scan found a before_request request logger but no login_required, Authorization handling or API-key validation. Do not expose this service to an untrusted network as-is. Bind locally or put it behind an authenticated boundary until authentication, authorization, CSRF/origin policy and audit logging are implemented and tested.
+
+### GW-002 — API success does not confirm physical execution (HIGH)
+
+send_cmd writes if serial is open but does not return structured command ACK or physical feedback. Some route handlers can return status=ok after a write attempt. This must not be interpreted as actuator completion.
+
+### GW-003 — Shared nested state needs stronger concurrency control (MEDIUM)
+
+Atomic dictionary reference assignment does not make multi-step read/modify/write sequences transactional across Flask, Socket.IO and background threads. Define state ownership and use locks or message queues around transitions.
+
+### GW-004 — Missing serial link must fail closed (HIGH)
+
+send_cmd silently returns when serial is absent/closed. API handlers may still report success. Return explicit NOT_CONNECTED / NOT_SENT status and do not claim command acceptance.
+
+## 8. SERVER-0001 and Edge Data Fabric
+
+Reviewed SERVER-0001 app/server.py (0a6b3bb5cbe1112f7eded91f38b2cdd66439189f) and app/telemetry.py (670ced07ab1ade3a75b526e2754104cc157b9a65). The server is a small asyncio HTTP service with Unix socket and TCP listener, static-file handling, health endpoint and Library list/search/document routes. The reviewed handler accepts GET only; no actuator command endpoint was found in that handler. Its telemetry parser is an adapter for one historical Arduino frame, not a complete typed telemetry bus.
+
+Disposition: keep SERVER-0001 as a local knowledge/API service after endpoint, path and security tests. Do not promote it to the greenhouse deterministic control plane.
+
+Edge Data Fabric v0.1 remains a DRAFT architecture/reference package. This pass did not execute its adapters, event store, outbox, replay or sync components. Recommended first executable slice: serial adapter → strict parser → typed measurement envelope → local SQLite append-only event log → outbox → retryable batch sync.
+
+## 9. Energy and Food Truck model
+
+Source: [food_truck_system.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py), blob 2420619257dc13082051c72f67d083ec70b4f471. The 1,133-line file combines BBCH stage templates, price thresholds, battery SOC accounting, software safety checks, MCU interface, greenhouse orchestration, energy simulation, CAPEX/OPEX and menu optimization.
+
+### EN-001 — Price input is not a Nord Pool integration
+
+add_price_data accepts a caller-supplied hourly price and builds a timestamp from current date + supplied hour. It has no live API adapter, bidding area, source timestamp, timezone contract or tariff normalization. 50/150 EUR/MWh are model defaults, not a validated Latvia tariff strategy.
+
+### EN-002 — Minute-cycle orchestrator applies one-hour energy increments (BLOCKER)
+
+The control-cycle docstring says it runs every minute. Charging/discharging branches call battery.charge or discharge with duration_hours=1. If invoked every minute, each cycle accounts for a full hour of energy, materially corrupting SOC simulation.
+
+### EN-003 — SOC is simulated, not measured
+
+SOC starts at 50%; no BMS, meter or inverter telemetry is read. Energy arithmetic omits conversion efficiency and measured feedback.
+
+### EN-004 — HardwareSafetyLayer is software logic, not hardware safety (HIGH)
+
+The Python class checks thresholds and returns states. It does not implement independent circuitry or cut power. Its transistor-level docstring overstates what the implementation does.
+
+### EN-005 — MCU connect and sensor read are simulated
+
+connect sets is_connected=True without opening serial. read_sensor returns fixed mock values. Commands are appended to an in-memory list; no ACK, timeout, protocol or physical feedback exists.
+
+### EN-006 — Energy arbitration lacks measured site load
+
+pv_generation_kw is passed into software checks and fixed 5 kW charge/discharge requests are used. There is no measured load, import/export meter, inverter permission, BMS permission or verified critical-load reserve.
+
+### EN-007 — Food-service economics and greenhouse control must be split
+
+Recommended future domains: agronomy/phenology; energy/price; energy/storage; energy/site-budget; food-service/economics. Preserve the historical file and map import consumers before any move.
+
+Companion [energy-system.js](./SMART-GREENHOUSE/GREENHOUSE-UI/energy-system.js) is a front-end budget/configuration model. Its grid, base-load, battery and inverter parameters are assumptions, not measured site data or an electrical design.
+
+## 10. AsterX, Industrial Runtime and Control Center
+
+Reviewed AsterX multi-loop-controller.ts (6ac5d4d9dcbc164215703a16314653a46df3f050), device-manager.ts (cd1c34ba03be5a308d2cd0a93ada1023250b1b7a), sensor-processor.ts (6097613c280a239cfdf45d7eda4d934f9f2507c4), state-engine.ts (270889f5183a4e7b8508188ef50f9b0659c274d6) and main.ts (fed1014cc37b7992c3764762f8aab3723b15fe80).
+
+### AX-001 — Device execution is simulated (BLOCKER FOR PHYSICAL CONTROL)
+
+DeviceManager.executeCommand changes in-memory state/telemetry after a simulated delay. executePendingCommands marks commands executed after this simulation. It does not call a hardware adapter.
+
+### AX-002 — Async interval callbacks can overlap (MEDIUM)
+
+setInterval invokes async callbacks that await user callbacks. If execution exceeds the interval, another invocation can start before the previous one completes. Use a non-overlapping scheduler and explicit missed-cycle policy.
+
+### AX-003 — Medium-loop startup uses private timer internals (MEDIUM)
+
+The code invokes _onTimeout on a timer object. This is not a supported scheduling API. Extract runMediumLoopOnce and call it directly.
+
+### AX-004 — Credentialed CORS uses wildcard origin (HIGH)
+
+main.ts sets origin='*' with credentials=true. Browser credentialed CORS does not permit wildcard origin. Use an explicit allowlist and a separately designed auth/session policy.
+
+### AX-005 — Sensor processor includes candidate sample in anomaly window (MEDIUM)
+
+SensorStreamProcessor aggregates a sample before testing it for anomaly, and filtered values include the candidate. Score against prior accepted history and do not contaminate the baseline with rejected samples.
+
+Industrial Runtime README explicitly identifies a prototype: EventStore is in-memory, persistent backend is an interface, FSM is not wired as a command/control plane, MQTT-to-runtime and observability export are unverified. A stored pytest log reports pytest unavailable in that captured environment.
+
+CPS Control Center README declares physical_execution=false and lists physical protocol adapters, live telemetry, authentication/RBAC, independent safety gateway and physical feedback as not implemented.
+
+VitoOG deterministic-controller profile reports private firmware and an FSM test log with 8 passing tests, but explicitly states no HIL, no firmware fault-injection test, no integrated firmware+FSM test and no production deployment evidence. This is a separate implementation lineage, not proof of commissioned greenhouse operation.
+
+## 11. Reuse boundaries
+
+| Capability | Candidate authority | Current disposition |
+|---|---|---|
+| Crop phase model | Crop Steering + crop-specific dataset | Adapt; replace calendar-only transitions |
+| Limiting factor analysis | Limiting Factor Engine | Research only; calibrate |
+| Nutrient chemistry | Nutrient Calculator + SW_Station reference math | Reimplement core math; preserve old source |
+| Sensor contract | SensorPipeline + SEP schema + SERVER legacy adapter | Adapt into versioned typed schema |
+| Firmware | IntegratedController / deterministic-controller lineage | Reconcile board, pins and protocol |
+| Local knowledge service | SERVER-0001 | Reuse after endpoint/security tests |
+| Edge transport | Edge Data Fabric v0.1 | Implement independently testable slices |
+| SCADA UI | AsterX / Greenhouse UI / Control Center | Read-only first |
+| Physical control | Local deterministic controller + independent hardware safety | Design and verify; never delegate to LLM |
+| Energy | Price, PV, storage and load model | Reimplement with measured inputs and interval-correct accounting |
+| Spatial | Spatial system + CPBS/ECOHUB | Reconcile model identity and dimensions |
+| Knowledge provenance | ERICA Library / Smart Library / EKH | Preserve as separate knowledge infrastructure |
+
+## 12. Prioritized backlog
+
+### P0 — Contain unsafe reuse
+1. Keep network-exposed greenhouse API off untrusted networks until auth is verified.
+2. Do not connect current Crop Steering outputs to actuators.
+3. Do not use current nutrient calculator outputs for dosing.
+4. Do not use current PID/NutrientController as written.
+5. Keep AsterX, Industrial Runtime and CPS Control Center in simulation/demo mode.
+
+### P1 — Repair and test
+1. Import asdict and add serializer tests.
+2. Fix EnergyController setpoints contract.
+3. Define signed PID output and test both directions/saturation/anti-windup.
+4. Correct EC conversion using independent references.
+5. Normalize fertilizer dose units and include batch volume in ion concentration.
+6. Replace unconditional convergence flag with residuals and true solver status.
+7. Fix test collection and remove test runners that silently skip broken tests.
+8. Add freshness, units, range, sequence and calibration validation.
+9. Add command IDs, TTL, ACK states and physical feedback contract.
+
+### P2 — Refactor without losing provenance
+1. Split agronomy/phenology from energy model.
+2. Split food-service economics from greenhouse control.
+3. Separate chemistry, recipe solver and dosing adapter.
+4. Separate sensor adapters from typed measurement pipeline.
+5. Separate SCADA operator requests from local deterministic control.
+6. Create canonical protocol registry for each firmware generation.
+
+### P3 — Physical verification
+1. Bench-test firmware on identified board revision.
+2. Calibrate pH, EC, temperature, flow, pressure and level sensors.
+3. Calibrate pump volume per pulse and operating condition.
+4. Validate nutrient math against reference solutions and lab measurements.
+5. Validate crop-steering thresholds with crop-specific controlled trials.
+6. Verify power budget, PV, inverter and BMS against actual equipment and measured loads.
+
+## 13. Remaining unreviewed scope
+
+This is a deep pass over priority source families, not a line-by-line audit of every file in all repositories. Dedicated passes remain for all historical Arduino sketches/parsers; every Flask route, Telegram command, Socket.IO event and scheduler branch; all AsterX scenario/audit/alert/gateway/API/frontend modules; all Edge Data Fabric schemas and executable sync code; all KiCad sheets/generated BOM/electrical constraints; all FreeCAD/STEP/OBJ models; all test suites and dependency manifests; historical branches/tags; and the full Smart Library/ERICA Library ingestion implementation.
+
+Each next pass must record coverage and an explicit NOT-REVIEWED remainder. No complete-audit claim is permitted until those records exist.
+
+## 14. Rule
+
+**A source file proves code was written. It does not prove that the code runs, its math is correct, the device responds, or the crop benefits.** Preserve the original corpus; establish provenance; repair the model; verify software; bench-test hardware; then consider field use.
