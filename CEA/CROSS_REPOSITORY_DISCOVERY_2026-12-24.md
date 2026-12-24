@@ -526,3 +526,43 @@ both blob SHA `62d05ae981add4cc7a01dd4a91a56a83d8050f46`.
 Thus, the four Greenhouse/CEA .ino paths do not represent four independent firmware generations. There are two unique control sketches plus one separate diagnostic sketch. The July extraction manifest's eight filename variants per sketch refer to a wider historical source snapshot; those extra bytes are not present in the current Git tree.
 
 **Disposition:** retain one chosen canonical path per sketch only after checking README links, generator inputs, release history and any external consumers. Until then, mark the paired paths as exact duplicates and do not infer that either sketch has been compiled or validated against the current CPBS pin map.
+
+
+## 20. AsterX SCADA — multi-loop simulator and operator UI lineage
+
+Directory: `CEA/AGRONOMY/GOLDEN-GREENS-CROP/CultivationSystems/AsterX/scada-system/`.
+
+The source is a NestJS/TypeScript + React prototype with:
+- FAST / MEDIUM / SLOW loops (nominally 5 seconds / 5 minutes / 1 hour);
+- state FSM and day/night/growth-stage time engine;
+- sensor stream processor, range checks, moving average and anomaly counters;
+- device registry/command queue with hysteresis;
+- scenario engine, threshold alerts and in-memory audit logger;
+- REST controller, Socket.IO gateway, Mandala UI and a device simulator.
+
+This is useful historical SCADA/runtime architecture, but source inspection establishes a **simulator-backed prototype**, not physical SCADA.
+
+### Concrete findings
+
+1. **All device execution is virtual.** `DeviceManager.executeCommand()` sleeps for 100 ms and mutates an in-memory `DeviceState`. The integrated `ScadaSystem` starts `DeviceSimulator` and feeds simulated readings into the sensor processor. No Modbus/MQTT/serial adapter is instantiated by the runtime path.
+2. **Duplicate device ID overwrites a device.** `setupDefaultDevices()` registers `climate_01` first as a CLIMATE device and later again as a SENSOR device. `DeviceManager` stores devices in a Map keyed by ID, so the second registration replaces the first. The log still says “5 devices registered”, but only four unique IDs remain.
+3. **Filtering is not in the control path.** `SensorStreamProcessor` calculates a moving-average `processed_value`, but `updateSensorWithHysteresis()` is called with the raw `reading.value`. The orchestrator does not use the returned filtered value for device control.
+4. **Anomaly detection includes the candidate sample.** The current value is appended to the aggregate window before standard-deviation analysis. This can dilute a spike and reduce detection sensitivity.
+5. **No sensor freshness contract.** Readings carry a timestamp, but there is no stale/frozen/missing quality state or per-sensor freshness timeout in the current control decision path.
+6. **Async loop scheduling can overlap.** `setInterval(async () => ...)` starts callbacks without waiting for a previous callback to finish. The implementation also calls private Node timer internals (`_onTimeout`) to trigger medium/slow loops, which is not a supported scheduling API.
+7. **State transition concurrency is not serialized.** `StateEngine.transitionTo()` awaits a timer after setting `transition`, but it does not reject a second concurrent transition while the first is pending. Concurrent REST/Socket.IO requests can race and overwrite state/transition history.
+8. **REST and WebSocket control surfaces are unauthenticated in the reviewed source.** The controller exposes state transitions, device commands, scenario start/stop, threshold changes and scenario registration without visible guards. The Socket.IO gateway has `origin: '*'` and accepts device commands/state/scenario events without authentication or role checks. `main.ts` also enables CORS `origin: '*'` with credentials.
+9. **Persistence services are not connected in the runtime.** The Docker Compose file starts PostgreSQL and Redis and exposes ports 5432/6379, but the backend package has no PostgreSQL/Redis client dependency and the reviewed `AppModule` does not configure database/cache modules. The audit logger and sensor history are in-memory bounded buffers; container presence is not persistence integration.
+10. **Deployment defaults are unsafe for exposure.** Compose publishes backend 3000, frontend 3001, PostgreSQL 5432, Redis 6379, Nginx 80/443; database password is hard-coded as `scada_password`. No auth layer is visible in the controller/gateway.
+11. **Production claims are unsupported.** README and `IMPLEMENTATION_SUMMARY.md` contain “production-ready” and performance statements (including 1000 readings/sec and 50+ devices), but the current tree contains no test/spec files for the configured Jest test command and no benchmark evidence was reviewed.
+
+**Disposition:** retain the multi-speed loop idea, state/alert/scenario separation, simulator and UI as an architecture/prototype reference. Reuse selectively:
+- convert device manager into a transport-neutral command abstraction;
+- introduce typed timestamped measurements with quality/freshness and explicit units;
+- serialize state transitions and loop execution;
+- make filtering/validation order explicit and feed only validated filtered data into supervisory analysis;
+- separate simulated device adapters from real Modbus/MQTT/serial adapters;
+- replace in-memory audit/history with a durable event store;
+- secure REST/WebSocket commands with authentication, authorization, command TTL and audit identity.
+
+Do not reuse the AsterX runtime as a physical control plane without a full rewrite of the I/O, safety, timing, security and persistence boundaries.
