@@ -10,7 +10,7 @@ The connected repository search returned 12 repositories under `vitoldsvisvaldis
 
 | Account | Repository | Tree entries | CEA/CPBS relevance |
 |---|---|---:|---|
-| vitoldsvisvaldis-bit | formulas | 1,631 | Primary CEA/CPBS source corpus |
+| vitoldsvisvaldis-bit | formulas | 1,632 | Primary CEA/CPBS source corpus |
 | vitoldsvisvaldis-bit | SW_Station | 26 | Current greenhouse architecture, firmware safety, calibration and reference math |
 | vitoldsvisvaldis-bit | busines- | 127 | CEA industry, fertilizers and mobile food-service business maps |
 | vitoldsvisvaldis-bit | docs | 14 | Standalone CEA sensor-diagnostic firmware |
@@ -27,7 +27,7 @@ The connected repository search returned 12 repositories under `vitoldsvisvaldis
 | VitoOG | Landingpage | 90 | Brand/positioning, not runtime source |
 | VitoOG | - | 1 | No relevant artifact identified |
 
-All 16 recursive `main` tree requests returned `truncated=false`; total tree entries at this snapshot: **4,739**. Counts include files and directories and are not file counts.
+All 16 recursive `main` tree requests returned `truncated=false`; total tree entries at this snapshot: **4,740**. Counts include files and directories and are not file counts.
 
 The repository tree count is structural evidence only. A path scan can miss a topic stored in generically named files. The content search and review below are targeted; no claim is made that every historical prompt or every commit was searched.
 
