@@ -652,7 +652,7 @@ This requires a reference-vector test against known conductivity standards and t
 
 ### 22.5 Test and data provenance
 
-The fertilizer JSON has matching symbolic keys (KNO3, CaNO3, MKP, MgSO4, etc.), but that only establishes internal naming consistency. Product hydrate state, assay/purity, actual elemental analysis, solubility conditions, temperature dependence and supplier lot are not represented as traceable source records.
+The fertilizer JSON keys match the four macro inputs used by the simple recipe engine (KNO3, CaNO3, MKP, MgSO4), but `IonSolver.FERTILIZER_ION_MAP` diverges from the catalog: it adds aliases `Ca(NO3)2`, `KH2PO4`, `KCl` and omits catalog micronutrients `Fe_DTPA`, `Zn_SO4`, `Cu_SO4`. Product hydrate state, assay/purity, actual elemental analysis, solubility conditions, temperature dependence and supplier lot are not represented as traceable source records.
 
 The tests do contain exact vectors for simple elemental ppm, ppm-to-molarity, milliequivalents and one charge-balance case. However, the EC-from-ions tests assert only that a number is returned; the TDS-to-EC test is commented out in the test runner; precipitation tests only assert that a warning exists; and there is no end-to-end recipe-engine test. The reverse-transform test asserts 10.95 for a 10 L batch but labels it g/L, which encodes the unit-contract defect rather than validating a g/L dose. Add independent conductivity-standard vectors, batch-mass/g-per-litre invariants and end-to-end recipe residual checks.
 
