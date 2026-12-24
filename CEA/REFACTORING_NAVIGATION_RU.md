@@ -9,6 +9,7 @@
 | Документ | Назначение |
 |---|---|
 | [CEA/README.md](README.md) | Основная навигация по корпусу CEA |
+| [REFACTORING_MAP_2026-12-24.md](REFACTORING_MAP_2026-12-24.md) | Detailed technical proposal: bounded contexts, CPS contracts, source disposition, migration phases and acceptance gates |
 | [CROSS_REPOSITORY_DISCOVERY_2026-12-24.md](CROSS_REPOSITORY_DISCOVERY_2026-12-24.md) | Межрепозиторные находки, статические дефекты, lineage и maturity |
 | [ARTIFACT_REGISTRY.json](ARTIFACT_REGISTRY.json) | Машиночитаемый реестр артефактов, SHA, статусов и dispositions |
 | [SW_Station architecture](https://github.com/vitoldsvisvaldis-bit/SW_Station/blob/main/docs/engineering/CEA_GREENHOUSE_CPS_SYSTEM_ARCHITECTURE_RU.md) | Отдельная целевая архитектура bounded pH/EC/dosing subsystem |
