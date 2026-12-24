@@ -120,7 +120,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REFERENCE_ONLY",
-      "notes": "Six-layer domain model; system-health score is a simple factor-count penalty."
+      "notes": "Six-layer supervisory model with climate/root-zone/energy/resource/inferred signal/time-state layers. Defaults mask missing sensors; bulk EC is used as nutrient proxy; fixed calendar phases; hormone-like signals are conceptual proxies; recommendations only, no actuator path."
     },
     {
       "id": "bio-grow-product",
@@ -132,7 +132,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REWORK",
-      "notes": "SKU/formulation/batch/QC/cost model; unknown components silently filtered."
+      "notes": "Separate Bio-Grow Plug product/cost model with 3 illustrative 2L SKUs and CFU/L assumptions. QC thresholds consume caller-supplied metrics; no microbiological assay, shelf-life study or batch QA evidence."
     },
     {
       "id": "bio-grow-validation",
@@ -156,7 +156,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "RESEARCH",
       "disposition": "REFERENCE_ONLY",
-      "notes": "Protocol/yield heuristics require source evidence and experimental validation."
+      "notes": "Research concept using fixed extraction temperature ranges and chemical-class/solvent affinity scores; no linked analytical chemistry/yield/effectiveness evidence."
     },
     {
       "id": "application-protocol-generator",
@@ -180,7 +180,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "RESEARCH",
       "disposition": "SOURCE_AND_VALIDATE",
-      "notes": "Botanical profiles, toxicity and efficacy assumptions need provenance."
+      "notes": "Hard-coded plant chemical/toxicity/efficacy profiles with no per-field citations or validation dataset; separate from greenhouse crop-control data."
     },
     {
       "id": "event-system",
@@ -204,7 +204,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REWORK",
-      "notes": "Expected trajectory loop repeats static model output; VPD/dryback/transpiration are heuristic."
+      "notes": "Local expected-vs-actual trajectory simulator with heuristic VPD/dryback/transpiration models and constant confidence values; no calibration/field model or actuation. Distinct from Docker/Web3 Digital Twin scaffold."
     },
     {
       "id": "rule-engine",
