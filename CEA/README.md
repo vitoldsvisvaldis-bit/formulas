@@ -13,6 +13,7 @@
 
 - [RECONSTRUCTION_AUDIT_2026-12-24.md](./RECONSTRUCTION_AUDIT_2026-12-24.md) — source-level findings, generation boundaries, defects, verification limits and prioritized repair backlog.
 - [REFACTORING_NAVIGATION_RU.md](./REFACTORING_NAVIGATION_RU.md) — карта границ, source authority, целевая декомпозиция, P0–P7 и definition of done.
+- Exact blob scan of the `CEA/` subtree found 194 duplicate blob groups (803 path members; 609 excess path copies). This is a provenance inventory, not a deletion list; see [duplicate inventory](CROSS_REPOSITORY_DISCOVERY_2026-12-24.md#41-exact-blob-duplicate-inventory-across-the-complete-cea-subtree).
 - [CROSS_REPOSITORY_DISCOVERY_2026-12-24.md](./CROSS_REPOSITORY_DISCOVERY_2026-12-24.md) — second-pass findings for Crop Steering, NPK chemistry, Greenhouse Controller, AsterX, Smart Library corpus, CPBS generations, Energy/Food Truck, AgTech Catalog, spatial configurator and business/platform relationships.
 - [ARTIFACT_REGISTRY.json](./ARTIFACT_REGISTRY.json) — prioritized artifacts with domain, path, exact blob SHA, generation, review status, maturity and reuse disposition. Includes selected cross-repository references; not an exhaustive file manifest.
 - [REFACTORING_MAP_2026-12-24.md](./REFACTORING_MAP_2026-12-24.md) — proposed bounded contexts, target CPS data/control contracts, source disposition, migration phases and acceptance gates. DESIGN PROPOSAL; not implemented.
@@ -172,7 +173,7 @@ Additional concept model:
 - app/server.py
 - app/telemetry.py
 - app/library/{core.py,engine.py,reader.py}
-- [run/library/catalog.json](SERVER-0001/run/library/catalog.json) — metadata catalog for 153 local Obsidian documents; original document contents are not included in this repository. The legacy SERVER-0001-HISTORICAL path is an exact duplicate.
+- [run/library/catalog.json](SERVER-0001/run/library/catalog.json) — metadata catalog for 153 local Obsidian documents; original document contents are not included in this repository. The historical SERVER-0001-HISTORICAL directory contains 60 files that match current SERVER-0001 files at identical relative paths and blob SHA.
 - [Project Corpus Archaeology](SERVER-0001/docs/reverse-engineering/project-corpus/README.md) — historical scan of 112,698 files, including ranked mechanism candidates and interface-contract extraction. The interface table hit its 200,000-row cap before CEA paths were included.
 - [Greenhouse Controller Flask service](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py) is a separate legacy controller generation; it is not the SERVER-0001 runtime.
 - config/library.json
@@ -185,7 +186,7 @@ Status boundary:
 - ARCHITECTURE.md and TOPOLOGY.md are explicitly PRE-BUILD / NOT FINAL.
 - Historical systems are evidence sources, not automatically canonical SERVER-0001 code.
 
-[SMART-GREENHOUSE/LEGACY](SMART-GREENHOUSE/LEGACY/) contains Arduino server and historical server copies. The directory SERVER-0001-HISTORICAL shares multiple exact blob SHAs with current SERVER-0001 paths; it is not an independent implementation merely because the files are stored under another directory.
+[SMART-GREENHOUSE/LEGACY](SMART-GREENHOUSE/LEGACY/) contains Arduino server and historical server copies. The directory SERVER-0001-HISTORICAL contains 60 exact path-and-blob matches to current SERVER-0001; it is an exact 60-file mirror, not an independent implementation merely because the files are stored under another directory.
 
 [EDGE-DATA-FABRIC/releases/v0.1](EDGE-DATA-FABRIC/releases/v0.1/) is a DRAFT architecture package dated 2026-11-03. It contains reference architecture, event contract, sync mechanics, processing/storage, command safety, network security, observability/recovery, roadmap, verification plan, ADRs, schemas, examples and SQL. Its recommended first slice is serial adapter → parser/validator → SQLite event log + outbox → HTTPS batch sync. It is not a production release.
 
@@ -326,7 +327,7 @@ Exact blob SHA comparisons in the current formulas main tree found:
 2. CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino and SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino have the same blob SHA.
 3. CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino and SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino have the same blob SHA.
 4. The Python crop_steering.py and models/crop_steering.py are not identical; keep both revisions until behavior and lineage are compared.
-5. SERVER-0001 and LEGACY/SERVER-0001-HISTORICAL share exact blob SHAs across multiple documentation, app and config paths. Treat the second directory as historical copy evidence, not a distinct implementation.
+5. SERVER-0001 and LEGACY/SERVER-0001-HISTORICAL share 60 exact path-and-blob matches. Treat the second directory as a historical mirror, not a distinct implementation.
 6. energy-config.json and energy-config (1).json have identical blob SHA. Do not maintain them as two independent configurations.
 7. AsterX backend/frontend tsconfig files with “(1)” suffix have the same blob SHA as their unsuffixed counterparts.
 8. INDUSTRIAL-RUNTIME has several “(2)” files that are duplicates by SHA and others that are different revisions. Compare by SHA/content, not filename suffix.
