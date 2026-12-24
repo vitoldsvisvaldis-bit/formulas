@@ -1,0 +1,215 @@
+# Cross-Repository Discovery Supplement — 2026-12-24
+
+**Scope:** second-pass discovery across the connected GitHub repositories of `vitoldsvisvaldis-bit` and `VitoOG`.  
+**Purpose:** record additional source families and clarify the energy / Food Truck / sensor-diagnostic / spatial-system lineage.  
+**Status:** source files and repository trees inspected; this is not a full historical-branch or runtime audit.
+
+## 1. Repository coverage
+
+The connected repository search returned 12 repositories under `vitoldsvisvaldis-bit` and 4 under `VitoOG`. Recursive `main` trees were fetched for all 16 repositories; each returned tree had `truncated=false`.
+
+| Account | Repository | Tree entries | CEA/CPBS relevance |
+|---|---|---:|---|
+| vitoldsvisvaldis-bit | formulas | 1,630 | Primary CEA/CPBS source corpus |
+| vitoldsvisvaldis-bit | SW_Station | 26 | Current greenhouse architecture, firmware safety, calibration and reference math |
+| vitoldsvisvaldis-bit | busines- | 127 | CEA industry, fertilizers and mobile food-service business maps |
+| vitoldsvisvaldis-bit | docs | 14 | Standalone CEA sensor-diagnostic firmware |
+| vitoldsvisvaldis-bit | engineering-knowledge-hub | 29 | Engineering knowledge/navigation; no CEA-specific runtime paths in tree |
+| vitoldsvisvaldis-bit | study | 1 | No CEA source identified |
+| vitoldsvisvaldis-bit | recon | 774 | No CEA/CPBS-specific paths identified by tree scan |
+| vitoldsvisvaldis-bit | recon-refactoring | 827 | Security research/tooling; not CEA control source |
+| vitoldsvisvaldis-bit | WT | 42 | No CEA/energy implementation identified |
+| vitoldsvisvaldis-bit | work | 4 | No CEA/CPBS-specific paths identified |
+| vitoldsvisvaldis-bit | MIGRATION-PC-TO-PI | 12 | Migration records; no CEA-specific paths in current tree |
+| vitoldsvisvaldis-bit | BB | 1,672* | Security research; SOC means Security Operations Center in that corpus, not battery State of Charge |
+| VitoOG | sovereign-engineering-platform | 157 | Public architecture and evidence-boundary profiles |
+| VitoOG | golden-greens-spatial-system | 98 | Parametric CEA product/facility configurator |
+| VitoOG | Landingpage | 90 | Brand/positioning, not runtime source |
+| VitoOG | - | 1 | No relevant artifact identified |
+
+`*` BB entry count is from the prior portfolio inventory, not re-counted in this targeted pass. The current recursive tree call for BB is retained in the repository inventory; this supplement does not classify its full content.
+
+The repository tree count is structural evidence only. A path scan can miss a topic stored in generically named files. The content search and review below are targeted; no claim is made that every historical prompt or every commit was searched.
+
+## 2. Energy, electricity and Food Truck lineage
+
+### 2.1 Energy model in `formulas`
+
+Primary file: `CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py`  
+Blob SHA: `2420619257dc13082051c72f67d083ec70b4f471`  
+Size: 1,133 lines.
+
+Despite its filename and mixed application context, the file is headed **Energy-Agro Trading MVP** and contains several separable domains:
+
+- BBCH growth-stage state machine and stage setpoints;
+- Nord Pool price threshold engine;
+- battery SOC simulation and charge/discharge limits;
+- software operating-point checks labelled as a hardware safety layer;
+- Arduino/STM32 interface abstraction;
+- greenhouse orchestration and PV routing;
+- load simulation, Food Truck CAPEX/OPEX estimates and menu/device energy economics.
+
+This is a mixed-domain prototype, not a single coherent production controller. Preserve the source lineage, but split the conceptual domains before reuse.
+
+### 2.2 PriceEngine — actual behavior and limitations
+
+The reviewed `PriceEngine` has `add_price_data(hour, price_eur_mwh)`, stores an hourly `PricePoint`, retains a bounded number of points, and selects CHARGING / DISCHARGING / STANDBY using fixed absolute thresholds of 50 and 150 EUR/MWh.
+
+**Observed limitations:**
+
+1. No Nord Pool HTTP/API adapter, authentication, schedule, data-source identity or tariff ingestion is implemented in this file. Values are injected by caller.
+2. The timestamp is made with local naive `datetime.now().replace(hour=...)`; date, timezone, DST, market delivery interval and publication time are not represented.
+3. The `hour` field is not a durable interval identity. Duplicate, missing, stale, out-of-order and negative price inputs are not rejected.
+4. Thresholds are hard-coded; no Latvia bidding-zone selection, consumer tariff, network fee, tax, VAT, supplier margin, export remuneration or battery round-trip efficiency is included.
+5. The price-history window is bounded by item count, not by timestamp freshness. Statistics are descriptive; they are not a forecast or optimization.
+6. A high spot price is treated as a reason to discharge, but the model does not establish whether the energy is used behind the meter or exported, nor whether export is permitted or economically beneficial.
+
+**Disposition:** retain as a historical threshold-rule prototype and requirements source. Reimplement the market-data contract and economics separately. Do not connect it to live battery or greenhouse hardware.
+
+### 2.3 Battery and safety simulation
+
+The `BatterySOCManager` tracks a synthetic SOC, estimates energy above/below configured SOC limits, and records simulated charge/discharge operations.
+
+Review findings:
+
+- Initial SOC is hard-coded to 50%; it is not read from a BMS.
+- Charge/discharge efficiency, temperature derating, voltage/current limits, cell balancing, SOH measurement, inverter losses and power ramp limits are absent.
+- Negative power or duration inputs are not explicitly rejected.
+- Cycle count increments once per discharge call, not by equivalent full-cycle throughput.
+- Degradation is a fixed percentage per call/cycle, not a validated battery aging model.
+- The class changes an in-memory SOC value; it does not operate a battery.
+
+The class named `HardwareSafetyLayer` is Python validation logic. Its docstring claims transistor-level enforcement, but no transistor-level or independent hardwired circuit is present in the file. Severity is derived from the count of violations, not a hazard model. `emergency_shutdown()` records a software event; it does not cut physical power.
+
+The `MCUController.connect()` sets `is_connected=True` without opening a serial port. Commands are appended to an in-memory list; sensor reads return fixed mock values. These are explicit simulation boundaries.
+
+### 2.4 Orchestrator timing and actuation gap
+
+The orchestrator docstring says the loop runs every minute. However, the battery arbitrage branch applies `power_kw × 1 hour` to the synthetic SOC each time it runs; the PV routing branch applies `power_kw × 0.25 hour` on each invocation. Repeating these operations in a minute loop makes simulated energy advance much faster than wall-clock time.
+
+The orchestrator queues irrigation and lighting commands, but battery charge/discharge decisions only mutate the simulated battery object; no corresponding inverter/BMS command or physical feedback is implemented. PV routing is a status label, not a power-flow control.
+
+**Disposition:** SIMULATION ONLY. Separate:
+- crop process requirements and BBCH model;
+- tariff/market-price ingestion;
+- behind-the-meter load scheduling;
+- battery state estimation and BMS interface;
+- PV/inverter measurement and control;
+- Food Truck device/load economics.
+
+The crop process and safety envelope must remain authoritative; price optimization is subordinate and cannot override crop requirements.
+
+### 2.5 Food Truck economics
+
+The same file contains a first-stage Food Truck model with example CAPEX values, stage-2 battery/PV additions, monthly electricity-cost estimates and a menu/device profit-per-hour ranking.
+
+The model itself states the proposed sequence: first a food-service operation with load management and an 11 kW grid assumption, no battery; consider battery/PV only in a later stage if justified by cash flow or off-grid operating conditions.
+
+The business repository independently records Food Service / Mobile Catering as **CONDITIONAL / NEW BUSINESS HYPOTHESIS**, with the proposed chebureki food truck as one possible format rather than a selected project. It calls for customer/venue validation, menu and portion-cost tests, route/event economics and current regulatory checks.
+
+These two sources are related but not identical:
+- `formulas` contains an engineering/economic simulation and assumed costs;
+- `busines-` contains a business learning and validation map.
+
+Neither proves current market demand, supplier quotations, permits, actual electricity prices or project profitability.
+
+### 2.6 Energy configuration and dashboard
+
+Files:
+- `CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json` — blob SHA `f3d0dbf791180f8c2a7738d3c33b39c19c0a9f17`;
+- `CEA/SMART-GREENHOUSE/GREENHOUSE-UI/energy-system.js` — blob SHA `c4af2af6ef2c10f11e25b1787736a8137ce4a752`;
+- `CEA/SMART-GREENHOUSE/GREENHOUSE-UI/production-dashboard.js` — blob SHA `b627db0ffecaeb81e79d2adfce3bcd1a04ba0452`;
+- `CEA/SMART-GREENHOUSE/GREENHOUSE-UI/production-dashboard.html` — blob SHA `eb61fc5402029308b62ab0071939bc015b99d15e`.
+
+The JSON includes an assumed 11 kW grid limit, 8 kW maximum peak, 3.5 kW base load, three-phase/400 V configuration, 20/30/40 kWh battery options, 10/15 kW inverter options and operating scenarios. These are configuration assumptions and indicative prices, not a measured site load, verified vendor quote or electrical design.
+
+The browser-side energy model calculates headroom, battery buffer time and inverter/load compatibility. It has no demonstrated live meter, tariff, PV, BMS or inverter integration. Its battery SOC is not a live BMS reading. The UI is useful as an operator-facing concept and load-budget calculator, but must not be used as an electrical sizing or dispatch authority.
+
+### 2.7 Solar-powered AgTech Hut — separate facility concept
+
+File: `CEA/CEA-CPS/02-CEA-AGTECH/agtech_hut_master_freecad_tilted.py`  
+Blob SHA: `257e6d7d5d377f32c3f8c13073744a179bda9df8`  
+Size: 1,443 lines.
+
+This FreeCAD macro describes a rural autonomous AgTech/CPS facility concept with a 40-ft container, rooftop/perimeter PV canopy, electrical/transformer/battery/distribution station, water-treatment station, air-preparation station, edge/data-centre module, process tanks and central control/instrumentation.
+
+This is an important separate spatial/system concept, not the Food Truck energy model. The macro labels itself as a concept and explicitly disclaims construction/electrical/sanitary design status. Dimensions and capacities remain design inputs. FreeCAD execution and geometry validation were not performed in this review.
+
+## 3. Standalone Arduino sensor diagnostic firmware
+
+Repository: `vitoldsvisvaldis-bit/docs`  
+File: `Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic_v0_3.ino`  
+Blob SHA: `62d05ae981add4cc7a01dd4a91a56a83d8050f46`  
+Size: 389 lines.
+
+The sibling file `cea_sensor_diagnostic.ino` has the same blob SHA, so these are two paths to identical content, not independent firmware versions.
+
+The sketch targets Arduino Nano Every / ATmega4809 and documents:
+- D4 — DHT11/DHT22 temperature and relative humidity;
+- D5 and D6 — two DS18x20 1-Wire temperature probes;
+- A4/A5 — I²C CCS811;
+- serial output at 115200 baud;
+- nominal 2.5-second measurement interval;
+- asynchronous DS18x20 conversion and sensor presence/read/stale diagnostics;
+- CCS811 address detection and data freshness tracking;
+- DHT environmental compensation for CCS811.
+
+This is a useful diagnostic/acquisition artifact and should be linked to the sensor acquisition lineage, not confused with the older integrated actuator firmware. CCS811 eCO₂ is a gas-sensor-derived estimate, not a reference-grade direct CO₂ measurement. The sketch was source-reviewed only; it was not compiled or run on a Nano Every in this pass.
+
+## 4. Spatial product configurator — separate canonical repository
+
+Repository: [VitoOG/golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system), `main`, HEAD `ad81004a91e2499b81a9c109e45f51a859a52f67`.
+
+The repository README and technical audit describe an MVP 0.1 browser-side parametric catalogue/configurator with 11 product families, WebGL scene generation, dimension/rack/bed configuration, preliminary area/volume/grow-area/LED-energy/ACH metrics, and JSON/CSV/OBJ export. It also contains OpenSCAD starters, a FreeCAD starter macro and OBJ/MTL visual assets.
+
+The audit records that the repository CI passed the defined catalogue, calculation-kernel and localization checks for the reviewed revision. It explicitly does not establish full browser/WebGL correctness, FreeCAD macro correctness, engineering validity, or manufacturing readiness.
+
+**Integration opportunity:** use this as a spatial/product-configuration source for CEA facility definitions. Do not treat its preliminary formulas as replacements for the hydraulic, electrical, HVAC, structural or crop models in the engineering baseline. Keep product configuration and engineering acceptance as separate layers.
+
+## 5. Business and platform relationships
+
+### 5.1 Business domain map
+
+- `busines-/industries/01-cea-controlled-environment-agriculture/README.md` — CEA value chain, buyer roles, technical service opportunities and economic drivers.
+- `busines-/industries/11-food-service-mobile-catering/README.md` — Food Truck/mobile catering hypothesis and validation path.
+- `busines-/domains/02-economics/README.md` — learning structure for demand, costs, pricing, investment and competition.
+
+These are business research structures. They should connect to engineering artifacts through traceable cost/requirement assumptions, not be folded into firmware or controller logic.
+
+### 5.2 SEP and ERICA Library
+
+The public `VitoOG/sovereign-engineering-platform` profiles clarify boundaries:
+- Smart Greenhouse is a child project in the Golden Greens applied CEA domain, with mixed maturity and no verified integrated field outcome.
+- ERICA Library is the knowledge/source/provenance subsystem. Smart Library is an earlier candidate generation, not automatically the same implementation as ERICA Library v1 or the Go Library slice.
+- Edge Data Fabric is a design/reference profile, not a validated data-plane runtime.
+- The deterministic controller remains the authority for physical actuation; the server and AI do not bypass local safety.
+
+The relationship is architectural, not proof of an integrated deployed stack. For the reconstruction map, preserve each generation and assign source authority only after schema and behavior comparison.
+
+## 6. Reuse decisions from this pass
+
+| Source | Status | Reuse disposition |
+|---|---|---|
+| PriceEngine | Prototype | Reimplement typed market-price ingestion, timezone/interval semantics and tariff model |
+| BatterySOCManager | Simulation | Reimplement against BMS measurements, efficiencies, limits and validated energy balance |
+| HardwareSafetyLayer | Software simulation | Do not call hardware safety; keep as a historical validation concept only |
+| MCUController | Mock interface | Reimplement protocol with framing, ACK, timeout, sequence, command TTL and physical feedback |
+| SystemOrchestrator energy dispatch | Simulation | Reimplement; correct time-step integration and explicit power-flow ownership |
+| Energy config + UI | Conceptual load budget | Retain as UI prototype; replace assumptions with measured/site/vendor inputs |
+| AgTech Hut FreeCAD macro | Concept model | Preserve as spatial concept; validate geometry and all engineering disciplines separately |
+| CEA sensor diagnostic v0.3 | Firmware source | Candidate for controlled bench compilation; preserve pin map and sensor limitations |
+| Spatial configurator | Implemented browser MVP | Reuse for visual/product configuration only; not engineering approval |
+| Food Truck industry page | Business hypothesis | Keep separate; validate market, operations and economics before investment |
+
+## 7. Remaining work — explicit gaps
+
+1. Search historical commits and non-default branches for original electricity-price research prompts/requests; current tree/content searches did not locate a dedicated query archive.
+2. Inspect all 1,133 lines of the energy model in test context and build isolated deterministic tests for time-step, SOC bounds, negative inputs, price intervals and energy balance.
+3. Inspect the complete `GREENHOUSE-UI` bundle and all product-card/load data, including any duplicate or historical files.
+4. Inspect the complete AgTech Hut macro and generated geometry in FreeCAD; no CAD execution occurred here.
+5. Inspect all `docs` repository Arduino sketches and compare the diagnostic firmware with other CEA acquisition firmware generations.
+6. Inspect the full spatial configurator source/data/schema/tests and compare its product parameters with the facility architecture in `SW_Station`.
+7. Continue the CEA/CPBS source review in formulas: historical Arduino parsers and routes, every server-generation module, AsterX scenario/alert/audit/gateway modules, all CPBS sheets and generated BOM, plant chemistry sources, and complete Smart Library lineage.
+8. Preserve a not-reviewed list. A repository tree scan is not a substitute for source review or historical archaeology.
+
+**Rule:** no live power dispatch, battery operation, fertilizer dosing or greenhouse actuation may be inferred from these prototypes. Reuse begins only after provenance, dimensional review, deterministic tests and hardware-specific verification.
