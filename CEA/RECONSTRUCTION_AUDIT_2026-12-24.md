@@ -324,7 +324,65 @@ STATIC-FINDING: the store drops the oldest 10% when full, is not durable, and su
 
 ---
 
-## 12. Reuse boundaries
+## 12. Adjacent models: Digital Twin, rules, constraints and product R&D
+
+### 12.1 Digital Twin Foundation
+
+Source: [models/digital_twin.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/digital_twin.py), blob d43a0ef4f056c5341fd612626544eea12011e2eb.
+
+FACT: stores expected/actual trajectories for VPD, dryback, transpiration, biomass, temperature, humidity, PPFD, DLI, EC and pH; creates scenarios and compares model output with actual points.
+
+**DT-001 — Expected trajectory repeats a static model output. STATIC-FINDING / HIGH.** generate_expected_trajectory() loops over each hour but calls the selected model with the same conditions dictionary each time. The model functions do not receive elapsed time or changing state, so the generated points repeat the same value for each hour. This is not a time-evolving simulation.
+
+**DT-002 — Models are illustrative heuristics. STATIC-FINDING / HIGH.** VPD, dryback and transpiration models use fixed linear multipliers and defaults. No crop-specific parameter fitting, substrate characterization, uncertainty propagation or calibration dataset is attached. Keep as a scenario framework, not a predictive digital twin.
+
+### 12.2 Rule Engine
+
+Source: [models/rule_engine.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/rule_engine.py), blob 01642bb8749808a8bf2adcedcde5846c082b1866.
+
+FACT: typed conditions/operators, rules, priorities, cooldowns, trigger counters, JSON serialization and preset rules exist. Condition evaluates a metric path against SystemState. Rule.execute() updates trigger metadata and returns action-description strings.
+
+**RE-001 — Actions are described, not executed. STATIC-FINDING.** ActionType includes EXECUTE_COMMAND, but the reviewed Rule.execute() only returns descriptions; it does not dispatch commands to devices. This is a useful policy/decision layer candidate, not an actuator executor.
+
+**RE-002 — Trigger-rate limit is declared but not enforced in the inspected evaluate path. STATIC-FINDING.** max_triggers_per_hour exists on Rule, but evaluate() checks enabled, conditions and cooldown only. Add a rolling trigger-window implementation and tests before using rule priorities/cooldowns as control protection.
+
+**RE-003 — Dynamic metric paths and rule values need schema validation.** Rule.from_dict accepts serialized condition/action fields and does not establish a versioned schema or typed unit contract in the reviewed section. Validate metric path allowlists, operator/value types, units, bounds, action target permissions and expiry before loading rules.
+
+### 12.3 Constraint Orchestration and Control Stability
+
+Sources: [constraint_orchestration.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/constraint_orchestration.py), blob 7b7c77095ebb99df5fd26ddbcb25e274166ed9ee; [control_stability.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py), blob bc366e89fdf62ffd52cd7d983872b79226b5bbde.
+
+FACT: Constraint Orchestration defines growth/yield/quality/disease/energy/water/cost/resilience objectives, a fixed conflict matrix, hard/soft constraints and resolution descriptions. Control Stability defines hysteresis bands, PID state, minimum on/off times, actuator state and cycle history.
+
+STATIC-FINDING: objective conflict and priority scores are deterministic heuristics, not an optimizer; confidence is assigned as a fixed value. The stability module maintains software state but does not itself establish device command acknowledgement, physical feedback or independent interlocks. Hysteresis activation direction is generic and needs actuator-specific semantics (e.g. heater vs cooling valve) before reuse.
+
+Disposition: useful as requirements and policy vocabulary. Extract constraint contracts and anti-chatter requirements; do not treat these classes as a verified safety layer.
+
+### 12.4 Bio-Grow MVP validation model
+
+Source: [models/bio_grow_mvp_validation.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_grow_mvp_validation.py), blob 70346ccb6f5f69316d9b0849b6a9ade7398afabf.
+
+FACT: defines tomato/lettuce/basil/petunia species, RootGrowthModel, plant performance metrics, experiment design, measurement schedule and summary/conclusion generation.
+
+**BG-001 — Root growth factors are calculated but not applied. STATIC-FINDING / HIGH.** calculate_root_length_at_day() computes effective_growth from daily_growth_rate_mm, substrate_density_factor and biota_acceleration_factor, but the logistic equation uses only max_root_length_mm, fixed k, fixed t0 and day. Changing the declared growth-rate/substrate/biota parameters does not change the predicted curve.
+
+**BG-002 — Experiment summary is not a statistical analysis. STATIC-FINDING.** ExperimentResults accepts a precomputed PlantPerformanceMetrics object and reports a weighted score/conclusion. The inspected path does not calculate survival rate, variance, confidence intervals, effect size or control-vs-treatment comparison from the measurements list. Treat this as an experiment template, not evidence that an MVP validation trial passed.
+
+### 12.5 Application Protocol Generator and botanical safety boundary
+
+Source: [models/application_layer.py](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/application_layer.py), blob 30e69dd32ceaa83eede96609da250713bb200899.
+
+FACT: generates garden insecticide/fungicide/growth-promoter protocols and separate human-use application protocols, with fixed dose/frequency/duration maps and a protocol safety validator.
+
+Disposition: this is a botanical product/application research branch, not greenhouse control. Dose maps and efficacy/safety claims are not supported by cited trials or regulatory review in the inspected source. Do not treat generated human or pesticide-use protocols as medical, pesticide-label or production instructions. Preserve as a research hypothesis catalogue and attach evidence/approval requirements to every claim.
+
+### 12.6 Documentation maturity drift
+
+[00_START_HERE.md](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/00_START_HERE.md) declares READY FOR PRODUCTION and “system complete”. The current [GREENHOUSE-CONTROLLER README](./SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/README.md) instead identifies the project as a prototype and explicitly says safe actuator operation, uptime and field performance are not established; it also limits evidence to Python source parsing and four selected control-model tests. Prefer the narrower, evidence-aligned README status. Keep the older completion document as historical project messaging, not current maturity authority.
+
+---
+
+## 13. Reuse boundaries
 
 | Capability | Candidate authority | Current disposition |
 |---|---|---|
@@ -341,7 +399,7 @@ STATIC-FINDING: the store drops the oldest 10% when full, is not durable, and su
 | Spatial | Spatial system + CPBS/ECOHUB | Reconcile model identity and dimensions |
 | Knowledge provenance | ERICA Library / Smart Library / EKH | Preserve as separate knowledge infrastructure |
 
-## 12. Prioritized backlog
+## 14. Prioritized backlog
 
 ### P0 — Contain unsafe reuse
 1. Keep network-exposed greenhouse API off untrusted networks until auth is verified.
@@ -377,12 +435,12 @@ STATIC-FINDING: the store drops the oldest 10% when full, is not durable, and su
 5. Validate crop-steering thresholds with crop-specific controlled trials.
 6. Verify power budget, PV, inverter and BMS against actual equipment and measured loads.
 
-## 14. Remaining unreviewed scope
+## 15. Remaining unreviewed scope
 
 This is a deep pass over priority source families, not a line-by-line audit of every file in all repositories. Dedicated passes remain for all historical Arduino sketches/parsers; every Flask route, Telegram command, Socket.IO event and scheduler branch; all AsterX scenario/audit/alert/gateway/API/frontend modules; all Edge Data Fabric schemas and executable sync code; all KiCad sheets/generated BOM/electrical constraints; all FreeCAD/STEP/OBJ models; all test suites and dependency manifests; historical branches/tags; and the full Smart Library/ERICA Library ingestion implementation.
 
 Each next pass must record coverage and an explicit NOT-REVIEWED remainder. No complete-audit claim is permitted until those records exist.
 
-## 15. Rule
+## 16. Rule
 
 **A source file proves code was written. It does not prove that the code runs, its math is correct, the device responds, or the crop benefits.** Preserve the original corpus; establish provenance; repair the model; verify software; bench-test hardware; then consider field use.
