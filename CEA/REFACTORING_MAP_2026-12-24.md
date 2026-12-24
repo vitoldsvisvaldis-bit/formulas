@@ -331,3 +331,15 @@ The second-pass repository review (2026-12-24) adds these source boundaries to t
 3. Keep storefront presentation separate from catalogue persistence and from commercial transactions. Inquiry UI must not claim submission unless a backend confirms receipt.
 4. Keep spatial visualization separate from facility engineering CAD/CAE. A valid STEP/BREP export is not proof of structural, hydraulic, electrical or manufacturing suitability.
 5. Keep staged extraction workspaces as historical evidence until exact consumers and deployment lineage are mapped. Promote the external spatial repository only after its current branch and deployment workflow are verified.
+
+
+## 11. Supplemental second-pass findings — CPBS Eco-Hub, AgTech Hut and Unified Workbench
+
+- **CPBS Eco-Hub** is the strongest structured parametric facility model found so far: component registry, unique IDs, fluid/power/data/control/safety graphs, BOM, calculation report, bounding-envelope checks, selected topology checks and FreeCAD shape-validity checks. Its own status remains CONCEPTUAL / UNVERIFIED. Graph checks do not prove hydraulic flow, electrical protection, PLC execution, redundancy failover, sensor calibration or HIL. Use its component metadata and verification report pattern as a candidate, not its placeholder ratings as engineering design data.
+- **AgTech Hut** is a larger 40-ft container + two-greenhouse rural site visualization with utilities, solar, edge and control zones. It does not provide equivalent automated checks or engineering calculations and does not auto-save/export in the reviewed macro. Keep separate from compact Eco-Hub.
+- **CEA Unified Workbench** has a useful interactive 12-week nutrient presentation, 10 L recipe arithmetic, five-channel spectral profile and VPD/dew-point calculator. Recipe and lighting profiles are hard-coded; lighting channel totals are arbitrary units; no chemistry solver, crop source register, measured PPFD, sensor input, API or actuator route exists.
+- **Digital Twin/Web3** remains topology-only in the current repository snapshot. Compose references absent service contexts, MQTT configuration, contract and deployment sources. The bootstrap check validates Compose syntax, not the existence/buildability of all source inputs.
+
+### Additional decision
+
+Use Eco-Hub as a requirements/geometry/asset-register prototype for future CPBS design-basis work. Use the Unified Workbench only as a presentation/calculation UX seed. Do not bind either artifact directly to the deterministic controller. The actual engineering target remains a separately versioned and verified measurement/control subsystem with explicit units, safety limits, test vectors and hardware evidence.
