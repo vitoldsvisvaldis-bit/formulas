@@ -1138,3 +1138,40 @@ This is the most substantial single-file facility-scale visual concept found in 
 The unified HTML has no application API, no controller setpoint write and no actuator route (as its CEA Tools README states). It also imports Google Fonts and charting assets externally, so it is not fully offline/self-contained despite bundling the three modules into one HTML file.
 
 **Disposition:** retain the unified workbench as a useful research/UX artifact. Split its static data from presentation; version and source each recipe/profile; replace the nutrient arithmetic with tested reference calculations from the chemistry subsystem; label lighting channels as normalized profile units until calibrated fixture/PPF data exist; keep climate calculations non-actuating and test their numerical reference vectors.
+
+
+## 36. CPBS Eco-Hub / Plant Life-Support Station — strongest parametric design candidate, still conceptual
+
+Path: `CEA/SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py` (blob SHA `3b587cb34a2d618de164d20270e98246bb96ce4b`, 1,127 lines).
+
+Unlike the logo-only `PRODUCT-MODEL` and the visual-only AgTech Hut macro, Eco-Hub is a structured parametric FreeCAD concept model for a 2 × 3 × 2.5 m modular plant life-support station. It has:
+- a central `DESIGN` parameter dictionary, explicit bio/technical zones and three cultivation levels;
+- component registry with unique IDs, subsystem, function, criticality, failure mode, detection, isolation, recovery, redundancy, maintenance class and status;
+- separate fluid, power, data, control and safety graphs;
+- service-volume objects, BOM records, power-load records and generated FreeCAD groups;
+- automated checks for unique component IDs, required subsystem groups, bounding envelope, fluid topology, control topology, critical power chain, component presence for redundancy, sensor-domain coverage, selected service-clearance intersections and FreeCAD shape validity;
+- generated `.FCStd`, BOM CSV, calculation CSV and verification TXT under `CPBS_OUTPUT_DIR`.
+
+The runner `run_ecohub.sh` selects `FreeCADCmd/freecadcmd`, defaults output to `ECOHUB/output`, then runs the macro. This is a reproducible generation interface, but no generated output or execution log is committed in the current folder. This audit did not execute FreeCAD.
+
+### What the internal checks actually establish
+
+The checks are materially stronger than a purely visual macro, but their scope is bounded:
+- fluid/control/power “topology” checks compare required graph edges, not hydraulic pressure/flow, executable PLC logic, electrical protection or measured feedback;
+- redundancy checks verify the presence of IDs (two pumps, UPS, leak sensors, dual T/RH sensors), not failover behavior under injected faults;
+- sensor coverage checks verify ID presence, not calibration, range, quality, freshness, placement coverage or sensor failure handling;
+- service clearance checks compare each service volume with its associated component only, not with all other equipment or human-access routes;
+- shape integrity uses FreeCAD `Shape.isValid()`, not manufacturing tolerances, solid closure/mesh export, structural analysis or fabrication review;
+- power metrics sum conceptual `Power_W` records and apply a fixed 1.25 reserve factor. They are an assumption-based connected-load estimate, not an electrical load study, energy model or PV/battery sizing calculation.
+
+The source itself marks the model **CONCEPTUAL / UNVERIFIED** and explicitly calls the frame profile, pump/HVAC/lighting/electrical/sensor ratings placeholders. The output report also labels the design conceptual/unverified. This status must remain attached to generated BOM and metrics.
+
+### Relationship to AgTech Hut and SW_Station
+
+Eco-Hub is a compact modular life-support station; `agtech_hut_master_freecad_tilted.py` is a larger rural site concept with a 40-ft container, two separate 6 × 3 m greenhouses, utility stations, PV canopies and expansion pads. They are distinct geometry/design generations, not two exports of one model. SW_Station is a separate detailed measurement/dosing architecture. Reuse component identity, BOM structure, failure-mode fields and topology graph ideas only after mapping requirements and units; do not merge geometries or claim either model is commissioned.
+
+### Orphan historical agronomy note
+
+`Новый текстовый документ (2).txt` in the same folder is an unreferenced legacy cultivation note. It contains crop-specific material, unsupported horticultural claims and cannabis-specific content; it is not linked to the Eco-Hub parameter model and has no cited source/provenance. Quarantine it as historical research data. Do not reuse its cultivation schedules, lighting, ventilation or nutrient assertions in food-crop profiles.
+
+**Disposition:** retain Eco-Hub as the strongest parametric CPBS design candidate currently found in the repository. Next step is not a hardware build: first freeze a design basis, component-source register, units, failure-mode assumptions, and verification limits; then run the macro in a pinned FreeCAD environment, archive generated FCStd/BOM/calculation/report artifacts, review warnings/errors, and only then plan domain-specific engineering checks.
