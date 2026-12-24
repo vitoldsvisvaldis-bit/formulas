@@ -62,6 +62,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | Plant extraction and application protocol research | [extraction_engine.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py) / [application_layer.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/application_layer.py) |
 | Arduino firmware and sensor acquisition | [CEA-CPS / embedded](CEA-CPS/03-HARDWARE-EMBEDDED/), [Greenhouse firmware](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/) и [standalone diagnostic sketch](https://github.com/vitoldsvisvaldis-bit/docs/blob/main/Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic_v0_3.ino) |
 | ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) |
+| CPBS Eco-Hub / Plant Life-Support Station | [ECOHUB FreeCAD model](SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py) and [runner](SMART-GREENHOUSE/ECOHUB/run_ecohub.sh) |
 | Legacy serial server and telemetry parsing | [SERVER-0001](SERVER-0001/) и [LEGACY](SMART-GREENHOUSE/LEGACY/) |
 | Edge event transport, store-and-forward, sync | [Edge Data Fabric v0.1](EDGE-DATA-FABRIC/releases/v0.1/) |
 | Event runtime, FSM, event store, observability | [INDUSTRIAL-RUNTIME](INDUSTRIAL-RUNTIME/) |
@@ -221,7 +222,7 @@ The business-side Food Truck entry is in [busines-/IND-011](https://github.com/v
 
 ### 3.8 Spatial, product and operator-facing artifacts
 
-- [Greenhouse UI](SMART-GREENHOUSE/GREENHOUSE-UI/) — static dashboard, production dashboard, catalog/shop pages and an energy budget model.
+- [Greenhouse UI](SMART-GREENHOUSE/GREENHOUSE-UI/) — static dashboard, production dashboard, catalog/shop pages, product-price seed data, growth-stage NPK/EC/pH profiles and an energy budget model. Treat literal prices and stage ranges as unverified UI seed data, not vendor quotes or validated recipes.
 - [Digital Twin](SMART-GREENHOUSE/DIGITAL-TWIN/) — separate Docker/Web3-oriented project; inspect its current maturity and trust boundary before reuse.
 - [Spatial staging directory](SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES/) contains staged/unpacked project copies. Do not select one of these temporary paths as the canonical source.
 - Canonical separate product configurator: [VitoOG/golden-greens-spatial-system](https://github.com/VitoOG/golden-greens-spatial-system). Its README marks MVP 0.1 as an early-stage browser-based parametric 3D catalog/configurator, not a CAD/CAE system or fabrication-ready engineering design. It contains WebGL product families, parametric product inputs, preliminary calculations, JSON/CSV/OBJ exports, FreeCAD and OpenSCAD starters.
