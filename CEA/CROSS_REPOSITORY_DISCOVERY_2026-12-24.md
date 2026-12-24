@@ -1229,3 +1229,39 @@ The reviewed files contain no linked laboratory assay dataset, extraction yield 
 `GREENHOUSE-CONTROLLER/models/digital_twin.py` is a separate local expected-vs-actual trajectory and scenario simulator. Its VPD, dryback and transpiration models use fixed heuristic coefficients; prediction confidence is assigned as constants (0.7 for model expectations and 0.6 for scenarios). It has no calibrated crop model, field dataset, parameter-estimation pipeline or physical actuation. The class name “Digital Twin” does not establish a validated digital twin.
 
 Keep it separate from `SMART-GREENHOUSE/DIGITAL-TWIN/`, which is the incomplete Docker/Web3 topology scaffold described in section 34.
+
+
+## 39. Nutrient Calculator / Chemical Fertigation Engine — useful module separation, but current numerical contract is not safe for recipes
+
+Path: `CEA/AGRONOMY/GOLDEN-GREENS-CROP/Biology/ActivilleBIO/nutrient_calculator/`.
+
+The project has a sensible conceptual separation:
+- `chemistry_engine.py`: mass/element/ppm/molarity conversions;
+- `ion_solver.py`: salt dissociation, meq balance, precipitation warnings, A/B tank heuristic;
+- `ec_model.py`: EC estimates;
+- `recipe_engine.py`: forward and reverse recipe flow;
+- `validation.py`: nutrient, EC, ion and solubility warnings;
+- `fertilizers.json` (10 fertilizer records) and `crops.json` (12 stage profiles);
+- three standalone test scripts (chemistry, EC and ion solver).
+
+This is a valuable R&D codebase, but its README and `PROJECT_COMPLETION.md` claims of a “full Chemical Fertigation Engine”, 16/16 tests and “Production Ready” are not supported as operational readiness. The current source has no recipe-engine test file, no CI evidence or recorded test-run output in this directory. The test scripts use custom `run_tests()` functions rather than a standard test framework; several assertions check only that a number exists or is positive, not numerical accuracy.
+
+### P0 numerical and validation defects
+
+1. **EC conductivity conversion is off by 1000.** Both `ChemistryEngine.molarity_to_ec()` and `ECModel.calculate_ec_from_ions()` divide `lambda_i × molarity` by 1000 while labelling the result mS/cm. With `lambda` in S·cm²/mol and concentration in mol/L, the factor from L to cm³ cancels the S→mS conversion; the mS/cm numerical value is `Σ(lambda_i × C_i)`, before non-ideal corrections. The current extra division makes the result 1000× too small. The chemistry test only asserts that the result is numeric; the EC test only asserts a numeric result, so neither catches the scale error.
+2. **Forward mass/volume contract is inconsistent.** `RecipeEngine.forward_calculate()` receives `dose_g_per_l`, but passes that per-litre dose to `element_to_ppm(mass_element_g, volume_l)` as though it were total batch mass. For a 100 L batch, a 1 g/L input is treated as 1 g total and divided by 100 L, under-reporting elemental ppm by 100×. The ion path treats the same value as g/L, so elemental ppm and ion molarity no longer describe the same solution.
+3. **Reverse solver returns batch mass as g/L.** `ChemistryEngine.reverse_transform()` multiplies the target concentration by `volume_l`, returning total grams for the batch. `reverse_solve()` stores this value in a recipe field named `dose_g_per_l` and feeds it back into the forward path as a per-litre dose. This overstates the requested dose by the batch volume and then compounds the forward-volume defect.
+4. **False convergence.** `reverse_solve()` sets `converged = True` unconditionally after one fixed-ratio estimate; it does not iterate, calculate a residual or compare predicted ppm with target tolerance. `max_iterations` and `tolerance` are unused.
+5. **Target EC ignored.** `optimize_recipe(target_ppm, target_ec, volume_l)` simply calls `reverse_solve(target_ppm, volume_l)`; `target_ec` is unused. `suggest_recipe_for_crop()` calculates the midpoint of the crop EC range but does not pass it into an optimizer.
+6. **Validation can return OK despite invalid nutrient/EC warnings.** `Validator.validate_recipe()` appends ppm toxicity/deficiency and EC range warnings to `all_warnings`, but sets `valid` solely from whether precipitation warnings were classified as `critical`. It ignores `forward_result.errors`. A recipe with an elemental toxicity warning, EC outside range or calculation error can therefore be labelled valid if no precipitation warning exists.
+7. **Solubility validation is not integrated.** `validate_solubility()` is not called by `validate_recipe()`. Its `max_dose = solubility_g_per_100ml × volume_l / 100` also mixes g/L and total batch volume and does not correctly convert the source solubility basis.
+8. **Ion solver volume contract is implicit.** `dissociate_fertilizer()` converts `mass_g` to moles and returns those values as mol/L for a 1 L solution. The caller passes `dose_g_per_l`, which can be consistent only if the API explicitly guarantees per-litre input. The parameter is named `mass_g` and the API also accepts a separate `volume_l` in the surrounding pipeline; the contract is ambiguous and must be made explicit before reuse.
+9. **Precipitation/tank checks are heuristics.** Fixed solubility/Ksp thresholds do not account for activity coefficients, ionic strength, temperature, pH/speciation, complexation or source-water chemistry. A/B tank assignment is string-based (fertilizer-name substring matching), not a full compatibility solver.
+
+### Test coverage and data provenance
+
+The three test files contain 7 chemistry checks, 5 ion-solver checks and 4 EC checks in their current custom runners. The EC suite contains a test method calling `estimate_ec_from_ec()`, but that call is commented out in `run_tests()`; the actual TDS helper is named `estimate_ec_from_total_salt()`. The test set has no end-to-end recipe engine tests, no dimensional regression for batch volumes, no target residual checks, no reference conductivity vector and no test proving that invalid ppm/EC results fail validation.
+
+The fertilizer and crop JSON records are literal data; the reviewed files do not attach per-record supplier certificate, composition assay, hydration state, purity, source-water assumption, crop trial, source citation or revision evidence. The EC temperature basis and compensation are also not represented as a first-class input.
+
+**Disposition:** retain the module boundaries and chemistry/ion concepts, but classify the current implementation as **RESEARCH / NUMERICALLY UNVERIFIED**. Do not use its output for dosing or pump commands. First establish a unit contract (total mass vs g/L vs mol/L), repair the EC scale with reference standards, implement a real constrained solver and residual-based convergence, make validation fail closed on errors/critical warnings, integrate solubility/compatibility checks, and add independent reference-vector and batch-volume regression tests. Then compare outputs with laboratory conductivity and gravimetric preparation measurements before any operational use.
