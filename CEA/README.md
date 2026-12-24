@@ -9,6 +9,10 @@
 
 ---
 
+## Source-level audit
+
+The navigation map is now complemented by a source-level review of priority implementations, with concrete defects, source blob SHAs, verification boundaries and a prioritized repair backlog: [RECONSTRUCTION_AUDIT_2026-12-24.md](./RECONSTRUCTION_AUDIT_2026-12-24.md). This is a deep review of selected source families, not yet a line-by-line audit of every file in every repository.
+
 ## 1. Назначение и правила использования
 
 Этот файл — точка входа в разрозненный корпус Golden Greens Crop / CEA / CPBS на двух GitHub-аккаунтах. Он связывает исходный код, firmware, схемы, модели, серверы, телеметрию, энергетические расчёты, бизнес-материалы и инфраструктуру инженерных знаний.
