@@ -567,3 +567,49 @@ This is useful historical SCADA/runtime architecture, but source inspection esta
 - secure REST/WebSocket commands with authentication, authorization, command TTL and audit identity.
 
 Do not reuse the AsterX runtime as a physical control plane without a full rewrite of the I/O, safety, timing, security and persistence boundaries.
+
+
+## 21. AgTech Unified Platform / IntelligenceLayer — event-driven supervisory prototype
+
+Primary files:
+- `IntelligenceLayer/Automation/agtech_unified_platform.py` — blob SHA `d92de9bed4ad6ff9710a832f3d27f0ddf96481b6`;
+- `Automation/agtech_system.py` — blob SHA `b1b8641dbd659631468980465141820bee199138`;
+- `Automation/agtech_analytics.py` — blob SHA `8d6442833e0712d9197d5f0749c08017704623e6`;
+- `Automation/agtech_config.py` — blob SHA `8d64683375c41c013a3fe7036a68a31183853681`;
+- `Automation/agtech_main.py` — blob SHA `[recorded in registry]`.
+
+The unified platform composes SensorPipeline, event bus, SystemStateManager, limiting-factor analysis, constraint orchestration, rule engine, control-stability model and digital-twin model. It has a useful supervisory workflow: sensor input → typed telemetry → state snapshot → limiting-factor analysis → conflict assessment → rules → recommendations → digital-twin update.
+
+**However, this is a supervisory/prototype workflow, not an actuator controller.**
+
+1. `execute_control_command()` only publishes a `ControlCommandEvent` into the event bus. Its own docstring says it “would connect to PLC/hardware”; no physical output, ACK or process feedback is implemented.
+2. `run_control_cycle()` documentation says “queue control commands”, but the reviewed path produces analysis/recommendations and returns them; it does not dispatch actuator commands.
+3. `update_system_state_from_sensors()` fills missing measurements with plausible defaults (22 °C, 65% RH, VPD 1.0, CO₂ 500 ppm, EC 1.5, pH 6.5, root moisture 0.65, PPFD 200, DLI 20). Missing data can therefore look like valid nominal conditions.
+4. The telemetry path preserves prior values when a frame is absent; no age/freshness check is applied before limiting-factor analysis and recommendations.
+5. The SensorPipeline marks readings without registered calibration as `CALIBRATION_NEEDED` and not reliable, but the platform still consumes `get_value()` and analyzes the state without gating on `is_reliable()`, frame status or overall confidence.
+6. SensorPipeline's `SensorCalibration.to_dict()` and `SensorFrame.to_dict()` call `asdict()`, but the module imports only `dataclass, field`; `asdict` is missing and these serializers raise `NameError`.
+7. SensorPipeline's anomaly detector appends the candidate reading to the rolling window before calculating its z-score, diluting outlier detection. The platform supplies only scalar values; source timestamps and sequence numbers are not passed into the pipeline.
+8. The platform initializes `ControlStabilityEngine`, but the reviewed `run_control_cycle()` does not invoke it. This is an integration gap between architecture intent and runtime path.
+9. EventStore is an in-memory list (100,000 max) and drops the oldest 10% when full. Subscribers are called synchronously; there is no durable persistence, backpressure, consumer ACK or transactional replay.
+10. SystemStateManager retains an unbounded in-memory history list. State and event histories are not a durable audit record.
+11. RuleEngine returns action descriptions, not executed device commands. `max_triggers_per_hour` is declared but not enforced. ConstraintOrchestration uses a fixed conflict matrix and fixed conflict weights; `Constraint.current_value` is separate from the live SystemState and is not automatically updated by the state mapper.
+12. The hormonal/signaling layer (ABA, GA, auxin, cytokinin) is explicitly an inferred normalized model state with default values and confidence, not direct plant-hormone measurement. The health score is a simple heuristic (0.8 minus a stress term), not a validated plant-health estimator.
+
+### Older AgTechFarm application
+
+`agtech_system.py` / `agtech_main.py` are a separate earlier monolithic demo. The main entry point explicitly simulates sensor readings with random variation and runs 96 iterations for a simulated 24-hour cycle. Rule callbacks print actions such as “Adding nutrients” or “acid injection”; they do not operate hardware.
+
+The `NutritionModule.calculate_dosage(growth_phase, water_volume)` multiplies fixed base NPK ppm values by phase ratios and returns the `water_volume` as metadata. It does not convert target ppm to fertilizer mass/volume, use fertilizer analysis, solve ions, account for batch volume in the dose calculation, or calculate A/B stock injection. It is a stage-target heuristic, not the NPK chemistry solver.
+
+`agtech_analytics.py` implements a bounded in-memory time-series store (10,000 points) and reports; it is not a persistent telemetry database.
+
+### Growth-stage and product data
+
+- `Telemetry/data/growth_stages_enriched.json` contains stage profiles for NPK ratio, EC, pH, temperature, water/root-zone temperature, RH, VPD, CO₂, PPFD, photoperiod and stress priority. Its provenance string is broad (`BIOCONTROLLER_SPEC + OPERATOR_PROTOCOL + horticultural best practices`) rather than field-level source citations.
+- `Telemetry/data/products.json` contains product names, EUR price literals, dose/frequency text and stage keys. It has no supplier/price timestamp or composition provenance in the file.
+
+These are valuable research/product seed datasets for comparison against the NPK solver, crop profiles and commercial catalog. They are not approved recipes, verified vendor quotations or dosing instructions.
+
+### Unrelated AI portfolio manager
+
+`IntelligenceLayer/AI/portfolio_manager/` is a Coinbase Advanced Trade cryptocurrency bot (ETH/SOL/MATIC/stablecoins), not a greenhouse energy-price manager. Keep it outside CEA energy control and do not conflate it with the Nord Pool threshold prototype in `food_truck_system.py`.
