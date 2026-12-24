@@ -28,6 +28,9 @@
 | pH/EC и жидкостное дозирование | `SW_Station` | Текущая bounded engineering target; прошивка ещё не реализована/не проверена |
 | Исторический Smart Greenhouse | private artifacts, отражённые в SEP summary и `formulas` | Исторические свидетельства; точную ревизию и HIL нужно подтвердить |
 | CPBS electronics | `formulas/CEA/SMART-GREENHOUSE/CPBS/` | Несколько несовместимых поколений manifest/generator/model; source authority не выбрана |
+| CPBS Eco-Hub | `formulas/CEA/SMART-GREENHOUSE/ECOHUB/` | Parametric FreeCAD concept with component registry/BOM/graph and geometric checks; not executed/validated |
+| AgTech Hut | `formulas/CEA/CEA-CPS/02-CEA-AGTECH/` | Large rural site FreeCAD concept; geometry only, no engineering sizing/validation |
+| CEA Unified Workbench | `widget_a8a8f5d5-061c-49e1-bf9c-cbf293dd2514.html` | Interactive static recipe/lighting/VPD UI; no chemistry solver, telemetry or controller integration |
 | AsterX SCADA | `formulas/.../AsterX/scada-system/` | Simulator-backed prototype; не физическая SCADA |
 | SERVER-0001 / Edge Data Fabric | `formulas` + SEP reference profile | Отдельные backend/data-fabric поколения; контракты и физические адаптеры не подтверждены |
 | Spatial configurator | `VitoOG/golden-greens-spatial-system` | Презентация/ранняя конфигурация; не CAD/CAE и не расчётный инженерный пакет |
@@ -164,6 +167,9 @@ ACTUATORS + PHYSICAL FEEDBACK
 | AgTech Catalog | Shared-token inquiry API; no transaction/inventory layer; docs contain stale claims | P1
 | Commerce file generations | Only 3 of 20 `(2)` filename pairs are exact duplicates; 17 are divergent | P1
 | Spatial staging copies | Seven identical 77-file snapshots; reconcile seven drifted paths before disposition | P2
+| CPBS Eco-Hub | Parametric component/BOM/graph model; internal checks are not hydraulic/electrical/structural verification | P1
+| CEA Unified Workbench | Static 10 L recipe and spectral profiles; no measured chemistry/PPFD or controller contract | P1
+| Digital Twin / Web3 | Compose build contexts and contract/deploy source missing from current tree | P1
 
 ## 6. Definition of done для каждого перенесённого/переписанного модуля
 
