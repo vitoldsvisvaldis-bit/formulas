@@ -759,3 +759,103 @@ The orchestrator documentation says “run every minute”, but the demo calls i
 The MCU interface still simulates connection (`connect()` sets a Boolean), returns mock sensor data and only appends commands to an in-memory queue. The Python hardware-safety layer is not independent hardware protection.
 
 **Conclusion:** the repository contains a Food Truck energy sizing and market-arbitrage concept, a retained 20/30/40 kWh and 10/15 kW configuration, and a separate 0.15 €/kWh OPEX assumption. It does not contain a verified tariff study or live market integration. Preserve the duplicate config lineage, then rebuild the energy model around measured load profiles, a source-backed tariff dataset, PV yield simulation, battery usable-energy/efficiency/degradation, inverter limits, grid import/export constraints and deterministic dispatch with independent hardware safety.
+
+
+## 22. Energy model family — Nord Pool, battery, PV and food-truck load management
+
+### 22.1 Source inventory and exact duplicate
+
+The current `formulas/main` tree contains these energy-related source paths:
+- `CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/food_truck_system.py`, blob SHA `2420619257dc13082051c72f67d083ec70b4f471`;
+- `CEA/SMART-GREENHOUSE/GREENHOUSE-UI/energy-system.js`, blob SHA `c4af2af6ef2c10f11e25b1787736a8137ce4a752`;
+- `CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json`, blob SHA `f3d0dbf791180f8c2a7738d3c33b39c19c0a9f17`;
+- `CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config (1).json`, same blob SHA `f3d0dbf791180f8c2a7738d3c33b39c19c0a9f17`.
+
+The two config filenames are byte-identical aliases, not separate revisions.
+
+The reviewed current trees of `SW_Station`, `busines-`, `docs`, `study`, `VitoOG/sovereign-engineering-platform` and `VitoOG/golden-greens-spatial-system` contain no additional files with energy/tariff/Nord Pool/PV/battery/food-truck names. This is a path-name inventory result; it does not prove that no energy references exist inside unrelated-named documents.
+
+### 22.2 Nord Pool / price engine — simulated input only
+
+`food_truck_system.py` has a `PriceEngine` with hard-coded thresholds (50 €/MWh to charge; 150 €/MWh to discharge), a 24-point in-memory history and an hourly `PricePoint`. The current demonstration generates prices from a hand-written hour-of-day formula. No Nord Pool API/client, credentials, data download, market area, currency/price-zone handling, source timestamp, publication status, forecast/actual distinction or tariff components are implemented.
+
+The source is therefore a price-signal simulation and threshold demonstration, **not an integration with Nord Pool and not a verified electricity tariff model**. It compares a wholesale-like €/MWh number directly with thresholds, without modelling retailer markup, network tariff, taxes, VAT, fixed fees, export compensation, imbalance or battery round-trip efficiency.
+
+### 22.3 Runtime timing defect in the minute loop
+
+`SystemOrchestrator.execute_control_cycle()` is documented to run every minute, but the energy actions use fixed one-hour durations:
+- a price-triggered charge/discharge requests 5 kW × 1 hour on every invocation;
+- PV routing can request another charge at `pv_generation_kw × 0.25 hour` on every invocation.
+
+The demonstration invokes the cycle once per simulated hour, which hides the mismatch. If called at the documented one-minute cadence, SOC changes are overstated by approximately 60× for the fixed one-hour branch (and 15× for the 15-minute PV branch), before considering efficiency. The duration must be derived from measured monotonic elapsed time, not hard-coded as one hour inside a minute loop.
+
+### 22.4 Battery, safety and MCU boundaries
+
+- `BatterySOCManager` is an in-memory arithmetic model starting at 50% SOC. It has no BMS interface, measured voltage/current/temperature, SOH input, charge/discharge efficiency, power ramp, thermal derating, cell limits, contactor feedback or persisted state.
+- `HardwareSafetyLayer` is a software threshold evaluator. It does not drive an independent hardware safety circuit. Its severity is based on the **number** of violations (1 = WARNING, 2–3 = CRITICAL, >3 = EMERGENCY_STOP), not the severity or type of an individual limit. A single over-limit condition can therefore remain only WARNING.
+- The orchestrator's safety input maps `pv_generation_kw` to inverter power and charge rate, while discharge rate is hard-coded to zero. It does not evaluate the actual load, grid import/export, battery current or command feedback.
+- `MCUController.connect()` only sets `is_connected = True`; the serial connection is commented out. Relay/PWM calls append to an in-memory list. Sensor reads return fixed mock values. No bytes are transmitted, ACK/sequence/timeout protocol exists, or actuator state is confirmed.
+- The software method named `emergency_shutdown()` changes an in-memory enum and logs an event. It does not de-energize a physical output.
+
+The code's “transistor-level logic”, “hardware fail-safe” and “MVP complete” labels are not evidence of physical safety or working MCU integration.
+
+### 22.5 Script execution defect
+
+The module calls `main()` under `if __name__ == "__main__"` before the later declarations of `EnergySimulator`, `CapexCalculator` and `MenuOptimizer`. The demo's `main()` references these names. Running the file directly therefore reaches an undefined global (starting with `EnergySimulator`) before those classes are declared and raises `NameError`. The nested `get_status_report()` definition inside `main()` is also unused and does not define a `LoadManager` method. The module may compile syntactically, but its advertised demo execution is not established.
+
+### 22.6 Separate browser energy configurator
+
+`GREENHOUSE-UI/energy-system.js` is a separate, read-only configurator/status model. It reads `/data/energy-config.json`, estimates grid headroom, battery buffer time and inverter capacity. It does not connect to a physical meter, BMS, inverter, PV controller, Nord Pool or backend command interface.
+
+Model limitations:
+- battery `currentCharge` starts at zero but buffer calculations use full nameplate capacity and ignore SOC, reserve, efficiency and degradation;
+- scenario support compares nameplate kWh to total scenario kWh, ignoring usable energy and inverter power;
+- no charge/discharge dispatch or persistence is implemented;
+- per-phase headroom is a simple division by phase count and does not model phase imbalance or power factor;
+- `getSystemStatus()` assumes the budget was loaded and can fail if called before `loadConfig()`.
+
+The config uses assumed 11 kW grid limit, 8 kW peak, 3.5 kW base load, 20/30/40 kWh battery options, 10/15 kW inverters and three illustrative load scenarios. These are configuration assumptions, not measured site characteristics or supplier quotations.
+
+### 22.7 What is reusable
+
+Retain as separate research assets:
+- load inventory and device-priority scheduling concepts from the Food Truck simulation;
+- explicit kW/kWh distinction, grid cap and peak-load budget;
+- battery SOC reserve and maximum charge/discharge power as model parameters;
+- price signal as an optional supervisory input, never a safety or direct actuator authority;
+- separation between a food-service business scenario and greenhouse process control.
+
+Do not merge the Food Truck energy model into greenhouse crop steering. Do not connect its price engine to the CPBS control path. A future implementation should be a separate energy-management subsystem with timestamped price/forecast inputs, measured grid/PV/load/BMS telemetry, validated time-step integration, dispatch constraints and independent electrical protection.
+
+## 23. Food Truck business hypothesis and repository boundary
+
+The `busines-` repository contains a separate mobile-catering industry map:
+`industries/11-food-service-mobile-catering/README.md` (blob SHA `67790c55bc800a0f866191229d60c086de0fe020`). It describes the chebureki Food Truck as one possible format and explicitly marks it **CONDITIONAL / NEW BUSINESS HYPOTHESIS**, with **MARKET MAP STARTER / NOT A MARKET VALIDATION** status.
+
+It identifies useful validation variables: portions/hour, average order value, contribution margin, ingredients/packaging, labour, waste, footfall, event fees, vehicle CAPEX, fuel, utilities, maintenance, weather and uptime. It explicitly requires demand and location validation rather than assuming profitability from recipe tests.
+
+The Python model contains illustrative CAPEX/OPEX assumptions:
+- MVP setup €15,500 (used truck, kitchen equipment, electrical installation, permits/PVD);
+- Stage 2 additions €16,000 (15 kWh battery, inverter, 3–5 kW PV, installation);
+- example revenue €500/day × 25 days/month;
+- assumed energy 20 kWh/day at €0.15/kWh.
+
+No dated supplier quotes, electricity tariff source, venue/footfall data, validated menu throughput, personnel cost, tax/accounting model, financing cost, depreciation or cash-flow sensitivity is attached to these literals. The computed “payback” excludes personnel and multiple operating costs and is not a defensible investment/payback estimate.
+
+The `busines-` industry page is more disciplined than the code's “MVP complete” banner: it correctly preserves the concept as an unvalidated hypothesis. The business repository contains no dedicated Nord Pool/tariff research artifact in its current path inventory.
+
+**Disposition:** keep Food Truck as a separate business/energy scenario. Do not merge its business economics, solar concept or market assumptions into the greenhouse process architecture. Preserve the current values as historical assumptions only; any later model must use a dated assumptions register, source-backed tariffs and quotes, measured load profiles, personnel and operating costs, and scenario/sensitivity analysis.
+
+## 24. SW_Station evidence boundary — separate measurement/dosing subsystem
+
+The current `SW_Station` repository has a separate, more rigorous integration boundary:
+- `docs/engineering/CEA_SOURCE_CODE_AUDIT_2026-12-21.md`, blob SHA `a1e1873dada2bdcbe28ec28cddf3acb2735ae2ea`;
+- `docs/engineering/IMPORTED_CEA_EVIDENCE_RECONCILIATION.md`, blob SHA `60e0bb584b1465c4bbc6eb670c42563fa2e4b20d`;
+- `docs/firmware/FIRMWARE_ARCHITECTURE.md`, blob SHA `704ccd07f4a857cc6d21cf0e19b12a6bc7d1c98e`;
+- `tools/cea_reference_math.py` and `tests/test_cea_reference_math.py`.
+
+The firmware architecture is explicitly marked **NOT IMPLEMENTED / NOT VERIFIED**. It defines a bounded pH/EC/temperature/four-pump subsystem, with MCU-owned sensor validity, calibration, process state, dose limits and safety. Host software is not allowed to toggle pump pins or bypass the firmware state machine; AI/LLM is advisory only. It also requires non-blocking monotonic scheduling, stale/invalid sensor rejection, explicit units and hardware-in-the-loop evidence before implementation is accepted.
+
+The independent reference math module is explicitly non-actuating and has seven standard-library tests. The repository audit says these tests cover mass balance, conductivity reference vector and charge balance, but they do not prove physical dosing or HIL. This is a distinct, bounded target architecture; it must not be conflated with historical `formulas` firmware or the Food Truck energy model.
+
+**Cross-repository decision:** use SW_Station as the current focused pH/EC/dosing engineering target; use `formulas` as the historical source corpus and research archive; use `busines-` for commercial hypotheses and validation workflow. Keep separate source authorities and cross-link evidence instead of physically merging projects.
