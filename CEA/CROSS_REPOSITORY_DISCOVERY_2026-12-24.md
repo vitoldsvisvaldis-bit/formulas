@@ -281,3 +281,34 @@ Important indexed source records include:
 The catalog stores metadata (relative path, title, headings, tags, size and source SHA-256); the original Obsidian files are **not present** in the current Git tree. Therefore this is a recovery index, not recoverable document content. It can guide a later source-recovery pass if the original Obsidian vault/export is available. The catalog does not expose a dedicated electricity-price research prompt among the indexed 153 titles.
 
 **Disposition:** retain as provenance evidence; do not treat indexed titles/headings or self-reported portfolio metrics as verified implementation. The full source objects must be recovered and hash-checked before semantic reuse.
+
+
+## 11. Greenhouse Controller Flask / Socket.IO server
+
+File: `CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/app.py`  
+Blob SHA: `275c4749e72a90c3195c71a25b34bdc2377c15dc`  
+Size: 1,360 lines. Requirements file: `requirements.txt`, blob SHA `4d29c683d5a22c9c598d68bc106087394c868225`.
+
+The application is a monolithic Flask + Flask-Socket.IO + eventlet service with PySerial and optional Telegram. It starts serial-reader, mode-engine and growth-cycle daemon threads. It exposes actuator endpoints for toggle/button/pump/thyristor, mode configuration, lighting recipes, growth-cycle scheduling and biological-system read endpoints.
+
+**Observed architecture/mechanics:**
+- Positional 24-field Arduino CSV telemetry at 115200 baud.
+- Serial reconnect attempts and a mutex around serial read/write.
+- Mode engine runs nominally at 4 Hz; growth-cycle engine runs separately.
+- TIMER and SENSOR mode types can drive six mode pins; light profiles include seven channels, five planks and six levels.
+- REST aliases under `/api/v1` and Socket.IO state/telemetry broadcast.
+- Optional Telegram commands for show/status/auto/stop.
+
+**Static-review findings:**
+1. Default bind is `0.0.0.0`; Socket.IO CORS is `*`. The reviewed routes have no authentication/authorization layer or role separation, including actuator-changing routes. This is an unsafe default for a network-reachable control service.
+2. `send_cmd()` returns no delivery result and catches write exceptions without propagating a failure status. Routes return `{"status":"ok"}` and update `pin_states` optimistically even if the serial link is absent or the write failed. This is command intent, not ACK or physical execution.
+3. The 24-field parser accepts 24 or more fields, silently ignores extras, converts unparseable fields to `None`, and does not add timestamp, sequence number, checksum, calibration state, quality flags or freshness metadata. Python float parsing can also accept NaN/Inf values unless explicitly rejected.
+4. On serial loss, the last `latest_sensor_data` remains in memory. SENSOR automation reads that shared snapshot without a freshness timeout; a stale but non-null measurement can continue to drive a mode after communications fail.
+5. The reader does not expose a distinct link-down/stale sensor state to the automation engine. A failed serial read can be caught while the existing serial object remains marked open, so reconnect behavior must be tested for actual disconnect/error cases.
+6. The code relies on informal thread-safety assumptions for nested mutable dictionaries. Atomic reference assignment of a Python dict does not make concurrent nested mutation of `pin_states` and `cycle_state` race-free.
+7. Several actuator APIs validate only basic fields; no common command envelope, command ID, TTL, idempotency, ACK/REJECTED/COMPLETED state or process feedback is present.
+8. The growth-cycle API normalizes stage dictionaries but does not comprehensively validate positive durations, light-mode bounds, valid time windows, overlap or timezone semantics before updating shared state.
+9. Telegram command handlers for `/auto` and `/stop` have no visible chat/user allowlist. A token is not an operator authorization model.
+10. `requirements.txt` lists unpinned dependencies. The repository README states four tests cover selected control-model behavior only and explicitly says API, serial wire format, firmware, physical sensors, relays, watchdogs and E-stop are not tested by those tests.
+
+**Disposition:** LEGACY MONOLITH / PROTOTYPE. Preserve its useful source knowledge—24-field telemetry lineage, serial discovery/reconnect pattern, light recipe shape, TIMER/SENSOR mode mechanics, growth-cycle scheduling and REST surface—but do not deploy it as a network-facing unattended controller. Reconstruct the API around authentication, explicit command contracts, timestamped validated measurements, stale-data handling, durable state/audit, bounded commands, local interlocks and physical feedback. Keep the deterministic firmware/hardware layer authoritative.
