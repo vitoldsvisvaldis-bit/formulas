@@ -62,7 +62,7 @@ This is a deep review of selected source families, not yet a line-by-line audit 
 | Control stability, hysteresis and actuator timing | [control_stability.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/control_stability.py) |
 | Plant extraction and application protocol research | [extraction_engine.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/extraction_engine.py) / [application_layer.py](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/application_layer.py) |
 | Arduino firmware and sensor acquisition | [CEA-CPS / embedded](CEA-CPS/03-HARDWARE-EMBEDDED/), [Greenhouse firmware](SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/) и [standalone diagnostic sketch](https://github.com/vitoldsvisvaldis-bit/docs/blob/main/Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic_v0_3.ino) |
-| ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) |
+| ERICA electronics / KiCad / BOM / hardware model | [CPBS](SMART-GREENHOUSE/CPBS/) — legacy hardware manifest, newer canonical-named model and two schematic generator/output generations; see [source-of-truth reconciliation](CROSS_REPOSITORY_DISCOVERY_2026-12-24.md#18-erica-cpbs-hardware-source-of-truth-reconciliation) |
 | CPBS Eco-Hub / Plant Life-Support Station | [ECOHUB FreeCAD model](SMART-GREENHOUSE/ECOHUB/CPBS_EcoHub_Station.py) and [runner](SMART-GREENHOUSE/ECOHUB/run_ecohub.sh) |
 | CPBS Hardware Evidence Audit | [Evidence report](SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/hardware_evidence_report.md) and [source inventory](SMART-GREENHOUSE/CPBS/GOLDEN_GREENS_CORP_HARDWARE_AUDIT/source_inventory_report.md) — explicit/inferred evidence, not a BOM |
 | Legacy serial server and telemetry parsing | [SERVER-0001](SERVER-0001/) и [LEGACY](SMART-GREENHOUSE/LEGACY/) |
