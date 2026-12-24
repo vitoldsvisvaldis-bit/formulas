@@ -40,6 +40,7 @@
 | Commerce catalogue | `formulas/CEA/COMMERCE/AGTECH-CATALOG/` | Inquiry catalogue prototype; no checkout, stock reservation or payment |
 | Go storefront | `formulas/CEA/COMMERCE/GOLDEN-GREENS-STOREFRONT/` | Static server-rendered site skeleton; no database or transaction layer |
 | Static GG-SITE | `formulas/CEA/WEB/GG-SITE/` | Hard-coded product/stage data, literal dose table and simulated dashboard |
+| Greenhouse UI | `formulas/CEA/SMART-GREENHOUSE/GREENHOUSE-UI/` | Multiple static generations; broken API/Socket.IO integration, mock telemetry, Food Truck page embedded |
 | Product/brand geometry | `formulas/CEA/PRODUCT-MODEL/` | Golden Greens logo BREP reconstruction; not greenhouse facility CAD |
 | Spatial deployment staging | `formulas/CEA/SPATIAL-SYSTEM/DEPLOYMENT-WORKSPACES/` | Seven identical 77-file snapshots; preserve until drift/consumer review |
 | Food Truck / energy | `food_truck_system.py`, UI energy model, `busines-/IND-011` | Отдельная бизнес-гипотеза и симуляционные энергетические модели |
