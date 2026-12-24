@@ -1025,8 +1025,8 @@
   ],
   "artifacts_count": 84,
   "audit_report_blob_sha": "820d241b24a06d577655c8a07bc34e26c644e295",
-  "navigation_index_blob_sha": "c5204ab8412d075f691a4afd93747cdf2e81c825",
-  "registry_snapshot_commit": "cbef716b7b8b2b126e8d28e8b519248dd94233ba",
+  "navigation_index_blob_sha": "c1d1c5bbc30c97d2bd4c227816117a7cb80e67a7",
+  "registry_snapshot_commit": "ee3a4dbaf7db21916118a3cb9280c27fc73d05d1",
   "external_references": [
     {
       "repository": "VitoOG/sovereign-engineering-platform",
