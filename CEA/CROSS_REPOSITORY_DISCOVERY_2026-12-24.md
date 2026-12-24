@@ -21,7 +21,7 @@ The connected repository search returned 12 repositories under `vitoldsvisvaldis
 | vitoldsvisvaldis-bit | WT | 42 | No CEA/energy implementation identified |
 | vitoldsvisvaldis-bit | work | 4 | No CEA/CPBS-specific paths identified |
 | vitoldsvisvaldis-bit | MIGRATION-PC-TO-PI | 12 | Migration records; no CEA-specific paths in current tree |
-| vitoldsvisvaldis-bit | BB | 906 | Security research; SOC means Security Operations Center in that corpus, not battery State of Charge |
+| vitoldsvisvaldis-bit | BB | 906 | Bug-bounty/security research; no CEA runtime identified in the current path scan |
 | VitoOG | sovereign-engineering-platform | 157 | Public architecture and evidence-boundary profiles |
 | VitoOG | golden-greens-spatial-system | 98 | Parametric CEA product/facility configurator |
 | VitoOG | Landingpage | 90 | Brand/positioning, not runtime source |
