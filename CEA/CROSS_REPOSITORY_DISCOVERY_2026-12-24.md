@@ -706,3 +706,56 @@ A term scan across all 221,838 rows of the old1 `mechanism_candidates.tsv` found
 **Current conclusion:** the repositories preserve the implementation concept (Nord Pool thresholds, battery SOC simulation, Food Truck load economics, energy config and dashboard budget), but the original electricity-price research prompts/quotes are not currently recoverable from the reviewed GitHub default branches. The 2026-07-06 ChatExport / Pixel export and old1 ERICAOS historical inbox are concrete recovery leads. Their contents must be recovered and provenance-checked before claiming a specific tariff, supplier, price or calculation was previously established.
 
 A separate search of the Library's historical `conversation_inventory.csv` found one explicit phrase `цена электроэнергии` inside a solar-inverter loss-of-use discussion dated 2026-09-11. It is a commercial equipment-delay / lost-generation calculation thread, not a Food Truck or greenhouse tariff study. Exact `Nord Pool`, `Food Truck`, `€/kWh` and `фудтрак` matches were absent from that inventory. Keep this archive thread outside the CEA/CPBS lineage unless the user confirms a project relationship.
+
+
+## 25. Recovered Food Truck energy configuration and tariff-model gaps
+
+### 25.1 Historical energy-config.json recovered from Git history
+
+Historical path:
+`CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json`
+
+- Added in commit `183b0fa0d2682a255d57d5df6eed115ed4e18834` (2026-12-21).
+- Historical blob SHA: `f3d0dbf791180f8c2a7738d3c33b39c19c0a9f17`.
+- Current `main` tree: file absent.
+
+It contains:
+- 3-phase / 400 V / 3×16 A connection, grid limit 11 kW, max peak load 8 kW, base live load 3.5 kW;
+- 20 / 30 / 40 kWh battery options with nominal charge/discharge times, peak output, lifespan and cost literals;
+- 10 / 15 kW inverter options with efficiency and cost literals;
+- Peak (7.5 kW × 3 h), normal (4.5 kW × 8 h) and standby (0.8 kW × 8 h) load scenarios.
+
+This is a historical configuration artifact and should be retained as such. Costs have no explicit currency, supplier, quote date, VAT, installation scope or warranty. Battery options have no chemistry, usable capacity, SOC window, round-trip efficiency, C-rate, degradation curve or BMS reference. No PV array capacity, orientation, yield profile, MPPT or weather dataset is defined in this JSON.
+
+### 25.2 Energy UI currently references missing assets
+
+`GREENHOUSE-UI/energy-system.js` loads `/data/energy-config.json`. `production-dashboard.js` also loads `/data/product-cards.json` and `/data/catalog-metadata.json`. The current `GREENHOUSE-UI` tree contains none of these three paths and has no `data/` directory. The historical `energy-config.json` lives under `IntelligenceLayer/Telemetry/data/`, not at the URL expected by the UI.
+
+Failure path:
+- `EnergyManagementSystem.loadConfig()` catches fetch failure but returns `undefined`;
+- `ProductionSystem.initialize()` then dereferences `energyConfig.scenarios`;
+- initialization falls into its catch block and does not render the product/energy UI.
+
+Therefore, the current static UI source is not a self-contained runnable integration. The missing data assets or an explicit deployment mapping must be restored before it can initialize.
+
+Additional UI model limitations:
+- Battery buffer time uses nominal capacity / load and ignores current SOC, usable capacity, efficiency and degradation.
+- Battery support checks only peak output in one method and only nominal capacity in another; neither jointly checks power and energy constraints.
+- When no battery is selected, scenario cards assume a default 30 kWh capacity and can display “Supported” without an actual battery selection.
+- Grid budget, per-phase budget and scenario calculations use simplified aggregate kW values; no phase balancing, power factor, breaker curve, inrush or measured load profile is represented.
+- No tariff/price feed is used by this UI; it is a grid/battery sizing dashboard, not an electricity-price optimizer.
+
+### 25.3 Food Truck electricity price assumption and Nord Pool model
+
+`food_truck_system.py` has:
+- `PriceEngine` with hard-coded charge threshold 50 €/MWh and discharge threshold 150 €/MWh;
+- `add_price_data(hour, price_eur_mwh)` as an input method, but no live Nord Pool API/adapter, market area, timezone, VAT, grid fee or price provenance;
+- synthetic 24-hour price values in its demonstration (40 / 80 / 120+ €/MWh pattern);
+- synthetic PV generation peaking at 8 kW, not a PV system yield model;
+- `calculate_opex_monthly(... electricity_cost_kwh=0.15)`, a hard-coded default assumption of 0.15 €/kWh with no date, source, tariff class, taxes or network charge breakdown.
+
+The orchestrator documentation says “run every minute”, but the demo calls it once per hour and charges/discharges with `duration_hours=1`. If this method were called at its documented one-minute cadence without changing the duration argument, energy accounting would be overstated by a factor of 60. The cadence and energy integration interval must be made explicit.
+
+The MCU interface still simulates connection (`connect()` sets a Boolean), returns mock sensor data and only appends commands to an in-memory queue. The Python hardware-safety layer is not independent hardware protection.
+
+**Conclusion:** the historical work already contains a useful Food Truck energy sizing and market-arbitrage concept, plus a separate 0.15 €/kWh OPEX assumption. It does not contain a verified tariff study or live market integration. Recover the historical config as evidence, then rebuild the energy model around measured load profiles, a source-backed tariff dataset, PV yield simulation, battery usable-energy/efficiency/degradation, inverter limits, grid import/export constraints and deterministic dispatch with independent hardware safety.
