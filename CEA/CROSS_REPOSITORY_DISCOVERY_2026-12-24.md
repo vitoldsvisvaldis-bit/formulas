@@ -1175,3 +1175,57 @@ Eco-Hub is a compact modular life-support station; `agtech_hut_master_freecad_ti
 `Новый текстовый документ (2).txt` in the same folder is an unreferenced legacy cultivation note. It contains crop-specific material, unsupported horticultural claims and cannabis-specific content; it is not linked to the Eco-Hub parameter model and has no cited source/provenance. Quarantine it as historical research data. Do not reuse its cultivation schedules, lighting, ventilation or nutrient assertions in food-crop profiles.
 
 **Disposition:** retain Eco-Hub as the strongest parametric CPBS design candidate currently found in the repository. Next step is not a hardware build: first freeze a design basis, component-source register, units, failure-mode assumptions, and verification limits; then run the macro in a pinned FreeCAD environment, archive generated FCStd/BOM/calculation/report artifacts, review warnings/errors, and only then plan domain-specific engineering checks.
+
+
+## 37. BioSystem — useful supervisory decomposition, but defaults and proxy logic prevent operational use
+
+File: `CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/models/bio_system.py`, blob SHA `1a39df98ccc97d076530d250f435ad63bd49c918`.
+
+The model has a useful six-layer decomposition:
+1. Climate;
+2. Root zone;
+3. Energy input;
+4. Resource availability;
+5. Inferred signal/hormone state;
+6. Time/phenological state.
+
+It returns limiting factors, dominant flow, system health and action recommendations. It is analysis/recommendation logic only; no physical actuator path is present.
+
+### Concrete limitations
+
+- Missing values fall back to plausible defaults: climate T=22 °C, RH=60%, VPD=1.0, CO₂=400 ppm; root EC=1800 µS/cm, pH=5.8, TDS=1200 ppm; root water average defaults to 50%. No freshness, calibration, range or quality gate is applied before analysis.
+- Climate status uses provided VPD values; it does not calculate VPD from the temperature/RH fields in this layer.
+- Root-zone “nutrient availability” is inferred from bulk EC thresholds. EC does not identify individual N/P/K or ion species, and the same threshold is not a crop-/cultivar-/stage-specific nutrient model.
+- ResourceLayer uses only EC to classify nutrient availability. Its `ph` parameter is not used in the classification.
+- The signal/hormonal layer produces categorical growth/stress/allocation proxies from limiting-factor counts and FSM state. These are not measurements of ABA, GA, auxin, cytokinin or other plant hormones.
+- TimeStateLayer changes phase at fixed elapsed-day thresholds (3/10/25/35/50/60 days). It is a calendar heuristic, not phenological detection from plant observations or validated crop-specific phase rules.
+- The returned action types (e.g. reduce VPD, increase irrigation, increase light, reduce EC) are recommendations, not commands with units, limits, authorization, ACK or measured response.
+
+**Disposition:** retain the six-layer separation, limiting-factor aggregation and recommendation vocabulary as a supervisory model candidate. Replace defaults with explicit MISSING/STALE/INVALID states, separate sensor quality from process state, use crop-specific validated envelopes and keep all recommendations outside the deterministic actuator boundary.
+
+## 38. Bio-Grow, extraction and plant database — separate product R&D models, not greenhouse runtime
+
+### 38.1 Bio-Grow Plug product model
+
+`bio_grow_system.py` (blob SHA `7adc32f893cae64638db3bd7734ae790b2ca96cf`) models three 2 L SKU variants, components (peat/perlite/coconut, NPK starter, buffers, biota, chitin/humic material and seeds), batch volume, expiry, component cost and pricing scenarios.
+
+This is a product-cost/formulation prototype. Component quantities, CFU/L, costs, stability days and SKU formulations are example literals. The QC gate only evaluates caller-supplied pH, EC and CFU viability thresholds; it does not measure microbial viability, contamination, moisture, homogeneity, shelf-life or chemical compatibility. A passed `QCMetrics` object is not laboratory evidence.
+
+**Disposition:** keep in the Bio-Grow product/R&D domain. Add formulation revision, raw-material supplier/lot, assay method, CFU assay results, storage conditions, measured shelf-life and batch traceability before using costs or quality status commercially.
+
+### 38.2 Extraction Engine and Plant Database
+
+`extraction_engine.py` and `plant_database.py` form a separate plant-extract/biostimulant research concept:
+- extraction modes (aqueous, alcohol and thermal);
+- hard-coded temperature ranges and chemical-class/solvent affinity scores;
+- plant profiles, compound lists, solubility, toxicity labels, extraction efficiency and claimed garden/human efficacy.
+
+The reviewed files contain no linked laboratory assay dataset, extraction yield measurements, analytical chemistry results, validated biological efficacy study, source citations per compound/score, or product regulatory evidence. These values are research assumptions, not validated extraction protocols or efficacy claims.
+
+**Disposition:** preserve as a distinct R&D dataset. Do not mix extraction yields, toxicity/effectiveness claims or product formulations into the greenhouse crop-steering/NPK control model.
+
+### 38.3 Python DigitalTwinFoundation is not the Docker/Web3 Digital Twin
+
+`GREENHOUSE-CONTROLLER/models/digital_twin.py` is a separate local expected-vs-actual trajectory and scenario simulator. Its VPD, dryback and transpiration models use fixed heuristic coefficients; prediction confidence is assigned as constants (0.7 for model expectations and 0.6 for scenarios). It has no calibrated crop model, field dataset, parameter-estimation pipeline or physical actuation. The class name “Digital Twin” does not establish a validated digital twin.
+
+Keep it separate from `SMART-GREENHOUSE/DIGITAL-TWIN/`, which is the incomplete Docker/Web3 topology scaffold described in section 34.
