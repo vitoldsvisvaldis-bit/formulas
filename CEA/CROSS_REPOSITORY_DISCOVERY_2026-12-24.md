@@ -710,14 +710,14 @@ A separate search of the Library's historical `conversation_inventory.csv` found
 
 ## 25. Recovered Food Truck energy configuration and tariff-model gaps
 
-### 25.1 Historical energy-config.json recovered from Git history
+### 25.1 Energy config present in current main; historical origin retained
 
 Historical path:
 `CEA/AGRONOMY/GOLDEN-GREENS-CROP/IntelligenceLayer/Telemetry/data/energy-config.json`
 
 - Added in commit `183b0fa0d2682a255d57d5df6eed115ed4e18834` (2026-12-21).
 - Historical blob SHA: `f3d0dbf791180f8c2a7738d3c33b39c19c0a9f17`.
-- Current `main` tree: file absent.
+- Current `main` tree: both `energy-config.json` and `energy-config (1).json` are present with the same exact blob SHA. They are duplicate paths for one logical configuration, not separate revisions.
 
 It contains:
 - 3-phase / 400 V / 3×16 A connection, grid limit 11 kW, max peak load 8 kW, base live load 3.5 kW;
@@ -725,13 +725,13 @@ It contains:
 - 10 / 15 kW inverter options with efficiency and cost literals;
 - Peak (7.5 kW × 3 h), normal (4.5 kW × 8 h) and standby (0.8 kW × 8 h) load scenarios.
 
-This is a historical configuration artifact and should be retained as such. Costs have no explicit currency, supplier, quote date, VAT, installation scope or warranty. Battery options have no chemistry, usable capacity, SOC window, round-trip efficiency, C-rate, degradation curve or BMS reference. No PV array capacity, orientation, yield profile, MPPT or weather dataset is defined in this JSON.
+This configuration was introduced in the historical commit above and remains present in current `main`. Retain one canonical path and preserve the second as duplicate-lineage evidence until all consumers are checked. Costs have no explicit currency, supplier, quote date, VAT, installation scope or warranty. Battery options have no chemistry, usable capacity, SOC window, round-trip efficiency, C-rate, degradation curve or BMS reference. No PV array capacity, orientation, yield profile, MPPT or weather dataset is defined in this JSON.
 
 ### 25.2 Energy UI currently references missing assets
 
-`GREENHOUSE-UI/energy-system.js` loads `/data/energy-config.json`. `production-dashboard.js` also loads `/data/product-cards.json` and `/data/catalog-metadata.json`. The current `GREENHOUSE-UI` tree contains none of these three paths and has no `data/` directory. The historical `energy-config.json` lives under `IntelligenceLayer/Telemetry/data/`, not at the URL expected by the UI.
+`GREENHOUSE-UI/energy-system.js` loads `/data/energy-config.json`. `production-dashboard.js` also loads `/data/product-cards.json` and `/data/catalog-metadata.json`. The current `GREENHOUSE-UI` tree contains none of these three paths and has no `data/` directory. The energy configuration exists under `IntelligenceLayer/Telemetry/data/`, outside the UI static root, not at the URL expected by the UI.
 
-Failure path:
+Failure path if the expected static URL is not explicitly mapped:
 - `EnergyManagementSystem.loadConfig()` catches fetch failure but returns `undefined`;
 - `ProductionSystem.initialize()` then dereferences `energyConfig.scenarios`;
 - initialization falls into its catch block and does not render the product/energy UI.
@@ -758,4 +758,4 @@ The orchestrator documentation says “run every minute”, but the demo calls i
 
 The MCU interface still simulates connection (`connect()` sets a Boolean), returns mock sensor data and only appends commands to an in-memory queue. The Python hardware-safety layer is not independent hardware protection.
 
-**Conclusion:** the historical work already contains a useful Food Truck energy sizing and market-arbitrage concept, plus a separate 0.15 €/kWh OPEX assumption. It does not contain a verified tariff study or live market integration. Recover the historical config as evidence, then rebuild the energy model around measured load profiles, a source-backed tariff dataset, PV yield simulation, battery usable-energy/efficiency/degradation, inverter limits, grid import/export constraints and deterministic dispatch with independent hardware safety.
+**Conclusion:** the repository contains a Food Truck energy sizing and market-arbitrage concept, a retained 20/30/40 kWh and 10/15 kW configuration, and a separate 0.15 €/kWh OPEX assumption. It does not contain a verified tariff study or live market integration. Preserve the duplicate config lineage, then rebuild the energy model around measured load profiles, a source-backed tariff dataset, PV yield simulation, battery usable-energy/efficiency/degradation, inverter limits, grid import/export constraints and deterministic dispatch with independent hardware safety.
