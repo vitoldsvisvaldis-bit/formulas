@@ -507,3 +507,22 @@ The generated motherboard PCB is explicitly an unrouted architectural scaffold. 
 The preliminary BOM and generated BOM contain placeholder/selected-later items. They are not procurement-ready component lists.
 
 **Disposition:** retain all generations and their hashes. Treat `ERICA_HARDWARE.json` + generated model as the historical generator input/output pair; treat `ERICA-CANONICAL-HARDWARE.json` and the schematic 0.3 models as separate design candidates until a migration contract unifies them. Do not delete the V3 folder as a duplicate merely because the source generator text is nearly identical; generated outputs have different hashes and need semantic comparison before retirement.
+
+
+## 19. Arduino firmware path/hash reconciliation
+
+A full current-tree comparison of all `.ino` files in the CEA/Greenhouse paths shows four tracked paths but only **two unique firmware blobs**:
+
+| Unique sketch | Blob SHA | Exact paths |
+|---|---|---|
+| IntegratedController | `3619ebc007599aaa6241a4ff668f40e118ce3452` | `CEA/CEA-CPS/03-HARDWARE-EMBEDDED/IntegratedController.ino`; `CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/IntegratedController.ino` |
+| CropSteeringController | `d69e3dfb7128ee960585dea642e9de98e881b8b4` | `CEA/CEA-CPS/05-DOCUMENTATION/CropSteeringController.ino`; `CEA/SMART-GREENHOUSE/GREENHOUSE-CONTROLLER/firmware/CropSteeringController.ino` |
+
+The two diagnostic paths in `vitoldsvisvaldis-bit/docs` are also exact copies:
+- `Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic.ino`;
+- `Downloads/cea_sensor_diagnostic/cea_sensor_diagnostic_v0_3.ino`;
+both blob SHA `62d05ae981add4cc7a01dd4a91a56a83d8050f46`.
+
+Thus, the four Greenhouse/CEA .ino paths do not represent four independent firmware generations. There are two unique control sketches plus one separate diagnostic sketch. The July extraction manifest's eight filename variants per sketch refer to a wider historical source snapshot; those extra bytes are not present in the current Git tree.
+
+**Disposition:** retain one chosen canonical path per sketch only after checking README links, generator inputs, release history and any external consumers. Until then, mark the paired paths as exact duplicates and do not infer that either sketch has been compiled or validated against the current CPBS pin map.
