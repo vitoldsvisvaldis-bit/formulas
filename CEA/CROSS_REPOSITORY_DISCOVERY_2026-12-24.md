@@ -312,3 +312,65 @@ The application is a monolithic Flask + Flask-Socket.IO + eventlet service with 
 10. `requirements.txt` lists unpinned dependencies. The repository README states four tests cover selected control-model behavior only and explicitly says API, serial wire format, firmware, physical sensors, relays, watchdogs and E-stop are not tested by those tests.
 
 **Disposition:** LEGACY MONOLITH / PROTOTYPE. Preserve its useful source knowledge—24-field telemetry lineage, serial discovery/reconnect pattern, light recipe shape, TIMER/SENSOR mode mechanics, growth-cycle scheduling and REST surface—but do not deploy it as a network-facing unattended controller. Reconstruct the API around authentication, explicit command contracts, timestamped validated measurements, stale-data handling, durable state/audit, bounded commands, local interlocks and physical feedback. Keep the deterministic firmware/hardware layer authoritative.
+
+
+## 12. Modular Greenhouse Controller v2 and Crop Steering API split
+
+Additional files:
+- `GREENHOUSE-CONTROLLER/app_new.py` — blob SHA `ba881a008259baf2831660ab7715206d22c7178c`;
+- `api/routes.py` — blob SHA `6e00c6f786b6844de4e09887d19ccfa14c4eab19`;
+- `api/crop_steering_routes.py` — blob SHA `de2b75c4bd1b891e11fd8294caca34ca27509354`;
+- `api/__init__.py` — blob SHA `f154fef5f2bdf44907d6258f13f555b3adced95d`;
+- `00_START_HERE.md` — blob SHA `8a3d2ac4243f42a6aececcf546b1964da5982436`.
+
+This is a modularization attempt after the 1,360-line `app.py` monolith. `app_new.py` starts the serial reader, mode engine and cycle engine and registers `api.routes.register_routes`. The modular split is useful architectural evidence, but it does not establish a separate validated runtime.
+
+**Important integration gap:** `app_new.py` does not import or call `register_crop_steering_routes()`. The Crop Steering REST endpoints are a separate registration module and are not part of the v2 application setup shown in the reviewed entry point. Do not infer that the Crop Steering API was integrated merely because both source families exist in the same repository.
+
+The Crop Steering route module:
+- accepts caller-provided `sensor_data` through `POST /crop_steering/update`;
+- exposes phase/status/alerts/history/configuration;
+- exposes `GET /control_command` to calculate and return light, water, nutrient and abstract signal outputs;
+- exposes manual overrides.
+
+The returned `control_command` is a computed data structure, not proof of an executed command. The route module does not show a hardware command adapter, ACK path or process feedback. It also trusts request-supplied sensor data at this boundary; upstream validation, timestamp/freshness and source identity must be enforced before this model is allowed to influence a control decision.
+
+The modular API factory still configures Socket.IO with `cors_allowed_origins="*"`; the config defaults the server host to `0.0.0.0`. No authentication/authorization layer is visible in the reviewed route modules. The modular refactor therefore does not resolve the exposure identified in the monolith.
+
+Documentation conflict:
+- `README.md` labels the controller PROTOTYPE and states that production operation, physical safety and field performance are not established.
+- `00_START_HERE.md` still says READY FOR PRODUCTION and uses complete/production-ready language.
+- `THREADING_ARCHITECTURE.md` asserts that atomic operations make shared state safe, but nested mutable dictionaries and concurrent updates still need explicit synchronization or single-owner state handling.
+
+Use the current README and source-level evidence as the maturity authority. Treat `00_START_HERE.md` and threading claims as historical documentation requiring correction, not proof of readiness.
+
+## 13. Plant Chemistry prototype — separate botanical R&D lineage
+
+Directory: `CEA/SMART-GREENHOUSE/PLANT-CHEMISTRY/`.
+
+The current README explicitly states that outputs are model drafts, not laboratory measurements, registered labels or validated agronomic recommendations. It also documents a fail-closed boundary for human-use protocol generation and says the focused tests do not validate chemistry, extraction yield, efficacy, exposure or biological outcomes.
+
+The package contains:
+- typed plant / chemical / toxicity / extraction / application data models;
+- a 10+ plant functional database;
+- heuristic extraction mode/solvent selection and estimated-yield calculations;
+- garden application protocol generation;
+- human-use generation guarded by the safety boundary;
+- a small focused safety test suite.
+
+Provenance comparison:
+- `PLANT-CHEMISTRY/extraction_engine.py` has the same exact blob SHA as `GREENHOUSE-CONTROLLER/models/extraction_engine.py` (`7848be6252cd64849033c0018f4aa1e8f0cba52d`).
+- `PLANT-CHEMISTRY/plant_database.py` has the same exact blob SHA as `GREENHOUSE-CONTROLLER/models/plant_database.py` (`23ade9b917fe6fec99a59b867d265f2fea19a397`).
+- `PLANT-CHEMISTRY/application_layer.py` is a different blob from the earlier controller copy; the newer package adds an explicit human-context safety gate and has focused safety tests.
+
+The extraction affinity scores and yield coefficients are fixed heuristic constants, not derived from source-backed laboratory datasets in the reviewed files. This is a separate botanical materials/product R&D branch; do not merge it into the nutrient NPK solver or crop steering controller.
+
+## 14. Digital Twin & Web3 prototype — not the agronomic Digital Twin
+
+Directory: `CEA/SMART-GREENHOUSE/DIGITAL-TWIN/`, README blob SHA `1bffa214eb71b5e0811f6531073d455a430232e4`.
+
+This project describes an Edge → MQTT/Mosquitto → Twin Engine → Relayer → local EVM / TwinToken flow. Its stated intent is to keep operational state off-chain and use the EVM as a proposed registration/integrity reference. The README explicitly marks end-to-end execution as unverified and asks for local contract tests, deployment evidence and recorded failure cases.
+
+This must remain distinct from `GREENHOUSE-CONTROLLER/models/digital_twin.py`, which is a separate agronomic expected-vs-actual trajectory prototype. Similar naming does not mean shared state models, common runtime or integration.
+
+**Disposition:** retain the Web3 twin as a separate optional provenance/registration experiment. Do not place it in the real-time control path and do not treat blockchain transaction state as authoritative sensor or actuator state.
