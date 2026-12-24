@@ -229,6 +229,18 @@ Important limitations:
 - The UI requests `/data/energy-config.json`, `/data/product-cards.json` and `/data/catalog-metadata.json`; these files are not under the GREENHOUSE-UI static root. The energy config exists elsewhere in the repository but is not mapped to the requested URL.
 - The exact historic tariff-research prompt/quote archive was not located in the current GitHub source tree. The PriceEngine, 0.15 €/kWh OPEX assumption and energy configuration are the concrete artifacts found. A separate archived solar-inverter loss-of-use discussion is not a Food Truck/greenhouse tariff study.
 
+Additional source review:
+- The orchestrator is documented as a one-minute loop but applies 1-hour battery charge/discharge and 15-minute PV charge durations on every call; the 24-hour demo runs hourly and masks this timing defect.
+- The script invokes `main()` before later declarations of `EnergySimulator`, `CapexCalculator` and `MenuOptimizer`; direct execution reaches an undefined global and raises `NameError`.
+- MCU serial I/O is stubbed, sensor values are mocked, command calls only append to memory, and the software shutdown routine does not physically de-energize anything.
+- Battery SOC is an in-memory estimate with no BMS, measured current/voltage, efficiency or persistence. Safety severity is based on the count of violations, not the severity of a single limit.
+- UI scenario support compares nameplate battery capacity with total energy and ignores usable SOC/reserve, inverter power and losses. It is a design calculator, not an energy management runtime.
+
+Prior-conversation provenance check:
+- Available conversation history contains a 21 Dec 2026 idea for a Greenhouse Cost Calculator / Electricity Cost Estimator using equipment power, hours and tariff as inputs, with daily/monthly cost or €/kg as outputs. This was a product hypothesis, not a preserved tariff research result.
+- A 8 Dec 2026 discussion concerned electricity as an infrastructure dependency (power quality/continuity, UPS/PDU, server and cooling availability), not electricity prices or tariffs.
+- No exact earlier query, tariff quote, Nord Pool dataset, Latvia price-zone calculation, or solar-powered Food Truck design source was recovered in the available conversation records. Do not invent a missing research archive; record the source and date if the user later locates it.
+
 The business-side Food Truck entry is in [busines-/IND-011](https://github.com/vitoldsvisvaldis-bit/busines-/blob/main/industries/11-food-service-mobile-catering/README.md) and explicitly marks the concept as a new business hypothesis, not a selected or validated project. Keep the food-service business case separate from greenhouse crop-control logic.
 
 ### 3.8 Spatial, product and operator-facing artifacts
