@@ -12,8 +12,9 @@
 ## Source-level audit and machine-readable registry
 
 - [RECONSTRUCTION_AUDIT_2026-12-24.md](./RECONSTRUCTION_AUDIT_2026-12-24.md) — source-level findings, generation boundaries, defects, verification limits and prioritized repair backlog.
-- [CROSS_REPOSITORY_DISCOVERY_2026-12-24.md](./CROSS_REPOSITORY_DISCOVERY_2026-12-24.md) — second-pass findings for Energy/Food Truck, electricity-price model, solar AgTech Hut, sensor diagnostic firmware, spatial configurator and business/platform relationships.
+- [CROSS_REPOSITORY_DISCOVERY_2026-12-24.md](./CROSS_REPOSITORY_DISCOVERY_2026-12-24.md) — second-pass findings for Crop Steering, NPK chemistry, Greenhouse Controller, AsterX, Smart Library corpus, CPBS generations, Energy/Food Truck, AgTech Catalog, spatial configurator and business/platform relationships.
 - [ARTIFACT_REGISTRY.json](./ARTIFACT_REGISTRY.json) — prioritized artifacts with domain, path, exact blob SHA, generation, review status, maturity and reuse disposition. Includes selected cross-repository references; not an exhaustive file manifest.
+- [REFACTORING_MAP_2026-12-24.md](./REFACTORING_MAP_2026-12-24.md) — proposed bounded contexts, target CPS data/control contracts, source disposition, migration phases and acceptance gates. DESIGN PROPOSAL; not implemented.
 
 This is a deep review of selected source families, not yet a line-by-line audit of every file in every repository. The registry is a reviewed subset, not an exhaustive manifest.
 
