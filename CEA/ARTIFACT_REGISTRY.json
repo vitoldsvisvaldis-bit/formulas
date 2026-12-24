@@ -276,7 +276,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REIMPLEMENT_MATH",
-      "notes": "EC conductivity conversion contains extra /1000 scale factor."
+      "notes": "Static review: both molarity_to_ec and ECModel.calculate_ec_from_ions divide by 1000 while lambda units are S·cm²/mol and concentration mol/L; EC is 1000x low. RecipeEngine also passes g/L doses as total mass when computing ppm for batch volume."
     },
     {
       "id": "nutrient-ec-model",
@@ -288,7 +288,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REIMPLEMENT_MATH",
-      "notes": "EC conversion is scaled down by 1000; tests lack reference vectors."
+      "notes": "Static review: ion conductivity scale is 1000x low; calculate_ec_from_ppm and TDS relations are heuristic, not ion-specific EC prediction. Tests only assert numeric/positive output."
     },
     {
       "id": "nutrient-ion-solver",
@@ -300,7 +300,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REIMPLEMENT_WITH_VOLUME",
-      "notes": "Molarity path has no batch volume; fertilizer map diverges from catalog."
+      "notes": "Static review: dissociate_fertilizer API calls input mass_g but assumes per-litre dose when returning mol/L; make concentration contract explicit. Precipitation thresholds are simplified; A/B separation uses fertilizer-name substrings."
     },
     {
       "id": "nutrient-recipe-engine",
@@ -312,7 +312,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "REIMPLEMENT_SOLVER",
-      "notes": "Unconditional convergence flag; target EC ignored; batch grams vs g/L mismatch."
+      "notes": "Static review: forward path divides per-litre dose by batch volume; reverse path returns batch grams but labels as g/L; fixed N/P/Mg recipe, target K/Ca/S not solved; converged=true unconditional; target_ec unused."
     },
     {
       "id": "server-0001",
@@ -390,7 +390,7 @@
       "review": "STATIC_REVIEWED",
       "maturity": "PROTOTYPE",
       "disposition": "ADAPT_AUTH_AND_PERSISTENCE",
-      "notes": "Router lacks declared auth dependency; stage transition response wrong origin; telemetry ORM row not visibly persisted."
+      "notes": "API status remains prototype; auth dependency is not declared and stage transition response origin/status handling is incorrect. Verify persistence and telemetry before reuse."
     },
     {
       "id": "plant-registry-health",
